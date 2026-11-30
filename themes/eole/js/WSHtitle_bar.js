@@ -245,8 +245,8 @@ function get_colors(){
 
 		colors.inactive_txt = GetGrey(110);
 		if(properties.showwallpaper) {
-			colors.btn_inactive_opacity = 190;
-			colors.inactive_txt = GetGrey(190);
+			colors.btn_inactive_opacity = 170;
+			colors.inactive_txt = GetGrey(170);
 		}
 		colors.faded_txt = GetGrey(240);
 
