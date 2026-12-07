@@ -1,20 +1,30 @@
 'use strict';
 
+function allmusicError(category, status = null) {
+	return {category, status: Number.isInteger(status) && status >= 100 && status <= 599 ? status : null};
+}
+
+function allmusicErrorText(source, error) {
+	const category = error && (error.category === 'http' || error.category === 'transport') ? error.category : 'parse';
+	const status = error && Number.isInteger(error.status) && error.status >= 100 && error.status <= 599 ? error.status : null;
+	return 'allmusic | ' + source + ' | HTTP ' + (status === null ? '?' : status) + ' | ' + category;
+}
+
 function onStateChange(resolve, reject, func = null) { // credit regorxxx
 	if (this !== null) { // this is xmlhttp bound
 		if (this.Status === 200) {
 			if (func) {return func(this.ResponseText, this);}
 			else {return resolve(this.ResponseText);}
 		} else {
-			if (!func) {return reject(this.ResponseText);}
+			if (!func) {return reject(allmusicError('http', this.Status));}
 		}
-	} else if (!func) {return reject({status: 408, responseText: this.ResponseText})}; // 408 Request Timeout
+	} else if (!func) {return reject(allmusicError('transport'));}
 	return null;
 }
 
 // May be used to async run a func for the response or as promise
 function send({method = 'GET', URL, body = void(0), func = null, requestHeader = [/*[header, type]*/], bypassCache = false, timeout = 5000}) { // credit regorxxx
-	return new Promise(async (resolve, reject) => {
+	return new Promise((resolve, reject) => {
 		const xmlhttp = new ActiveXObject('WinHttp.WinHttpRequest.5.1');
 		// https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/Using_XMLHttpRequest#bypassing_the_cache
 		// Add ('&' + new Date().getTime()) to URLS to avoid caching
@@ -26,7 +36,7 @@ function send({method = 'GET', URL, body = void(0), func = null, requestHeader =
 			true
 		);
 		requestHeader.forEach((pair) => {
-			if (!pair[0] || !pair[1]) {console.log('HTTP Headers missing: ' + pair); return;}
+			if (!pair[0] || !pair[1]) return;
 			xmlhttp.SetRequestHeader(...pair);
 		});
 		if (bypassCache) {
@@ -43,11 +53,7 @@ function send({method = 'GET', URL, body = void(0), func = null, requestHeader =
 				xmlhttp.WaitForResponse(-1);
 				onStateChange.call(xmlhttp, resolve, reject, func);
 			} catch (e) {
-				let status =	 400;
-				if (e.message.indexOf('0x80072ee7') !== -1) {status = 400;} // No network
-				else if (e.message.indexOf('0x80072ee2') !== -1) {status = 408;} // No response
-				else if (e.message.indexOf('0x8000000a') !== -1) {status = 408;} // Not finished response
-				xmlhttp.Abort(); return reject({status, responseText: e.message});
+				xmlhttp.Abort(); return reject(allmusicError('transport'));
 			}
 		}, timeout);
 		// Check for response periodically to not block the UI
@@ -57,7 +63,7 @@ function send({method = 'GET', URL, body = void(0), func = null, requestHeader =
 			clearInterval(checkResponse);
 			onStateChange.call(xmlhttp, resolve, reject, func);
 		}, 30);
-	});
+	}).catch(error => {throw error && (error.category === 'http' || error.category === 'transport') ? error : allmusicError('transport');});
 }
 
 class DldAllmusicBio {
@@ -111,7 +117,7 @@ class DldAllmusicBio {
 						doc.close();
 					},
 					(error) => {
-						$.trace('allmusic review / biography: ' + server.album + ' / ' + server.albumArtist + ': not found' + ' Status error: ' + this.xmlhttp.status, true);
+						$.trace(allmusicErrorText('biography', error), true);
 					}
 				).catch((error) => {
 					server.updateNotFound('Bio ' + cfg.partialMatch + ' ' + this.artist + ' - ' + this.title);
@@ -156,7 +162,7 @@ class DldAllmusicBio {
 						}
 					},
 					(error) => {
-						$.trace('allmusic review / biography: ' + server.album + ' / ' + server.albumArtist + ': not found' + ' Status error: ' + this.xmlhttp.status, true);
+						$.trace(allmusicErrorText('biography', error), true);
 					}
 				).catch((error) => {
 					server.updateNotFound('Bio ' + cfg.partialMatch + ' ' + this.artist + ' - ' + this.title);
@@ -198,7 +204,7 @@ class DldAllmusicBio {
 						parse.amArtist(this, response, this.artist, '', this.title, this.fo_bio, this.pth_bio, '');
 			},
 			(error) => {
-				$.trace('allmusic review / biography: ' + this.album + ' / ' + this.albumArtist + ': not found' + ' Status error: ' + JSON.stringify(error), true)
+				$.trace(allmusicErrorText('biography', error), true)
 			}
 			).catch((error) => {
 				this.album ? server.updateNotFound('Bio ' + cfg.partialMatch + ' ' + this.pth_rev) : server.updateNotFound('Bio ' + cfg.partialMatch + ' ' + this.artist + ' - ' + this.title);
@@ -291,7 +297,7 @@ class DldAllmusicRev {
 						doc.close();
 					},
 					(error) => {
-						$.trace('allmusic review / biography: ' + this.album + ' / ' + this.albumArtist + ': not found' + ' Status error: ' + JSON.stringify(error), true)
+						$.trace(allmusicErrorText('review', error), true)
 					}
 				).catch((error) => {
 					server.getBio(this.force, this.art, 1);
@@ -444,7 +450,7 @@ class DldAllmusicRev {
 								return this.search('biography', this.artistLink + '/biographyAjax', this.artistLink);
 							}	
 						}
-						$.trace('allmusic review / biography: ' + this.album + ' / ' + this.albumArtist + ': not found' + ' Status error: ' + JSON.stringify(error), true)
+						$.trace(allmusicErrorText('review', error), true)
 					}
 				).catch((error) => {
 					if (this.dn_type.includes('+biography')) {
@@ -490,7 +496,7 @@ class DldAllmusicRev {
 						parse.amArtist(this, response, this.artist, this.album, '', this.fo_bio, this.pth_bio, this.pth_rev);
 				},
 					(error) => {
-						$.trace('allmusic review / biography: ' + this.album + ' / ' + this.albumArtist + ': not found' + ' Status error: ' + JSON.stringify(error), true)
+						$.trace(allmusicErrorText('biography', error), true)
 					}
 				).catch((error) => {
 					this.album ? server.updateNotFound('Bio ' + cfg.partialMatch + ' ' + this.pth_rev) : server.updateNotFound('Bio ' + cfg.partialMatch + ' ' + this.artist + ' - ' + this.title);

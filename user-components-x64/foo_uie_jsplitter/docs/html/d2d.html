@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>d2d — JSplitter API</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <a class="brand" href="index.html">JSplitter API</a>
+        <div class="search-box">
+            <input id="doc-search" type="search" placeholder="Search API" autocomplete="off">
+            <div id="search-results" class="search-results" hidden></div>
+        </div>
+        <nav class="nav-groups">
+            <div class="nav-page-tree" data-nav-root="__globals__">
+        <a class="nav-link nav-page-link" href="globals.html">Globals</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div>
+            <div class="nav-group"><div class="nav-title">Namespaces</div><div class="nav-page-tree" data-nav-root="console">
+        <a class="nav-link nav-page-link" href="console.html">console</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="d2d">
+        <a class="nav-link nav-page-link active" href="d2d.html">d2d</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="fb">
+        <a class="nav-link nav-page-link" href="fb.html">fb</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="gdi">
+        <a class="nav-link nav-page-link" href="gdi.html">gdi</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="performance">
+        <a class="nav-link nav-page-link" href="performance.html">performance</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="plman">
+        <a class="nav-link nav-page-link" href="plman.html">plman</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="utils">
+        <a class="nav-link nav-page-link" href="utils.html">utils</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="vis">
+        <a class="nav-link nav-page-link" href="vis.html">vis</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="window">
+        <a class="nav-link nav-page-link" href="window.html">window</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div></div><div class="nav-group"><div class="nav-title">Classes</div><div class="nav-page-tree" data-nav-root="ActiveXObject">
+        <a class="nav-link nav-page-link" href="ActiveXObject.html">ActiveXObject</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BinaryReader">
+        <a class="nav-link nav-page-link" href="BinaryReader.html">BinaryReader</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BinaryWriter">
+        <a class="nav-link nav-page-link" href="BinaryWriter.html">BinaryWriter</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BroadcastChannel">
+        <a class="nav-link nav-page-link" href="BroadcastChannel.html">BroadcastChannel</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ButtonObject">
+        <a class="nav-link nav-page-link" href="ButtonObject.html">ButtonObject</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ContextMenuManager">
+        <a class="nav-link nav-page-link" href="ContextMenuManager.html">ContextMenuManager</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DBitmap">
+        <a class="nav-link nav-page-link" href="D2DBitmap.html">D2DBitmap</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DBrush">
+        <a class="nav-link nav-page-link" href="D2DBrush.html">D2DBrush</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DCompileInfo">
+        <a class="nav-link nav-page-link" href="D2DCompileInfo.html">D2DCompileInfo</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DEffect">
+        <a class="nav-link nav-page-link" href="D2DEffect.html">D2DEffect</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DFont">
+        <a class="nav-link nav-page-link" href="D2DFont.html">D2DFont</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DGraphics">
+        <a class="nav-link nav-page-link" href="D2DGraphics.html">D2DGraphics</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DStrokeStyle">
+        <a class="nav-link nav-page-link" href="D2DStrokeStyle.html">D2DStrokeStyle</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="DriveInfo">
+        <a class="nav-link nav-page-link" href="DriveInfo.html">DriveInfo</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="DropTargetAction">
+        <a class="nav-link nav-page-link" href="DropTargetAction.html">DropTargetAction</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Enumerator">
+        <a class="nav-link nav-page-link" href="Enumerator.html">Enumerator</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ErrorEvent">
+        <a class="nav-link nav-page-link" href="ErrorEvent.html">ErrorEvent</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Event">
+        <a class="nav-link nav-page-link" href="Event.html">Event</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="EventTarget">
+        <a class="nav-link nav-page-link" href="EventTarget.html">EventTarget</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbAudioChunk">
+        <a class="nav-link nav-page-link" href="FbAudioChunk.html">FbAudioChunk</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbFileInfo">
+        <a class="nav-link nav-page-link" href="FbFileInfo.html">FbFileInfo</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbMetadbHandle">
+        <a class="nav-link nav-page-link" href="FbMetadbHandle.html">FbMetadbHandle</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbMetadbHandleList">
+        <a class="nav-link nav-page-link" href="FbMetadbHandleList.html">FbMetadbHandleList</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlaybackQueueItem">
+        <a class="nav-link nav-page-link" href="FbPlaybackQueueItem.html">FbPlaybackQueueItem</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlayingItemLocation">
+        <a class="nav-link nav-page-link" href="FbPlayingItemLocation.html">FbPlayingItemLocation</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlaylistRecycler">
+        <a class="nav-link nav-page-link" href="FbPlaylistRecycler.html">FbPlaylistRecycler</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbProfiler">
+        <a class="nav-link nav-page-link" href="FbProfiler.html">FbProfiler</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbTitleFormat">
+        <a class="nav-link nav-page-link" href="FbTitleFormat.html">FbTitleFormat</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbTooltip">
+        <a class="nav-link nav-page-link" href="FbTooltip.html">FbTooltip</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbUiSelectionHolder">
+        <a class="nav-link nav-page-link" href="FbUiSelectionHolder.html">FbUiSelectionHolder</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbWindow">
+        <a class="nav-link nav-page-link" href="FbWindow.html">FbWindow</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiBitmap">
+        <a class="nav-link nav-page-link" href="GdiBitmap.html">GdiBitmap</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiBrush">
+        <a class="nav-link nav-page-link" href="GdiBrush.html">GdiBrush</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiFont">
+        <a class="nav-link nav-page-link" href="GdiFont.html">GdiFont</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiGraphics">
+        <a class="nav-link nav-page-link" href="GdiGraphics.html">GdiGraphics</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiRawBitmap">
+        <a class="nav-link nav-page-link" href="GdiRawBitmap.html">GdiRawBitmap</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HtmlDocument">
+        <a class="nav-link nav-page-link" href="HtmlDocument.html">HtmlDocument</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HtmlNode">
+        <a class="nav-link nav-page-link" href="HtmlNode.html">HtmlNode</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MainMenuManager">
+        <a class="nav-link nav-page-link" href="MainMenuManager.html">MainMenuManager</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MenuObject">
+        <a class="nav-link nav-page-link" href="MenuObject.html">MenuObject</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MessageEvent">
+        <a class="nav-link nav-page-link" href="MessageEvent.html">MessageEvent</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PanelObject">
+        <a class="nav-link nav-page-link" href="PanelObject.html">PanelObject</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PerformanceObserver">
+        <a class="nav-link nav-page-link" href="PerformanceObserver.html">PerformanceObserver</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PerformanceObserverEntryList">
+        <a class="nav-link nav-page-link" href="PerformanceObserverEntryList.html">PerformanceObserverEntryList</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PromiseRejectionEvent">
+        <a class="nav-link nav-page-link" href="PromiseRejectionEvent.html">PromiseRejectionEvent</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="RunResult">
+        <a class="nav-link nav-page-link" href="RunResult.html">RunResult</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="SQLiteDatabase">
+        <a class="nav-link nav-page-link" href="SQLiteDatabase.html">SQLiteDatabase</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="SQLiteStatement">
+        <a class="nav-link nav-page-link" href="SQLiteStatement.html">SQLiteStatement</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="TextReader">
+        <a class="nav-link nav-page-link" href="TextReader.html">TextReader</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="TextWriter">
+        <a class="nav-link nav-page-link" href="TextWriter.html">TextWriter</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ThemeManager">
+        <a class="nav-link nav-page-link" href="ThemeManager.html">ThemeManager</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Visualization">
+        <a class="nav-link nav-page-link" href="Visualization.html">Visualization</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Worker">
+        <a class="nav-link nav-page-link" href="Worker.html">Worker</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="WorkerGlobalScope">
+        <a class="nav-link nav-page-link" href="WorkerGlobalScope.html">WorkerGlobalScope</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div></div><div class="nav-group"><div class="nav-title">Modules</div><div class="nav-page-tree" data-nav-root="module:Callbacks">
+        <a class="nav-link nav-page-link" href="module-Callbacks.html">Callbacks</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Codepages">
+        <a class="nav-link nav-page-link" href="module-Codepages.html">Codepages</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Effects">
+        <a class="nav-link nav-page-link" href="module-Effects.html">Effects</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><a class="nav-link" href="module-ESModules.html">ESModules</a><div class="nav-page-tree" data-nav-root="module:Flags">
+        <a class="nav-link nav-page-link" href="module-Flags.html">Flags</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Helpers">
+        <a class="nav-link nav-page-link" href="module-Helpers.html">Helpers</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Matrix">
+        <a class="nav-link nav-page-link" href="module-Matrix.html">Matrix</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><a class="nav-link" href="module-TitleFormatting.html">TitleFormatting</a><a class="nav-link" href="module-Visualizations.html">Visualizations</a><a class="nav-link" href="module-WebAssembly.html">WebAssembly</a></div>
+            <div class="nav-group"><div class="nav-title">Tools</div><a class="nav-link " href="audit.html">Documentation audit</a></div>
+        </nav></aside>
+    <main class="content">
+        <div class="page-top"><a href="index.html">Documentation</a><span>/</span><b>d2d</b></div>
+        
+    <article class="api-item" id="d2d" data-kind="namespace" data-name="d2d">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-namespace">namespace</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#d2d">d2d</a></h2>
+            </div>
+            <div class="source-location">jsdoc/d2d.js:1</div>
+        </header>
+        
+        
+        <div class="description"><p>Functions for working with Direct2D graphics.</p>
+<div class="doc-note warning"><b>Direct2D 1.1 or later is required.</b><br>
+Minimum OS requirements: Windows 8+ or Windows 7 Service Pack 1 with the Platform Update for Windows 7 installed.<br></div></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+        
+    <article class="api-item" id="Brush" data-kind="method" data-name="brush">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#Brush">Brush</a></h2>
+            </div>
+            <div class="source-location">jsdoc/d2d.js:11</div>
+        </header>
+        <pre class="signature"><code>Brush(type, param1, param2, param3, param4)</code></pre>
+        
+        <div class="description"><p>Creates a drawing brush of the specified type. The meaning of the brush's input parameters depends on its type.<br> For type == <a href="module-Flags.html#BrushType">BrushType.Solid</a>:<br> - param1: brush colour in ARGB<br> For type == <a href="module-Flags.html#BrushType">BrushType.LinearGradient</a>:<br> - param1: start point coords of linear gradient in form of Array(2) (for ex.: [0, 0])<br> - param2: end point coords of linear gradient in form of Array(2) (for ex.: [100, 0])<br> - param3: gradient stops specified as an array with alternating position and color values for each stop (for ex.: [0.0, 0xFF000000, 0.5, 0xFFFF0000, 1.0, 0xFFFFFFFF])<br> - param4: wrap mode responsible for how the gradient is repeated when drawing. See <a href="module-Flags.html#BrushWrapMode">BrushWrapMode</a>. Default is <a href="module-Flags.html#BrushWrapMode">BrushWrapMode.Tile</a><br> For type == <a href="module-Flags.html#BrushType">BrushType.RadialGradient</a>:<br> - param1: center point coords of radial gradient in form of Array(2) (for ex.: [50, 50])<br> - param2: radius values for X and Y axes in form of Array(2) (for ex.: [50, 50])<br> - param3: gradient stops specified as an array with alternating position and color values for each stop (for ex.: [0.0, 0xFF000000, 0.5, 0xFFFF0000, 1.0, 0xFFFFFFFF])<br> - param4: wrap mode responsible for how the gradient is repeated when drawing. See <a href="module-Flags.html#BrushWrapMode">BrushWrapMode</a>. Default is <a href="module-Flags.html#BrushWrapMode">BrushWrapMode.Tile</a><br> For type == <a href="module-Flags.html#BrushType">BrushType.Bitmap</a>:<br> - param1: <a href="D2DBitmap.html#D2DBitmap">D2DBitmap</a> object used for drawing by brush<br> - param2: wrap mode responsible for how the image is repeated when drawing. See <a href="module-Flags.html#BrushWrapMode">BrushWrapMode</a></p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>type</code></td><td><code><a class="type-link" href="module-Flags.html#BrushType">BrushType</a></code></td><td></td></tr><tr><td><code>param1</code></td><td><code>*</code></td><td></td></tr><tr><td><code>param2 = undefined</code><span class="mini-flag">optional</span></td><td><code>*</code></td><td></td></tr><tr><td><code>param3 = undefined</code><span class="mini-flag">optional</span></td><td><code>*</code></td><td></td></tr><tr><td><code>param4 = undefined</code><span class="mini-flag">optional</span></td><td><code>*</code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="D2DBrush.html#D2DBrush">D2DBrush</a></code> — <p>Brush object used in Draw/Fill methods</p></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the Direct2D host is unavailable, Direct2D resources have not been initialized, or the brush parameters are invalid.</p></div>
+        </section>
+        
+        
+        
+        
+        <section class="member-section">
+            <h3>Example source</h3>
+            <div class="source-links"><a class="source-link" href="source-samples-basic-Brushes.js.html"><span>samples/basic/Brushes.js</span><small>open source</small></a></div>
+        </section>
+    </article>
+
+    <article class="api-item" id="Compile" data-kind="method" data-name="compile">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#Compile">Compile</a></h2>
+            </div>
+            <div class="source-location">jsdoc/d2d.js:181</div>
+        </header>
+        <pre class="signature"><code>Compile(source, entryPoint, target, flags)</code></pre>
+        
+        <div class="description"><p>Compiles a Direct2D HLSL shader <b>synchronously</b>. The call blocks its JavaScript thread until compilation completes; for complex shaders or collections of presets, prefer <a href="d2d.html#CompileAsync">CompileAsync</a>. Both methods use the same native HLSL compiler and result format. They compile on every call and do not use the automatic shader cache exposed by <a href="vis.html#ShaderCacheStats">vis.ShaderCacheStats</a>.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>source</code></td><td><code>string</code></td><td><p>Shader source code (ASCII HLSL code)</p></td></tr><tr><td><code>entryPoint = &quot;main&quot;</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td><p>The name of the shader entry point function where shader execution begins.<br></p></td></tr><tr><td><code>target = &quot;ps_4_0&quot;</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td><p>A string that specifies the shader target or set of shader features to compile against.<br> The shader target can be shader model 2, shader model 3, shader model 4, or shader model 5.<br> For full target list see <a href="https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/specifying-compiler-targets" target="_blank" rel="noreferrer">https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/specifying-compiler-targets</a><br> Default value: "ps_4_0".</p></td></tr><tr><td><code>flags = 0x8008</code><span class="mini-flag">optional</span></td><td><code><a class="type-link" href="module-Flags.html#D2DCompileFlags">D2DCompileFlags</a></code></td><td><p>Affects compiler flags. <a href="module-Flags.html#D2DCompileFlags">D2DCompileFlags</a><br> For flags values see: <a href="https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/d3dcompile-constants" target="_blank" rel="noreferrer">https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/d3dcompile-constants</a><br> <b>Default value</b>: D3DCOMPILE_OPTIMIZATION_LEVEL3 | D3DCOMPILE_PACK_MATRIX_ROW_MAJOR<br> <b>Example for debug build</b>: D3DCOMPILE_DEBUG | D3DCOMPILE_SKIP_OPTIMIZATION | D3DCOMPILE_ALL_RESOURCES_BOUND | D3DCOMPILE_PACK_MATRIX_ROW_MAJOR</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="D2DCompileInfo.html#D2DCompileInfo">D2DCompileInfo</a></code> — <p>Result of compiling shader source. HLSL compiler failures return a nonempty <a href="D2DCompileInfo.html#Error">D2DCompileInfo.Error</a> field; inspect it before using <a href="D2DCompileInfo.html#Code">D2DCompileInfo.Code</a>.</p></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the Direct2D host is unavailable or Direct2D resources have not been initialized.</p></div>
+        </section>
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code>include(<span class="tok-string">`${fb.ComponentPath}\\docs\\Effects.js`</span>);
+
+window.DrawMode = <span class="tok-number">1</span>;
+
+<span class="tok-comment">// Simple colour inversion shader</span>
+<span class="tok-keyword">const</span> shaderSource = <span class="tok-string">`
+    // Input texture (Direct2D passed it into t0)
+    Texture2D InputTexture : register(t0);
+    SamplerState InputSampler : register(s0);
+
+    // Direct2D input data structure
+    struct VS_OUTPUT {
+        float4 clipSpacePos : SV_POSITION;
+        float4 sceneSpacePos : SCENE_POS;
+        float4 texelSpacePos : TEXEL_POS;
+    };
+
+    // Simple color inversion shader
+    float4 main(VS_OUTPUT input) : SV_Target
+    {
+        // Selecting a pixel from an input image
+        float4 color = InputTexture.Sample(InputSampler, input.texelSpacePos.xy);
+	
+        // Invert RGB, keep alpha
+        return float4((1.0 - color.rgb) * color.a, color.a);
+    }
+`</span>;
+
+<span class="tok-keyword">const</span> img = d2d.Image(<span class="tok-string">`${fb.ComponentPath}\\samples\\d2d\\images\\Flowers.jpg`</span>);
+<span class="tok-keyword">const</span> effect = d2d.Effect(Effects.CustomShader.ID);
+effect.SetInput(<span class="tok-number">0</span>, img);
+
+<span class="tok-keyword">const</span> shaderCode = d2d.Compile(shaderSource);
+<span class="tok-keyword">if</span> (shaderCode.Error !== <span class="tok-string">&quot;&quot;</span>) 
+    fb.ShowPopupMessage(shaderCode.Error, <span class="tok-string">&quot;Direct2D compile error!&quot;</span>);
+<span class="tok-keyword">else</span>
+    effect.SetValue(Effects.CustomShader.ShaderCode, shaderCode.Code);
+
+<span class="tok-keyword">function</span> on_paint(dgr) {	
+    dgr.DrawEffect(effect, <span class="tok-number">10</span>, <span class="tok-number">10</span>, <span class="tok-number">0</span>, <span class="tok-number">0</span>, img.Width, img.Height);
+}</code></pre>
+        </section>
+        
+        <section class="member-section">
+            <h3>See also</h3>
+            <ul class="see-also-list"><li><p><a href="d2d.html#CompileAsync">d2d.CompileAsync</a></p></li></ul>
+        </section>
+        
+    </article>
+
+    <article class="api-item" id="CompileAsync" data-kind="method" data-name="compileasync">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#CompileAsync">CompileAsync</a></h2>
+            </div>
+            <div class="source-location">jsdoc/d2d.js:246</div>
+        </header>
+        <pre class="signature"><code>CompileAsync(source, entryPoint, target, flags)</code></pre>
+        
+        <div class="description"><p>Compiles HLSL <b>asynchronously</b> on JSplitter's shared background thread pool, without blocking the panel or Worker JavaScript thread. Arguments and defaults are identical to <a href="d2d.html#Compile">Compile</a>. Returns a Promise resolving to <a href="D2DCompileInfo.html#D2DCompileInfo">D2DCompileInfo</a> with a <b>Uint8Array Code</b> and <b>string Error</b>. An HLSL compilation error <b>resolves</b> with a nonempty <a href="D2DCompileInfo.html#Error">D2DCompileInfo.Error</a>, just like synchronous Compile(); setup or task failures <b>reject</b> the Promise. This differs from <a href="vis.html#CreateAsync">vis.CreateAsync</a>, whose shader compilation failures reject its Promise.</p>
+<p>The produced DXBC can be reused in <a href="vis.html#CreateAsync">vis.CreateAsync</a> or in a Direct2D CustomShader effect. Explicit <a href="d2d.html#CompileAsync">CompileAsync</a> calls compile on every call and do not use the automatic shader cache exposed by <a href="vis.html#ShaderCacheStats">vis.ShaderCacheStats</a>; that cache is for <a href="vis.html#CreateAsync">CreateAsync</a> HLSL stages. The method also works inside a Worker when Direct2D is available there.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>source</code></td><td><code>string</code></td><td><p>Shader source code (ASCII HLSL code).</p></td></tr><tr><td><code>entryPoint = &quot;main&quot;</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td><p>HLSL entry point.</p></td></tr><tr><td><code>target = &quot;ps_4_0&quot;</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td><p>Compiler target/profile. See <a href="https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/specifying-compiler-targets" target="_blank" rel="noreferrer">https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/specifying-compiler-targets</a>.</p></td></tr><tr><td><code>flags = 0x8008</code><span class="mini-flag">optional</span></td><td><code><a class="type-link" href="module-Flags.html#D2DCompileFlags">D2DCompileFlags</a></code></td><td><p>D3DCompile flags, as for <a href="d2d.html#Compile">Compile</a>. See <a href="module-Flags.html#D2DCompileFlags">D2DCompileFlags</a>.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>Promise&lt;<a class="type-link" href="D2DCompileInfo.html#D2DCompileInfo">D2DCompileInfo</a>&gt;</code> — <p>Promise resolving to compiled bytecode or a compiler error.</p></div>
+        </section>
+        
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code><span class="tok-comment">// HLSL stored in shaderSource; safe to run while the panel paints.</span>
+<span class="tok-keyword">async</span> <span class="tok-keyword">function</span> prepareShader() {
+    <span class="tok-keyword">const</span> compiled = <span class="tok-keyword">await</span> d2d.CompileAsync(shaderSource);
+    <span class="tok-keyword">if</span> (compiled.Error) <span class="tok-keyword">throw</span> <span class="tok-keyword">new</span> Error(compiled.Error);
+    <span class="tok-keyword">return</span> compiled.Code; <span class="tok-comment">// Uint8Array: can be reused by CreateAsync().</span>
+}</code></pre>
+        </section>
+        
+        <section class="member-section">
+            <h3>See also</h3>
+            <ul class="see-also-list"><li><p><a href="d2d.html#Compile">d2d.Compile</a></p></li><li><p><a href="vis.html#CreateAsync">vis.CreateAsync</a></p></li></ul>
+        </section>
+        
+    </article>
+
+    <article class="api-item" id="CreateImage" data-kind="method" data-name="createimage">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#CreateImage">CreateImage</a></h2>
+            </div>
+            <div class="source-location">jsdoc/d2d.js:55</div>
+        </header>
+        <pre class="signature"><code>CreateImage(w, h)</code></pre>
+        
+        <div class="description"></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>w</code></td><td><code>number</code></td><td></td></tr><tr><td><code>h</code></td><td><code>number</code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="D2DBitmap.html#D2DBitmap">D2DBitmap</a></code></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the Direct2D host is unavailable or Direct2D resources have not been initialized.</p></div>
+        </section>
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="CreateImageFromPixelData" data-kind="method" data-name="createimagefrompixeldata">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#CreateImageFromPixelData">CreateImageFromPixelData</a></h2>
+            </div>
+            <div class="source-location">jsdoc/d2d.js:64</div>
+        </header>
+        <pre class="signature"><code>CreateImageFromPixelData(pixelData, width, height, format = &quot;bgra32&quot;)</code></pre>
+        
+        <div class="description"><p>Create <a href="D2DBitmap.html#D2DBitmap">D2DBitmap</a> from raw pixel data in memory.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>pixelData</code></td><td><code>Uint8Array</code></td><td><p>Raw pixel bytes</p></td></tr><tr><td><code>width</code></td><td><code>number</code></td><td><p>Image width in pixels</p></td></tr><tr><td><code>height</code></td><td><code>number</code></td><td><p>Image height in pixels</p></td></tr><tr><td><code>format = &quot;bgra32&quot;</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td><p>Pixel format string (default: "bgra32") Supported formats:<br> "bgra32"  32bpp BGRA<br> "rgba32"  32bpp RGBA<br> "bgr24"   24bpp BGR<br> "rgb24"   24bpp RGB<br></p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="D2DBitmap.html#D2DBitmap">D2DBitmap</a></code> — <p>null if was an error (for example pixelData array length is not suitable for the specified parameters)</p></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the Direct2D host is unavailable, Direct2D resources have not been initialized, or <b>data</b> is not a non-empty <b>Uint8Array</b>.</p></div>
+        </section>
+        
+        
+        
+        
+        <section class="member-section">
+            <h3>Example source</h3>
+            <div class="source-links"><a class="source-link" href="source-samples-basic-CreateImageFromPixelData.js.html"><span>samples/basic/CreateImageFromPixelData.js</span><small>open source</small></a></div>
+        </section>
+    </article>
+
+    <article class="api-item" id="Effect" data-kind="method" data-name="effect">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#Effect">Effect</a></h2>
+            </div>
+            <div class="source-location">jsdoc/d2d.js:172</div>
+        </header>
+        <pre class="signature"><code>Effect(CLSID)</code></pre>
+        
+        <div class="description"><p>Creates Direct2D effect.<br></p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>CLSID</code></td><td><code>string</code></td><td><p>CLSID of Direct2D effect. See <a href="module-Effects.html#Effects">Effects</a> for effects' CLSID.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="D2DEffect.html#D2DEffect">D2DEffect</a></code></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the Direct2D host is unavailable or Direct2D resources have not been initialized.</p></div>
+        </section>
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="Font" data-kind="method" data-name="font">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#Font">Font</a></h2>
+            </div>
+            <div class="source-location">jsdoc/d2d.js:84</div>
+        </header>
+        <pre class="signature"><code>Font(name, size_px, style)</code></pre>
+        
+        <div class="description"><p>Performance note: avoid using inside <a href="module-Callbacks.html#on_paint">on_paint</a>.<br> Performance note II: try caching and reusing <a href="D2DFont.html#D2DFont">D2DFont</a> objects, since the maximum amount of such objects is hard-limited by Windows. <a href="D2DFont.html#D2DFont">D2DFont</a> creation will fail after reaching this limit.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>name</code></td><td><code>string</code></td><td></td></tr><tr><td><code>size_px</code></td><td><code>number</code></td><td><p>See <a href="module-Helpers.html#Point2Pixel">Point2Pixel</a> function for conversions</p></td></tr><tr><td><code>style = 0</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>See <a href="module-Flags.html#FontStyle">FontStyle</a> flags</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>?<a class="type-link" href="D2DFont.html#D2DFont">D2DFont</a></code> — <p>null, if font is not present.</p></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the Direct2D host is unavailable or Direct2D resources have not been initialized.</p></div>
+        </section>
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="Image" data-kind="method" data-name="image">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#Image">Image</a></h2>
+            </div>
+            <div class="source-location">jsdoc/d2d.js:99</div>
+        </header>
+        <pre class="signature"><code>Image(path)</code></pre>
+        
+        <div class="description"><p>Load image from file.<br> <br> Performance note: consider using <a href="d2d.html#LoadImageAsync">LoadImageAsync</a> or <a href="d2d.html#LoadImageAsyncV2">LoadImageAsyncV2</a> if there are a lot of images to load or if the image is big.</p>
+<p>Relative filesystem paths are resolved as described in <a href="utils.html#ReadTextFile">utils.ReadTextFile</a>.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>path</code></td><td><code>string</code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>?<a class="type-link" href="D2DBitmap.html#D2DBitmap">D2DBitmap</a></code> — <p>null, if image failed to load.</p></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the Direct2D host is unavailable or Direct2D resources have not been initialized.</p></div>
+        </section>
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code><span class="tok-keyword">let</span> img = d2d.Image(<span class="tok-string">&#39;e:\\images folder\\my_image.png&#39;</span>);</code></pre>
+        </section>
+        
+        
+    </article>
+
+    <article class="api-item" id="LoadImageAsync" data-kind="method" data-name="loadimageasync">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#LoadImageAsync">LoadImageAsync</a></h2>
+            </div>
+            <div class="source-location">jsdoc/d2d.js:117</div>
+        </header>
+        <pre class="signature"><code>LoadImageAsync(window_id, path)</code></pre>
+        
+        <div class="description"><p>Load image from file asynchronously.</p>
+<p>Relative filesystem paths are resolved as described in <a href="utils.html#ReadTextFile">utils.ReadTextFile</a>.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>window_id</code></td><td><code>number</code></td><td><p>unused</p></td></tr><tr><td><code>path</code></td><td><code>string</code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>number</code> — <p>a unique id, which is used in <a href="module-Callbacks.html#on_load_image_done">on_load_image_done</a>.</p></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the panel host is unavailable, Direct2D resources have not been initialized, or foobar2000 is not fully initialized.</p></div>
+        </section>
+        
+        
+        
+        
+        <section class="member-section">
+            <h3>Example source</h3>
+            <div class="source-links"><a class="source-link" href="source-samples-basic-LoadImageAsync.js.html"><span>samples/basic/LoadImageAsync.js</span><small>open source</small></a></div>
+        </section>
+    </article>
+
+    <article class="api-item" id="LoadImageAsyncV2" data-kind="method" data-name="loadimageasyncv2">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#LoadImageAsyncV2">LoadImageAsyncV2</a></h2>
+            </div>
+            <div class="source-location">jsdoc/d2d.js:132</div>
+        </header>
+        <pre class="signature"><code>LoadImageAsyncV2(window_id, path)</code></pre>
+        
+        <div class="description"><p>Load image from file asynchronously. Returns a <b>Promise</b> object, which will be resolved when image loading is done.</p>
+<p>Relative filesystem paths are resolved as described in <a href="utils.html#ReadTextFile">utils.ReadTextFile</a>.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>window_id</code></td><td><code>number</code></td><td><p>unused</p></td></tr><tr><td><code>path</code></td><td><code>string</code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>Promise.&lt;?<a class="type-link" href="D2DBitmap.html#D2DBitmap">D2DBitmap</a>&gt;</code></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the panel host is unavailable, Direct2D resources have not been initialized, or foobar2000 is not fully initialized.</p></div>
+        </section>
+        
+        
+        
+        
+        <section class="member-section">
+            <h3>Example source</h3>
+            <div class="source-links"><a class="source-link" href="source-samples-basic-LoadImageAsyncV2.js.html"><span>samples/basic/LoadImageAsyncV2.js</span><small>open source</small></a></div>
+        </section>
+    </article>
+
+    <article class="api-item" id="LoadSVG" data-kind="method" data-name="loadsvg">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#LoadSVG">LoadSVG</a></h2>
+            </div>
+            <div class="source-location">jsdoc/d2d.js:148</div>
+        </header>
+        <pre class="signature"><code>LoadSVG(path_or_xml, max_width)</code></pre>
+        
+        <div class="description"><p>Loads rasterized image from SVG file or XML string</p>
+<p>Relative filesystem paths are resolved as described in <a href="utils.html#ReadTextFile">utils.ReadTextFile</a>. Raw SVG/XML strings are used as-is.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>path_or_xml</code></td><td><code>string</code></td><td><p>string containing SVG file path or raw XML</p></td></tr><tr><td><code>max_width = 0</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>If specified rasterizes with width = max_width and height according to the proportions, otherwise uses "width" and "height" attributes in SVG header if exist</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>?<a class="type-link" href="D2DBitmap.html#D2DBitmap">D2DBitmap</a></code> — <p>Rasterized bitmap, null in case of error</p></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the Direct2D host is unavailable or Direct2D resources have not been initialized.</p></div>
+        </section>
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code><span class="tok-keyword">const</span> svg_file = fb.ComponentPath + <span class="tok-string">&#39;samples\\svg\\android.svg&#39;</span>;
+
+<span class="tok-keyword">const</span> original = d2d.LoadSVG(svg_file);
+<span class="tok-keyword">const</span> large = d2d.LoadSVG(svg_file, <span class="tok-number">512</span>); <span class="tok-comment">// set optional max_width</span>
+
+<span class="tok-keyword">function</span> on_paint(gr) {
+    gr.DrawImage(original, <span class="tok-number">0</span>, <span class="tok-number">0</span>, original.Width, original.Height, <span class="tok-number">0</span>, <span class="tok-number">0</span>, original.Width, original.Height);
+    gr.DrawImage(large, original.Width, <span class="tok-number">0</span>, large.Width, large.Height, <span class="tok-number">0</span>, <span class="tok-number">0</span>, large.Width, large.Height);
+}</code></pre>
+        </section>
+        
+        
+    </article>
+
+    <article class="api-item" id="StrokeStyle" data-kind="method" data-name="strokestyle">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#StrokeStyle">StrokeStyle</a></h2>
+            </div>
+            <div class="source-location">jsdoc/d2d.js:42</div>
+        </header>
+        <pre class="signature"><code>StrokeStyle(options)</code></pre>
+        
+        <div class="description"><p>Creates a reusable Direct2D stroke style for line and outline drawing.<br> The style controls start/end/dash caps, line joins, miter limit, dash pattern and dash offset.<br> Performance note: create commonly used styles once and reuse them from <a href="module-Callbacks.html#on_paint">on_paint</a>.<br><div class="doc-note"><b>Dotted strokes:</b> when <b>dashCap</b> is omitted, <a href="module-Flags.html#Dot">DashStyle.Dot</a>, <a href="module-Flags.html#DashDot">DashStyle.DashDot</a> and <a href="module-Flags.html#DashDotDot">DashStyle.DashDotDot</a> automatically use <a href="module-Flags.html#Round">CapStyle.Round</a>. Setting <b>dashStyle</b> to <a href="module-Flags.html#Dot">DashStyle.Dot</a> in <a href="d2d.html#StrokeStyle">StrokeStyle</a> therefore matches the <a href="module-Flags.html#Dot">DashStyle.Dot</a> drawing-method shorthand. An explicitly supplied <b>dashCap</b> is preserved, including <a href="module-Flags.html#Flat">CapStyle.Flat</a>. See <a href="https://learn.microsoft.com/en-us/windows/win32/api/d2d1/ne-d2d1-d2d1_dash_style" target="_blank" rel="noreferrer">Microsoft: D2D1_DASH_STYLE</a> and <a href="https://learn.microsoft.com/en-us/windows/win32/api/d2d1/ne-d2d1-d2d1_cap_style" target="_blank" rel="noreferrer">Microsoft: D2D1_CAP_STYLE</a>.</div></p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>options = {}</code><span class="mini-flag">optional</span></td><td><code><a class="type-link" href="globals.html#D2DStrokeStyleOptions">D2DStrokeStyleOptions</a></code></td><td><p>Stroke appearance options. Omitted properties use the defaults documented by <a href="globals.html#D2DStrokeStyleOptions">D2DStrokeStyleOptions</a>.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="D2DStrokeStyle.html#D2DStrokeStyle">D2DStrokeStyle</a></code></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the Direct2D host is unavailable, Direct2D resources have not been initialized, or the stroke-style options are invalid.</p></div>
+        </section>
+        
+        
+        
+        
+        <section class="member-section">
+            <h3>Example source</h3>
+            <div class="source-links"><a class="source-link" href="source-samples-d2d-StrokeStyle.js.html"><span>samples/d2d/StrokeStyle.js</span><small>open source</small></a></div>
+        </section>
+    </article></main>
+    <script src="assets/search-data.js"></script><script src="assets/app.js"></script>
+</body>
+</html>

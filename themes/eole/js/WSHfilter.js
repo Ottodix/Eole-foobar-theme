@@ -1,3 +1,61 @@
+// Local CUI typography; shared fonts and tooltip keep their original sizes.
+var filterFonts = {}, filterFontSize = 12;
+function updateFilterFonts() {
+    get_font();
+    var dpi = Number(window.DPI), ratio = 1, source = null;
+    if (g_instancetype === 0 && isFinite(dpi) && dpi > 0) {
+        try { source = window.GetFontCUI(FontTypeCUI.items); } catch (e) {}
+        if (source && isFinite(source.Size) && source.Size > 0) ratio = EoleScaling.getFactor() / (dpi / 96);
+    }
+    Object.keys(g_font).forEach(function(key) {
+        var font = g_font[key];
+        if (font && typeof font.Size === 'number') filterFonts[key] = ratio === 1 ? font : gdi.Font(font.Name, Math.max(1, font.Size * ratio), font.Style);
+    });
+    filterFontSize = Math.max(1, g_fsize * ratio);
+
+}
+function updateFilterSearchFont(box) {
+    box.font_search = box.font_empty = filterFonts.plus1;
+    box.CalcText();
+    box.Cx = box.GetCx(box.Cpos);
+}
+// Local geometry only: fonts, measured text and host mouse coordinates are physical.
+var filterScroll = Object.assign({}, cScrollBar);
+var filterScrollBase = Object.assign({}, cScrollBar);
+function filterPx(value) { return EoleScaling.scale(value); }
+function filterZoom(value) { return filterPx(Math.round(value * g_zoom_percent / 100)); }
+function filterRowHeight(base) { return Math.max(1, filterFontSize + filterPx(Math.floor(base * g_zoom_percent / 100) - 11)); }
+function filterImage(image) {
+    return EoleScaling.getFactor() === 1 ? image : image.Resize(Math.max(1, filterPx(image.Width)), Math.max(1, filterPx(image.Height)), 2);
+}
+function filterHitIndex(browser, x, y, offset) {
+    if (x < browser.x + browser.marginLR || x >= browser.x + browser.w || y < browser.y || y >= browser.y + browser.h) return -1;
+    var row = Math.floor((y + offset - browser.y - properties.first_item_top_margin) / browser.rowHeight);
+    var col = Math.floor((x - browser.x - browser.marginLR) / browser.thumbnailWidth);
+    var index = row * browser.totalColumns + col;
+    return row < 0 || col < 0 || col >= browser.totalColumns || index >= browser.groups.length ? -1 : index;
+}
+function refreshFiltersScale() {
+    var anchor = scroll_ / Math.max(1, brw.rowHeight) * brw.totalColumns;
+    if (filterScroll.timerID) { clearInterval(filterScroll.timerID); filterScroll.timerID = false; }
+    brw.scrollbar.on_mouse('up', -1, -1);
+    updateFilterFonts();
+    g_filterbox.onFontChanged();
+    brw.onFontChanged();
+    brw.groups.forEach(function(group) { delete group.items_counter_width; });
+    get_metrics();
+    g_tagswitcherbar.hide_bt = false;
+    g_tagswitcherbar.getImages();
+    get_images();
+    setButtons();
+    first_on_size = true;
+    on_size(window.Width, window.Height);
+    scroll = scroll_ = check_scroll(anchor / Math.max(1, brw.totalColumns) * brw.rowHeight);
+    brw.scrollbar.updateScrollbar();
+    brw.scrollbar.setCursorButton();
+    g_resizing.y_min = g_tagswitcherbar.default_height;
+    window.Repaint();
+}
 var images = {
     path: theme_img_path + "\\",
     glass_reflect: null,
@@ -274,7 +332,7 @@ function on_load_image_done(tid, image){
                 brw.groups[k].load_requested = 2;
                 brw.groups[k].cover_img = g_image_cache.getit(brw.groups[k].metadb, k, image);
 
-                if(!isScrolling && !cScrollBar.timerID) {
+                if(!isScrolling && !filterScroll.timerID) {
                     if(k < brw.groups.length && k >= g_start_ && k <= g_end_) {
                         if(!timers.coverDone) {
                             timers.coverDone = setTimeout(function() {
@@ -310,7 +368,7 @@ function on_get_album_art_done(metadb, art_id, image, image_path) {
                 if(brw.groups[i].metadb.Compare(metadb)) {
                     brw.groups[i].cover_img = g_image_cache.getit(metadb, i, image);
 
-                    //if(!isScrolling && !cScrollBar.timerID) {
+                    //if(!isScrolling && !filterScroll.timerID) {
                         if(i < brw.groups.length && i >= g_start_ && i <= g_end_) {
                             if(!timers.coverDone) {
                                 timers.coverDone = setTimeout(function() {
@@ -336,7 +394,7 @@ function on_get_album_art_done(metadb, art_id, image, image_path) {
         if(i < tot && i>-1) {
             if(brw.groups[i].metadb) {
                 brw.groups[i].cover_img = g_image_cache.getit(metadb, i, image);
-                //if(!isScrolling && !cScrollBar.timerID) {
+                //if(!isScrolling && !filterScroll.timerID) {
                     if(i < brw.groups.length && i >= g_start_ && i <= g_end_) {
                         if(!timers.coverDone) {
                             timers.coverDone = setTimeout(function() {
@@ -541,8 +599,8 @@ oPlaylistManager = function(name) {
                 // playlist total items
                 if(cPlaylistManager.showTotalItems) {
                     t = plman.PlaylistItemCount(this.playlists[i].idx);
-                    tw = gr.CalcTextWidth(t+"  ", g_font.min1);
-                    gr.GdiDrawText(t, g_font.min1, colors.faded_txt, cx + bg_margin_left + txt_margin, cy, cw - bg_margin_left*2 - txt_margin*2 - this.scr_w, ch, DT_RIGHT | DT_CALCRECT | DT_VCENTER | DT_END_ELLIPSIS | DT_NOPREFIX);
+                    tw = gr.CalcTextWidth(t+"  ", filterFonts.min1);
+                    gr.GdiDrawText(t, filterFonts.min1, colors.faded_txt, cx + bg_margin_left + txt_margin, cy, cw - bg_margin_left*2 - txt_margin*2 - this.scr_w, ch, DT_RIGHT | DT_CALCRECT | DT_VCENTER | DT_END_ELLIPSIS | DT_NOPREFIX);
                 } else {
                     tw = 0;
                 };
@@ -555,9 +613,9 @@ oPlaylistManager = function(name) {
 
                 // draw playlist name
                 if((this.activeIndex == i + 1 && cPlaylistManager.blink_counter < 0) || (cPlaylistManager.blink_id == i + 1 && cPlaylistManager.blink_row != 0)) {
-                    gr.GdiDrawText("+ " + this.playlists[i].name , g_font.boldplus1, txt_color, cx + playlistname_padding_left + bg_margin_left + txt_margin, cy, cw - bg_margin_left*2 - txt_margin*2 - tw - this.scr_w, ch, DT_LEFT | DT_CALCRECT | DT_VCENTER | DT_END_ELLIPSIS | DT_NOPREFIX);
+                    gr.GdiDrawText("+ " + this.playlists[i].name , filterFonts.boldplus1, txt_color, cx + playlistname_padding_left + bg_margin_left + txt_margin, cy, cw - bg_margin_left*2 - txt_margin*2 - tw - this.scr_w, ch, DT_LEFT | DT_CALCRECT | DT_VCENTER | DT_END_ELLIPSIS | DT_NOPREFIX);
                 } else {
-                    gr.GdiDrawText(this.playlists[i].name , g_font.normal, txt_color, cx + playlistname_padding_left + bg_margin_left + txt_margin, cy, cw - bg_margin_left*2 - txt_margin*2 - tw - this.scr_w, ch, DT_LEFT | DT_CALCRECT | DT_VCENTER | DT_END_ELLIPSIS | DT_NOPREFIX);
+                    gr.GdiDrawText(this.playlists[i].name , filterFonts.normal, txt_color, cx + playlistname_padding_left + bg_margin_left + txt_margin, cy, cw - bg_margin_left*2 - txt_margin*2 - tw - this.scr_w, ch, DT_LEFT | DT_CALCRECT | DT_VCENTER | DT_END_ELLIPSIS | DT_NOPREFIX);
                 };
 
 
@@ -579,36 +637,36 @@ oPlaylistManager = function(name) {
             // draw flashing top bar item on lbtn_up after a drag'n drop
             if(cPlaylistManager.blink_counter > -1) {
                 if(cPlaylistManager.blink_row == 0) {
-					gr.GdiDrawText("+ Sent to a new Playlist" , g_font.boldplus1, txt_color, cx + bg_margin_left + txt_margin, this.y + cPlaylistManager.topbarHeight - 30, cw - bg_margin_left*2 - txt_margin*2 - tw - this.scr_w, ch, DT_LEFT | DT_CALCRECT | DT_VCENTER | DT_END_ELLIPSIS | DT_NOPREFIX);
+					gr.GdiDrawText("+ Sent to a new Playlist" , filterFonts.boldplus1, txt_color, cx + bg_margin_left + txt_margin, this.y + cPlaylistManager.topbarHeight - 30, cw - bg_margin_left*2 - txt_margin*2 - tw - this.scr_w, ch, DT_LEFT | DT_CALCRECT | DT_VCENTER | DT_END_ELLIPSIS | DT_NOPREFIX);
                     if(cPlaylistManager.blink_counter <= 6 && Math.floor(cPlaylistManager.blink_counter / 2) == Math.ceil(cPlaylistManager.blink_counter / 2)) {
 						gr.FillSolidRect(cx + bg_margin_left, this.y +(cPlaylistManager.topbarHeight-31), cw - bg_margin_left*2 - this.scr_w, ch+1, colors.pm_blink);
 						gr.DrawRect(cx + bg_margin_left, this.y +(cPlaylistManager.topbarHeight-31), cw - bg_margin_left*2 - this.scr_w - 1, ch, 1.0, colors.pm_blink_rectline);
                     };
                 } else {
-                    gr.GdiDrawText("Send to ..." , g_font.italicplus1, txt_color, cx + bg_margin_left + txt_margin, this.y + cPlaylistManager.topbarHeight - 30, cw - bg_margin_left*2 - txt_margin*2 - tw - this.scr_w, ch, DT_LEFT | DT_CALCRECT | DT_VCENTER | DT_END_ELLIPSIS | DT_NOPREFIX);
+                    gr.GdiDrawText("Send to ..." , filterFonts.italicplus1, txt_color, cx + bg_margin_left + txt_margin, this.y + cPlaylistManager.topbarHeight - 30, cw - bg_margin_left*2 - txt_margin*2 - tw - this.scr_w, ch, DT_LEFT | DT_CALCRECT | DT_VCENTER | DT_END_ELLIPSIS | DT_NOPREFIX);
                 };
             } else {
                 if(this.activeRow == 0) {
-                    gr.GdiDrawText("+ Send to a new Playlist" , g_font.boldplus1, txt_color, cx + bg_margin_left + txt_margin, this.y + cPlaylistManager.topbarHeight - 30, cw - bg_margin_left*2 - txt_margin*2 - tw - this.scr_w, ch, DT_LEFT | DT_CALCRECT | DT_VCENTER | DT_END_ELLIPSIS | DT_NOPREFIX);
+                    gr.GdiDrawText("+ Send to a new Playlist" , filterFonts.boldplus1, txt_color, cx + bg_margin_left + txt_margin, this.y + cPlaylistManager.topbarHeight - 38, cw - bg_margin_left*2 - txt_margin*2 - tw - this.scr_w, ch, DT_LEFT | DT_CALCRECT | DT_VCENTER | DT_END_ELLIPSIS | DT_NOPREFIX);
 
-					gr.FillSolidRect(cx + bg_margin_left, this.y +(cPlaylistManager.topbarHeight-31), cw - bg_margin_left*2 - this.scr_w, ch+1, colors.pm_blink);
-					gr.DrawRect(cx + bg_margin_left, this.y +(cPlaylistManager.topbarHeight-31), cw - bg_margin_left*2 - this.scr_w - 1, ch, 1.0, colors.pm_blink_rectline);
+					gr.FillSolidRect(cx + bg_margin_left, this.y +(cPlaylistManager.topbarHeight-38), cw - bg_margin_left*2 - this.scr_w, ch+1, colors.pm_blink);
+					gr.DrawRect(cx + bg_margin_left, this.y +(cPlaylistManager.topbarHeight-38), cw - bg_margin_left*2 - this.scr_w - 1, ch, 1.0, colors.pm_blink_rectline);
 
                 } else {
-                    gr.GdiDrawText("Send to ..." , g_font.italicplus1, txt_color, cx + bg_margin_left + txt_margin, this.y + cPlaylistManager.topbarHeight - 30, cw - bg_margin_left*2 - txt_margin*2 - tw - this.scr_w, ch, DT_LEFT | DT_CALCRECT | DT_VCENTER | DT_END_ELLIPSIS | DT_NOPREFIX);
+                    gr.GdiDrawText("Send to ..." , filterFonts.italicplus1, txt_color, cx + bg_margin_left + txt_margin, this.y + cPlaylistManager.topbarHeight - 38, cw - bg_margin_left*2 - txt_margin*2 - tw - this.scr_w, ch, DT_LEFT | DT_CALCRECT | DT_VCENTER | DT_END_ELLIPSIS | DT_NOPREFIX);
                 };
             };
 
             // draw activeIndex hover frame
             if(cPlaylistManager.blink_counter > -1 && cPlaylistManager.blink_row > 0) {
                 cy_ = this.y + cPlaylistManager.blink_row * ch;
-                gr.DrawRect(cx + bg_margin_left, cy_ + bg_margin_top +(cPlaylistManager.topbarHeight-33), cw - bg_margin_left*2 - this.scr_w - 1, ch, 1.0, colors.pm_blink_rectline);
+                gr.DrawRect(cx + bg_margin_left, cy_ + bg_margin_top +(cPlaylistManager.topbarHeight-40), cw - bg_margin_left*2 - this.scr_w - 1, ch, 1.0, colors.pm_blink_rectline);
             } else {
                 if(this.activeRow > 0 && this.activeIndex > 0) {
                     if(cPlaylistManager.blink_counter < 0){
                         cy_ = this.y + this.activeRow * ch;
-						gr.FillSolidRect(cx + bg_margin_left, cy_ + bg_margin_top +(cPlaylistManager.topbarHeight-33), cw - bg_margin_left*2 - this.scr_w, ch+1, colors.pm_blink);
-                        gr.DrawRect(cx + bg_margin_left, cy_ + bg_margin_top +(cPlaylistManager.topbarHeight-33), cw - bg_margin_left*2 - this.scr_w - 1, ch, 1.0, colors.pm_blink_rectline);
+						gr.FillSolidRect(cx + bg_margin_left, cy_ + bg_margin_top +(cPlaylistManager.topbarHeight-40), cw - bg_margin_left*2 - this.scr_w, ch+1, colors.pm_blink);
+                        gr.DrawRect(cx + bg_margin_left, cy_ + bg_margin_top +(cPlaylistManager.topbarHeight-40), cw - bg_margin_left*2 - this.scr_w - 1, ch, 1.0, colors.pm_blink_rectline);
                     };
                 };
             };
@@ -640,8 +698,8 @@ oPlaylistManager = function(name) {
                 // get active item index at x,y coords...
                 this.activeIndex = -1;
                 if(this.ishover) {
-                    this.activeRow = Math.ceil((y-cPlaylistManager.topbarHeight - this.y +30) / cPlaylistManager.rowHeight) - 1;
-                    this.activeIndex = Math.ceil((y-cPlaylistManager.topbarHeight - this.y+30) / cPlaylistManager.rowHeight) + this.scroll - 1;
+                    this.activeRow = Math.ceil((y-cPlaylistManager.topbarHeight - this.y + filterPx(30)) / cPlaylistManager.rowHeight) - 1;
+                    this.activeIndex = Math.ceil((y-cPlaylistManager.topbarHeight - this.y + filterPx(30)) / cPlaylistManager.rowHeight) + this.scroll - 1;
 					if(this.activeIndex>this.playlists.length) this.activeIndex = -1
                 } else this.activeRow = -1
                 if(this.activeIndex != this.activeIndexSaved) {
@@ -791,17 +849,8 @@ oFilterBox = function() {
 		if(properties.darklayout) icon_theme_subfolder = "\\white";
 		else icon_theme_subfolder = "";
 
-		this.images.search_icon = gdi.Image(theme_img_path + "\\icons"+icon_theme_subfolder+"\\search_icon.png");
-
-
-		/*this.images.search_icon = gdi.CreateImage(w, w);
-		gb = this.images.search_icon.GetGraphics();
-			gb.SetSmoothingMode(2);
-			gb.DrawLine(7, w-5, w-7, 9, 1.0, colors.full_txt);
-			gb.DrawLine(7, w-5, w-7, 9, 1.0, colors.full_txt);
-			gb.DrawEllipse(w-8, 2.8, 7, 7.2, 1, colors.full_txt);
-			gb.SetSmoothingMode(0);
-		this.images.search_icon.ReleaseGraphics(gb);*/
+		size = Math.round(24*window.DPI/96); 
+		this.images.search_icon = gdi.LoadSVG(theme_img_path + "\\icons"+icon_theme_subfolder+"\\search_icon.svg",size);				
 		this.search_bt = new button(this.images.search_icon, this.images.search_icon, this.images.search_icon,"search_bt", "Filter items");
 
         this.images.resetIcon_off = gdi.CreateImage(w, w);
@@ -828,17 +877,18 @@ oFilterBox = function() {
             gb.SetSmoothingMode(0);
         this.images.resetIcon_dn.ReleaseGraphics(gb);
 
+        ["resetIcon_off", "resetIcon_ov", "resetIcon_dn"].forEach(function(key) { this.images[key] = filterImage(this.images[key]); }, this);
         this.reset_bt = new button(this.images.resetIcon_off, this.images.resetIcon_ov, this.images.resetIcon_dn,"reset_bt", "Reset filter");
 	};
 	//this.getImages();
 
 	this.on_init = function() {
-		this.inputbox = new oInputbox(cFilterBox.w, cFilterBox.h, "", "", colors.normal_txt, 0, 0, colors.selected_bg, g_sendResponse, "brw", undefined, "g_font.plus1");
+		this.inputbox = new oInputbox(cFilterBox.w, cFilterBox.h, "", "", colors.normal_txt, 0, 0, colors.selected_bg, g_sendResponse, "brw", undefined, "filterFonts.plus1");
         this.inputbox.autovalidation = true;
     };
 	this.on_init();
     this.onFontChanged = function() {
-		this.inputbox.onFontChanged();
+		updateFilterSearchFont(this.inputbox);
 	};
     this.reset_layout = function() {
         this.inputbox.textcolor = colors.normal_txt;
@@ -872,14 +922,14 @@ oFilterBox = function() {
 	this.draw = function(gr, x, y) {
         var bx = x;
 		var by = y + properties.headerBarPaddingTop;
-        var bw = this.inputbox.w + Math.round(44 * g_zoom_percent / 100);
+        var bw = this.inputbox.w + filterZoom(44);
 
         if(this.inputbox.text.length > 0) {
             this.reset_bt.draw(gr, bx+1, by+1, 255);
         } else {
 			this.search_bt.draw(gr, bx-1, by-2, 255);
         };
-		this.inputbox.draw(gr, bx+Math.round(22 * g_zoom_percent / 100)+5, by, 0, 0);
+		this.inputbox.draw(gr, bx+filterZoom(22)+5, by, 0, 0);
     };
     this.on_mouse = function(event, x, y, delta) {
         switch(event) {
@@ -1035,34 +1085,34 @@ oTagSwitcherBar = function() {
 	this.default_height = properties.TagSwitcherBarHeight;
 	
     this.setHideButton = function(){
-		this.hscr_btn_w = 18
-		var xpts_mtop = Math.ceil((this.h-9)/2);
-		var xpts_mright_prev = Math.floor((this.hscr_btn_w-5)/2);
+		this.hscr_btn_w = filterPx(18)
+		var xpts_mtop = Math.ceil((this.h-filterPx(9))/2);
+		var xpts_mright_prev = Math.floor((this.hscr_btn_w-filterPx(5))/2);
+		var icon_theme_subfolder = properties.darklayout ? "\\white" : "";
 		this.hide_bt_off = gdi.CreateImage(this.hscr_btn_w, this.h);
 		gb = this.hide_bt_off.GetGraphics();
 			gb.FillSolidRect(0, 0, 1, this.h-1, colors.sidesline);
-			var xpts3 = Array(4+xpts_mright_prev,xpts_mtop, xpts_mright_prev,4+xpts_mtop, 4+xpts_mright_prev,8+xpts_mtop, 5+xpts_mright_prev,7+xpts_mtop, 2+xpts_mright_prev,4+xpts_mtop, 5+xpts_mright_prev,1+xpts_mtop);
-			var xpts4 = Array(4+xpts_mright_prev,1+xpts_mtop, 1+xpts_mright_prev,4+xpts_mtop, 4+xpts_mright_prev,7+xpts_mtop, 1+xpts_mright_prev,4+xpts_mtop);
-			gb.FillPolygon(colors.btn_inactive_txt, 0, xpts3);
-			gb.FillPolygon(colors.btn_inactive_txt, 0, xpts4);
+			var arrow = gdi.LoadSVG(theme_img_path + "\\icons"+icon_theme_subfolder+"\\arrow_left.svg",EoleScaling.scale(7));
+			gb.DrawImage(arrow, Math.round(this.hscr_btn_w/2-arrow.Width/2), Math.round(this.h/2-arrow.Height/2), arrow.Width, arrow.Height, 0, 0, arrow.Width, arrow.Height);
 		this.hide_bt_off.ReleaseGraphics(gb);
 		this.hide_bt_ov = gdi.CreateImage(this.hscr_btn_w, this.h);
 		gb = this.hide_bt_ov.GetGraphics();
 			gb.FillSolidRect(0, 0, 1, this.h-1, colors.sidesline);
-			var xpts3 = Array(4+xpts_mright_prev,xpts_mtop, xpts_mright_prev,4+xpts_mtop, 4+xpts_mright_prev,8+xpts_mtop, 5+xpts_mright_prev,7+xpts_mtop, 2+xpts_mright_prev,4+xpts_mtop, 5+xpts_mright_prev,1+xpts_mtop);
-			var xpts4 = Array(4+xpts_mright_prev,1+xpts_mtop, 1+xpts_mright_prev,4+xpts_mtop, 4+xpts_mright_prev,7+xpts_mtop, 1+xpts_mright_prev,4+xpts_mtop);
-			gb.FillPolygon(colors.normal_txt, 0, xpts3);
-			gb.FillPolygon(colors.normal_txt, 0, xpts4);
+			var arrow = gdi.LoadSVG(theme_img_path + "\\icons"+icon_theme_subfolder+"\\arrow_left.svg",EoleScaling.scale(11));
+			gb.DrawImage(arrow, Math.round(this.hscr_btn_w/2-arrow.Width/2), Math.round(this.h/2-arrow.Height/2), arrow.Width, arrow.Height, 0, 0, arrow.Width, arrow.Height);
 		this.hide_bt_ov.ReleaseGraphics(gb);
 		this.hide_bt = new button(this.hide_bt_off, this.hide_bt_ov, this.hide_bt_ov,"hide_filters", "Hide this menu");
 	}
     this.getImages = function() {
 		if(properties.darklayout) icon_theme_subfolder = "\\white";
 		else icon_theme_subfolder = "";
-		this.images.library_tree = gdi.Image(theme_img_path + "\\icons"+icon_theme_subfolder+"\\icon_tree.png");
+		this.images.library_tree = filterImage(gdi.Image(theme_img_path + "\\icons"+icon_theme_subfolder+"\\icon_tree.png"));
 		if(this.hide_bt) this.setHideButton();
-		this.images.search_history_icon = gdi.Image(theme_img_path  + "\\icons"+icon_theme_subfolder+"\\search_history.png");
-		this.images.search_history_hover_icon = gdi.Image(theme_img_path  + "\\icons"+icon_theme_subfolder+"\\search_history_hover.png");
+		this.images.search_history_icon = filterImage(gdi.Image(theme_img_path  + "\\icons"+icon_theme_subfolder+"\\search_history.png"));
+		this.images.search_history_hover_icon = filterImage(gdi.Image(theme_img_path  + "\\icons"+icon_theme_subfolder+"\\search_history_hover.png"));
+		size = EoleScaling.scale(24); 
+		this.images.search_history_icon = gdi.LoadSVG(theme_img_path  + "\\icons"+icon_theme_subfolder+"\\search_history.svg",size);
+		this.images.search_history_hover_icon = gdi.LoadSVG(theme_img_path  + "\\icons"+icon_theme_subfolder+"\\search_history_hover.svg",size);		
 		this.search_history_bt = new button(this.images.search_history_icon, this.images.search_history_hover_icon, this.images.search_history_hover_icon,"search_history_bt","Change grouping");		
 	};
 	this.getImages();
@@ -1076,7 +1126,7 @@ oTagSwitcherBar = function() {
         this.w = w;
 		this.h = h;
 		this.font_size = font_size;
-		if(!this.hide_bt) this.setHideButton();
+		if(!this.hide_bt || this.hide_bt.h !== this.h || this.hide_bt.w !== filterPx(18)) this.setHideButton();
     };
 	this.draw = function(gr, x, y) {
 		this.x = x;
@@ -1090,7 +1140,7 @@ oTagSwitcherBar = function() {
 		//Calculate text size
 		total_txt_size = 0
 		for(i = this.items_txt.length-1; i >= 0; i--) {
-			this.items_width[i] = gr.CalcTextWidth(this.items_txt[i],g_font.min1);
+			this.items_width[i] = gr.CalcTextWidth(this.items_txt[i],filterFonts.min1);
 			total_txt_size += this.items_width[i];
 		}
 		var tx = this.x + this.margin_left;
@@ -1098,8 +1148,8 @@ oTagSwitcherBar = function() {
 		//Draw texts	
 		brw.margin_left = 5;
 		var text_x = brw.x + brw.marginSide + brw.marginLR + brw.margin_left + brw.marginCover*2;
-		gr.GdiDrawText(this.items_txt[this.activeItem], g_font.normal, colors.full_txt, text_x, this.txt_top_margin, this.w, this.h, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_NOPREFIX | DT_END_ELLIPSIS);
-		var switcher_x = gr.CalcTextWidth(this.items_txt[this.activeItem],g_font.normal)+text_x;
+		gr.GdiDrawText(this.items_txt[this.activeItem], filterFonts.normal, colors.full_txt, text_x, this.txt_top_margin, this.w, this.h, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_NOPREFIX | DT_END_ELLIPSIS);
+		var switcher_x = gr.CalcTextWidth(this.items_txt[this.activeItem],filterFonts.normal)+text_x;
 		this.search_history_bt.draw(gr, switcher_x, this.y+Math.round(this.h/2 - this.images.search_history_icon.Height/2), 255);
 		
 		if(properties.showFiltersTogglerBtn) this.hide_bt.draw(gr, this.x+this.w-(this.hide_bt.w), this.y, 255);
@@ -1354,7 +1404,7 @@ oTagSwitcherBar_old = function() {
 		//Calculate text size
 		total_txt_size = 0
 		for(i = this.items_txt.length-1; i >= 0; i--) {
-			this.items_width[i] = gr.CalcTextWidth(this.items_txt[i],g_font.min1);
+			this.items_width[i] = gr.CalcTextWidth(this.items_txt[i],filterFonts.min1);
 			total_txt_size += this.items_width[i];
 		}
 		var txt_padding_sides = Math.round(((this.w-(this.margin_left)*2-this.margin_right-((brw.draw_right_line)?1:0)-((properties.showFiltersTogglerBtn)?this.hide_bt.w:0))-total_txt_size)/(this.items_txt.length));
@@ -1370,7 +1420,7 @@ oTagSwitcherBar_old = function() {
 			if(this.items_txt[i].length==1){
 				gr.DrawImage(this.images.library_tree, this.items_x[i]+Math.round(txt_padding_sides/2)-4, this.txt_top_margin+Math.floor((this.h-this.images.library_tree.Height)/2)-1, this.images.library_tree.Width, this.images.library_tree.Height, 0, 0, this.images.library_tree.Width, this.images.library_tree.Height, 0, (i==this.activeItem || i==this.hoverItem)?255:colors.btn_inactive_opacity);
 			} else {
-				gr.GdiDrawText(this.items_txt[i], g_font.min1, (i==this.activeItem || i==this.hoverItem)?colors.full_txt:colors.btn_inactive_txt, this.items_x[i], this.txt_top_margin, this.items_width[i], this.h, DT_CENTER | DT_VCENTER | DT_CALCRECT | DT_NOPREFIX | DT_END_ELLIPSIS);
+				gr.GdiDrawText(this.items_txt[i], filterFonts.min1, (i==this.activeItem || i==this.hoverItem)?colors.full_txt:colors.btn_inactive_txt, this.items_x[i], this.txt_top_margin, this.items_width[i], this.h, DT_CENTER | DT_VCENTER | DT_CALCRECT | DT_NOPREFIX | DT_END_ELLIPSIS);
 			}
 			if(i==this.activeItem || i==this.hoverItem) gr.FillSolidRect(this.items_x[i]+Math.round(txt_padding_sides/2)-9, this.y+this.h-1,  this.items_width[i]-Math.round(txt_padding_sides/2)*2+16, 1, colors.full_txt);
 		}
@@ -1515,7 +1565,7 @@ oScrollbar = function(themed) {
         // normal cursor Image
         this.cursorImage_normal = gdi.CreateImage(this.cursorw, this.cursorh);
         var gb = this.cursorImage_normal.GetGraphics();
-		gb.FillSolidRect(this.cursorw-cScrollBar.normalWidth-1, cScrollBar.marginTop, cScrollBar.normalWidth-2, this.cursorh-cScrollBar.marginTop-cScrollBar.marginBottom, colors.scrollbar_normal_cursor);
+		gb.FillSolidRect(this.cursorw-filterScroll.normalWidth-1, filterScroll.marginTop, filterScroll.normalWidth-2, this.cursorh-filterScroll.marginTop-filterScroll.marginBottom, colors.scrollbar_normal_cursor);
 
         this.cursorImage_normal.ReleaseGraphics(gb);
 
@@ -1523,13 +1573,13 @@ oScrollbar = function(themed) {
         this.cursorImage_hover = gdi.CreateImage(this.cursorw, this.cursorh);
         gb = this.cursorImage_hover.GetGraphics();
         // Draw Themed Scrollbar (lg/col)
-		gb.FillSolidRect(this.cursorw-cScrollBar.hoverWidth, 0, cScrollBar.hoverWidth, this.cursorh,colors.scrollbar_hover_cursor);
+		gb.FillSolidRect(this.cursorw-filterScroll.hoverWidth, 0, filterScroll.hoverWidth, this.cursorh,colors.scrollbar_hover_cursor);
         this.cursorImage_hover.ReleaseGraphics(gb);
 
         // down cursor Image
         this.cursorImage_down = gdi.CreateImage(this.cursorw, this.cursorh);
         gb = this.cursorImage_down.GetGraphics();
-		gb.FillSolidRect(this.cursorw-cScrollBar.downWidth, 0, cScrollBar.downWidth, this.cursorh,colors.scrollbar_down_cursor);
+		gb.FillSolidRect(this.cursorw-filterScroll.downWidth, 0, filterScroll.downWidth, this.cursorh,colors.scrollbar_down_cursor);
 
         this.cursorImage_down.ReleaseGraphics(gb);
 
@@ -1545,7 +1595,7 @@ oScrollbar = function(themed) {
 		//gr.FillSolidRect(this.x, this.y, 1, this.h, this.color_txt & 0x05ffffff);
 
         // scrollbar buttons
-        if(cScrollBar.visible) this.buttons[this.buttonType.cursor].draw(gr, this.x, this.cursory, 255);
+        if(filterScroll.visible) this.buttons[this.buttonType.cursor].draw(gr, this.x, this.cursory, 255);
         if(this.showButtons && properties.drawUpAndDownScrollbar) {
             this.buttons[this.buttonType.up].draw(gr, this.x, this.y, 255);
             this.buttons[this.buttonType.down].draw(gr, this.x, this.areay + this.areah, 255);
@@ -1558,16 +1608,17 @@ oScrollbar = function(themed) {
         this.rowh = properties.rowHeight;
         this.totalh = this.total * this.rowh;
         // set scrollbar visibility
-        cScrollBar.visible = (this.totalh > brw.h);
+        filterScroll.visible = (this.totalh > brw.h);
         // set cursor width/height
-        this.cursorw = cScrollBar.activeWidth;
+        this.cursorw = filterScroll.activeWidth;
         if(this.total > 0) {
             this.cursorh = Math.round((brw.h / this.totalh) * this.areah);
-            if(this.cursorh < cScrollBar.minCursorHeight) this.cursorh = cScrollBar.minCursorHeight;
-			if(this.cursorh > cScrollBar.maxCursorHeight) this.cursorh = cScrollBar.maxCursorHeight;
+            if(this.cursorh < filterScroll.minCursorHeight) this.cursorh = filterScroll.minCursorHeight;
+			if(this.cursorh > filterScroll.maxCursorHeight) this.cursorh = filterScroll.maxCursorHeight;
         } else {
-            this.cursorh = cScrollBar.minCursorHeight;
+            this.cursorh = filterScroll.minCursorHeight;
         };
+        this.cursorh = Math.max(1, Math.min(this.cursorh, Math.max(1, this.areah)));
         // set cursor y pos
         this.setCursorY();
         if(this.cursorh != prev_cursorh) this.setCursorButton();
@@ -1575,16 +1626,16 @@ oScrollbar = function(themed) {
 
     this.setCursorY = function() {
         // set cursor y pos
-        var ratio = scroll / (this.totalh - brw.h);
+        var ratio = Math.max(0, Math.min(1, scroll / Math.max(1, this.totalh - brw.h)));
         this.cursory = this.areay + Math.round((this.areah - this.cursorh) * ratio);
     };
 
     this.setSize = function() {
-        if(properties.drawUpAndDownScrollbar) this.buttonh = cScrollBar.width;
+        if(properties.drawUpAndDownScrollbar) this.buttonh = filterScroll.width;
 		else this.buttonh = 0;
-        this.x = brw.x + brw.w-cScrollBar.activeWidth+(brw.draw_right_line?0:1);
+        this.x = brw.x + brw.w-filterScroll.activeWidth+(brw.draw_right_line?0:1);
         this.y = brw.y - properties.headerBarHeight*0;
-        this.w = cScrollBar.activeWidth;
+        this.w = filterScroll.activeWidth;
         this.h = brw.h + properties.headerBarHeight*0;
         if(this.showButtons) {
             this.areay = this.y + this.buttonh;
@@ -1598,9 +1649,9 @@ oScrollbar = function(themed) {
 
     this.setScrollFromCursorPos = function() {
         // calc ratio of the scroll cursor to calc the equivalent item for the full list (with gh)
-        var ratio = (this.cursory - this.areay) / (this.areah - this.cursorh);
+        var ratio = Math.max(0, Math.min(1, (this.cursory - this.areay) / Math.max(1, this.areah - this.cursorh)));
         // calc idx of the item (of the full list with gh) to display at top of the panel list (visible)
-        scroll = Math.round((this.totalh - brw.h) * ratio);
+        scroll = Math.round(Math.max(0, this.totalh - brw.h) * ratio);
     };
 
     this.cursorCheck = function(event, x, y) {
@@ -1691,13 +1742,13 @@ oScrollbar = function(themed) {
                                     this.buttonClick = true;
                                     scroll = scroll - scroll_step;
                                     scroll = check_scroll(scroll);
-                                    if(!cScrollBar.timerID) {
-                                        cScrollBar.timerID = setInterval(function() {
-                                            if(cScrollBar.timerCounter > 6) {
+                                    if(!filterScroll.timerID) {
+                                        filterScroll.timerID = setInterval(function() {
+                                            if(filterScroll.timerCounter > 6) {
                                                 scroll = scroll - scroll_step;
                                                 scroll = check_scroll(scroll);
                                             } else {
-                                                cScrollBar.timerCounter++;
+                                                filterScroll.timerCounter++;
                                             };
                                         }, 80);
                                     };
@@ -1709,13 +1760,13 @@ oScrollbar = function(themed) {
                                     this.buttonClick = true;
                                     scroll = scroll + scroll_step;
                                     scroll = check_scroll(scroll);
-                                    if(!cScrollBar.timerID) {
-                                        cScrollBar.timerID = setInterval(function() {
-                                            if(cScrollBar.timerCounter > 6) {
+                                    if(!filterScroll.timerID) {
+                                        filterScroll.timerID = setInterval(function() {
+                                            if(filterScroll.timerCounter > 6) {
                                                 scroll = scroll + scroll_step;
                                                 scroll = check_scroll(scroll);
                                             } else {
-                                                cScrollBar.timerCounter++;
+                                                filterScroll.timerCounter++;
                                             };
                                         }, 80);
                                     };
@@ -1730,13 +1781,13 @@ oScrollbar = function(themed) {
                             this.buttonClick = true;
                             scroll = scroll - scroll_step_page;
                             scroll = check_scroll(scroll);
-                            if(!cScrollBar.timerID) {
-                                cScrollBar.timerID = setInterval(function() {
-                                    if(cScrollBar.timerCounter > 6 && g_cursor.y < brw.scrollbar.cursory) {
+                            if(!filterScroll.timerID) {
+                                filterScroll.timerID = setInterval(function() {
+                                    if(filterScroll.timerCounter > 6 && g_cursor.y < brw.scrollbar.cursory) {
                                         scroll = scroll - scroll_step_page;
                                         scroll = check_scroll(scroll);
                                     } else {
-                                        cScrollBar.timerCounter++;
+                                        filterScroll.timerCounter++;
                                     };
                                 }, 80);
                             };
@@ -1745,13 +1796,13 @@ oScrollbar = function(themed) {
                             this.buttonClick = true;
                             scroll = scroll + scroll_step_page;
                             scroll = check_scroll(scroll);
-                            if(!cScrollBar.timerID) {
-                                cScrollBar.timerID = setInterval(function() {
-                                    if(cScrollBar.timerCounter > 6 && g_cursor.y > brw.scrollbar.cursory + brw.scrollbar.cursorh) {
+                            if(!filterScroll.timerID) {
+                                filterScroll.timerID = setInterval(function() {
+                                    if(filterScroll.timerCounter > 6 && g_cursor.y > brw.scrollbar.cursory + brw.scrollbar.cursorh) {
                                         scroll = scroll + scroll_step_page;
                                         scroll = check_scroll(scroll);
                                     } else {
-                                        cScrollBar.timerCounter++;
+                                        filterScroll.timerCounter++;
                                     };
                                 }, 80);
                             };
@@ -1761,11 +1812,11 @@ oScrollbar = function(themed) {
                 break;
             case "right":
             case "up":
-                if(cScrollBar.timerID) {
-                    window.ClearInterval(cScrollBar.timerID);
-                    cScrollBar.timerID = false;
+                if(filterScroll.timerID) {
+                    window.ClearInterval(filterScroll.timerID);
+                    filterScroll.timerID = false;
                 };
-                cScrollBar.timerCounter = -1;
+                filterScroll.timerCounter = -1;
 
                 this.cursorCheck(event, x, y);
                 for(var i = 1; i < 3; i++) {
@@ -1856,7 +1907,7 @@ oBrowser = function(name) {
     this.rows = [];
     this.SHIFT_start_id = null;
     this.SHIFT_count = 0;
-    this.scrollbar = new oScrollbar(themed = cScrollBar.themed);
+    this.scrollbar = new oScrollbar(themed = filterScroll.themed);
     this.keypressed = false;
     this.selectedIndex = -1;
     this.margin_left = 5;
@@ -1911,14 +1962,14 @@ oBrowser = function(name) {
             case 3:
                 // *** STAMP MODES ***
                 this.stampDrawMode = (properties.displayMode == 1 ? true : false);
-                this.thumb_w = properties.thumbnailWidth;
+                this.thumb_w = filterPx(Math.floor(properties.thumbnailWidth * g_zoom_percent / 100));
                 this.marginLR = 0;
                 // set margins betweens album stamps
                 if(properties.displayMode == 1) {
                     this.marginTop = 0;
                     this.marginBot = 0;
                     this.marginSide = 0;
-                    this.marginCover = 10;
+                    this.marginCover = filterPx(10);
 					this.marginLR = 0;
                 } else if(properties.displayMode == 3 && properties.displayModeGridNoText){
                     this.marginTop = 0;
@@ -1952,7 +2003,7 @@ oBrowser = function(name) {
 				}
                 // Adjust Row & showList bloc Height
                 if(properties.displayMode == 1) {
-                    this.rowHeight = 5 + cover.max_w + this.firstRowHeight + this.secondRowHeight + properties.botStampHeight; //properties.botStampHeight;
+                    this.rowHeight = filterPx(5) + cover.max_w + this.firstRowHeight + this.secondRowHeight + properties.botStampHeight; //properties.botStampHeight;
                 } else {
                     this.rowHeight = cover.max_w;
                 };
@@ -1967,7 +2018,7 @@ oBrowser = function(name) {
                 this.marginTop = (properties.displayMode > 0 ? 0 : 0);
                 this.marginBot = (properties.displayMode > 0 ? 0 : 0);
                 this.marginSide = 0;
-                this.marginCover = (properties.displayMode > 0 ? 7 : 5);
+                this.marginCover = filterPx(properties.displayMode > 0 ? 7 : 5);
                 // Adjust Column
                 this.totalColumns = 1;
                 // count total of rows for the whole library
@@ -2022,8 +2073,8 @@ oBrowser = function(name) {
         this.w = w;
         this.h = h;
 
-        if(properties.showTagSwitcherBar) g_tagswitcherbar.setSize(ww, g_tagswitcherbar.default_height, g_fsize-1);
-        if(properties.showHeaderBar) g_filterbox.setSize(ww, cFilterBox.h+2, g_fsize+1);
+        if(properties.showTagSwitcherBar) g_tagswitcherbar.setSize(ww, g_tagswitcherbar.default_height, filterFontSize-1);
+        if(properties.showHeaderBar) g_filterbox.setSize(ww, cFilterBox.h+2, filterFontSize+1);
 
         this.scrollbar.setSize();
 
@@ -2036,7 +2087,7 @@ oBrowser = function(name) {
 
         this.update();
 
-        if(properties.DropInplaylist) pman.setSize(ww, y + 45, ww, h - 90);
+        if(properties.DropInplaylist) pman.setSize(ww, y + filterPx(45), ww, Math.max(0, h - filterPx(90)));
     };
     this.setList = function() {
         var end = this.groups.length;
@@ -2694,10 +2745,10 @@ oBrowser = function(name) {
         var coverImg = null;
 		if((properties.displayMode == 1 || properties.displayMode == 3) && (!this.firstRowHeight || !this.secondRowHeight)) {
 			if(!this.firstRowHeight) {
-				this.firstRowHeight = gr.CalcTextHeight("WcLrego9", g_font.normal);
+				this.firstRowHeight = gr.CalcTextHeight("WcLrego9", filterFonts.normal);
 			}
 			if(!this.secondRowHeight) {
-				this.secondRowHeight = gr.CalcTextHeight("WcLrego9", g_font.italicmin1);
+				this.secondRowHeight = gr.CalcTextHeight("WcLrego9", filterFonts.italicmin1);
 			}
 			this.get_metrics();
 		}
@@ -2987,8 +3038,8 @@ oBrowser = function(name) {
 									// draw text
 									if(properties.showAllItem && i == 0 && total > 1) { // aggregate item ( [ALL] )
 										try{
-											gr.GdiDrawText("All items", g_font.normal, txt_color1, ax + Math.round((aw - coverWidth) / 2), (coverTop + 5 + coverWidth), coverWidth, this.firstRowHeight, DT_CENTER | DT_TOP | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
-											gr.GdiDrawText(""+(total-1)+" items", g_font.italicmin1, txt_color2, ax + Math.round((aw - coverWidth) / 2), (coverTop + 5 + coverWidth + this.firstRowHeight), coverWidth, this.secondRowHeight, DT_CENTER | DT_TOP | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+											gr.GdiDrawText("All items", filterFonts.normal, txt_color1, ax + Math.round((aw - coverWidth) / 2), (coverTop + 5 + coverWidth), coverWidth, this.firstRowHeight, DT_CENTER | DT_TOP | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+											gr.GdiDrawText(""+(total-1)+" items", filterFonts.italicmin1, txt_color2, ax + Math.round((aw - coverWidth) / 2), (coverTop + 5 + coverWidth + this.firstRowHeight), coverWidth, this.secondRowHeight, DT_CENTER | DT_TOP | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
 										} catch(e) {console.log(e)}
 									} else {
 										if(!this.customGroups){
@@ -3012,8 +3063,8 @@ oBrowser = function(name) {
 										try{
 											if(properties.tagMode == 1) {
 												this.groups[i].tooltipText = this.groups[i].firstRow+'\n'+this.groups[i].secondRow;
-												font1 = g_font.normal;
-												font2 = g_font.italicmin1;
+												font1 = filterFonts.normal;
+												font2 = filterFonts.italicmin1;
 												if(typeof this.groups[i].text1Length == 'undefined') this.groups[i].text1Length = gr.CalcTextWidth(this.groups[i].firstRow, font1);
 												if(typeof this.groups[i].text2Length == 'undefined') this.groups[i].text2Length = gr.CalcTextWidth(this.groups[i].secondRow, font2);
 												this.groups[i].showToolTip = (this.groups[i].text1Length > coverWidth || this.groups[i].text2Length > coverWidth);
@@ -3021,9 +3072,9 @@ oBrowser = function(name) {
 												if(this.groups[i].tracktype != 3) gr.GdiDrawText(this.groups[i].secondRow, font2, txt_color2, ax + Math.round((aw - coverWidth) / 2), (coverTop + 5 + coverWidth +  + this.firstRowHeight), coverWidth, this.firstRowHeight, DT_CENTER | DT_TOP | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
 											} else {
 											  this.groups[i].tooltipText = this.groups[i].groupkey;
-											  font1 = g_font.normal;
-											  font2 = g_font.italicmin1;
-											  font = g_font.normal;
+											  font1 = filterFonts.normal;
+											  font2 = filterFonts.italicmin1;
+											  font = filterFonts.normal;
 											  if(typeof this.groups[i].textLength == 'undefined') this.groups[i].textLength = gr.CalcTextWidth(this.groups[i].tooltipText, font);
 											  this.groups[i].showToolTip = (this.groups[i].textLength > coverWidth);
 											  gr.GdiDrawText(this.groups[i].groupkey, font1, colors.normal_txt, ax + Math.round((aw - coverWidth) / 2), (coverTop + 5 + coverWidth), coverWidth, properties.botTextRowHeight + globalProperties.fontAdjustement, DT_CENTER | DT_TOP | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
@@ -3058,8 +3109,8 @@ oBrowser = function(name) {
 									try{
 										//if(properties.tagMode == 1) {
 											this.groups[i].tooltipText = this.groups[i].firstRow+'\n'+this.groups[i].secondRow;
-											font1 = g_font.bold;
-											font2 = g_font.min1;
+											font1 = filterFonts.bold;
+											font2 = filterFonts.min1;
 											if(typeof this.groups[i].text1Length == 'undefined') this.groups[i].text1Length = gr.CalcTextWidth(this.groups[i].firstRow, font1);
 											if(typeof this.groups[i].text2Length == 'undefined') this.groups[i].text2Length = gr.CalcTextWidth(this.groups[i].secondRow, font2);
 											this.groups[i].showToolTip = (this.groups[i].text1Length > aw-20 || this.groups[i].text2Length > aw-20);
@@ -3068,7 +3119,7 @@ oBrowser = function(name) {
 											if(this.groups[i].tracktype != 3 && !properties.displayModeGridNoText) gr.GdiDrawText(this.groups[i].secondRow, font2, txt_color2, ax+10, (coverTop + 5 + coverWidth + properties.botTextRowHeight) - properties.botGridHeight, aw-20, properties.botTextRowHeight + globalProperties.fontAdjustement, DT_LEFT | DT_TOP | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
 										/*} else {
 										  this.groups[i].tooltipText = this.groups[i].secondRow;
-										  font = (i == this.selectedIndex ? g_font.bold : g_font.normal);
+										  font = (i == this.selectedIndex ? filterFonts.bold : filterFonts.normal);
 										  if(typeof this.groups[i].textLength == 'undefined') this.groups[i].textLength = gr.CalcTextWidth(this.groups[i].tooltipText, font);
 										  this.groups[i].showToolTip = (this.groups[i].textLength > aw-20);
 
@@ -3156,7 +3207,7 @@ oBrowser = function(name) {
 
 								if(properties.drawItemsCounter) {
 									items_counter_txt = this.groups[i].count;
-									items_counter_width = gr.CalcTextWidth(items_counter_txt,g_font.min1)+10;
+									items_counter_width = gr.CalcTextWidth(items_counter_txt,filterFonts.min1)+10;
 								} else items_counter_width=0;
 
 								// draw text
@@ -3164,21 +3215,21 @@ oBrowser = function(name) {
 									switch(properties.tagMode) {
 										case 1: // album
 											try{
-												gr.GdiDrawText("All items", g_font.normal, txt_color1, this.margin_left + ax + coverWidth + this.marginCover*2, ay - properties.textLineHeight, aw - coverWidth - this.marginCover*3-this.textMarginRight - items_counter_width, ah, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
-												if(properties.drawItemsCounter) gr.GdiDrawText(items_counter_txt, g_font.min2, txt_color2, this.margin_left + ax + coverWidth + this.marginCover*2, ay - properties.textLineHeight, aw - coverWidth - this.marginCover*3-this.textMarginRight - this.margin_right, ah, DT_RIGHT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
-												gr.GdiDrawText("("+(total-1)+(!(properties.tf_groupkey_album == properties.tf_groupkey_album_default && properties.album_customGroup_label == "")?' groups)':" albums)"), g_font.min1, txt_color2, this.margin_left + ax + coverWidth + this.marginCover*2, ay + properties.textLineHeight, aw - coverWidth - this.marginCover*3-this.textMarginRight, ah, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+												gr.GdiDrawText("All items", filterFonts.normal, txt_color1, this.margin_left + ax + coverWidth + this.marginCover*2, ay - properties.textLineHeight, aw - coverWidth - this.marginCover*3-this.textMarginRight - items_counter_width, ah, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+												if(properties.drawItemsCounter) gr.GdiDrawText(items_counter_txt, filterFonts.min2, txt_color2, this.margin_left + ax + coverWidth + this.marginCover*2, ay - properties.textLineHeight, aw - coverWidth - this.marginCover*3-this.textMarginRight - this.margin_right, ah, DT_RIGHT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+												gr.GdiDrawText("("+(total-1)+(!(properties.tf_groupkey_album == properties.tf_groupkey_album_default && properties.album_customGroup_label == "")?' groups)':" albums)"), filterFonts.min1, txt_color2, this.margin_left + ax + coverWidth + this.marginCover*2, ay + properties.textLineHeight, aw - coverWidth - this.marginCover*3-this.textMarginRight, ah, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
 											} catch(e) {}
 											break;
 										case 2: // artist
 											try{
-												gr.GdiDrawText("All ("+(total-1)+(!(properties.tf_groupkey_artist == properties.tf_groupkey_artist_default && properties.artist_customGroup_label == "")?' groups)':" artists)"), g_font.normal, txt_color1, this.margin_left + ax + coverWidth + this.marginCover*2, ay, aw - coverWidth - this.marginCover*3-this.textMarginRight - items_counter_width, ah, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
-												if(properties.drawItemsCounter) gr.GdiDrawText(items_counter_txt, g_font.min2, txt_color2, this.margin_left + ax + coverWidth + this.marginCover*2, ay, aw - coverWidth - this.marginCover*3-this.textMarginRight - this.margin_right, ah, DT_RIGHT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+												gr.GdiDrawText("All ("+(total-1)+(!(properties.tf_groupkey_artist == properties.tf_groupkey_artist_default && properties.artist_customGroup_label == "")?' groups)':" artists)"), filterFonts.normal, txt_color1, this.margin_left + ax + coverWidth + this.marginCover*2, ay, aw - coverWidth - this.marginCover*3-this.textMarginRight - items_counter_width, ah, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+												if(properties.drawItemsCounter) gr.GdiDrawText(items_counter_txt, filterFonts.min2, txt_color2, this.margin_left + ax + coverWidth + this.marginCover*2, ay, aw - coverWidth - this.marginCover*3-this.textMarginRight - this.margin_right, ah, DT_RIGHT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
 											} catch(e) {}
 											break;
 										case 3: // genre
 											try{
-												gr.GdiDrawText("All ("+(total-1)+(!(properties.tf_groupkey_genre == properties.tf_groupkey_genre_default && properties.genre_customGroup_label == "")?' groups)':" genres)"), g_font.normal, ((i == this.selectedIndex && plman.GetPlaylistName(plman.ActivePlaylist)==this.name_to_send) ? colors.selected_txt : txt_color1), this.margin_left + ax + coverWidth + this.marginCover*2, ay, aw - coverWidth - this.marginCover*3-this.textMarginRight - items_counter_width, ah, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
-												if(properties.drawItemsCounter) gr.GdiDrawText(items_counter_txt, g_font.min2, txt_color2, this.margin_left + ax + coverWidth + this.marginCover*2, ay, aw - coverWidth - this.marginCover*3-this.textMarginRight - this.margin_right, ah, DT_RIGHT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+												gr.GdiDrawText("All ("+(total-1)+(!(properties.tf_groupkey_genre == properties.tf_groupkey_genre_default && properties.genre_customGroup_label == "")?' groups)':" genres)"), filterFonts.normal, ((i == this.selectedIndex && plman.GetPlaylistName(plman.ActivePlaylist)==this.name_to_send) ? colors.selected_txt : txt_color1), this.margin_left + ax + coverWidth + this.marginCover*2, ay, aw - coverWidth - this.marginCover*3-this.textMarginRight - items_counter_width, ah, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+												if(properties.drawItemsCounter) gr.GdiDrawText(items_counter_txt, filterFonts.min2, txt_color2, this.margin_left + ax + coverWidth + this.marginCover*2, ay, aw - coverWidth - this.marginCover*3-this.textMarginRight - this.margin_right, ah, DT_RIGHT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
 											} catch(e) {}
 											break;
 									};
@@ -3186,7 +3237,7 @@ oBrowser = function(name) {
 
 									if(properties.drawItemsCounter) {
 										items_counter_txt = this.groups[i].count;
-										if(typeof this.groups[i].items_counter_width == 'undefined') this.groups[i].items_counter_width = gr.CalcTextWidth(items_counter_txt,g_font.min1)+10;
+										if(typeof this.groups[i].items_counter_width == 'undefined') this.groups[i].items_counter_width = gr.CalcTextWidth(items_counter_txt,filterFonts.min1)+10;
 									} else this.groups[i].items_counter_width = 0;
 
 									switch(properties.tagMode) {
@@ -3214,8 +3265,8 @@ oBrowser = function(name) {
 											try{
 												this.groups[i].tooltipText = this.groups[i].firstRow+'\n'+this.groups[i].secondRow;
 
-												font1 = g_font.normal;
-												font2 = g_font.min1;
+												font1 = filterFonts.normal;
+												font2 = filterFonts.min1;
 												if(properties.drawItemsCounter) available_width1 = aw - coverWidth - this.marginCover*3-this.textMarginRight - (this.w - (this.margin_left + ax + coverWidth + this.marginCover*2 +(aw - coverWidth - this.marginCover*3-this.textMarginRight - this.margin_right)));
 												else available_width1 = aw - coverWidth - this.marginCover*3-this.textMarginRight - this.groups[i].items_counter_width;
 												available_width2 = aw - coverWidth - this.marginCover*3-this.textMarginRight;
@@ -3226,7 +3277,7 @@ oBrowser = function(name) {
 												this.groups[i].showToolTip = (this.groups[i].text1Length > available_width1 || this.groups[i].text2Length > available_width2);
 
 												gr.GdiDrawText(this.groups[i].firstRow, font1, txt_color1, this.margin_left + ax + coverWidth + this.marginCover*2, ay - properties.textLineHeight, available_width1, ah, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
-												 if(properties.drawItemsCounter) gr.GdiDrawText(items_counter_txt, g_font.min1, txt_color2, this.margin_left + ax + coverWidth + this.marginCover*2, ay - properties.textLineHeight, aw - coverWidth - this.marginCover*3-this.textMarginRight - this.margin_right, ah, DT_RIGHT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+												 if(properties.drawItemsCounter) gr.GdiDrawText(items_counter_txt, filterFonts.min1, txt_color2, this.margin_left + ax + coverWidth + this.marginCover*2, ay - properties.textLineHeight, aw - coverWidth - this.marginCover*3-this.textMarginRight - this.margin_right, ah, DT_RIGHT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
 												if(this.groups[i].tracktype != 3) gr.GdiDrawText(this.groups[i].secondRow, font2, txt_color2, this.margin_left + ax + coverWidth + this.marginCover*2, ay + properties.textLineHeight, available_width2, ah, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
 											} catch(e) {}
 											break;
@@ -3234,26 +3285,26 @@ oBrowser = function(name) {
 											try{
 												this.groups[i].tooltipText = this.groups[i].groupkey;
 
-												font = g_font.normal;
+												font = filterFonts.normal;
 												available_width = aw - coverWidth - this.marginCover*3-this.textMarginRight - items_counter_width;
 												if(typeof this.groups[i].textLength == 'undefined') this.groups[i].textLength = gr.CalcTextWidth(this.groups[i].tooltipText, font);
 												this.groups[i].showToolTip = (this.groups[i].textLength > available_width);
 
 												gr.GdiDrawText(this.groups[i].groupkey, font, txt_color1, this.margin_left + ax + coverWidth + this.marginCover*2, ay, available_width, ah, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
-												 if(properties.drawItemsCounter) gr.GdiDrawText(items_counter_txt, g_font.min1, txt_color2, this.margin_left + ax + coverWidth + this.marginCover*2, ay, aw - coverWidth - this.marginCover*3-this.textMarginRight - this.margin_right, ah, DT_RIGHT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+												 if(properties.drawItemsCounter) gr.GdiDrawText(items_counter_txt, filterFonts.min1, txt_color2, this.margin_left + ax + coverWidth + this.marginCover*2, ay, aw - coverWidth - this.marginCover*3-this.textMarginRight - this.margin_right, ah, DT_RIGHT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
 											} catch(e) {}
 											break;
 										case 3: // genre
 											try{
 												this.groups[i].tooltipText = this.groups[i].groupkey;
 
-												font = g_font.normal;
+												font = filterFonts.normal;
 												available_width = aw - coverWidth - this.marginCover*3-this.textMarginRight - items_counter_width;
 												if(typeof this.groups[i].textLength == 'undefined') this.groups[i].textLength = gr.CalcTextWidth(this.groups[i].tooltipText, font);
 												this.groups[i].showToolTip = (this.groups[i].textLength > available_width);
 
 												gr.GdiDrawText(this.groups[i].groupkey, font, ((i == this.selectedIndex && plman.GetPlaylistName(plman.ActivePlaylist)==this.name_to_send) ? colors.selected_txt : txt_color1), this.margin_left + ax + coverWidth + this.marginCover*2, ay, available_width, ah, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
-												if(properties.drawItemsCounter) gr.GdiDrawText(items_counter_txt, g_font.min1, txt_color2, this.margin_left + ax + coverWidth + this.marginCover*2, ay, aw - coverWidth - this.marginCover*3-this.textMarginRight - this.margin_right, ah, DT_RIGHT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+												if(properties.drawItemsCounter) gr.GdiDrawText(items_counter_txt, filterFonts.min1, txt_color2, this.margin_left + ax + coverWidth + this.marginCover*2, ay, aw - coverWidth - this.marginCover*3-this.textMarginRight - this.margin_right, ah, DT_RIGHT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
 											} catch(e) {}
 											break;
 									};
@@ -3284,7 +3335,7 @@ oBrowser = function(name) {
 					brw.tt_h = 40;
 					gr.FillSolidRect(brw.tt_x, brw.tt_y, brw.tt_w, brw.tt_h, colors.keyboard_search_bg);
 					try {
-						gr.GdiDrawText(cList.search_string, g_font.plus7, cList.inc_search_noresult?colors.keyboard_search_txtred:colors.keyboard_search_txt, brw.tt_x, brw.tt_y , brw.tt_w , brw.tt_h, DT_CENTER | DT_NOPREFIX | DT_CALCRECT | DT_VCENTER);
+						gr.GdiDrawText(cList.search_string, filterFonts.plus7, cList.inc_search_noresult?colors.keyboard_search_txtred:colors.keyboard_search_txt, brw.tt_x, brw.tt_y , brw.tt_w , brw.tt_h, DT_CENTER | DT_NOPREFIX | DT_CALCRECT | DT_VCENTER);
 					} catch(e) {};
 				};
 
@@ -3379,19 +3430,19 @@ oBrowser = function(name) {
 						var text2 = "No items";
 					}
 					if(text1!='') {
-						gr.GdiDrawText(text1, g_font.plus5, colors.normal_txt, this.x, py - 40, this.w, 36, DT_CENTER | DT_BOTTOM | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+						gr.GdiDrawText(text1, filterFonts.plus5, colors.normal_txt, this.x, py - 40, this.w, 36, DT_CENTER | DT_BOTTOM | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
 						gr.FillSolidRect(this.x+Math.round(this.w/2-line_width/2),py, line_width, 1, colors.border);
-						gr.GdiDrawText(text2, g_font.italicplus1, colors.faded_txt, this.x, py + 5, this.w, 100, DT_CENTER | DT_TOP | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+						gr.GdiDrawText(text2, filterFonts.italicplus1, colors.faded_txt, this.x, py + 5, this.w, 100, DT_CENTER | DT_TOP | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
 					} else {
-						gr.GdiDrawText(text2, g_font.italicplus1, colors.faded_txt, this.x, py - 50, this.w, 100, DT_CENTER | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+						gr.GdiDrawText(text2, filterFonts.italicplus1, colors.faded_txt, this.x, py - 50, this.w, 100, DT_CENTER | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
 					}
 			} else { // no track, playlist is empty
 					var px = 0;
 					var line_width = Math.min(130,Math.round(this.w-40));
 					var py = this.y + Math.round(this.h  / 2)-1;
-					gr.GdiDrawText("Loading...", g_font.plus4, colors.normal_txt, this.x, py - 40, this.w, 36, DT_CENTER | DT_BOTTOM | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+					gr.GdiDrawText("Loading...", filterFonts.plus4, colors.normal_txt, this.x, py - 40, this.w, 36, DT_CENTER | DT_BOTTOM | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
 					gr.FillSolidRect(this.x+Math.round(this.w/2-line_width/2),py, line_width, 1, colors.border);
-					gr.GdiDrawText("Filter", g_font.italicplus1, colors.faded_txt, this.x, py + 6, this.w, 20, DT_CENTER | DT_TOP | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+					gr.GdiDrawText("Filter", filterFonts.italicplus1, colors.faded_txt, this.x, py + 6, this.w, 20, DT_CENTER | DT_TOP | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
 			};
 
 			this.draw_right_line = (properties.DrawRightLine && (!(properties.filterOrder==2) && !(!filter3_state.isActive() && properties.filterOrder==1) && !(!filter3_state.isActive() && !filter2_state.isActive() && properties.filterOrder==0) || main_panel_state.isEqual(0)));
@@ -3406,16 +3457,16 @@ oBrowser = function(name) {
 				//gr.FillSolidRect(0, 0, ww, brw.y-1, colors.lightgrey_bg);
 				height_top_fix1 = (properties.showTagSwitcherBar) ? g_tagswitcherbar.default_height-1 : 0;
 				height_top_fix2 = (properties.showTagSwitcherBar) ? g_tagswitcherbar.default_height : 0;
-                gr.FillSolidRect(this.x, height_top_fix1, this.w + (cScrollBar.enabled ? cScrollBar.width : 0), properties.headerBarHeight+(properties.showTagSwitcherBar ? 1 : 0), colors.headerbar_bg);
+                gr.FillSolidRect(this.x, height_top_fix1, this.w + (filterScroll.enabled ? filterScroll.width : 0), properties.headerBarHeight+(properties.showTagSwitcherBar ? 1 : 0), colors.headerbar_bg);
                 gr.FillSolidRect(this.x, height_top_fix2+properties.headerBarHeight, this.w - this.x -((this.draw_right_line)?1:0), 1, colors.headerbar_line);
 
 				if(g_filterbox.inputbox.text.length==0) {
-					var text_width = gr.CalcTextWidth(boxText,g_font.min1)
-					var tx = cFilterBox.x + cFilterBox.w + Math.round(22 * g_zoom_percent / 100) + 5 - text_width;
+					var text_width = gr.CalcTextWidth(boxText,filterFonts.min1)
+					var tx = cFilterBox.x + cFilterBox.w + filterZoom(22) + 5 - text_width;
 
 					var tw = this.w - tx - 7;
 					//this.x + (cx * this.thumbnailWidth) + this.marginSide + this.marginLR;
-					gr.GdiDrawText(boxText, g_font.min1,colors.faded_txt, tx, height_top_fix2, tw, properties.headerBarHeight, DT_RIGHT | DT_VCENTER | DT_CALCRECT | DT_NOPREFIX | DT_END_ELLIPSIS);
+					gr.GdiDrawText(boxText, filterFonts.min1,colors.faded_txt, tx, height_top_fix2, tw, properties.headerBarHeight, DT_RIGHT | DT_VCENTER | DT_CALCRECT | DT_NOPREFIX | DT_END_ELLIPSIS);
 				}
             };
 
@@ -3432,7 +3483,7 @@ oBrowser = function(name) {
 			else if(this.draw_right_line) gr.FillSolidRect(ww-1, 0, 1, wh, colors.sidesline);
 
             // draw scrollbar
-            if(cScrollBar.enabled && pman.state !=1) {
+            if(filterScroll.enabled && pman.state !=1) {
                 this.scrollbar && this.scrollbar.draw(gr);
             };
 		};
@@ -3487,11 +3538,11 @@ oBrowser = function(name) {
                 if(!timers.mouseWheel) {
                     properties.default_lineHeightMin -= step * zoomStep;
                     if(properties.displayMode == 0) {
-                        if(properties.default_lineHeightMin < Math.round(g_fsize*1.2)) properties.default_lineHeightMin = Math.round(g_fsize*1.2);
-                        if(properties.default_lineHeightMin > g_fsize * 10) properties.default_lineHeightMin = g_fsize * 10;
+                        if(properties.default_lineHeightMin < Math.round(filterFontSize*1.2)) properties.default_lineHeightMin = Math.round(filterFontSize*1.2);
+                        if(properties.default_lineHeightMin > filterFontSize * 10) properties.default_lineHeightMin = filterFontSize * 10;
                     } else {
-                        if(properties.default_lineHeightMin < Math.round(g_fsize * 1.5)) properties.default_lineHeightMin = Math.round(g_fsize * 1.7);
-                        if(properties.default_lineHeightMin > g_fsize * 20) properties.default_lineHeightMin = g_fsize * 20;
+                        if(properties.default_lineHeightMin < Math.round(filterFontSize * 1.5)) properties.default_lineHeightMin = Math.round(filterFontSize * 1.7);
+                        if(properties.default_lineHeightMin > filterFontSize * 20) properties.default_lineHeightMin = filterFontSize * 20;
                     };
                     if(previous != properties.default_lineHeightMin) {
                         timers.mouseWheel = setTimeout(function() {
@@ -3553,10 +3604,10 @@ oBrowser = function(name) {
         this.activeIndex = -1;
 		this.is_hover_scrollbar = this.scrollbar._isHover(x, y);
         if(this.ishover && !this.is_hover_scrollbar) {
-            this.activeRow = Math.ceil((y + scroll_ - this.y) / this.rowHeight) - 1;
+            this.activeRow = Math.floor((y + scroll_ - this.y - properties.first_item_top_margin) / this.rowHeight);
             if(y > this.y && x > this.x && x < this.x + this.w) {
                 this.activeColumn = Math.ceil((x - this.x - this.marginLR) / this.thumbnailWidth) - 1;
-                this.activeIndex = (this.activeRow * this.totalColumns) + this.activeColumn;
+                this.activeIndex = filterHitIndex(this, x, y, scroll_);
                 this.activeIndex = this.activeIndex > this.groups.length - 1 ? -1 : this.activeIndex;
             };
         }
@@ -3571,7 +3622,7 @@ oBrowser = function(name) {
 				this.drag_clicked_x = x;
 				this.drag_clicked_y = y;
 				if(this.clearSelectedItemsOnNextClick) this.clearSelectedItem();
-				if(cScrollBar.enabled && cScrollBar.visible && this.scrollbar._isHover(x, y)) {
+				if(filterScroll.enabled && filterScroll.visible && this.scrollbar._isHover(x, y)) {
 					this.scrollbar && this.scrollbar.on_mouse(event, x, y);
 				}
                 else if(this.ishover) {
@@ -3595,7 +3646,7 @@ oBrowser = function(name) {
 						this.items_sent = true;
 					}
 				}
-                if(cScrollBar.enabled && cScrollBar.visible) {
+                if(filterScroll.enabled && filterScroll.visible) {
                     this.scrollbar && this.scrollbar.on_mouse(event, x, y);
                 };
                 break;
@@ -3615,7 +3666,7 @@ oBrowser = function(name) {
                         };
                     };
                 } else {
-                    if(cScrollBar.enabled && cScrollBar.visible) {
+                    if(filterScroll.enabled && filterScroll.visible) {
                         this.scrollbar && this.scrollbar.on_mouse(event, x, y);
                     };
                 };
@@ -3636,13 +3687,13 @@ oBrowser = function(name) {
 					this.repaint();
 				}
                 if(!this.ishover) {
-                    if(cScrollBar.enabled && cScrollBar.visible) {
+                    if(filterScroll.enabled && filterScroll.visible) {
                         this.scrollbar && this.scrollbar.on_mouse(event, x, y);
                     };
                 };
                 break;
             case "move":
-                if(cScrollBar.enabled && cScrollBar.visible) {
+                if(filterScroll.enabled && filterScroll.visible) {
                     this.scrollbar && this.scrollbar.on_mouse(event, x, y);
                 };
 				if(!(this.scrollbar.cursorDrag || this.scrollbar.cursorHover) && !this.is_hover_scrollbar){
@@ -3712,14 +3763,14 @@ oBrowser = function(name) {
                 };
                 break;
             case "wheel":
-                if(cScrollBar.enabled && cScrollBar.visible) {
+                if(filterScroll.enabled && filterScroll.visible) {
                     this.scrollbar.updateScrollbar();
                 };
 				g_tooltip.Deactivate();
                 break;
             case "leave":
 				//this.drag_clicked = false;
-                if(cScrollBar.enabled && cScrollBar.visible) {
+                if(filterScroll.enabled && filterScroll.visible) {
                     this.scrollbar && this.scrollbar.on_mouse(event, x, y);
                 };
 				if(properties.showToolTip && this.tooltip_activated) {
@@ -4551,6 +4602,8 @@ var PanelToggleButtons_height=0;
 function on_size(w, h) {
     window.DlgCode = 0x0004;
 
+    w = typeof w === "number" ? w : window.Width;
+    h = typeof h === "number" ? h : window.Height;
     ww = Math.max(w,50);
 
 	if(properties.showPanelToggleButtons && filters_panel_state.isActive())
@@ -4990,34 +5043,35 @@ function get_metrics() {
             break;
     };
 
-    cPlaylistManager.width = Math.floor(cPlaylistManager.default_width * g_zoom_percent / 100);
-    cPlaylistManager.topbarHeight = Math.floor(cPlaylistManager.default_topbarHeight * g_zoom_percent / 100);
-    cPlaylistManager.botbarHeight = Math.floor(cPlaylistManager.default_botbarHeight * g_zoom_percent / 100);
-    cPlaylistManager.rowHeight = Math.floor(cPlaylistManager.default_rowHeight * g_zoom_percent / 100);
-    cPlaylistManager.scrollbarWidth = Math.floor(cPlaylistManager.default_scrollbarWidth * g_zoom_percent / 100);
+    cPlaylistManager.width = filterPx(Math.floor(cPlaylistManager.default_width * g_zoom_percent / 100));
+    cPlaylistManager.topbarHeight = filterPx(Math.floor(cPlaylistManager.default_topbarHeight * g_zoom_percent / 100));
+    cPlaylistManager.botbarHeight = filterPx(Math.floor(cPlaylistManager.default_botbarHeight * g_zoom_percent / 100));
+    cPlaylistManager.rowHeight = filterPx(Math.floor(cPlaylistManager.default_rowHeight * g_zoom_percent / 100));
+    cPlaylistManager.scrollbarWidth = filterPx(Math.floor(cPlaylistManager.default_scrollbarWidth * g_zoom_percent / 100));
 
-    properties.thumbnailWidth = Math.floor(properties.thumbnailWidth * (g_zoom_percent / 100));
-    properties.lineHeightMin = Math.floor(properties.default_lineHeightMin * g_zoom_percent / 100) + g_fsize - 11;
+    // Keep the saved cover width logical; scale only where geometry consumes it.
+    properties.lineHeightMin = filterRowHeight(properties.default_lineHeightMin);
 
-    properties.botStampHeight = Math.floor(properties.default_botStampHeight * g_zoom_percent / 100);
-    properties.botGridHeight = Math.floor(properties.default_botGridHeight * g_zoom_percent / 100);
-    properties.botTextRowHeight = Math.floor(properties.default_botTextRowHeight * g_zoom_percent / 100); // panelMode 1 || 3
+    properties.botStampHeight = filterPx(Math.floor(properties.default_botStampHeight * g_zoom_percent / 100));
+    properties.botGridHeight = filterPx(Math.floor(properties.default_botGridHeight * g_zoom_percent / 100));
+    properties.botTextRowHeight = filterPx(Math.floor(properties.default_botTextRowHeight * g_zoom_percent / 100)); // panelMode 1 || 3
     properties.textLineHeight = Math.floor(properties.lineHeightMin*0.28 * g_zoom_percent / 100); // panelMode 0 || 2
     if(properties.MinNumberOfColumns<1) properties.MinNumberOfColumns=1;
 
     if(properties.showHeaderBar) {
         properties.headerBarHeight = Math.round(properties.defaultHeaderBarHeight * g_zoom_percent / 100);
         properties.headerBarHeight = Math.floor(properties.headerBarHeight / 2) != properties.headerBarHeight / 2 ? properties.headerBarHeight : properties.headerBarHeight - 1;
+        properties.headerBarHeight = filterPx(properties.headerBarHeight);
     } else {
         properties.headerBarHeight = 0;
     };
 	if(properties.displayMode==1 || properties.displayMode==3) properties.first_item_top_margin = 0;
-	else properties.first_item_top_margin = properties.first_item_top_margin_default;
-    cScrollBar.width = Math.floor(cScrollBar.defaultWidth * g_zoom_percent / 100);
-    cScrollBar.minCursorHeight = Math.round(cScrollBar.defaultMinCursorHeight * g_zoom_percent / 100);
+	else properties.first_item_top_margin = filterPx(properties.first_item_top_margin_default);
+    filterScroll.width = filterPx(Math.floor(filterScroll.defaultWidth * g_zoom_percent / 100));
+    filterScroll.minCursorHeight = filterZoom(filterScroll.defaultMinCursorHeight);
 
-    cFilterBox.w = Math.floor(cFilterBox.default_w * g_zoom_percent / 100);
-    cFilterBox.h = Math.round(cFilterBox.default_h * g_zoom_percent / 100);
+    cFilterBox.w = filterPx(Math.floor(cFilterBox.default_w * g_zoom_percent / 100));
+    cFilterBox.h = filterZoom(cFilterBox.default_h);
 
 	if(properties.displayMode!=3 && properties.displayMode!=1) properties.addedRows_end = properties.addedRows_end_default;
 	else properties.addedRows_end=0
@@ -5025,8 +5079,12 @@ function get_metrics() {
 	height_top_fix = (properties.showHeaderBar ? properties.headerBarHeight : 0);
 	height_top_fix += (properties.showTagSwitcherBar ? g_tagswitcherbar.default_height : 0);
 
+    ['normalWidth','hoverWidth','downWidth','activeWidth','marginTop','marginBottom'].forEach(function(key) { filterScroll[key] = filterPx(filterScrollBase[key]); });
+    g_tagswitcherbar.default_height = filterPx(40);
+    g_tagswitcherbar.margin_left = filterPx(6);
+    g_tagswitcherbar.margin_right = filterPx(2);
     if(brw) {
-        if(cScrollBar.enabled)  {
+        if(filterScroll.enabled)  {
             brw.setSize(0, height_top_fix, ww, wh - height_top_fix);
         } else {
             brw.setSize(0, height_top_fix, ww, wh - height_top_fix);
@@ -5040,9 +5098,9 @@ function get_images() {
 
 	if(properties.darklayout) {
 		var theme_path = "white\\";
-		images.playing_playlist = gdi.Image(theme_img_path + "\\graphic_browser\\now_playing_progress1.png");
+		images.playing_playlist = gdi.LoadSVG(theme_img_path + "\\graphic_browser\\now_playing_progress1.svg",EoleScaling.scale(24));
 	} else {
-		images.playing_playlist = gdi.Image(theme_img_path + "\\graphic_browser\\now_playing_track1.png");
+		images.playing_playlist = gdi.LoadSVG(theme_img_path + "\\graphic_browser\\now_playing_track1.svg",EoleScaling.scale(24));
 		var theme_path = "";
 	}
 
@@ -5063,10 +5121,10 @@ function get_images() {
 	images.loading_draw = images.loading;
     images.noartist = gdi.Image(theme_img_path+"\\no_artist.png");
 
-	images.filters_increase_icon = gdi.Image(theme_img_path + "\\icons\\"+theme_path+"filters_increase.png");
-	images.filters_increase_hover_icon = gdi.Image(theme_img_path + "\\icons\\"+theme_path+"filters_increase_hover.png");
-	images.filters_decrease_icon = gdi.Image(theme_img_path + "\\icons\\"+theme_path+"filters_decrease.png");
-	images.filters_decrease_hover_icon = gdi.Image(theme_img_path + "\\icons\\"+theme_path+"filters_decrease_hover.png");
+	images.filters_increase_icon = gdi.LoadSVG(theme_img_path + "\\icons\\"+theme_path+"filter_increase.svg",EoleScaling.scale(24));
+	images.filters_increase_hover_icon = gdi.Image(theme_img_path + "\\icons\\"+theme_path+"filter_increase_hover.png");
+	images.filters_decrease_icon = gdi.LoadSVG(theme_img_path + "\\icons\\"+theme_path+"filter_decrease.svg",EoleScaling.scale(34)); 
+	images.filters_decrease_hover_icon = gdi.LoadSVG(theme_img_path + "\\icons\\"+theme_path+"filter_decrease_hover.svg",EoleScaling.scale(34)); 
 };
 
 
@@ -5112,14 +5170,7 @@ function get_colors() {
 };
 
 function on_font_changed() {
-    get_font();
-	if(properties.showHeaderBar) {
-		g_filterbox.setSize(ww, cFilterBox.h+2, g_fsize+1);
-		g_filterbox.onFontChanged();
-	}
-	brw.onFontChanged();
-    get_metrics();
-    brw.repaint();
+    refreshFiltersScale();
 };
 
 function on_colours_changed() {
@@ -5153,9 +5204,9 @@ function on_key_up(vkey) {
 
         // scroll keys up and down RESET (step and timers)
         brw.keypressed = false;
-        cScrollBar.timerCounter = -1;
-        cScrollBar.timerID && clearTimeout(cScrollBar.timerID);
-        cScrollBar.timerID = false;
+        filterScroll.timerCounter = -1;
+        filterScroll.timerID && clearTimeout(filterScroll.timerID);
+        filterScroll.timerID = false;
         if(vkey == VK_SHIFT) {
             brw.SHIFT_start_id = null;
             brw.SHIFT_count = 0;
@@ -5237,27 +5288,27 @@ function on_key_down(vkey) {
                 window.RepaintRect(0, brw.tt_y - 2, brw.w, brw.tt_h + 4);
                 break;
             case VK_UP:
-                if(brw.rowsCount > 0 && !cScrollBar.timerID) {
+                if(brw.rowsCount > 0 && !filterScroll.timerID) {
 					on_mouse_wheel(1);
                     brw.keypressed = true;
                     reset_cover_timers();
                 };
                 break;
             case VK_DOWN:
-                if(brw.rowsCount > 0 && !cScrollBar.timerID) {
+                if(brw.rowsCount > 0 && !filterScroll.timerID) {
 					on_mouse_wheel(-1);
                     brw.keypressed = true;
                     reset_cover_timers();
                 };
                 break;
             case VK_PGUP:
-                if(brw.rowsCount > 0 && !brw.keypressed && !cScrollBar.timerID) {
+                if(brw.rowsCount > 0 && !brw.keypressed && !filterScroll.timerID) {
 					scroll -= brw.h-properties.rowHeight;
 					scroll = check_scroll(scroll)
                 };
                 break;
             case VK_PGDN:
-                if(brw.rowsCount > 0 && !brw.keypressed && !cScrollBar.timerID) {
+                if(brw.rowsCount > 0 && !brw.keypressed && !filterScroll.timerID) {
 					scroll += brw.h-properties.rowHeight;
 					scroll = check_scroll(scroll)
                 };
@@ -5301,8 +5352,8 @@ function on_key_down(vkey) {
 
                     };
                     if(vkey==66) { // CTRL+B
-                        cScrollBar.enabled = !cScrollBar.enabled;
-                        window.SetProperty("_DISPLAY: Show Scrollbar", cScrollBar.enabled);
+                        filterScroll.enabled = !filterScroll.enabled;
+                        window.SetProperty("_DISPLAY: Show Scrollbar", filterScroll.enabled);
                         get_metrics();
                         brw.repaint();
                     };
@@ -5689,6 +5740,7 @@ function g_sendResponse() {
 };
 
 function on_notify_data(name, info) {
+    if (EoleScaling.onNotify(name, info)) { refreshFiltersScale(); return; }
     switch(name) {
 		case "setGlobalParameter":
 			setGlobalParameter(info[0],info[1]);
@@ -5897,6 +5949,9 @@ function on_notify_data(name, info) {
 		case "nowplayingbio_state":
 			nowplayingbio_state.value=info;
 		break;
+		case "nowplayinglyrics_state":
+			nowplayinglyrics_state.value=info;
+		break;
 		case "nowplayingvisu_state":
 			nowplayingvisu_state.value=info;
 		break;
@@ -5908,6 +5963,9 @@ function on_notify_data(name, info) {
 		break;
 		case "trackinfosbio_state":
 			trackinfosbio_state.value=info;
+		break;
+		case "trackinfoslyrics_state":
+			trackinfoslyrics_state.value=info;
 		break;
 		case "trackinfosvisu_state":
 			trackinfosvisu_state.value=info;
@@ -6082,15 +6140,15 @@ function toggleFilterState(new_filters_state, save_previous_state){
 }
 function setButtons(){
 	buttons = {
-		filtersToggle: new SimpleButton(18, 7, 35, 40, "filtersToggle", "Reduce Filters", function () {
+		filtersToggle: new SimpleButton(filterPx(18), filterPx(7), filterPx(35), filterPx(40), "filtersToggle", "Reduce Filters", function () {
 			if(properties.savedFilterState>0 && properties.savedFilterState < filters_panel_state.max_value && !properties.displayToggleBtns) toggleFilterState(properties.savedFilterState);
 			else toggleFilterState((!filters_panel_state.isActive())?1:filters_panel_state.value-1);
 		},false,images.filters_decrease_icon,images.filters_decrease_hover_icon,ButtonStates.normal,255),
 	}
 }
 function positionButtons(){
-	buttons.filtersToggle.x=ww-45;
-	buttons.filtersToggle.y=wh+PanelToggleButtons_height-30;
+	buttons.filtersToggle.x=ww-filterPx(42);
+	buttons.filtersToggle.y=wh+PanelToggleButtons_height-filterPx(34);
 	if(properties.displayToggleBtns || filters_panel_state.isMaximumValue()){
 		buttons.filtersToggle.changeState(ButtonStates.normal);
 	} else {
@@ -6112,7 +6170,7 @@ function toggleBlurWallpaper(wallpaper_blur_state){
 function on_init() {
     window.DlgCode = 0x0004;
 
-    get_font();
+    updateFilterFonts();
 	g_filterbox = new oFilterBox();
 	g_cursor = new oCursor();
 	g_tooltip = new oTooltip('brw');

@@ -555,12 +555,20 @@ class Buttons {
 
 	setLookUpPos() {
 		this.lookUp.pos = ppt.hdLine == 2 && ppt.hdPos == 2 ? 0 : ppt.heading ? panel.id.lookUp : 0;
+		// The left-hand menu glyph used a 12px box and fonts without Biography's DPI scale.
+		const left = this.lookUp.pos != 2;
+		this.lookUp.drawFont = left && $.scale != 1 ? gdi.Font(this.lookUp.font.Name, this.lookUp.font.Size * $.scale, this.lookUp.font.Style) : this.lookUp.font;
+		this.lookUp.drawFontLock = left && $.scale != 1 ? gdi.Font(this.lookUp.fontLock.Name, this.lookUp.fontLock.Size * $.scale, this.lookUp.fontLock.Style) : this.lookUp.fontLock;
+		let size = this.lookUp.sz;
+		if (left) $.gr(1, 1, false, g => {
+			size = Math.ceil(Math.max(g.CalcTextWidth('\uF107', this.lookUp.drawFont), g.CalcTextWidth('\uF023', this.lookUp.drawFontLock), g.CalcTextHeight('\uF107', this.lookUp.drawFont) + 1, g.CalcTextHeight('\uF023', this.lookUp.drawFontLock) + 2 * $.scale));
+		});
 		this.lookUp.x = [0, 1 * $.scale, (!ppt.heading || ppt.img_only ? panel.w - 1 * $.scale - this.lookUp.sz - 1 : panel.heading.x + panel.heading.w - this.lookUp.sz) - 9 * $.scale][this.lookUp.pos];
 		this.lookUp.y = [0, 0, !ppt.heading || ppt.img_only ? 0 : panel.text.t - ui.heading.h + (ui.font.heading_h - this.lookUp.sz) / 2][this.lookUp.pos];
-		this.lookUp.w = [12, this.lookUp.sz * 1.5, panel.w - this.lookUp.x][this.lookUp.pos];
-		this.lookUp.h = [12, this.lookUp.sz * 1.5, Math.max(ui.font.heading_h, this.lookUp.sz)][this.lookUp.pos];
-		this.lookUp.p1 = [12, this.lookUp.sz + 1, this.lookUp.sz + 1 + 9 * $.scale][this.lookUp.pos];
-		this.lookUp.p2 = this.lookUp.sz + 1;
+		this.lookUp.w = [size + 1, size * 1.5, panel.w - this.lookUp.x][this.lookUp.pos];
+		this.lookUp.h = [size + 1, size * 1.5, Math.max(ui.font.heading_h, this.lookUp.sz)][this.lookUp.pos];
+		this.lookUp.p1 = [size + 1, size + 1, this.lookUp.sz + 1 + 9 * $.scale][this.lookUp.pos];
+		this.lookUp.p2 = size + 1;
 	}
 
 	setRatingImages(w, h, onCol, offCol, borCol, lfm) {
@@ -878,12 +886,24 @@ class Btn {
 
 	drawLookUp(gr) {
 		const col = this.state !== 'down' ? ui.getBlend(this.item.hover, this.item.normal, this.transition_factor) : this.item.hover;
+		if (but.lookUp.pos != 2) {
+			// Font-independent menu icon; keep the existing button and menu anchor.
+			const stroke = Math.max(1, Math.min(Math.round($.scale), Math.floor((this.h - 2) / 3)));
+			const gap = Math.max(1, Math.min(Math.round(3 * $.scale), Math.floor((this.h - 3 * stroke) / 2)));
+			const width = Math.min(Math.round(12 * $.scale), Math.floor(this.w));
+			const height = 3 * stroke + 2 * gap;
+			if (width <= 0 || height > this.h) return;
+			const x = Math.round(this.x + (this.w - width) / 2);
+			const y = Math.round(this.y + (this.h - height) / 2);
+			for (let i = 0; i < 3; i++) gr.FillSolidRect(x, y + i * (stroke + gap), width, stroke, col);
+			return;
+		}
 		gr.SetTextRenderingHint(5);
 		if (!panel.lock) {
-			gr.DrawString(!panel.style.moreTags || !ppt.artistView ? '\uF107' : '\uF13A', but.lookUp.font, col, this.x, this.y, this.p1, this.p2, StringFormat(2, 0));
-			if (this.state == 'hover') gr.DrawString(!panel.style.moreTags || !ppt.artistView ? '\uF107' : '\uF13A', but.lookUp.font, col, this.x, this.y + 1, this.p1, this.p2, StringFormat(2, 0));
+			gr.DrawString(!panel.style.moreTags || !ppt.artistView ? '\uF107' : '\uF13A', but.lookUp.drawFont, col, this.x, this.y, this.p1, this.p2, StringFormat(2, 0));
+			if (this.state == 'hover') gr.DrawString(!panel.style.moreTags || !ppt.artistView ? '\uF107' : '\uF13A', but.lookUp.drawFont, col, this.x, this.y + 1, this.p1, this.p2, StringFormat(2, 0));
 		} else {
-			gr.DrawString('\uF023', but.lookUp.fontLock, col, this.x, this.y + 2 * $.scale, this.p1, this.p2, StringFormat(2, 0));
+			gr.DrawString('\uF023', but.lookUp.drawFontLock, col, this.x, this.y + 2 * $.scale, this.p1, this.p2, StringFormat(2, 0));
 		}
 	}
 

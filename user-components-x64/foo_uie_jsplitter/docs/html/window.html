@@ -1,0 +1,2096 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>window — JSplitter API</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <a class="brand" href="index.html">JSplitter API</a>
+        <div class="search-box">
+            <input id="doc-search" type="search" placeholder="Search API" autocomplete="off">
+            <div id="search-results" class="search-results" hidden></div>
+        </div>
+        <nav class="nav-groups">
+            <div class="nav-page-tree" data-nav-root="__globals__">
+        <a class="nav-link nav-page-link" href="globals.html">Globals</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div>
+            <div class="nav-group"><div class="nav-title">Namespaces</div><div class="nav-page-tree" data-nav-root="console">
+        <a class="nav-link nav-page-link" href="console.html">console</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="d2d">
+        <a class="nav-link nav-page-link" href="d2d.html">d2d</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="fb">
+        <a class="nav-link nav-page-link" href="fb.html">fb</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="gdi">
+        <a class="nav-link nav-page-link" href="gdi.html">gdi</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="performance">
+        <a class="nav-link nav-page-link" href="performance.html">performance</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="plman">
+        <a class="nav-link nav-page-link" href="plman.html">plman</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="utils">
+        <a class="nav-link nav-page-link" href="utils.html">utils</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="vis">
+        <a class="nav-link nav-page-link" href="vis.html">vis</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="window">
+        <a class="nav-link nav-page-link active" href="window.html">window</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div></div><div class="nav-group"><div class="nav-title">Classes</div><div class="nav-page-tree" data-nav-root="ActiveXObject">
+        <a class="nav-link nav-page-link" href="ActiveXObject.html">ActiveXObject</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BinaryReader">
+        <a class="nav-link nav-page-link" href="BinaryReader.html">BinaryReader</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BinaryWriter">
+        <a class="nav-link nav-page-link" href="BinaryWriter.html">BinaryWriter</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BroadcastChannel">
+        <a class="nav-link nav-page-link" href="BroadcastChannel.html">BroadcastChannel</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ButtonObject">
+        <a class="nav-link nav-page-link" href="ButtonObject.html">ButtonObject</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ContextMenuManager">
+        <a class="nav-link nav-page-link" href="ContextMenuManager.html">ContextMenuManager</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DBitmap">
+        <a class="nav-link nav-page-link" href="D2DBitmap.html">D2DBitmap</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DBrush">
+        <a class="nav-link nav-page-link" href="D2DBrush.html">D2DBrush</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DCompileInfo">
+        <a class="nav-link nav-page-link" href="D2DCompileInfo.html">D2DCompileInfo</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DEffect">
+        <a class="nav-link nav-page-link" href="D2DEffect.html">D2DEffect</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DFont">
+        <a class="nav-link nav-page-link" href="D2DFont.html">D2DFont</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DGraphics">
+        <a class="nav-link nav-page-link" href="D2DGraphics.html">D2DGraphics</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DStrokeStyle">
+        <a class="nav-link nav-page-link" href="D2DStrokeStyle.html">D2DStrokeStyle</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="DriveInfo">
+        <a class="nav-link nav-page-link" href="DriveInfo.html">DriveInfo</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="DropTargetAction">
+        <a class="nav-link nav-page-link" href="DropTargetAction.html">DropTargetAction</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Enumerator">
+        <a class="nav-link nav-page-link" href="Enumerator.html">Enumerator</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ErrorEvent">
+        <a class="nav-link nav-page-link" href="ErrorEvent.html">ErrorEvent</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Event">
+        <a class="nav-link nav-page-link" href="Event.html">Event</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="EventTarget">
+        <a class="nav-link nav-page-link" href="EventTarget.html">EventTarget</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbAudioChunk">
+        <a class="nav-link nav-page-link" href="FbAudioChunk.html">FbAudioChunk</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbFileInfo">
+        <a class="nav-link nav-page-link" href="FbFileInfo.html">FbFileInfo</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbMetadbHandle">
+        <a class="nav-link nav-page-link" href="FbMetadbHandle.html">FbMetadbHandle</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbMetadbHandleList">
+        <a class="nav-link nav-page-link" href="FbMetadbHandleList.html">FbMetadbHandleList</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlaybackQueueItem">
+        <a class="nav-link nav-page-link" href="FbPlaybackQueueItem.html">FbPlaybackQueueItem</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlayingItemLocation">
+        <a class="nav-link nav-page-link" href="FbPlayingItemLocation.html">FbPlayingItemLocation</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlaylistRecycler">
+        <a class="nav-link nav-page-link" href="FbPlaylistRecycler.html">FbPlaylistRecycler</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbProfiler">
+        <a class="nav-link nav-page-link" href="FbProfiler.html">FbProfiler</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbTitleFormat">
+        <a class="nav-link nav-page-link" href="FbTitleFormat.html">FbTitleFormat</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbTooltip">
+        <a class="nav-link nav-page-link" href="FbTooltip.html">FbTooltip</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbUiSelectionHolder">
+        <a class="nav-link nav-page-link" href="FbUiSelectionHolder.html">FbUiSelectionHolder</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbWindow">
+        <a class="nav-link nav-page-link" href="FbWindow.html">FbWindow</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiBitmap">
+        <a class="nav-link nav-page-link" href="GdiBitmap.html">GdiBitmap</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiBrush">
+        <a class="nav-link nav-page-link" href="GdiBrush.html">GdiBrush</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiFont">
+        <a class="nav-link nav-page-link" href="GdiFont.html">GdiFont</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiGraphics">
+        <a class="nav-link nav-page-link" href="GdiGraphics.html">GdiGraphics</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiRawBitmap">
+        <a class="nav-link nav-page-link" href="GdiRawBitmap.html">GdiRawBitmap</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HtmlDocument">
+        <a class="nav-link nav-page-link" href="HtmlDocument.html">HtmlDocument</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HtmlNode">
+        <a class="nav-link nav-page-link" href="HtmlNode.html">HtmlNode</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MainMenuManager">
+        <a class="nav-link nav-page-link" href="MainMenuManager.html">MainMenuManager</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MenuObject">
+        <a class="nav-link nav-page-link" href="MenuObject.html">MenuObject</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MessageEvent">
+        <a class="nav-link nav-page-link" href="MessageEvent.html">MessageEvent</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PanelObject">
+        <a class="nav-link nav-page-link" href="PanelObject.html">PanelObject</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PerformanceObserver">
+        <a class="nav-link nav-page-link" href="PerformanceObserver.html">PerformanceObserver</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PerformanceObserverEntryList">
+        <a class="nav-link nav-page-link" href="PerformanceObserverEntryList.html">PerformanceObserverEntryList</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PromiseRejectionEvent">
+        <a class="nav-link nav-page-link" href="PromiseRejectionEvent.html">PromiseRejectionEvent</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="RunResult">
+        <a class="nav-link nav-page-link" href="RunResult.html">RunResult</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="SQLiteDatabase">
+        <a class="nav-link nav-page-link" href="SQLiteDatabase.html">SQLiteDatabase</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="SQLiteStatement">
+        <a class="nav-link nav-page-link" href="SQLiteStatement.html">SQLiteStatement</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="TextReader">
+        <a class="nav-link nav-page-link" href="TextReader.html">TextReader</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="TextWriter">
+        <a class="nav-link nav-page-link" href="TextWriter.html">TextWriter</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ThemeManager">
+        <a class="nav-link nav-page-link" href="ThemeManager.html">ThemeManager</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Visualization">
+        <a class="nav-link nav-page-link" href="Visualization.html">Visualization</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Worker">
+        <a class="nav-link nav-page-link" href="Worker.html">Worker</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="WorkerGlobalScope">
+        <a class="nav-link nav-page-link" href="WorkerGlobalScope.html">WorkerGlobalScope</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div></div><div class="nav-group"><div class="nav-title">Modules</div><div class="nav-page-tree" data-nav-root="module:Callbacks">
+        <a class="nav-link nav-page-link" href="module-Callbacks.html">Callbacks</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Codepages">
+        <a class="nav-link nav-page-link" href="module-Codepages.html">Codepages</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Effects">
+        <a class="nav-link nav-page-link" href="module-Effects.html">Effects</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><a class="nav-link" href="module-ESModules.html">ESModules</a><div class="nav-page-tree" data-nav-root="module:Flags">
+        <a class="nav-link nav-page-link" href="module-Flags.html">Flags</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Helpers">
+        <a class="nav-link nav-page-link" href="module-Helpers.html">Helpers</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Matrix">
+        <a class="nav-link nav-page-link" href="module-Matrix.html">Matrix</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><a class="nav-link" href="module-TitleFormatting.html">TitleFormatting</a><a class="nav-link" href="module-Visualizations.html">Visualizations</a><a class="nav-link" href="module-WebAssembly.html">WebAssembly</a></div>
+            <div class="nav-group"><div class="nav-title">Tools</div><a class="nav-link " href="audit.html">Documentation audit</a></div>
+        </nav></aside>
+    <main class="content">
+        <div class="page-top"><a href="index.html">Documentation</a><span>/</span><b>window</b></div>
+        
+    <article class="api-item" id="window" data-kind="namespace" data-name="window">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-namespace">namespace</span></div>
+                <h2><a class="anchor" href="#window">window</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:1</div>
+        </header>
+        
+        
+        <div class="description"><p>Functions for working with the current JSplitter panel and accessing it's properties.</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+        
+    <article class="api-item" id="DlgCode" data-kind="property" data-name="dlgcode">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span></div>
+                <h2><a class="anchor" href="#DlgCode">DlgCode</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:7</div>
+        </header>
+        <pre class="signature"><code>DlgCode</code></pre>
+        
+        <div class="description"><p>Indicates which keys should be processed by the panel.<br> See <a href="https://docs.microsoft.com/en-us/windows/desktop/dlgbox/wm-getdlgcode" target="_blank" rel="noreferrer">https://docs.microsoft.com/en-us/windows/desktop/dlgbox/wm-getdlgcode</a> for more info.</p></div>
+        
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>number</code> — <p>See <a href="module-Flags.html#Flags">Flags</a> for flags like <a href="module-Flags.html#DLGC_WANTARROWS">DLGC_WANTARROWS</a></p></div>
+        </section>
+        
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code>window.DlgCode = DLGC_WANTALLKEYS;</code></pre>
+        </section>
+        
+        
+    </article>
+
+    <article class="api-item" id="DPI" data-kind="property" data-name="dpi">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag">readonly</span></div>
+                <h2><a class="anchor" href="#DPI">DPI</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:18</div>
+        </header>
+        <pre class="signature"><code>DPI: number</code></pre>
+        
+        <div class="description"><p>Window DPI. This value never changes while foobar2000 is running. If you change DPI settings, you must restart the application.</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="DrawMode" data-kind="property" data-name="drawmode">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span></div>
+                <h2><a class="anchor" href="#DrawMode">DrawMode</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:74</div>
+        </header>
+        <pre class="signature"><code>DrawMode: number = 0</code></pre>
+        
+        <div class="description"><p>Current graphics rendering mode.<br> 0 (default) - GDI+<br> 1 - Direct2D<br> <b>IMPORTANT</b>: After switching the rendering mode, all drawing objects created for the other mode will be unavailable for use in the current mode.<br> Therefore, the developer should create all drawing objects only after changing the mode.<br> Ideally, the mode change should be made in the VERY first line of the main script to avoid accidentally creating objects of the wrong type.<br> Also, calling any of d2d.* methods for creating objects like fonts, bitmaps or effects, will cause a script crash until the <a href="window.html#DrawMode">DrawMode</a> is set to 1 at least once (in this case, the resources required for D2D operation are initialized). D2D rendering may differ from GDI and methods for both backends can not be expected to be 100% pixel equivalent.</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="EraseOnRepaint" data-kind="property" data-name="eraseonrepaint">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span></div>
+                <h2><a class="anchor" href="#EraseOnRepaint">EraseOnRepaint</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:26</div>
+        </header>
+        <pre class="signature"><code>EraseOnRepaint: boolean = true</code></pre>
+        
+        <div class="description"><p>Set whether the JSplitter panel should be cleared with background color before raising <a href="module-Callbacks.html#on_paint">on_paint</a> callback.<br> Default value: true.</p></div>
+        
+        
+        
+        
+        
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code><span class="tok-string">&quot;use strict&quot;</span>;
+window.DrawMode = <span class="tok-number">0</span>;
+window.EraseOnRepaint = <span class="tok-literal">false</span>;
+
+<span class="tok-keyword">let</span> ww = <span class="tok-number">0</span>;
+<span class="tok-keyword">let</span> wh = <span class="tok-number">0</span>;
+
+<span class="tok-keyword">const</span> alphabet = <span class="tok-string">&#39;г‚ўг‚Ўг‚«г‚µг‚їгѓЉгѓЏгѓћгѓ¤гѓЈгѓ©гѓЇг‚¬г‚¶гѓЂгѓђгѓ‘г‚¤г‚Јг‚­г‚·гѓЃгѓ‹гѓ’гѓџгѓЄгѓ°г‚®г‚ёгѓ‚гѓ“гѓ”г‚¦г‚Ґг‚Їг‚№гѓ„гѓЊгѓ•гѓ гѓ¦гѓҐгѓ«г‚°г‚єгѓ–гѓ…гѓ—г‚Ёг‚§г‚±г‚»гѓ†гѓЌгѓ�гѓЎгѓ¬гѓ±г‚Іг‚јгѓ‡гѓ™гѓљг‚Єг‚©г‚іг‚Ѕгѓ€гѓЋгѓ›гѓўгѓЁгѓ§гѓ­гѓІг‚ґг‚ѕгѓ‰гѓњгѓќгѓґгѓѓгѓіABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&amp;*&#39;</span>;
+<span class="tok-keyword">const</span> fontSize = <span class="tok-number">16</span>;
+<span class="tok-keyword">const</span> font = gdi.Font(<span class="tok-string">&quot;Consolas&quot;</span>, fontSize, <span class="tok-number">1</span>);
+<span class="tok-keyword">const</span> drops = [];
+
+<span class="tok-keyword">function</span> on_size(width, height) {
+    ww = width;
+    wh = height;
+    <span class="tok-keyword">if</span>(ww &gt; <span class="tok-number">0</span> &amp;&amp; wh &gt; <span class="tok-number">0</span>) {
+        <span class="tok-keyword">const</span> columns = Math.floor(ww / fontSize);
+        drops.length = columns;
+        <span class="tok-keyword">for</span> (<span class="tok-keyword">let</span> i = <span class="tok-number">0</span>; i &lt; columns; i++) <span class="tok-keyword">if</span> (isNaN(drops[i])) drops[i] = <span class="tok-number">0</span>;
+    }
+}
+
+<span class="tok-keyword">function</span> on_paint(gr) {
+    gr.FillSolidRect(<span class="tok-number">0</span>, <span class="tok-number">0</span>, ww, wh, <span class="tok-number">0x0D000000</span>);
+
+    <span class="tok-keyword">for</span> (<span class="tok-keyword">let</span> i = <span class="tok-number">0</span>; i &lt; drops.length; i++) {
+    <span class="tok-keyword">const</span> text = alphabet.charAt(Math.floor(Math.random() * alphabet.length));
+    <span class="tok-keyword">const</span> x = i * fontSize;
+    <span class="tok-keyword">const</span> y = drops[i] * fontSize;
+
+    gr.GdiDrawText(text, font, <span class="tok-number">0xFF00FF00</span>, x, y, fontSize, fontSize * <span class="tok-number">4</span> / <span class="tok-number">3</span>);
+
+    <span class="tok-keyword">if</span> (y &gt; wh &amp;&amp; Math.random() &gt; <span class="tok-number">0.975</span>)
+        drops[i] = <span class="tok-number">0</span>;
+    <span class="tok-keyword">else</span>
+        drops[i]++;
+    }	
+}
+
+window.SetInterval(() =&gt; { window.Repaint(); }, <span class="tok-number">50</span>);</code></pre>
+        </section>
+        
+        
+    </article>
+
+    <article class="api-item" id="HandOnButtons" data-kind="property" data-name="handonbuttons">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span></div>
+                <h2><a class="anchor" href="#HandOnButtons">HandOnButtons</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:700</div>
+        </header>
+        <pre class="signature"><code>HandOnButtons: boolean = false</code></pre>
+        
+        <div class="description"><p>Switches the mouse cursor for all buttons either to the hand or to the arrow. This property also affects all subsequently created buttons. This property can be changed individually for each button (see <a href="ButtonObject.html#ButtonObject">ButtonObject</a> class).</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="Height" data-kind="property" data-name="height">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag">readonly</span></div>
+                <h2><a class="anchor" href="#Height">Height</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:198</div>
+        </header>
+        <pre class="signature"><code>Height: number</code></pre>
+        
+        <div class="description"></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="HostWindowTitle" data-kind="property" data-name="hostwindowtitle">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag">readonly</span></div>
+                <h2><a class="anchor" href="#HostWindowTitle">HostWindowTitle</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:204</div>
+        </header>
+        <pre class="signature"><code>HostWindowTitle: string</code></pre>
+        
+        <div class="description"><p>Returns the title of the nearest named container hosting the panel.</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="ID" data-kind="property" data-name="id">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag">readonly</span></div>
+                <h2><a class="anchor" href="#ID">ID</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:87</div>
+        </header>
+        <pre class="signature"><code>ID: number</code></pre>
+        
+        <div class="description"><p>Window handle</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="InstanceType" data-kind="property" data-name="instancetype">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag">readonly</span></div>
+                <h2><a class="anchor" href="#InstanceType">InstanceType</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:95</div>
+        </header>
+        <pre class="signature"><code>InstanceType: number</code></pre>
+        
+        <div class="description"><p>You need this to determine which GetFontXXX and GetColourXXX methods to use, assuming you want to support both interfaces.<br> See <a href="module-Flags.html#UIInstanceType">UIInstanceType</a><br> 0 - if using Columns UI<br> 1 - if using default UI.</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="IsFocused" data-kind="property" data-name="isfocused">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag">readonly</span></div>
+                <h2><a class="anchor" href="#IsFocused">IsFocused</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:117</div>
+        </header>
+        <pre class="signature"><code>IsFocused: boolean</code></pre>
+        
+        <div class="description"><p>Indicates whether this JSplitter panel currently has keyboard focus. This reflects the same focus state reported by <a href="module-Callbacks.html#on_focus">on_focus</a>: it is true only while the panel window itself owns keyboard focus.</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="IsToolbar" data-kind="property" data-name="istoolbar">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag">readonly</span></div>
+                <h2><a class="anchor" href="#IsToolbar">IsToolbar</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:106</div>
+        </header>
+        <pre class="signature"><code>IsToolbar: boolean</code></pre>
+        
+        <div class="description"><p>Indicates whether this JSplitter panel is hosted as a toolbar item in Columns UI.<br> This property is only meaningful when using Columns UI: it is true for a toolbar panel and false for a regular panel.</p>
+<p>It is always false in Default User Interface.</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="IsTransparent" data-kind="property" data-name="istransparent">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag">readonly</span></div>
+                <h2><a class="anchor" href="#IsTransparent">IsTransparent</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:126</div>
+        </header>
+        <pre class="signature"><code>IsTransparent: boolean</code></pre>
+        
+        <div class="description"><p>Only useful within Panel Stack Splitter (Columns UI component)<br> Depends on setting inside Spider Monkey Panel Configuration window. You generally use it to determine whether or not to draw a background.</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="IsVisible" data-kind="property" data-name="isvisible">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag">readonly</span></div>
+                <h2><a class="anchor" href="#IsVisible">IsVisible</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:136</div>
+        </header>
+        <pre class="signature"><code>IsVisible: boolean</code></pre>
+        
+        <div class="description"></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="JsMemoryStats" data-kind="property" data-name="jsmemorystats">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag">readonly</span></div>
+                <h2><a class="anchor" href="#JsMemoryStats">JsMemoryStats</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:189</div>
+        </header>
+        <pre class="signature"><code>JsMemoryStats: <a class="type-link" href="globals.html#JsMemoryStats">JsMemoryStats</a></code></pre>
+        
+        <div class="description"><p>SpiderMonkey heap and native/external memory statistics. See <a href="globals.html#JsMemoryStats">JsMemoryStats</a> for the returned object properties.</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="MaxHeight" data-kind="property" data-name="maxheight">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span></div>
+                <h2><a class="anchor" href="#MaxHeight">MaxHeight</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:212</div>
+        </header>
+        <pre class="signature"><code>MaxHeight: number</code></pre>
+        
+        <div class="description"><p><a href="window.html#MaxHeight">MaxHeight</a>, <a href="window.html#MaxWidth">MaxWidth</a>, <a href="window.html#MinHeight">MinHeight</a> and <a href="window.html#MinWidth">MinWidth</a> can be used to lock the panel size.<br> Do not use if panels are contained within Panel Stack Splitter (Columns UI component) or JSplitter itself</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="MaxWidth" data-kind="property" data-name="maxwidth">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span></div>
+                <h2><a class="anchor" href="#MaxWidth">MaxWidth</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:220</div>
+        </header>
+        <pre class="signature"><code>MaxWidth: number</code></pre>
+        
+        <div class="description"><p>See <a href="window.html#MaxHeight">MaxHeight</a>.</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="MinHeight" data-kind="property" data-name="minheight">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span></div>
+                <h2><a class="anchor" href="#MinHeight">MinHeight</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:227</div>
+        </header>
+        <pre class="signature"><code>MinHeight: number</code></pre>
+        
+        <div class="description"><p>See <a href="window.html#MaxHeight">MaxHeight</a>.</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="MinWidth" data-kind="property" data-name="minwidth">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span></div>
+                <h2><a class="anchor" href="#MinWidth">MinWidth</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:234</div>
+        </header>
+        <pre class="signature"><code>MinWidth: number</code></pre>
+        
+        <div class="description"><p>See <a href="window.html#MaxHeight">MaxHeight</a>.</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="Name" data-kind="property" data-name="name">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag">readonly</span></div>
+                <h2><a class="anchor" href="#Name">Name</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:241</div>
+        </header>
+        <pre class="signature"><code>Name: string</code></pre>
+        
+        <div class="description"><p>Returns the panel name set in <a href="window.html#ShowConfigureV2">ShowConfigureV2</a>.</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="ScriptInfo" data-kind="property" data-name="scriptinfo">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag">readonly</span></div>
+                <h2><a class="anchor" href="#ScriptInfo">ScriptInfo</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:264</div>
+        </header>
+        <pre class="signature"><code>ScriptInfo: <a class="type-link" href="globals.html#ScriptInfo">ScriptInfo</a></code></pre>
+        
+        <div class="description"><p>Information about the panel's main script. The <a href="globals.html#Path">Path</a> property contains its full native filesystem path, or an empty string for an in-memory script. See <a href="globals.html#ScriptInfo">ScriptInfo</a> for all properties and source types.</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="Tooltip" data-kind="property" data-name="tooltip">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag">readonly</span></div>
+                <h2><a class="anchor" href="#Tooltip">Tooltip</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:272</div>
+        </header>
+        <pre class="signature"><code>Tooltip: <a class="type-link" href="FbTooltip.html#FbTooltip">FbTooltip</a></code></pre>
+        
+        <div class="description"><p>Get associated tooltip object.</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="TrackMouseEnterLeaveOnPanels" data-kind="property" data-name="trackmouseenterleaveonpanels">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span></div>
+                <h2><a class="anchor" href="#TrackMouseEnterLeaveOnPanels">TrackMouseEnterLeaveOnPanels</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:709</div>
+        </header>
+        <pre class="signature"><code>TrackMouseEnterLeaveOnPanels: boolean = false</code></pre>
+        
+        <div class="description"><p>Enables tracking of the mouse cursor entering/exiting the panel area. By default = false.<br> The following functions are used to handle events:<br> <a href="module-Callbacks.html#on_panel_mouse_enter">on_panel_mouse_enter</a>(name) - cursor entering the panel area, name is the panel name<br> <a href="module-Callbacks.html#on_panel_mouse_leave">on_panel_mouse_leave</a>(name) - cursor leaving the panel area, name is the panel name</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="TrackMouseMoveOnPanels" data-kind="property" data-name="trackmousemoveonpanels">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span></div>
+                <h2><a class="anchor" href="#TrackMouseMoveOnPanels">TrackMouseMoveOnPanels</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:719</div>
+        </header>
+        <pre class="signature"><code>TrackMouseMoveOnPanels: boolean = false</code></pre>
+        
+        <div class="description"><p>Enables tracking of the mouse cursor position within the panel area.<br> By default = false . The following function is used to handle the event:<br> <a href="module-Callbacks.html#on_panel_mouse_move">on_panel_mouse_move</a>(name, x, y, mask): the event of moving the cursor within the panel area, name is the name of the panel, x, y are the coordinates of the point on the panel.</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="Width" data-kind="property" data-name="width">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag">readonly</span></div>
+                <h2><a class="anchor" href="#Width">Width</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:280</div>
+        </header>
+        <pre class="signature"><code>Width: number</code></pre>
+        
+        <div class="description"></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="ClearInterval" data-kind="method" data-name="clearinterval">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span></div>
+                <h2><a class="anchor" href="#ClearInterval">ClearInterval</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:300</div>
+        </header>
+        <pre class="signature"><code>ClearInterval(timerID)</code></pre>
+        
+        <div class="description"><p>See <a href="globals.html#clearInterval">clearInterval</a>.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>timerID</code></td><td><code>number</code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="ClearProperties" data-kind="method" data-name="clearproperties">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span></div>
+                <h2><a class="anchor" href="#ClearProperties">ClearProperties</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:286</div>
+        </header>
+        <pre class="signature"><code>ClearProperties(reload_panel)</code></pre>
+        
+        <div class="description"><p>Clears all current panel properties set by <a href="window.html#SetProperty">SetProperty</a>, <a href="window.html#SetProperties">SetProperties</a> or <a href="window.html#ImportProperties">ImportProperties</a></p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>reload_panel = false</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>If true, reloads panel script after clearing</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="ClearTimeout" data-kind="method" data-name="cleartimeout">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span></div>
+                <h2><a class="anchor" href="#ClearTimeout">ClearTimeout</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:293</div>
+        </header>
+        <pre class="signature"><code>ClearTimeout(timerID)</code></pre>
+        
+        <div class="description"><p>See <a href="globals.html#clearTimeout">clearTimeout</a>.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>timerID</code></td><td><code>number</code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="CreateButton" data-kind="method" data-name="createbutton">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span></div>
+                <h2><a class="anchor" href="#CreateButton">CreateButton</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:646</div>
+        </header>
+        <pre class="signature"><code>CreateButton(x, y, images, hover_images)</code></pre>
+        
+        <div class="description"><p>Creates a button in the splitter. The button will be created in the root of the window and will be placed at the coordinates (x, y). The function is also passed images to set the appearance of the button. The number of states the button can take will depend on the number of images passed to the function. hover_images - button images displayed when the mouse cursor hovers over the button. The function is flexible enough to create different types of buttons</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>x</code></td><td><code>string</code></td><td></td></tr><tr><td><code>y</code></td><td><code>string</code></td><td></td></tr><tr><td><code>images</code></td><td><code>*</code></td><td><p>// null, string or Array<string></p></td></tr><tr><td><code>hover_images = null</code><span class="mini-flag">optional</span></td><td><code>*</code></td><td><p>// null, string or Array<string></p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="ButtonObject.html#ButtonObject">ButtonObject</a></code></div>
+        </section>
+        
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code><span class="tok-keyword">var</span> path = fb.FoobarPath + <span class="tok-string">&quot;themes\\lur\\black\\bio.png&quot;</span>;
+<span class="tok-keyword">var</span> hpath = fb.FoobarPath + <span class="tok-string">&quot;themes\\lur\\black\\bio_on.png&quot;</span>;
+<span class="tok-comment">// Creates a regular button with the bio.png image, which changes to bio_on.png when the mouse cursor hovers over the button</span>
+<span class="tok-keyword">var</span> a = window.CreateButton(<span class="tok-number">0</span>, <span class="tok-number">0</span>, path, hpath);
+<span class="tok-comment">// Creates a checkbox button. The normal state is bio.png, pressed (checkbox checked) - bio_on.png. </span>
+<span class="tok-comment">// Note that there are no images for hovering over. </span>
+<span class="tok-comment">// Usually, checkboxes do not need them, but you can set them if you want.</span>
+<span class="tok-keyword">var</span> b = window.CreateButton(<span class="tok-number">0</span>, <span class="tok-number">0</span>, [path, hpath], <span class="tok-literal">null</span>);
+<span class="tok-comment">// You can create a button with three (or more) states. They will switch cyclically when pressed.</span>
+<span class="tok-comment">// The current state of the button can be obtained using the State property of the button (see ButtonObject class). </span>
+<span class="tok-keyword">var</span> c = window.CreateButton(<span class="tok-number">0</span>, <span class="tok-number">0</span>, [path1, path2, path3], [path1_on, path2_on, path3_on]);</code></pre>
+        </section>
+        
+        
+    </article>
+
+    <article class="api-item" id="CreatePopupMenu" data-kind="method" data-name="createpopupmenu">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span></div>
+                <h2><a class="anchor" href="#CreatePopupMenu">CreatePopupMenu</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:358</div>
+        </header>
+        <pre class="signature"><code>CreatePopupMenu()</code></pre>
+        
+        <div class="description"></div>
+        
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="MenuObject.html#MenuObject">MenuObject</a></code></div>
+        </section>
+        
+        
+        
+        
+        
+        <section class="member-section">
+            <h3>Example source</h3>
+            <div class="source-links"><a class="source-link" href="source-samples-basic-MainMenuManager-All-In-One.js.html"><span>samples/basic/MainMenuManager All-In-One.js</span><small>open source</small></a></div>
+        </section>
+    </article>
+
+    <article class="api-item" id="CreateThemeManager" data-kind="method" data-name="createthememanager">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span></div>
+                <h2><a class="anchor" href="#CreateThemeManager">CreateThemeManager</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:365</div>
+        </header>
+        <pre class="signature"><code>CreateThemeManager(class_id)</code></pre>
+        
+        <div class="description"></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>class_id</code></td><td><code>string</code></td><td><p><a href="https://docs.microsoft.com/en-us/windows/win32/controls/parts-and-states" target="_blank" rel="noreferrer">https://docs.microsoft.com/en-us/windows/win32/controls/parts-and-states</a></p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="ThemeManager.html#ThemeManager">ThemeManager</a></code></div>
+        </section>
+        
+        
+        
+        
+        
+        <section class="member-section">
+            <h3>Example source</h3>
+            <div class="source-links"><a class="source-link" href="source-samples-basic-SimpleThemedButton.js.html"><span>samples/basic/SimpleThemedButton.js</span><small>open source</small></a></div>
+        </section>
+    </article>
+
+    <article class="api-item" id="CreateTooltip" data-kind="method" data-name="createtooltip">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag deprecated">deprecated</span></div>
+                <h2><a class="anchor" href="#CreateTooltip">CreateTooltip</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:373</div>
+        </header>
+        <pre class="signature"><code>CreateTooltip(font_name, font_size_px, font_style)</code></pre>
+        <div class="notice notice-deprecated"><b>Deprecated.</b></div>
+        <div class="description"><p>Note: a single panel can have only a single tooltip object. Creating a new tooltip will replace the previous one.<br> <br> Deprecated: use <a href="window.html#Tooltip">Tooltip</a> and <a href="FbTooltip.html#SetFont">SetFont</a> instead.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>[font_name=&#39;Segoe</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td><p>UI']</p></td></tr><tr><td><code>font_size_px = 12</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td></td></tr><tr><td><code>font_style = 0</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>See <a href="module-Flags.html#FontStyle">FontStyle</a> flags</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="FbTooltip.html#FbTooltip">FbTooltip</a></code></div>
+        </section>
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="DefinePanel" data-kind="method" data-name="definepanel">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag deprecated">deprecated</span></div>
+                <h2><a class="anchor" href="#DefinePanel">DefinePanel</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:307</div>
+        </header>
+        <pre class="signature"><code>DefinePanel(name, options)</code></pre>
+        <div class="notice notice-deprecated"><b>Deprecated.</b></div>
+        <div class="description"><p>Setups panel and script information and available features.<br> Can be called only once, so it's better to define it directly in the panel Configure menu.<br> <br> Deprecated: use <a href="window.html#DefineScript">DefineScript</a> instead. Panel name can be changed via <a href="window.html#ShowConfigureV2">ShowConfigureV2</a>.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>name</code></td><td><code>string</code></td><td><p>Script name and panel name</p></td></tr><tr><td><code>options = {}</code><span class="mini-flag">optional</span></td><td><code>object</code></td><td></td></tr><tr><td><code>options.author = &#39;&#39;</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td><p>Script author</p></td></tr><tr><td><code>options.version = &#39;&#39;</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td><p>Script version</p></td></tr><tr><td><code>options.features = undefined</code><span class="mini-flag">optional</span></td><td><code>object</code></td><td><p>Additional script features</p></td></tr><tr><td><code>options.features.drag_n_drop = false</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>Indicates if drag_n_drop functionality should be enabled</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If called for a package script, called more than once, or <b>options</b> / <b>options.features</b> is not an object.</p></div>
+        </section>
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="DefineScript" data-kind="method" data-name="definescript">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span></div>
+                <h2><a class="anchor" href="#DefineScript">DefineScript</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:327</div>
+        </header>
+        <pre class="signature"><code>DefineScript(name, options)</code></pre>
+        
+        <div class="description"><p>Setup the script information.<br> Can be called only once for the whole panel.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>name</code></td><td><code>string</code></td><td><p>Script name</p></td></tr><tr><td><code>options = {}</code><span class="mini-flag">optional</span></td><td><code>object</code></td><td></td></tr><tr><td><code>options.author = &#39;&#39;</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td><p>Script author</p></td></tr><tr><td><code>options.version = &#39;&#39;</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td><p>Script version</p></td></tr><tr><td><code>options.features = undefined</code><span class="mini-flag">optional</span></td><td><code>object</code></td><td><p>Additional script features</p></td></tr><tr><td><code>options.features.drag_n_drop = false</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>Indicates if drag_n_drop functionality should be enabled</p></td></tr><tr><td><code>options.features.grab_focus = true</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>Indicates if panel should grab mouse focus</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If called for a package script, called more than once, or <b>options</b> / <b>options.features</b> is not an object.</p></div>
+        </section>
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="EditScript" data-kind="method" data-name="editscript">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span></div>
+                <h2><a class="anchor" href="#EditScript">EditScript</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:342</div>
+        </header>
+        <pre class="signature"><code>EditScript()</code></pre>
+        
+        <div class="description"><p>Open the current panel script in the default text editor.<br> Default text editor can be changed via <b>Edit</b> button on the main tab of <a href="window.html#ShowConfigureV2">ShowConfigureV2</a>.</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="ExportProperties" data-kind="method" data-name="exportproperties">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span></div>
+                <h2><a class="anchor" href="#ExportProperties">ExportProperties</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:348</div>
+        </header>
+        <pre class="signature"><code>ExportProperties(fileName)</code></pre>
+        
+        <div class="description"><p>Exports all current panel properties set by <a href="window.html#SetProperty">SetProperty</a> to file</p>
+<p>Relative filesystem paths are resolved as described in <a href="utils.html#ReadTextFile">utils.ReadTextFile</a>.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>fileName</code></td><td><code>string</code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>boolean</code> — <p>If false, then an error occurred during export</p></div>
+        </section>
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="GetButton" data-kind="method" data-name="getbutton">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span></div>
+                <h2><a class="anchor" href="#GetButton">GetButton</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:673</div>
+        </header>
+        <pre class="signature"><code>GetButton(id)</code></pre>
+        
+        <div class="description"><p>Get a button by its <a href="ButtonObject.html#ID">ID</a></p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>id</code></td><td><code>number</code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="ButtonObject.html#ButtonObject">ButtonObject</a></code></div>
+        </section>
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="GetColourCUI" data-kind="method" data-name="getcolourcui">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span></div>
+                <h2><a class="anchor" href="#GetColourCUI">GetColourCUI</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:388</div>
+        </header>
+        <pre class="signature"><code>GetColourCUI(type, client_guid)</code></pre>
+        
+        <div class="description"></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>type</code></td><td><code>number</code></td><td><p>See <a href="module-Flags.html#ColourTypeCUI">ColourTypeCUI</a> enum</p></td></tr><tr><td><code>client_guid</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td><p>Client GUID</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>number</code> — <p>returns black colour if the requested one is not available.</p></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the panel is not running under Columns UI.</p></div>
+        </section>
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="GetColourDUI" data-kind="method" data-name="getcolourdui">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span></div>
+                <h2><a class="anchor" href="#GetColourDUI">GetColourDUI</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:396</div>
+        </header>
+        <pre class="signature"><code>GetColourDUI(type)</code></pre>
+        
+        <div class="description"></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>type</code></td><td><code>number</code></td><td><p>See <a href="module-Flags.html#ColourTypeDUI">ColourTypeDUI</a> enum</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>number</code> — <p>returns black colour if the requested one is not available.</p></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the panel is not running under Default UI.</p></div>
+        </section>
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="GetFontCUI" data-kind="method" data-name="getfontcui">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span></div>
+                <h2><a class="anchor" href="#GetFontCUI">GetFontCUI</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:403</div>
+        </header>
+        <pre class="signature"><code>GetFontCUI(type, client_guid)</code></pre>
+        
+        <div class="description"><p>Note: see the example in <a href="window.html#GetFontDUI">GetFontDUI</a>.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>type</code></td><td><code>number</code></td><td><p>See <a href="module-Flags.html#FontTypeCUI">FontTypeCUI</a> enum</p></td></tr><tr><td><code>client_guid</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td><p>Client GUID</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>?<a class="type-link" href="GdiFont.html#GdiFont">GdiFont</a></code> — <p>returns null if the requested font was not found.</p></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the panel is not running under Columns UI.</p></div>
+        </section>
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="GetFontDUI" data-kind="method" data-name="getfontdui">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span></div>
+                <h2><a class="anchor" href="#GetFontDUI">GetFontDUI</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:413</div>
+        </header>
+        <pre class="signature"><code>GetFontDUI(type)</code></pre>
+        
+        <div class="description"></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>type</code></td><td><code>number</code></td><td><p>See <a href="module-Flags.html#FontTypeDUI">FontTypeDUI</a> enum</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>?<a class="type-link" href="GdiFont.html#GdiFont">GdiFont</a></code> — <p>returns null if the requested font was not found.</p></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the panel is not running under Default UI.</p></div>
+        </section>
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code><span class="tok-comment">// To avoid errors when trying to use the font or access its properties, you</span>
+<span class="tok-comment">// should use code something like this...</span>
+<span class="tok-keyword">let</span> font = window.GetFontDUI(<span class="tok-number">0</span>);
+<span class="tok-keyword">if</span> (!font) {
+   console.log(<span class="tok-string">&quot;Unable to determine your default font. Using Segoe UI instead.&quot;</span>);
+   font = gdi.Font(<span class="tok-string">&quot;Segoe UI&quot;</span>, <span class="tok-number">12</span>);
+}</code></pre>
+        </section>
+        
+        
+    </article>
+
+    <article class="api-item" id="GetPanel" data-kind="method" data-name="getpanel">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span></div>
+                <h2><a class="anchor" href="#GetPanel">GetPanel</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:624</div>
+        </header>
+        <pre class="signature"><code>GetPanel(caption)</code></pre>
+        
+        <div class="description"><p>Get an object for accessing the panel by the caption text. The first panel that matches the argument in text will be returned. The panel text is specified in the caption. By default, it has the value of the panel plugin name, but it can be changed either directly in the window title (Show coords -> Click in caption text) or in the Columns UI placer (Use custom title) or in 'Panel list' (right click on JSplitter window)</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>caption</code></td><td><code>string</code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="PanelObject.html#PanelObject">PanelObject</a></code></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If no child panel exists with the specified name.</p></div>
+        </section>
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="GetPanelByIndex" data-kind="method" data-name="getpanelbyindex">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span></div>
+                <h2><a class="anchor" href="#GetPanelByIndex">GetPanelByIndex</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:638</div>
+        </header>
+        <pre class="signature"><code>GetPanelByIndex(index)</code></pre>
+        
+        <div class="description"><p>Get an object for accessing the panel by index. the order depends on the position in the window stack: the bottommost window will have index 0.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>index</code></td><td><code>number</code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="PanelObject.html#PanelObject">PanelObject</a></code></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If no child panel exists at <b>index</b>.</p></div>
+        </section>
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="GetPanelCount" data-kind="method" data-name="getpanelcount">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span></div>
+                <h2><a class="anchor" href="#GetPanelCount">GetPanelCount</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:632</div>
+        </header>
+        <pre class="signature"><code>GetPanelCount()</code></pre>
+        
+        <div class="description"><p>Get child panels count in JSplitter</p></div>
+        
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>number</code></div>
+        </section>
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="GetProperties" data-kind="method" data-name="getproperties">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span></div>
+                <h2><a class="anchor" href="#GetProperties">GetProperties</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:429</div>
+        </header>
+        <pre class="signature"><code>GetProperties()</code></pre>
+        
+        <div class="description"><p>Get all current panel properties set by <a href="window.html#SetProperty">SetProperty</a>, <a href="window.html#SetProperties">SetProperties</a> or <a href="window.html#ImportProperties">ImportProperties</a></p></div>
+        
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>Map</code> — <p>Map of panel properties</p></div>
+        </section>
+        
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code><span class="tok-keyword">const</span> props = window.GetProperties();
+<span class="tok-keyword">for</span>(<span class="tok-keyword">const</span> [key, value] <span class="tok-keyword">of</span> props) console.log(<span class="tok-string">`Key = ${key}, Value = ${value}`</span>);</code></pre>
+        </section>
+        
+        
+    </article>
+
+    <article class="api-item" id="GetProperty" data-kind="method" data-name="getproperty">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span></div>
+                <h2><a class="anchor" href="#GetProperty">GetProperty</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:439</div>
+        </header>
+        <pre class="signature"><code>GetProperty(name, default_val)</code></pre>
+        
+        <div class="description"><p>Get value of property.<br> If property does not exist and default_val is not undefined and not null, it will be created with the value of default_val.<br> <br> Note: leading and trailing whitespace are removed from property name.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>name</code></td><td><code>string</code></td><td></td></tr><tr><td><code>default_val</code><span class="mini-flag">optional</span></td><td><code>*</code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>*</code></div>
+        </section>
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="ImportProperties" data-kind="method" data-name="importproperties">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span></div>
+                <h2><a class="anchor" href="#ImportProperties">ImportProperties</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:452</div>
+        </header>
+        <pre class="signature"><code>ImportProperties(fileName, reload_panel)</code></pre>
+        
+        <div class="description"><p>Imports panel properties from file and (optionally) reloads the panel script<br> DOES clear all existing panel properties.</p>
+<p>Relative filesystem paths are resolved as described in <a href="utils.html#ReadTextFile">utils.ReadTextFile</a>.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>fileName</code></td><td><code>string</code></td><td></td></tr><tr><td><code>reload_panel = false</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>If true, reloads panel script</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>boolean</code> — <p>If false, then an error occurred during import. Also, if an error occurs during import, the panel does not reload.</p></div>
+        </section>
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="NotifyOthers" data-kind="method" data-name="notifyothers">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span></div>
+                <h2><a class="anchor" href="#NotifyOthers">NotifyOthers</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:464</div>
+        </header>
+        <pre class="signature"><code>NotifyOthers(name, info)</code></pre>
+        
+        <div class="description"><p>This will <b>synchronously</b> trigger <a href="module-Callbacks.html#on_notify_data">on_notify_data</a>(name, info) in other panels.<br> <b>!!! Beware !!!</b>: data passed via <b>info</b> argument must NOT be used or modified in the source panel after invoking this method.</p>
+<div class="doc-note warning">
+<b>Legacy compatibility API</b><br>Existing scripts can keep using <a href="window.html#NotifyOthers">NotifyOthers</a> unchanged. For new asynchronous structured-clone messaging between panels and Workers, prefer <a href="BroadcastChannel.html#BroadcastChannel">BroadcastChannel</a>.<br></div></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>name</code></td><td><code>string</code></td><td></td></tr><tr><td><code>info</code></td><td><code>*</code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code><span class="tok-keyword">let</span> data = { 
+   <span class="tok-comment">// some data</span>
+};
+window.NotifyOthers(<span class="tok-string">&#39;have_some_data&#39;</span>, data);
+
+data = <span class="tok-literal">null</span>; <span class="tok-comment">// stop using the object immediately</span>
+<span class="tok-comment">// AddSomeAdditionalValues(data); // don&#39;t try to modify it, since it will affect the object in the other panel as well</span></code></pre>
+        </section>
+        
+        
+    </article>
+
+    <article class="api-item" id="RadioButtons" data-kind="method" data-name="radiobuttons">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span></div>
+                <h2><a class="anchor" href="#RadioButtons">RadioButtons</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:680</div>
+        </header>
+        <pre class="signature"><code>RadioButtons(buttons)</code></pre>
+        
+        <div class="description"><p>Creates a group of radio buttons. Takes an array of buttons as an argument. Each button must have at least two states, otherwise the function will fail.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>buttons</code></td><td><code>Array&lt;<a class="type-link" href="ButtonObject.html#ButtonObject">ButtonObject</a>&gt;</code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If <b>buttons</b> contains an invalid button object.</p></div>
+        </section>
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code><span class="tok-keyword">var</span> a = window.CreateButton(<span class="tok-number">0</span> , <span class="tok-number">0</span>, [path, hpath], <span class="tok-literal">null</span>);
+<span class="tok-keyword">var</span> b = window.CreateButton(<span class="tok-number">30</span> ,<span class="tok-number">0</span> , [path, hpath], <span class="tok-literal">null</span>);
+<span class="tok-keyword">var</span> c = window.CreateButton(<span class="tok-number">60</span> ,<span class="tok-number">0</span> , [path, hpath], <span class="tok-literal">null</span>);
+window.RadioButtons([a, b, c]);
+<span class="tok-comment">// Now when you click on one button (state 1), the other will be switch to state 0 and vice versa.</span></code></pre>
+        </section>
+        
+        
+    </article>
+
+    <article class="api-item" id="Reload" data-kind="method" data-name="reload">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span></div>
+                <h2><a class="anchor" href="#Reload">Reload</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:484</div>
+        </header>
+        <pre class="signature"><code>Reload(clear_properties)</code></pre>
+        
+        <div class="description"><p>Reloads panel.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>clear_properties = false</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>If true, all panel properties will be cleared before reload</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="RemoveButton" data-kind="method" data-name="removebutton">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span></div>
+                <h2><a class="anchor" href="#RemoveButton">RemoveButton</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:694</div>
+        </header>
+        <pre class="signature"><code>RemoveButton(button)</code></pre>
+        
+        <div class="description"><p>Removes a button</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>button</code></td><td><code><a class="type-link" href="ButtonObject.html#ButtonObject">ButtonObject</a></code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="Repaint" data-kind="method" data-name="repaint">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span></div>
+                <h2><a class="anchor" href="#Repaint">Repaint</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:490</div>
+        </header>
+        <pre class="signature"><code>Repaint(force)</code></pre>
+        
+        <div class="description"><p>Performance note: don't force the repaint unless it's really necessary - repaint calls might be grouped up when *not forced* which will turn them into a single repaint call, thus reducing the amount of <a href="module-Callbacks.html#on_paint">on_paint</a> calls.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>force = false</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>If true, will repaint immediately, otherwise a repaint task will be *scheduled*.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="RepaintRect" data-kind="method" data-name="repaintrect">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span></div>
+                <h2><a class="anchor" href="#RepaintRect">RepaintRect</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:499</div>
+        </header>
+        <pre class="signature"><code>RepaintRect(x, y, w, h, force)</code></pre>
+        
+        <div class="description"><p>Repaints a part of the screen.<br> Use this instead of <a href="window.html#Repaint">Repaint</a> on frequently updated areas such as time, bitrate, seekbar, etc.<br> <br> Performance note: see Performance note in <a href="window.html#Repaint">Repaint</a>.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>x</code></td><td><code>number</code></td><td></td></tr><tr><td><code>y</code></td><td><code>number</code></td><td></td></tr><tr><td><code>w</code></td><td><code>number</code></td><td></td></tr><tr><td><code>h</code></td><td><code>number</code></td><td></td></tr><tr><td><code>force = false</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>If true, will repaint immediately, otherwise a repaint task will be *scheduled*.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="SetCursor" data-kind="method" data-name="setcursor">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span></div>
+                <h2><a class="anchor" href="#SetCursor">SetCursor</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:514</div>
+        </header>
+        <pre class="signature"><code>SetCursor(id)</code></pre>
+        
+        <div class="description"><p>This would usually be used inside the <a href="module-Callbacks.html#on_mouse_move">on_mouse_move</a> callback.<br> Use -1 if you want to hide the cursor.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>id</code></td><td><code>number</code></td><td><p>See <a href="module-Flags.html#Flags">Flags</a> for flags like <a href="module-Flags.html#IDC_ARROW">IDC_ARROW</a></p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="SetImePosition" data-kind="method" data-name="setimeposition">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span></div>
+                <h2><a class="anchor" href="#SetImePosition">SetImePosition</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:522</div>
+        </header>
+        <pre class="signature"><code>SetImePosition(x, y)</code></pre>
+        
+        <div class="description"><p>Sets the text insertion point used to position system IME UI for a custom-drawn text field. Coordinates are in panel client pixels. The component does not track or move the insertion point automatically; call this again whenever your script moves its caret.<br> <br> This method does not create or draw a system caret. It only supplies the current insertion position to the IME so handwriting/candidate UI can be placed near the field.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>x</code></td><td><code>number</code></td><td><p>Insertion-point x-coordinate.</p></td></tr><tr><td><code>y</code></td><td><code>number</code></td><td><p>Insertion-point y-coordinate.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+        <section class="member-section">
+            <h3>Example source</h3>
+            <div class="source-links"><a class="source-link" href="source-samples-basic-IME-Input.js.html"><span>samples/basic/IME Input.js</span><small>open source</small></a></div>
+        </section>
+    </article>
+
+    <article class="api-item" id="SetInterval" data-kind="method" data-name="setinterval">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span></div>
+                <h2><a class="anchor" href="#SetInterval">SetInterval</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:536</div>
+        </header>
+        <pre class="signature"><code>SetInterval(func, delay)</code></pre>
+        
+        <div class="description"><p>See <a href="globals.html#setInterval">setInterval</a>.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>func</code></td><td><code>function()</code></td><td></td></tr><tr><td><code>delay</code></td><td><code>number</code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>number</code></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If <b>func</b> is not callable or <b>delay</b> is zero.</p></div>
+        </section>
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="SetProperties" data-kind="method" data-name="setproperties">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span></div>
+                <h2><a class="anchor" href="#SetProperties">SetProperties</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:547</div>
+        </header>
+        <pre class="signature"><code>SetProperties(values, reload_panel)</code></pre>
+        
+        <div class="description"><p>Set panel properties from input map and (optionally) reloads the panel script<br> Does NOT clear existing properties before setting.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>values</code></td><td><code>Map</code></td><td><p>Map of values to set</p></td></tr><tr><td><code>reload_panel = false</code><span class="mini-flag">optional</span></td><td><code>reload_panel</code></td><td><p>If true, reloads panel script after setting</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code><span class="tok-keyword">const</span> values = <span class="tok-keyword">new</span> Map([[<span class="tok-string">&quot;First value&quot;</span>, <span class="tok-number">1</span>], [<span class="tok-string">&quot;Second value&quot;</span>, <span class="tok-number">2</span>], [<span class="tok-string">&quot;Third value&quot;</span>, <span class="tok-number">3</span>]]);
+window.SetProperties(values);</code></pre>
+        </section>
+        
+        
+    </article>
+
+    <article class="api-item" id="SetProperty" data-kind="method" data-name="setproperty">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span></div>
+                <h2><a class="anchor" href="#SetProperty">SetProperty</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:560</div>
+        </header>
+        <pre class="signature"><code>SetProperty(name, val)</code></pre>
+        
+        <div class="description"><p>Set property value.<br> Property will be removed, if val is undefined or null.<br> <br> Property values are saved per panel instance and are remembered between foobar2000 restarts.<br> <br> Note: leading and trailing whitespace are removed from property name.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>name</code></td><td><code>string</code></td><td></td></tr><tr><td><code>val</code><span class="mini-flag">optional</span></td><td><code>*</code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="SetShortcutFilter" data-kind="method" data-name="setshortcutfilter">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span></div>
+                <h2><a class="anchor" href="#SetShortcutFilter">SetShortcutFilter</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:573</div>
+        </header>
+        <pre class="signature"><code>SetShortcutFilter(enabled, type_only, suppress_children)</code></pre>
+        
+        <div class="description"><p>Sets panel shortcut filter.<br></p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>enabled = true</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>If true filter is enabled. Suppresses player shortcuts depending on the following two parameters</p></td></tr><tr><td><code>type_only = true</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>If true suppresses only shortcuts that identified as user input (keyboard_shortcut_manager::is_typing_message from SDK used). If false ALL shortcuts are disabled for panel</p></td></tr><tr><td><code>suppress_children = false</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>If true suppresses also shortcuts for all JSplitter's children. Takes into account the parameter type_only only for DUI. For CUI alwas disables ALL shortcuts</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="SetTimeout" data-kind="method" data-name="settimeout">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span></div>
+                <h2><a class="anchor" href="#SetTimeout">SetTimeout</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:582</div>
+        </header>
+        <pre class="signature"><code>SetTimeout(func, delay)</code></pre>
+        
+        <div class="description"><p>See <a href="globals.html#setTimeout">setTimeout</a>.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>func</code></td><td><code>function()</code></td><td></td></tr><tr><td><code>delay</code></td><td><code>number</code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>number</code></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If <b>func</b> is not callable.</p></div>
+        </section>
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="ShowConfigure" data-kind="method" data-name="showconfigure">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag deprecated">deprecated</span></div>
+                <h2><a class="anchor" href="#ShowConfigure">ShowConfigure</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:593</div>
+        </header>
+        <pre class="signature"><code>ShowConfigure()</code></pre>
+        <div class="notice notice-deprecated"><b>Deprecated.</b></div>
+        <div class="description"><p>Show configuration window of current panel. <br> Deprecated: use <a href="window.html#ShowConfigureV2">ShowConfigureV2</a> to configure panel and <a href="window.html#EditScript">EditScript</a> to edit script.</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="ShowConfigureV2" data-kind="method" data-name="showconfigurev2">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span></div>
+                <h2><a class="anchor" href="#ShowConfigureV2">ShowConfigureV2</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:604</div>
+        </header>
+        <pre class="signature"><code>ShowConfigureV2()</code></pre>
+        
+        <div class="description"><p>Show configuration window of current panel</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="ShowPanelList" data-kind="method" data-name="showpanellist">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span></div>
+                <h2><a class="anchor" href="#ShowPanelList">ShowPanelList</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:610</div>
+        </header>
+        <pre class="signature"><code>ShowPanelList()</code></pre>
+        
+        <div class="description"><p>Show chidren panel list dialog for current panel</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="ShowProperties" data-kind="method" data-name="showproperties">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span></div>
+                <h2><a class="anchor" href="#ShowProperties">ShowProperties</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:616</div>
+        </header>
+        <pre class="signature"><code>ShowProperties()</code></pre>
+        
+        <div class="description"><p>Show properties window of current panel</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article></main>
+    <script src="assets/search-data.js"></script><script src="assets/app.js"></script>
+</body>
+</html>

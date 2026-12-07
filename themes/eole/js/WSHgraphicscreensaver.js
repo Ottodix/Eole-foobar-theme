@@ -110,7 +110,7 @@ var properties = {
     TFgrouping_default: "%title% ^^ %album artist% ^^ %album%[' - Disc '%discnumber%]",
     TFsorting: window.GetProperty("MAINPANEL Library Sort TitleFormat", ""),
     TFsorting_default: window.GetProperty("MAINPANEL Library Default Sort TitleFormat", ""),
-    TFtitle: "%artist% ^^ [%discnumber%.] ^^ %tracknumber% ^^ %title% ^^ $if2(" + (globalProperties.use_ratings_file_tags ? "$meta(rating)" : "%rating%") + ",0) ^^ $if(%length%,%length_seconds%,'ON AIR') ^^ $if2(%play_counter%,$if2(%play_count%,0))",
+    TFtitle: "%artist% ^^ [%discnumber%.] ^^ %tracknumber% ^^ %title% ^^ $if2(" + (globalProperties.use_ratings_file_tags ? "$meta(rating)" : "%rating%") + ",0) ^^ $if(%length%,%length_seconds%,'ON AIR') ^^ $if2(%play_counter%,$if2(" + tf_play_count + ",0))",
     TFshowlist: "%album artist% ^^ %album% ^^ [' - Disc '%discnumber%] ^^ %date% ^^ %genre%",
 	TFshowlistReduced: "[%discnumber%]",
     TFgroupinfos: "%genre% ^^ %date%",
@@ -156,7 +156,7 @@ var TF = {
 	album: fb.TitleFormat("%album%"),
 	genre: fb.TitleFormat("%genre%"),
 	date: fb.TitleFormat("%date%"),
-	play_count: fb.TitleFormat("%play_count%"),
+	play_count: fb.TitleFormat(tf_play_count),
 	title: fb.TitleFormat(properties.TFtitle),
 	showlist: fb.TitleFormat(properties.TFshowlistReduced),
 	showlistReduced: fb.TitleFormat(properties.TFshowlistReduced),
@@ -3102,13 +3102,15 @@ oBrowser = function(name) {
 		this.setSizeFirstCall = true;
 
         // Adjust Column
-        this.totalColumns = Math.floor((this.w - this.marginLR * 2) / properties.thumbnailWidth);
+        this.totalColumns = Math.max(1, Math.floor((this.w - this.marginLR * 2) / properties.thumbnailWidth));
 
         var gapeWidth = (this.w - this.marginLR * 2) - (this.totalColumns * properties.thumbnailWidth);
         var deltaToAdd = Math.round(gapeWidth / this.totalColumns);
         this.thumbnailWidth = properties.thumbnailWidth + deltaToAdd;
+		if(this.w - this.marginLR * 2 < properties.thumbnailWidth) this.thumbnailWidth = Math.max(1, this.thumbnailWidth);
 
 		this.marginSide = Math.round(this.thumbnailWidth/10 + deltaToAdd/10);
+		if(this.w - this.marginLR * 2 < properties.thumbnailWidth) this.marginSide = Math.max(0, this.marginSide);
 
 		if(properties.showheaderbar) {
 			g_headerbar.setSize(0,0,this.w,this.headerBarHeight);
@@ -3117,6 +3119,8 @@ oBrowser = function(name) {
         // calc size of the cover art
         //this.coverRealWith = (this.thumbnailWidth - (this.marginSide * 2));
 		this.coverRealWith = (this.thumbnailWidth - deltaToAdd)-Math.round(properties.thumbnailWidth*0.25);
+		if(this.w - this.marginLR * 2 < properties.thumbnailWidth)
+			this.coverRealWith = Math.max(1, Math.min(this.coverRealWith, this.w - 2 * (this.marginLR + this.marginSide)));
 		this.coverHalfWidth = Math.round(this.coverRealWith/2);
         // Adjust Row & showList bloc Height
         this.rowHeight = g_fsize*2 + this.coverRealWith + cover.marginBottom;
@@ -4220,7 +4224,7 @@ oBrowser = function(name) {
 					if(x < this.x + this.marginLR) this.activeColumn=0;
 					else this.activeColumn = Math.ceil((x - this.x - this.marginLR) / this.thumbnailWidth) - 1;
 					this.activeIndex = (this.activeRow * this.totalColumns) + this.activeColumn;
-					this.activeIndex = this.activeIndex > this.groups_draw.length - 1 ? -1 : this.activeIndex;
+					this.activeIndex = this.activeRow < 0 || this.activeColumn >= this.totalColumns || this.activeIndex > this.groups_draw.length - 1 ? -1 : this.activeIndex;
 				//}
             } else {
                 this.activeIndex = -1;
@@ -6097,10 +6101,16 @@ function on_metadb_changed(metadbs, fromhook) {
 }
 
 function on_notify_data(name, info) {
+    if (EoleScaling.onNotify(name, info)) return;
     switch(name) {
 		case "setGlobalParameter":
 			setGlobalParameter(info[0],info[1]);
 		break;			
+		case "use_lastfm_play_count":
+			globalProperties.use_lastfm_play_count = info;
+			window.SetProperty("GLOBAL use Last.fm play counts", globalProperties.use_lastfm_play_count);
+			window.Reload();
+		break;
 		case "use_ratings_file_tags":
 			globalProperties.use_ratings_file_tags = info;
 			window.SetProperty("GLOBAL use ratings in file tags", globalProperties.use_ratings_file_tags);

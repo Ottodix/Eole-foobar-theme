@@ -1,3 +1,31 @@
+// Local CUI typography adapter; existing panel geometry remains independent.
+var playlistHeaderFonts = {};
+function updatePlaylistHeaderFonts() {
+    get_font();
+    var dpi = Number(window.DPI), ratio = 1, source = null;
+    if (g_instancetype === 0 && isFinite(dpi) && dpi > 0) {
+        try { source = window.GetFontCUI(FontTypeCUI.items); } catch (e) {}
+        if (source && isFinite(source.Size) && source.Size > 0) ratio = EoleScaling.getFactor() / (dpi / 96);
+    }
+    ['italic','italicplus2'].forEach(function(key) {
+        var font = g_font[key];
+        playlistHeaderFonts[key] = ratio === 1 ? font : gdi.Font(font.Name, Math.max(1,font.Size * ratio), font.Style);
+    });
+}
+function invalidatePlaylistHeaderText() {
+    if (typeof g_pinfo !== 'undefined' && g_pinfo) g_pinfo.items_width = g_pinfo.main_txt_width = -1;
+}
+function on_font_changed() {
+    updatePlaylistHeaderFonts();
+    invalidatePlaylistHeaderText();
+    window.Repaint();
+}
+function playlistHeaderTextBounds(width, left, mainWidth, rightMargin, itemsWidth) {
+    var end = Math.max(0, width-rightMargin);
+    left = Math.min(left,end);
+    var start = Math.max(left,end-itemsWidth);
+    return {main:Math.max(0,Math.min(mainWidth,start-left-EoleScaling.scale(6))),counterX:start,counterWidth:Math.max(0,end-start)};
+}
 var properties = {
 	panelName: 'WSHplaylistheader',
 	darklayout: window.GetProperty("_DISPLAY: Dark layout", false),
@@ -16,12 +44,13 @@ var showTitleTooltip = false;
 var g_pinfo = null;
 var margin_left=25;
 var rightpadding=6;
+var main_txt_space = 0;
 
 var black_images = {
-	playlist_increase_icon : gdi.Image(theme_img_path + "\\icons\\playlist_increase.png"),
-	playlist_increase_hover_icon : gdi.Image(theme_img_path + "\\icons\\playlist_increase_hover.png"),
-	playlist_decrease_icon : gdi.Image(theme_img_path + "\\icons\\playlist_decrease_icon.png"),
-	playlist_decrease_hover_icon : gdi.Image(theme_img_path + "\\icons\\playlist_decrease_hover_icon.png"),
+	playlist_increase_icon : gdi.LoadSVG(theme_img_path + "\\icons\\filter_increase.svg",EoleScaling.scale(24)),
+	playlist_increase_hover_icon : gdi.LoadSVG(theme_img_path + "\\icons\\filter_increase_hover.svg",EoleScaling.scale(24)),
+	playlist_decrease_icon : gdi.LoadSVG(theme_img_path + "\\icons\\filter_increase.svg",EoleScaling.scale(24)),
+	playlist_decrease_hover_icon : gdi.LoadSVG(theme_img_path + "\\icons\\filter_increase_hover.svg",EoleScaling.scale(24)),
 
 	nowplaying_off_icon : gdi.Image(theme_img_path + "\\icons\\nowplaying_off.png"),
 	nowplaying_off_hover_icon : gdi.Image(theme_img_path + "\\icons\\nowplaying_off_hover.png"),
@@ -83,7 +112,7 @@ function get_colors() {
 } get_colors();
 buttons = {
     Settings: new SimpleButton(0, 8, 21, 21, "Settings", "Settings...", function () {
-        if(plman.PlaylistItemCount(plman.ActivePlaylist)>0) draw_menu(buttons.Settings.x+25,buttons.Settings.y+25);
+        if(plman.PlaylistItemCount(plman.ActivePlaylist)>0) draw_menu(buttons.Settings.x+EoleScaling.scale(25),buttons.Settings.y+EoleScaling.scale(25));
     },false,settings_off,settings_hover,ButtonStates.normal),
     filtersToggle: new SimpleButton(18, 8, 50, 21, "filtersToggle", "Extend filters", function () {
 		if(filters_panel_state.isMaximumValue()) filters_panel_state.decrement(1);
@@ -101,9 +130,14 @@ buttons = {
 }
 
 function positionButtons(){
-	buttons.filtersToggle.x=ww-38;
+    margin_left = EoleScaling.scale(25);
+    rightpadding = EoleScaling.scale(6);
+    buttons.Settings.y = buttons.filtersToggle.y = EoleScaling.scale(8);
+    buttons.Settings.w = buttons.Settings.h = buttons.filtersToggle.h = EoleScaling.scale(21);
+    buttons.filtersToggle.w = EoleScaling.scale(50);
+	buttons.filtersToggle.x=ww-EoleScaling.scale(38);
 	//buttons.NowPlayingToggle.x=ww-84;
-	buttons.Settings.x=ww-40;
+	buttons.Settings.x=ww-EoleScaling.scale(40);
 
 	if(properties.darklayout){
 		/*if(nowplayingplaylist_state.isActive()){
@@ -212,6 +246,7 @@ function SimpleButton(x, y, w, h, text, tooltip_text, fonClick, fonDbleClick, N_
         {
         case ButtonStates.hover:
         default:
+            // Scale the destination from the original asset, never a previously resized bitmap.
 			gr.DrawImage(b_img, this.x, this.y, b_img.Width, b_img.Height, 0, 0, b_img.Width, b_img.Height,0,this.opacity);
             break;
         }
@@ -248,7 +283,7 @@ function SimpleButton(x, y, w, h, text, tooltip_text, fonClick, fonDbleClick, N_
 			case 'move':
 				if(this.tooltip_text!='' && g_tooltip.activeZone != this.text){
 					var tooltip_text = this.tooltip_text;
-					g_tooltip.ActivateDelay(tooltip_text, x+10, y+20, globalProperties.tooltip_button_delay, 1200, false, this.text);
+					g_tooltip.ActivateDelay(tooltip_text, x+EoleScaling.scale(10), y+EoleScaling.scale(20), globalProperties.tooltip_button_delay, 1200, false, this.text);
 					this.tooltip_activated = true;
 				} else if(this.tooltip_activated && this.state!=ButtonStates.hover && g_tooltip.activeZone == this.text){
 					this.tooltip_activated = false;
@@ -260,8 +295,8 @@ function SimpleButton(x, y, w, h, text, tooltip_text, fonClick, fonDbleClick, N_
 }
 function draw_settings_menu(x, y) {
     var basemenu = window.CreatePopupMenu();
-	if (typeof x == "undefined") x=20;
-	if (typeof y == "undefined") y=29;
+	if (typeof x == "undefined") x=EoleScaling.scale(20);
+	if (typeof y == "undefined") y=EoleScaling.scale(29);
 
     if(!nowplayingplaylist_state.isActive()) basemenu.AppendMenuItem(MF_STRING, 4999, "Show right playlist");
 	else basemenu.AppendMenuItem(MF_STRING, 4999, "Hide right playlist");
@@ -361,8 +396,8 @@ function draw_settings_menu(x, y) {
 }
 function draw_menu(x, y) {
     var basemenu = window.CreatePopupMenu();
-	if (typeof x == "undefined") x=20;
-	if (typeof y == "undefined") y=29;
+	if (typeof x == "undefined") x=EoleScaling.scale(20);
+	if (typeof y == "undefined") y=EoleScaling.scale(29);
 	var panelsMenu = window.CreatePopupMenu();
 
     if(!nowplayingplaylist_state.isActive()) panelsMenu.AppendMenuItem(MF_STRING, 4999, "Show right playlist");
@@ -666,6 +701,7 @@ function drawAllButtons(gr) {
 }
 
 function chooseButton(x, y) {
+    if (x < 0 || y < 0 || x >= ww || y >= wh) return null;
     for (var i in buttons) {
         if (buttons[i].containXY(x, y) && buttons[i].state != ButtonStates.hide) return buttons[i];
     }
@@ -844,8 +880,9 @@ playlistInfo = function(){
 }
 
 function on_size(w, h) {
-    ww = w;
-    wh = h;
+    ww = typeof w === 'number' ? w : window.Width;
+    wh = typeof h === 'number' ? h : window.Height;
+	main_txt_space = 0;
 	positionButtons();
 }
 
@@ -859,22 +896,24 @@ function on_paint(gr) {
 	gr.FillSolidRect(0, wh-1, ww, 1, colors.headerbar_line);
 
 	if(g_pinfo.items_width < 0) {
-		g_pinfo.items_width = gr.CalcTextWidth(`${g_pinfo.time_txt} ${g_pinfo.items_txt}`, g_font.italic);
+		g_pinfo.items_width = gr.CalcTextWidth(g_pinfo.time_txt+((g_pinfo.time_txt !== "") ? ", " : "") + g_pinfo.items_txt, playlistHeaderFonts.italic);
 	}
 	if(g_pinfo.main_txt_width < 0) {
-		g_pinfo.main_txt_width = gr.CalcTextWidth(g_pinfo.main_txt, g_font.italicplus2);
+		g_pinfo.main_txt_width = gr.CalcTextWidth(g_pinfo.main_txt, playlistHeaderFonts.italicplus2);
 	}
 
 	if (properties.displayToggleBtns) {
-		main_txt_space = ww-70-margin_left-rightpadding-buttons.filtersToggle.w-g_pinfo.items_width;
-		time_txt_right_margin = rightpadding+buttons.filtersToggle.w+59;
+		main_txt_space = ww-EoleScaling.scale(70)-margin_left-rightpadding-buttons.filtersToggle.w-g_pinfo.items_width;
+		time_txt_right_margin = rightpadding+buttons.filtersToggle.w+EoleScaling.scale(59);
 	} else {
-		main_txt_space = ww-70-margin_left-rightpadding-buttons.Settings.w-g_pinfo.items_width;
-		time_txt_right_margin = 115;
+		main_txt_space = ww-EoleScaling.scale(70)-margin_left-rightpadding-buttons.Settings.w-g_pinfo.items_width;
+		time_txt_right_margin = EoleScaling.scale(115);
 	}
 
-	gr.GdiDrawText(g_pinfo.main_txt, g_font.italicplus2, colors.normal_txt, margin_left, 1, main_txt_space, wh - 2, DT_VCENTER | DT_END_ELLIPSIS | DT_CALCRECT | DT_NOPREFIX);
-	gr.GdiDrawText(g_pinfo.time_txt+((g_pinfo.time_txt !== "") ? ", " : "") + g_pinfo.items_txt, g_font.italic, colors.faded_txt, 53, 0, ww - time_txt_right_margin, wh, DT_VCENTER | DT_END_ELLIPSIS | DT_RIGHT | DT_CALCRECT | DT_NOPREFIX);
+    var textBounds = playlistHeaderTextBounds(ww,margin_left,main_txt_space,time_txt_right_margin,g_pinfo.items_width);
+    main_txt_space = textBounds.main;
+	gr.GdiDrawText(g_pinfo.main_txt, playlistHeaderFonts.italicplus2, colors.normal_txt, margin_left, EoleScaling.scale(1), main_txt_space, Math.max(0, wh - EoleScaling.scale(2)), DT_VCENTER | DT_END_ELLIPSIS | DT_CALCRECT | DT_NOPREFIX);
+	gr.GdiDrawText(g_pinfo.time_txt+((g_pinfo.time_txt !== "") ? ", " : "") + g_pinfo.items_txt, playlistHeaderFonts.italic, colors.faded_txt, textBounds.counterX, 0, textBounds.counterWidth, wh, DT_VCENTER | DT_END_ELLIPSIS | DT_RIGHT | DT_CALCRECT | DT_NOPREFIX);
 
 	showTitleTooltip = (g_pinfo.main_txt_width >  main_txt_space);
 
@@ -954,7 +993,7 @@ function on_mouse_move(x, y, m) {
     cur_btn = chooseButton(x, y);
 
 	if(showTitleTooltip){
-		if(is_hover_title(x,y))	g_tooltip.ActivateDelay(g_pinfo.main_txt, x+10, y+20, globalProperties.tooltip_delay);
+		if(is_hover_title(x,y))	g_tooltip.ActivateDelay(g_pinfo.main_txt, x+EoleScaling.scale(10), y+EoleScaling.scale(20), globalProperties.tooltip_delay);
 		else g_tooltip.Deactivate();
 	}
 
@@ -982,7 +1021,7 @@ function on_mouse_move(x, y, m) {
     }
 }
 function is_hover_title(x,y){
-	return (x > margin_left && x < margin_left + main_txt_space)
+	return (x > margin_left && x < Math.min(ww, margin_left + main_txt_space) && y >= EoleScaling.scale(1) && y < wh - EoleScaling.scale(1));
 }
 function on_mouse_leave() {
 	g_cursor.onMouse("leave", -1, -1);
@@ -1022,6 +1061,14 @@ function on_mouse_lbtn_dblclk(x,y){
 }
 var returnGenre_Timer=false;
 function on_notify_data(name, info) {
+    if (EoleScaling.onNotify(name, info)) {
+        on_font_changed();
+        on_mouse_leave();
+        cur_btn_down = null;
+        on_size(window.Width, window.Height);
+        window.Repaint();
+        return;
+    }
     switch(name) {
 		case "use_ratings_file_tags":
 			globalProperties.use_ratings_file_tags = info;
@@ -1034,7 +1081,7 @@ function on_notify_data(name, info) {
 		case "set_font":
 			globalProperties.fontAdjustement = info;
 			window.SetProperty("GLOBAL Font Adjustement", globalProperties.fontAdjustement),
-			get_font();
+			on_font_changed();
 			window.Repaint();
 		break;
 		case "nowplayinglib_state":
@@ -1045,6 +1092,9 @@ function on_notify_data(name, info) {
 		break;
 		case "nowplayingbio_state":
 			nowplayingbio_state.value=info;
+		break;
+		case "nowplayinglyrics_state":
+			nowplayinglyrics_state.value=info;
 		break;
 		case "nowplayingvisu_state":
 			nowplayingvisu_state.value=info;
@@ -1099,7 +1149,7 @@ function on_notify_data(name, info) {
     };
 };
 function on_init(){
-    get_font();
+    updatePlaylistHeaderFonts();
 	g_cursor = new oCursor();
 	g_tooltip = new oTooltip();
 	g_pinfo = new playlistInfo();

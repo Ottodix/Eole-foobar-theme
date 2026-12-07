@@ -1,0 +1,2466 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Callbacks — JSplitter API</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <a class="brand" href="index.html">JSplitter API</a>
+        <div class="search-box">
+            <input id="doc-search" type="search" placeholder="Search API" autocomplete="off">
+            <div id="search-results" class="search-results" hidden></div>
+        </div>
+        <nav class="nav-groups">
+            <div class="nav-page-tree" data-nav-root="__globals__">
+        <a class="nav-link nav-page-link" href="globals.html">Globals</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div>
+            <div class="nav-group"><div class="nav-title">Namespaces</div><div class="nav-page-tree" data-nav-root="console">
+        <a class="nav-link nav-page-link" href="console.html">console</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="d2d">
+        <a class="nav-link nav-page-link" href="d2d.html">d2d</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="fb">
+        <a class="nav-link nav-page-link" href="fb.html">fb</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="gdi">
+        <a class="nav-link nav-page-link" href="gdi.html">gdi</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="performance">
+        <a class="nav-link nav-page-link" href="performance.html">performance</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="plman">
+        <a class="nav-link nav-page-link" href="plman.html">plman</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="utils">
+        <a class="nav-link nav-page-link" href="utils.html">utils</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="vis">
+        <a class="nav-link nav-page-link" href="vis.html">vis</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="window">
+        <a class="nav-link nav-page-link" href="window.html">window</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div></div><div class="nav-group"><div class="nav-title">Classes</div><div class="nav-page-tree" data-nav-root="ActiveXObject">
+        <a class="nav-link nav-page-link" href="ActiveXObject.html">ActiveXObject</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BinaryReader">
+        <a class="nav-link nav-page-link" href="BinaryReader.html">BinaryReader</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BinaryWriter">
+        <a class="nav-link nav-page-link" href="BinaryWriter.html">BinaryWriter</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BroadcastChannel">
+        <a class="nav-link nav-page-link" href="BroadcastChannel.html">BroadcastChannel</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ButtonObject">
+        <a class="nav-link nav-page-link" href="ButtonObject.html">ButtonObject</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ContextMenuManager">
+        <a class="nav-link nav-page-link" href="ContextMenuManager.html">ContextMenuManager</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DBitmap">
+        <a class="nav-link nav-page-link" href="D2DBitmap.html">D2DBitmap</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DBrush">
+        <a class="nav-link nav-page-link" href="D2DBrush.html">D2DBrush</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DCompileInfo">
+        <a class="nav-link nav-page-link" href="D2DCompileInfo.html">D2DCompileInfo</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DEffect">
+        <a class="nav-link nav-page-link" href="D2DEffect.html">D2DEffect</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DFont">
+        <a class="nav-link nav-page-link" href="D2DFont.html">D2DFont</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DGraphics">
+        <a class="nav-link nav-page-link" href="D2DGraphics.html">D2DGraphics</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DStrokeStyle">
+        <a class="nav-link nav-page-link" href="D2DStrokeStyle.html">D2DStrokeStyle</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="DriveInfo">
+        <a class="nav-link nav-page-link" href="DriveInfo.html">DriveInfo</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="DropTargetAction">
+        <a class="nav-link nav-page-link" href="DropTargetAction.html">DropTargetAction</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Enumerator">
+        <a class="nav-link nav-page-link" href="Enumerator.html">Enumerator</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ErrorEvent">
+        <a class="nav-link nav-page-link" href="ErrorEvent.html">ErrorEvent</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Event">
+        <a class="nav-link nav-page-link" href="Event.html">Event</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="EventTarget">
+        <a class="nav-link nav-page-link" href="EventTarget.html">EventTarget</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbAudioChunk">
+        <a class="nav-link nav-page-link" href="FbAudioChunk.html">FbAudioChunk</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbFileInfo">
+        <a class="nav-link nav-page-link" href="FbFileInfo.html">FbFileInfo</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbMetadbHandle">
+        <a class="nav-link nav-page-link" href="FbMetadbHandle.html">FbMetadbHandle</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbMetadbHandleList">
+        <a class="nav-link nav-page-link" href="FbMetadbHandleList.html">FbMetadbHandleList</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlaybackQueueItem">
+        <a class="nav-link nav-page-link" href="FbPlaybackQueueItem.html">FbPlaybackQueueItem</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlayingItemLocation">
+        <a class="nav-link nav-page-link" href="FbPlayingItemLocation.html">FbPlayingItemLocation</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlaylistRecycler">
+        <a class="nav-link nav-page-link" href="FbPlaylistRecycler.html">FbPlaylistRecycler</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbProfiler">
+        <a class="nav-link nav-page-link" href="FbProfiler.html">FbProfiler</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbTitleFormat">
+        <a class="nav-link nav-page-link" href="FbTitleFormat.html">FbTitleFormat</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbTooltip">
+        <a class="nav-link nav-page-link" href="FbTooltip.html">FbTooltip</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbUiSelectionHolder">
+        <a class="nav-link nav-page-link" href="FbUiSelectionHolder.html">FbUiSelectionHolder</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbWindow">
+        <a class="nav-link nav-page-link" href="FbWindow.html">FbWindow</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiBitmap">
+        <a class="nav-link nav-page-link" href="GdiBitmap.html">GdiBitmap</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiBrush">
+        <a class="nav-link nav-page-link" href="GdiBrush.html">GdiBrush</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiFont">
+        <a class="nav-link nav-page-link" href="GdiFont.html">GdiFont</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiGraphics">
+        <a class="nav-link nav-page-link" href="GdiGraphics.html">GdiGraphics</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiRawBitmap">
+        <a class="nav-link nav-page-link" href="GdiRawBitmap.html">GdiRawBitmap</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HtmlDocument">
+        <a class="nav-link nav-page-link" href="HtmlDocument.html">HtmlDocument</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HtmlNode">
+        <a class="nav-link nav-page-link" href="HtmlNode.html">HtmlNode</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MainMenuManager">
+        <a class="nav-link nav-page-link" href="MainMenuManager.html">MainMenuManager</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MenuObject">
+        <a class="nav-link nav-page-link" href="MenuObject.html">MenuObject</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MessageEvent">
+        <a class="nav-link nav-page-link" href="MessageEvent.html">MessageEvent</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PanelObject">
+        <a class="nav-link nav-page-link" href="PanelObject.html">PanelObject</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PerformanceObserver">
+        <a class="nav-link nav-page-link" href="PerformanceObserver.html">PerformanceObserver</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PerformanceObserverEntryList">
+        <a class="nav-link nav-page-link" href="PerformanceObserverEntryList.html">PerformanceObserverEntryList</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PromiseRejectionEvent">
+        <a class="nav-link nav-page-link" href="PromiseRejectionEvent.html">PromiseRejectionEvent</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="RunResult">
+        <a class="nav-link nav-page-link" href="RunResult.html">RunResult</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="SQLiteDatabase">
+        <a class="nav-link nav-page-link" href="SQLiteDatabase.html">SQLiteDatabase</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="SQLiteStatement">
+        <a class="nav-link nav-page-link" href="SQLiteStatement.html">SQLiteStatement</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="TextReader">
+        <a class="nav-link nav-page-link" href="TextReader.html">TextReader</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="TextWriter">
+        <a class="nav-link nav-page-link" href="TextWriter.html">TextWriter</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ThemeManager">
+        <a class="nav-link nav-page-link" href="ThemeManager.html">ThemeManager</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Visualization">
+        <a class="nav-link nav-page-link" href="Visualization.html">Visualization</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Worker">
+        <a class="nav-link nav-page-link" href="Worker.html">Worker</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="WorkerGlobalScope">
+        <a class="nav-link nav-page-link" href="WorkerGlobalScope.html">WorkerGlobalScope</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div></div><div class="nav-group"><div class="nav-title">Modules</div><div class="nav-page-tree" data-nav-root="module:Callbacks">
+        <a class="nav-link nav-page-link active" href="module-Callbacks.html">Callbacks</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Codepages">
+        <a class="nav-link nav-page-link" href="module-Codepages.html">Codepages</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Effects">
+        <a class="nav-link nav-page-link" href="module-Effects.html">Effects</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><a class="nav-link" href="module-ESModules.html">ESModules</a><div class="nav-page-tree" data-nav-root="module:Flags">
+        <a class="nav-link nav-page-link" href="module-Flags.html">Flags</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Helpers">
+        <a class="nav-link nav-page-link" href="module-Helpers.html">Helpers</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Matrix">
+        <a class="nav-link nav-page-link" href="module-Matrix.html">Matrix</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><a class="nav-link" href="module-TitleFormatting.html">TitleFormatting</a><a class="nav-link" href="module-Visualizations.html">Visualizations</a><a class="nav-link" href="module-WebAssembly.html">WebAssembly</a></div>
+            <div class="nav-group"><div class="nav-title">Tools</div><a class="nav-link " href="audit.html">Documentation audit</a></div>
+        </nav></aside>
+    <main class="content">
+        <div class="page-top"><a href="index.html">Documentation</a><span>/</span><b>Callbacks</b></div>
+        
+    <article class="api-item" id="Callbacks" data-kind="module" data-name="callbacks">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-module">module</span></div>
+                <h2><a class="anchor" href="#Callbacks">Callbacks</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:1</div>
+        </header>
+        
+        
+        <div class="description"></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+        
+    <article class="api-item" id="on_always_on_top_changed" data-kind="function" data-name="on_always_on_top_changed">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_always_on_top_changed">on_always_on_top_changed</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:11</div>
+        </header>
+        <pre class="signature"><code>on_always_on_top_changed(state)</code></pre>
+        
+        <div class="description"><p>Called when "Always On Top" state changes: from using the menu, Alt + A, <a href="fb.html#AlwaysOnTop">fb.AlwaysOnTop</a> and etc.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>state</code></td><td><code>boolean</code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_button_click" data-kind="function" data-name="on_button_click">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_button_click">on_button_click</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:653</div>
+        </header>
+        <pre class="signature"><code>on_button_click(id)</code></pre>
+        
+        <div class="description"></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>id</code></td><td><code>number</code></td><td><p>of button created with <a href="window.html#CreateButton">window.CreateButton</a> and accessed by <a href="ButtonObject.html#ID">ButtonObject.ID</a> property.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_char" data-kind="function" data-name="on_char">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_char">on_char</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:19</div>
+        </header>
+        <pre class="signature"><code>on_char(code)</code></pre>
+        
+        <div class="description"><p>Note: in order to use this callback, use <a href="window.html#DlgCode">window.DlgCode</a>(DLGC_WANTCHARS).<br> See <a href="module-Flags.html#DLGC_WANTCHARS">DLGC_WANTCHARS</a></p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>code</code></td><td><code>number</code></td><td><p>UTF16 encoded char</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_colours_changed" data-kind="function" data-name="on_colours_changed">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_colours_changed">on_colours_changed</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:28</div>
+        </header>
+        <pre class="signature"><code>on_colours_changed()</code></pre>
+        
+        <div class="description"><p>Called when colours are changed via default UI/columns UI preferences.<br> Note: use <a href="window.html#GetColourCUI">window.GetColourCUI</a> / <a href="window.html#GetColourDUI">window.GetColourDUI</a> to get new colours.</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_console_refresh" data-kind="function" data-name="on_console_refresh">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_console_refresh">on_console_refresh</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:36</div>
+        </header>
+        <pre class="signature"><code>on_console_refresh()</code></pre>
+        
+        <div class="description"><p>Called when new records are appended to foobar2000 console log.<br> Note: Can used with <a href="console.html#GetLines">console.GetLines</a> or <a href="console.html#ClearBacklog">console.ClearBacklog</a><br> CAUTION: Don't call <a href="console.html#log">console.log</a> in this callback</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_cursor_follow_playback_changed" data-kind="function" data-name="on_cursor_follow_playback_changed">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_cursor_follow_playback_changed">on_cursor_follow_playback_changed</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:45</div>
+        </header>
+        <pre class="signature"><code>on_cursor_follow_playback_changed(state)</code></pre>
+        
+        <div class="description"><p>Called when "cursor follow playback" state is changed.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>state</code></td><td><code>boolean</code></td><td><p>current "cursor follow playback" value</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_download_file_done" data-kind="function" data-name="on_download_file_done">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#on_download_file_done">on_download_file_done</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:686</div>
+        </header>
+        <pre class="signature"><code>on_download_file_done(path, success, error_text)</code></pre>
+        
+        <div class="description"><p>Called when <a href="utils.html#DownloadFileAsync">utils.DownloadFileAsync</a> thread is finished</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>path</code></td><td><code>string</code></td><td><p>of downloaded file</p></td></tr><tr><td><code>success</code></td><td><code>boolean</code></td><td></td></tr><tr><td><code>error_text</code></td><td><code>string</code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_drag_drop" data-kind="function" data-name="on_drag_drop">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_drag_drop">on_drag_drop</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:53</div>
+        </header>
+        <pre class="signature"><code>on_drag_drop(action, x, y, mask)</code></pre>
+        
+        <div class="description"><p>See <a href="fb.html#DoDragDrop">fb.DoDragDrop</a> documentation and</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>action</code></td><td><code><a class="type-link" href="DropTargetAction.html#DropTargetAction">DropTargetAction</a></code></td><td></td></tr><tr><td><code>x</code></td><td><code>number</code></td><td></td></tr><tr><td><code>y</code></td><td><code>number</code></td><td></td></tr><tr><td><code>mask</code></td><td><code>number</code></td><td><p>Mask for mouse callbacks, see flags like <a href="module-Flags.html#MK_LBUTTON">MK_LBUTTON</a></p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+        <section class="member-section">
+            <h3>Example source</h3>
+            <div class="source-links"><a class="source-link" href="source-samples-basic-DragnDrop.js.html"><span>samples/basic/DragnDrop.js</span><small>open source</small></a></div>
+        </section>
+    </article>
+
+    <article class="api-item" id="on_drag_enter" data-kind="function" data-name="on_drag_enter">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_drag_enter">on_drag_enter</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:65</div>
+        </header>
+        <pre class="signature"><code>on_drag_enter(action, x, y, mask)</code></pre>
+        
+        <div class="description"><p>See <a href="fb.html#DoDragDrop">fb.DoDragDrop</a> documentation and</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>action</code></td><td><code><a class="type-link" href="DropTargetAction.html#DropTargetAction">DropTargetAction</a></code></td><td></td></tr><tr><td><code>x</code></td><td><code>number</code></td><td></td></tr><tr><td><code>y</code></td><td><code>number</code></td><td></td></tr><tr><td><code>mask</code></td><td><code>number</code></td><td><p>Mask for mouse callbacks, see flags like <a href="module-Flags.html#MK_LBUTTON">MK_LBUTTON</a></p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+        <section class="member-section">
+            <h3>Example source</h3>
+            <div class="source-links"><a class="source-link" href="source-samples-basic-DragnDrop.js.html"><span>samples/basic/DragnDrop.js</span><small>open source</small></a></div>
+        </section>
+    </article>
+
+    <article class="api-item" id="on_drag_leave" data-kind="function" data-name="on_drag_leave">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_drag_leave">on_drag_leave</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:77</div>
+        </header>
+        <pre class="signature"><code>on_drag_leave()</code></pre>
+        
+        <div class="description"><p>See <a href="fb.html#DoDragDrop">fb.DoDragDrop</a> documentation and</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <section class="member-section">
+            <h3>Example source</h3>
+            <div class="source-links"><a class="source-link" href="source-samples-basic-DragnDrop.js.html"><span>samples/basic/DragnDrop.js</span><small>open source</small></a></div>
+        </section>
+    </article>
+
+    <article class="api-item" id="on_drag_over" data-kind="function" data-name="on_drag_over">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_drag_over">on_drag_over</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:85</div>
+        </header>
+        <pre class="signature"><code>on_drag_over(action, x, y, mask)</code></pre>
+        
+        <div class="description"><p>See <a href="fb.html#DoDragDrop">fb.DoDragDrop</a> documentation and</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>action</code></td><td><code><a class="type-link" href="DropTargetAction.html#DropTargetAction">DropTargetAction</a></code></td><td></td></tr><tr><td><code>x</code></td><td><code>number</code></td><td></td></tr><tr><td><code>y</code></td><td><code>number</code></td><td></td></tr><tr><td><code>mask</code></td><td><code>number</code></td><td><p>Mask for mouse callbacks, see flags like <a href="module-Flags.html#MK_LBUTTON">MK_LBUTTON</a></p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+        <section class="member-section">
+            <h3>Example source</h3>
+            <div class="source-links"><a class="source-link" href="source-samples-basic-DragnDrop.js.html"><span>samples/basic/DragnDrop.js</span><small>open source</small></a></div>
+        </section>
+    </article>
+
+    <article class="api-item" id="on_dsp_preset_changed" data-kind="function" data-name="on_dsp_preset_changed">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_dsp_preset_changed">on_dsp_preset_changed</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:97</div>
+        </header>
+        <pre class="signature"><code>on_dsp_preset_changed()</code></pre>
+        
+        <div class="description"><p>Called when DSP preset changes.<br> Note: this callback is only available in foobar2000 v1.4 and later.<br> Note2: does not get called when presets are added or removed.</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_focus" data-kind="function" data-name="on_focus">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_focus">on_focus</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:106</div>
+        </header>
+        <pre class="signature"><code>on_focus(is_focused)</code></pre>
+        
+        <div class="description"><p>Called when the panel gets or loses focus.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>is_focused</code></td><td><code>boolean</code></td><td><p>New focus state</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_font_changed" data-kind="function" data-name="on_font_changed">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_font_changed">on_font_changed</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:114</div>
+        </header>
+        <pre class="signature"><code>on_font_changed()</code></pre>
+        
+        <div class="description"><p>Called when fonts are changed via DUI or CUI preferences. Note: you can retrieve fonts using <a href="window.html#GetFontDUI">window.GetFontDUI</a> / <a href="window.html#GetFontCUI">window.GetFontCUI</a>.</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_get_album_art_done" data-kind="function" data-name="on_get_album_art_done">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#on_get_album_art_done">on_get_album_art_done</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:122</div>
+        </header>
+        <pre class="signature"><code>on_get_album_art_done(handle, art_id, image, image_path)</code></pre>
+        
+        <div class="description"><p>Called when thread created by <a href="utils.html#GetAlbumArtAsync">utils.GetAlbumArtAsync</a> or <a href="utils.html#GetAlbumArtAsyncV2">utils.GetAlbumArtAsyncV2</a> is done.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>handle</code></td><td><code><a class="type-link" href="FbMetadbHandle.html#FbMetadbHandle">FbMetadbHandle</a></code></td><td></td></tr><tr><td><code>art_id</code></td><td><code>number</code></td><td><p>See <a href="module-Flags.html#AlbumArtId">AlbumArtId</a> flags</p></td></tr><tr><td><code>image</code></td><td><code>?<a class="type-link" href="GdiBitmap.html#GdiBitmap">GdiBitmap</a></code></td><td><p>(or <a href="D2DBitmap.html#D2DBitmap">D2DBitmap</a> if <a href="window.html#DrawMode">window.DrawMode</a> == 1). Null on failure</p></td></tr><tr><td><code>image_path</code></td><td><code>string</code></td><td><p>path to image file (or music file if image is embedded)</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_get_folder_size_done" data-kind="function" data-name="on_get_folder_size_done">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#on_get_folder_size_done">on_get_folder_size_done</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:761</div>
+        </header>
+        <pre class="signature"><code>on_get_folder_size_done(task_id, success, size, error_text)</code></pre>
+        
+        <div class="description"><p>Called when an asynchronous folder size calculation started by <a href="utils.html#GetFolderSizeAsync">utils.GetFolderSizeAsync</a> is finished.<br></p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>task_id</code></td><td><code>number</code></td><td><p>Task id returned by <a href="utils.html#GetFolderSizeAsync">utils.GetFolderSizeAsync</a></p></td></tr><tr><td><code>success</code></td><td><code>boolean</code></td><td><p>true if the calculation completed successfully</p></td></tr><tr><td><code>size</code></td><td><code>number</code></td><td><p>Total folder size in bytes. 0 if the operation failed.</p></td></tr><tr><td><code>error_text</code></td><td><code>string</code></td><td><p>Error message, or an empty string on success</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_http_request_done" data-kind="function" data-name="on_http_request_done">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#on_http_request_done">on_http_request_done</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:719</div>
+        </header>
+        <pre class="signature"><code>on_http_request_done(task_id, success, response_text, status, response_headers)</code></pre>
+        
+        <div class="description"><p>Called when <a href="utils.html#HTTPRequestAsync">utils.HTTPRequestAsync</a> request is finished</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>task_id</code></td><td><code>number</code></td><td><p>task id returned by <a href="utils.html#HTTPRequestAsync">utils.HTTPRequestAsync</a></p></td></tr><tr><td><code>success</code></td><td><code>boolean</code></td><td></td></tr><tr><td><code>response_text</code></td><td><code>string</code></td><td></td></tr><tr><td><code>status</code></td><td><code>number</code></td><td><p>HTTP response code</p></td></tr><tr><td><code>response_headers</code></td><td><code>string</code></td><td><p>stringified JSON containing response headers</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_ime_end" data-kind="function" data-name="on_ime_end">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_ime_end">on_ime_end</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:166</div>
+        </header>
+        <pre class="signature"><code>on_ime_end()</code></pre>
+        
+        <div class="description"><p>Called when the current Input Method Editor (IME) composition ends.<br> <br> This callback only reports that the active IME composition has ended. If the IME commits text, the final characters are delivered separately through <a href="module-Callbacks.html#on_char">on_char</a>; if it ends without committing text, no corresponding character callbacks are generated.</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <section class="member-section">
+            <h3>Example source</h3>
+            <div class="source-links"><a class="source-link" href="source-samples-basic-IME-Input.js.html"><span>samples/basic/IME Input.js</span><small>open source</small></a></div>
+        </section>
+    </article>
+
+    <article class="api-item" id="on_ime_start" data-kind="function" data-name="on_ime_start">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_ime_start">on_ime_start</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:134</div>
+        </header>
+        <pre class="signature"><code>on_ime_start()</code></pre>
+        
+        <div class="description"><p>Called when an Input Method Editor (IME) starts composing temporary text for the focused panel. This includes input methods such as Windows handwriting recognition and East Asian IMEs.<br> <br> The composition is not committed text: it may change or be cancelled before input is finalized. Use <a href="module-Callbacks.html#on_ime_update">on_ime_update</a> to display the current temporary text. Final committed characters are delivered separately through <a href="module-Callbacks.html#on_char">on_char</a>.<br> <br> The panel must have keyboard focus. Scripts implementing a text field should enable <b>features.grab_focus</b> in <a href="window.html#DefineScript">window.DefineScript</a>. For custom-drawn text fields, the script can use <a href="window.html#SetImePosition">window.SetImePosition</a> whenever its insertion point moves so Windows can place IME UI nearby.</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <section class="member-section">
+            <h3>Example source</h3>
+            <div class="source-links"><a class="source-link" href="source-samples-basic-IME-Input.js.html"><span>samples/basic/IME Input.js</span><small>open source</small></a></div>
+        </section>
+    </article>
+
+    <article class="api-item" id="on_ime_update" data-kind="function" data-name="on_ime_update">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_ime_update">on_ime_update</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:151</div>
+        </header>
+        <pre class="signature"><code>on_ime_update(text, cursor)</code></pre>
+        
+        <div class="description"><p>Called when the temporary text currently being composed by an Input Method Editor (IME) changes.<br> <br> The supplied text is a live preview, not committed input. It can grow, shrink, be replaced, become empty, or be cancelled entirely before <a href="module-Callbacks.html#on_ime_end">on_ime_end</a>. Do not append it permanently to your text buffer; committed characters are delivered through <a href="module-Callbacks.html#on_char">on_char</a>.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>text</code></td><td><code>string</code></td><td><p>Current temporary IME text.</p></td></tr><tr><td><code>cursor</code></td><td><code>number</code></td><td><p>Cursor position within <b>text</b>.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+        <section class="member-section">
+            <h3>Example source</h3>
+            <div class="source-links"><a class="source-link" href="source-samples-basic-IME-Input.js.html"><span>samples/basic/IME Input.js</span><small>open source</small></a></div>
+        </section>
+    </article>
+
+    <article class="api-item" id="on_item_focus_change" data-kind="function" data-name="on_item_focus_change">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_item_focus_change">on_item_focus_change</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:178</div>
+        </header>
+        <pre class="signature"><code>on_item_focus_change(playlistIndex, from, to)</code></pre>
+        
+        <div class="description"><p>Called when focused item in playlist has been changed.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>playlistIndex</code></td><td><code>number</code></td><td></td></tr><tr><td><code>from</code></td><td><code>number</code></td><td><p>index of the previous focused item or -1 if there was no focused item.</p></td></tr><tr><td><code>to</code></td><td><code>number</code></td><td><p>index of the new focued item</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_item_played" data-kind="function" data-name="on_item_played">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_item_played">on_item_played</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:188</div>
+        </header>
+        <pre class="signature"><code>on_item_played(handle)</code></pre>
+        
+        <div class="description"><p>Called when at least one minute of the track has been played or the track has reached its end after at least 1/3 of it has been played through.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>handle</code></td><td><code><a class="type-link" href="FbMetadbHandle.html#FbMetadbHandle">FbMetadbHandle</a></code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_key_down" data-kind="function" data-name="on_key_down">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_key_down">on_key_down</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:197</div>
+        </header>
+        <pre class="signature"><code>on_key_down(vkey)</code></pre>
+        
+        <div class="description"><p>Requires "Grab focus" enabled in the Configuration window.<br> In order to use arrow keys, use <a href="window.html#DlgCode">window.DlgCode</a>(DLGC_WANTARROWS) (see <a href="module-Flags.html#DLGC_WANTARROWS">DLGC_WANTARROWS</a>).<br> <br> Note: keyboard shortcuts defined in the main preferences are always executed first and are not passed to the callback.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>vkey</code></td><td><code>number</code></td><td><p>Virtual Key Code (for example <a href="module-Flags.html#VK_LEFT">VK_LEFT</a>), refer to <a href="http://msdn.microsoft.com/en-us/library/ms927178.aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms927178.aspx</a></p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_key_up" data-kind="function" data-name="on_key_up">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_key_up">on_key_up</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:209</div>
+        </header>
+        <pre class="signature"><code>on_key_up(vkey)</code></pre>
+        
+        <div class="description"><p>Requires "Grab focus" enabled in the Configuration window.<br> In order to use arrow keys, use <a href="window.html#DlgCode">window.DlgCode</a>(DLGC_WANTARROWS) (see <a href="module-Flags.html#DLGC_WANTARROWS">DLGC_WANTARROWS</a>).</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>vkey</code></td><td><code>number</code></td><td><p>Virtual Key Code (for example <a href="module-Flags.html#VK_LEFT">VK_LEFT</a>), refer to <a href="http://msdn.microsoft.com/en-us/library/ms927178.aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms927178.aspx</a></p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_library_items_added" data-kind="function" data-name="on_library_items_added">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_library_items_added">on_library_items_added</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:218</div>
+        </header>
+        <pre class="signature"><code>on_library_items_added(handle_list)</code></pre>
+        
+        <div class="description"></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>handle_list</code></td><td><code><a class="type-link" href="FbMetadbHandleList.html#FbMetadbHandleList">FbMetadbHandleList</a></code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_library_items_changed" data-kind="function" data-name="on_library_items_changed">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_library_items_changed">on_library_items_changed</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:224</div>
+        </header>
+        <pre class="signature"><code>on_library_items_changed(handle_list)</code></pre>
+        
+        <div class="description"></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>handle_list</code></td><td><code><a class="type-link" href="FbMetadbHandleList.html#FbMetadbHandleList">FbMetadbHandleList</a></code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_library_items_removed" data-kind="function" data-name="on_library_items_removed">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_library_items_removed">on_library_items_removed</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:230</div>
+        </header>
+        <pre class="signature"><code>on_library_items_removed(handle_list)</code></pre>
+        
+        <div class="description"></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>handle_list</code></td><td><code><a class="type-link" href="FbMetadbHandleList.html#FbMetadbHandleList">FbMetadbHandleList</a></code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_load_image_done" data-kind="function" data-name="on_load_image_done">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#on_load_image_done">on_load_image_done</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:236</div>
+        </header>
+        <pre class="signature"><code>on_load_image_done(cookie, image, image_path)</code></pre>
+        
+        <div class="description"><p>Called when thread created by <a href="gdi.html#LoadImageAsync">gdi.LoadImageAsync</a> is done.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>cookie</code></td><td><code>number</code></td><td><p>the return value from the <a href="gdi.html#LoadImageAsync">gdi.LoadImageAsync</a> call</p></td></tr><tr><td><code>image</code></td><td><code>?<a class="type-link" href="GdiBitmap.html#GdiBitmap">GdiBitmap</a></code></td><td><p>(or <a href="D2DBitmap.html#D2DBitmap">D2DBitmap</a> if <a href="window.html#DrawMode">window.DrawMode</a> == 1). Null on failure (invalid path/not an image)</p></td></tr><tr><td><code>image_path</code></td><td><code>string</code></td><td><p>the resolved image path supplied to the background loader. Relative input paths are resolved as described in <a href="utils.html#ReadTextFile">utils.ReadTextFile</a>.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_locations_added" data-kind="function" data-name="on_locations_added">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#on_locations_added">on_locations_added</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:697</div>
+        </header>
+        <pre class="signature"><code>on_locations_added(task_id, handles)</code></pre>
+        
+        <div class="description"><p>Called when <a href="fb.html#AddLocationsAsync">fb.AddLocationsAsync</a> thread is finished</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>task_id</code></td><td><code>number</code></td><td></td></tr><tr><td><code>handles</code></td><td><code><a class="type-link" href="FbMetadbHandleList.html#FbMetadbHandleList">FbMetadbHandleList</a></code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code><span class="tok-keyword">function</span> on_mouse_lbtn_dblclk() {
+    <span class="tok-keyword">var</span> files = [<span class="tok-string">&quot;z:\\1.mp3&quot;</span>, <span class="tok-string">&quot;z:\\2.flac&quot;</span>];
+    <span class="tok-keyword">var</span> task_id = fb.AddLocationsAsync(files);
+    console.log(<span class="tok-string">&quot;got task_id&quot;</span>, task_id);
+}
+
+<span class="tok-keyword">function</span> on_locations_added(task_id, handle_list) {
+    console.log(<span class="tok-string">&quot;callback task_id&quot;</span>, task_id);
+    console.log(handle_list.Count);
+}</code></pre>
+        </section>
+        
+        
+    </article>
+
+    <article class="api-item" id="on_main_menu" data-kind="function" data-name="on_main_menu">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span><span class="flag deprecated">deprecated</span></div>
+                <h2><a class="anchor" href="#on_main_menu">on_main_menu</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:247</div>
+        </header>
+        <pre class="signature"><code>on_main_menu(index)</code></pre>
+        <div class="notice notice-deprecated"><b>Deprecated.</b></div>
+        <div class="description"><p>On the main menu>File>Spider Monkey Panel, there are 10 menu items and whichever number is selected is sent as the "index" to this callback. <br> Being main menu items now means you can bind them to global keyboard shortcuts, standard toolbar buttons, panel stack splitter buttons, etc.<br> Remember to think carefully about where you use this code as you probably only want it to run once and so don't include it in common files and scripts where you might have multiple instances.<br> Important: you should avoid sharing scripts containing this code so as not to conflict with what other users may already be using.</p>
+<p>Deprecated: use <a href="module-Callbacks.html#on_main_menu_dynamic">on_main_menu_dynamic</a> instead.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>index</code></td><td><code>number</code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code><span class="tok-keyword">function</span> on_main_menu(index) {
+    <span class="tok-keyword">switch</span> (index) {
+    <span class="tok-keyword">case</span> <span class="tok-number">1</span>: <span class="tok-comment">// triggered when File&gt;Spider Monkey Panel&gt;1 is run</span>
+        do_something();
+        <span class="tok-keyword">break</span>;
+    <span class="tok-keyword">case</span> <span class="tok-number">2</span>: <span class="tok-comment">// triggered when File&gt;Spider Monkey Panel&gt;2 is run</span>
+        do_something_else();
+        <span class="tok-keyword">break</span>;
+    }
+}</code></pre>
+        </section>
+        
+        
+    </article>
+
+    <article class="api-item" id="on_main_menu_dynamic" data-kind="function" data-name="on_main_menu_dynamic">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_main_menu_dynamic">on_main_menu_dynamic</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:278</div>
+        </header>
+        <pre class="signature"><code>on_main_menu_dynamic(command_id)</code></pre>
+        
+        <div class="description"><p>Called when one of the commands corresponding to this panel from <b>main menu</b>><b>File</b>><b>Spider Monkey Panel</b>><b>Script commands</b> is executed.<br> <br> Related methods: <a href="fb.html#RegisterMainMenuCommand">fb.RegisterMainMenuCommand</a>, <a href="fb.html#UnregisterMainMenuCommand">fb.UnregisterMainMenuCommand</a></p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>command_id</code></td><td><code>number</code></td><td><p>Id of the associated command</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_metadb_changed" data-kind="function" data-name="on_metadb_changed">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_metadb_changed">on_metadb_changed</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:288</div>
+        </header>
+        <pre class="signature"><code>on_metadb_changed(handle_list, fromhook)</code></pre>
+        
+        <div class="description"><p>Called when metadb contents change.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>handle_list</code></td><td><code><a class="type-link" href="FbMetadbHandleList.html#FbMetadbHandleList">FbMetadbHandleList</a></code></td><td><p>affected items</p></td></tr><tr><td><code>fromhook</code></td><td><code>boolean</code></td><td><p>true if notification is not from tag update, but a component that provides tag-like data from a database. E.g. foo_playcount and <a href="FbMetadbHandle.html#RefreshStats">FbMetadbHandle.RefreshStats</a></p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_mouse_lbtn_dblclk" data-kind="function" data-name="on_mouse_lbtn_dblclk">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_mouse_lbtn_dblclk">on_mouse_lbtn_dblclk</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:298</div>
+        </header>
+        <pre class="signature"><code>on_mouse_lbtn_dblclk(x, y, mask)</code></pre>
+        
+        <div class="description"></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>x</code></td><td><code>number</code></td><td></td></tr><tr><td><code>y</code></td><td><code>number</code></td><td></td></tr><tr><td><code>mask</code></td><td><code>number</code></td><td><p>Mask for mouse callbacks, see flags like <a href="module-Flags.html#MK_LBUTTON">MK_LBUTTON</a> <br>Refer to <a href="https://learn.microsoft.com/ru-ru/windows/win32/inputdev/wm-lbuttondblclk" target="_blank" rel="noreferrer">https://learn.microsoft.com/ru-ru/windows/win32/inputdev/wm-lbuttondblclk</a></p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_mouse_lbtn_down" data-kind="function" data-name="on_mouse_lbtn_down">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_mouse_lbtn_down">on_mouse_lbtn_down</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:307</div>
+        </header>
+        <pre class="signature"><code>on_mouse_lbtn_down(x, y, mask)</code></pre>
+        
+        <div class="description"></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>x</code></td><td><code>number</code></td><td></td></tr><tr><td><code>y</code></td><td><code>number</code></td><td></td></tr><tr><td><code>mask</code></td><td><code>number</code></td><td><p>Mask for mouse callbacks, see flags like <a href="module-Flags.html#MK_LBUTTON">MK_LBUTTON</a> <br>Refer to <a href="https://learn.microsoft.com/ru-ru/windows/win32/inputdev/wm-lbuttondown" target="_blank" rel="noreferrer">https://learn.microsoft.com/ru-ru/windows/win32/inputdev/wm-lbuttondown</a></p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_mouse_lbtn_up" data-kind="function" data-name="on_mouse_lbtn_up">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_mouse_lbtn_up">on_mouse_lbtn_up</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:316</div>
+        </header>
+        <pre class="signature"><code>on_mouse_lbtn_up(x, y, mask)</code></pre>
+        
+        <div class="description"></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>x</code></td><td><code>number</code></td><td></td></tr><tr><td><code>y</code></td><td><code>number</code></td><td></td></tr><tr><td><code>mask</code></td><td><code>number</code></td><td><p>Mask for mouse callbacks, see flags like <a href="module-Flags.html#MK_LBUTTON">MK_LBUTTON</a> <br>Refer to <a href="https://learn.microsoft.com/ru-ru/windows/win32/inputdev/wm-lbuttonup" target="_blank" rel="noreferrer">https://learn.microsoft.com/ru-ru/windows/win32/inputdev/wm-lbuttonup</a></p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_mouse_leave" data-kind="function" data-name="on_mouse_leave">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_mouse_leave">on_mouse_leave</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:325</div>
+        </header>
+        <pre class="signature"><code>on_mouse_leave()</code></pre>
+        
+        <div class="description"></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_mouse_mbtn_dblclk" data-kind="function" data-name="on_mouse_mbtn_dblclk">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_mouse_mbtn_dblclk">on_mouse_mbtn_dblclk</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:330</div>
+        </header>
+        <pre class="signature"><code>on_mouse_mbtn_dblclk(x, y, mask)</code></pre>
+        
+        <div class="description"></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>x</code></td><td><code>number</code></td><td></td></tr><tr><td><code>y</code></td><td><code>number</code></td><td></td></tr><tr><td><code>mask</code></td><td><code>number</code></td><td><p>Mask for mouse callbacks, see flags like <a href="module-Flags.html#MK_LBUTTON">MK_LBUTTON</a> <br>Refer to <a href="https://learn.microsoft.com/ru-ru/windows/win32/inputdev/wm-mbuttondblclk" target="_blank" rel="noreferrer">https://learn.microsoft.com/ru-ru/windows/win32/inputdev/wm-mbuttondblclk</a></p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_mouse_mbtn_down" data-kind="function" data-name="on_mouse_mbtn_down">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_mouse_mbtn_down">on_mouse_mbtn_down</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:339</div>
+        </header>
+        <pre class="signature"><code>on_mouse_mbtn_down(x, y, mask)</code></pre>
+        
+        <div class="description"></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>x</code></td><td><code>number</code></td><td></td></tr><tr><td><code>y</code></td><td><code>number</code></td><td></td></tr><tr><td><code>mask</code></td><td><code>number</code></td><td><p>Mask for mouse callbacks, see flags like <a href="module-Flags.html#MK_LBUTTON">MK_LBUTTON</a> <br>Refer to <a href="https://learn.microsoft.com/ru-ru/windows/win32/inputdev/wm-mbuttondown" target="_blank" rel="noreferrer">https://learn.microsoft.com/ru-ru/windows/win32/inputdev/wm-mbuttondown</a></p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_mouse_mbtn_up" data-kind="function" data-name="on_mouse_mbtn_up">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_mouse_mbtn_up">on_mouse_mbtn_up</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:348</div>
+        </header>
+        <pre class="signature"><code>on_mouse_mbtn_up(x, y, mask)</code></pre>
+        
+        <div class="description"></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>x</code></td><td><code>number</code></td><td></td></tr><tr><td><code>y</code></td><td><code>number</code></td><td></td></tr><tr><td><code>mask</code></td><td><code>number</code></td><td><p>Mask for mouse callbacks, see flags like <a href="module-Flags.html#MK_LBUTTON">MK_LBUTTON</a> <br>Refer to <a href="https://learn.microsoft.com/ru-ru/windows/win32/inputdev/wm-mbuttonup" target="_blank" rel="noreferrer">https://learn.microsoft.com/ru-ru/windows/win32/inputdev/wm-mbuttonup</a></p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_mouse_move" data-kind="function" data-name="on_mouse_move">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_mouse_move">on_mouse_move</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:357</div>
+        </header>
+        <pre class="signature"><code>on_mouse_move(x, y, mask)</code></pre>
+        
+        <div class="description"></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>x</code></td><td><code>number</code></td><td></td></tr><tr><td><code>y</code></td><td><code>number</code></td><td></td></tr><tr><td><code>mask</code></td><td><code>number</code></td><td><p>Mask for mouse callbacks, see flags like <a href="module-Flags.html#MK_LBUTTON">MK_LBUTTON</a> <br>Refer to <a href="https://learn.microsoft.com/ru-ru/windows/win32/inputdev/wm-mousemove" target="_blank" rel="noreferrer">https://learn.microsoft.com/ru-ru/windows/win32/inputdev/wm-mousemove</a></p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_mouse_rbtn_dblclk" data-kind="function" data-name="on_mouse_rbtn_dblclk">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_mouse_rbtn_dblclk">on_mouse_rbtn_dblclk</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:366</div>
+        </header>
+        <pre class="signature"><code>on_mouse_rbtn_dblclk(x, y, mask)</code></pre>
+        
+        <div class="description"></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>x</code></td><td><code>number</code></td><td></td></tr><tr><td><code>y</code></td><td><code>number</code></td><td></td></tr><tr><td><code>mask</code></td><td><code>number</code></td><td><p>Mask for mouse callbacks, see flags like <a href="module-Flags.html#MK_LBUTTON">MK_LBUTTON</a> <br>Refer to <a href="https://learn.microsoft.com/ru-ru/windows/win32/inputdev/wm-rbuttondblclk" target="_blank" rel="noreferrer">https://learn.microsoft.com/ru-ru/windows/win32/inputdev/wm-rbuttondblclk</a></p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_mouse_rbtn_down" data-kind="function" data-name="on_mouse_rbtn_down">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_mouse_rbtn_down">on_mouse_rbtn_down</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:375</div>
+        </header>
+        <pre class="signature"><code>on_mouse_rbtn_down(x, y, mask)</code></pre>
+        
+        <div class="description"></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>x</code></td><td><code>number</code></td><td></td></tr><tr><td><code>y</code></td><td><code>number</code></td><td></td></tr><tr><td><code>mask</code></td><td><code>number</code></td><td><p>Mask for mouse callbacks, see flags like <a href="module-Flags.html#MK_LBUTTON">MK_LBUTTON</a> <br>Refer to <a href="https://learn.microsoft.com/ru-ru/windows/win32/inputdev/wm-rbuttondown" target="_blank" rel="noreferrer">https://learn.microsoft.com/ru-ru/windows/win32/inputdev/wm-rbuttondown</a></p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_mouse_rbtn_up" data-kind="function" data-name="on_mouse_rbtn_up">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_mouse_rbtn_up">on_mouse_rbtn_up</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:384</div>
+        </header>
+        <pre class="signature"><code>on_mouse_rbtn_up(x, y, mask)</code></pre>
+        
+        <div class="description"><p>You must return true, if you want to suppress the default context menu.<br> Note: left shift + left windows key will bypass this callback and will open default context menu.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>x</code></td><td><code>number</code></td><td></td></tr><tr><td><code>y</code></td><td><code>number</code></td><td></td></tr><tr><td><code>mask</code></td><td><code>number</code></td><td><p>Mask for mouse callbacks, see flags like <a href="module-Flags.html#MK_LBUTTON">MK_LBUTTON</a> <br>Refer to <a href="https://learn.microsoft.com/ru-ru/windows/win32/inputdev/wm-rbuttonup" target="_blank" rel="noreferrer">https://learn.microsoft.com/ru-ru/windows/win32/inputdev/wm-rbuttonup</a></p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>boolean</code></div>
+        </section>
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_mouse_wheel" data-kind="function" data-name="on_mouse_wheel">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_mouse_wheel">on_mouse_wheel</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:398</div>
+        </header>
+        <pre class="signature"><code>on_mouse_wheel(step)</code></pre>
+        
+        <div class="description"><p>Scroll up/down</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>step</code></td><td><code>number</code></td><td><p>scroll direction: -1 or 1</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_mouse_wheel_h" data-kind="function" data-name="on_mouse_wheel_h">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_mouse_wheel_h">on_mouse_wheel_h</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:407</div>
+        </header>
+        <pre class="signature"><code>on_mouse_wheel_h(step)</code></pre>
+        
+        <div class="description"><p>Scroll left/right</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>step</code></td><td><code>number</code></td><td><p>scroll direction: -1 or 1</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_notify_data" data-kind="function" data-name="on_notify_data">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_notify_data">on_notify_data</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:415</div>
+        </header>
+        <pre class="signature"><code>on_notify_data(name, info)</code></pre>
+        
+        <div class="description"><p>Called in other panels after <a href="window.html#NotifyOthers">window.NotifyOthers</a> is executed.<br> This callback belongs to the legacy <a href="window.html#NotifyOthers">NotifyOthers</a> compatibility path. New code that needs asynchronous structured-clone messaging between panels and/or Workers should prefer <a href="BroadcastChannel.html#BroadcastChannel">BroadcastChannel</a>.<br> <br> <b>!!! Beware !!!</b><br> 1. Data from <b>info</b> argument is only accessible inside <a href="module-Callbacks.html#on_notify_data">on_notify_data</a> callback: if stored and accessed outside of the callback it will throw JS error.<br> This also applies to the data produced from that <b>info</b>: e.g. storing <a href="FbMetadbHandle.html#Path">info.Path</a> directly (if <b>info</b> is <a href="FbMetadbHandle.html#FbMetadbHandle">FbMetadbHandle</a>).<br> 2. If you want to store the data from <b>info</b> you have to perform a deep copy:<br> - <b>String(info)</b> for strings.<br> - <b>JSON.parse(JSON.stringify(info))</b> for serializable objects.<br> - <b>new ObjectType(info)</b> for objects that have an approppriate constructor available, e.g. <a href="GdiBitmap.html#GdiBitmap">GdiBitmap</a> or <a href="FbMetadbHandleList.html#FbMetadbHandleList">FbMetadbHandleList</a>.<br> 3. <b>info</b> argument is shared between panels, so it should NOT be modified in any way.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>name</code></td><td><code>string</code></td><td></td></tr><tr><td><code>info</code></td><td><code>*</code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_output_device_changed" data-kind="function" data-name="on_output_device_changed">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_output_device_changed">on_output_device_changed</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:435</div>
+        </header>
+        <pre class="signature"><code>on_output_device_changed()</code></pre>
+        
+        <div class="description"><p>Called when output device changes. Use <a href="fb.html#GetOutputDevices">fb.GetOutputDevices</a> to retrieve settings.<br> Note: available only in foobar2000 v1.4 and later.</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_paint" data-kind="function" data-name="on_paint">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_paint">on_paint</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:443</div>
+        </header>
+        <pre class="signature"><code>on_paint(gr)</code></pre>
+        
+        <div class="description"><p>Called when window is ready to draw.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>gr</code></td><td><code><a class="type-link" href="GdiGraphics.html#GdiGraphics">GdiGraphics</a></code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_panel_mouse_enter" data-kind="function" data-name="on_panel_mouse_enter">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_panel_mouse_enter">on_panel_mouse_enter</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:659</div>
+        </header>
+        <pre class="signature"><code>on_panel_mouse_enter(name)</code></pre>
+        
+        <div class="description"><p>Raises when mouse pointer entering JSplitter child panel area<br> Works only if <a href="window.html#TrackMouseEnterLeaveOnPanels">window.TrackMouseEnterLeaveOnPanels</a> is true</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>name</code></td><td><code>string</code></td><td><p>of panel mouse pointer enters</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_panel_mouse_leave" data-kind="function" data-name="on_panel_mouse_leave">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_panel_mouse_leave">on_panel_mouse_leave</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:678</div>
+        </header>
+        <pre class="signature"><code>on_panel_mouse_leave(name)</code></pre>
+        
+        <div class="description"><p>Raises when mouse pointer leaving JSplitter child panel area<br> Works only if <a href="window.html#TrackMouseEnterLeaveOnPanels">window.TrackMouseEnterLeaveOnPanels</a> is true</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>name</code></td><td><code>string</code></td><td><p>of panel mouse pointer leaves</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_panel_mouse_move" data-kind="function" data-name="on_panel_mouse_move">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_panel_mouse_move">on_panel_mouse_move</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:667</div>
+        </header>
+        <pre class="signature"><code>on_panel_mouse_move(name, x, y, mask)</code></pre>
+        
+        <div class="description"><p>Raises when mouse pointer moving over JSplitter child panel area<br> Works only if <a href="window.html#TrackMouseMoveOnPanels">window.TrackMouseMoveOnPanels</a> is true</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>name</code></td><td><code>string</code></td><td><p>of panel mouse pointer moves over</p></td></tr><tr><td><code>x</code></td><td><code>number</code></td><td></td></tr><tr><td><code>y</code></td><td><code>number</code></td><td></td></tr><tr><td><code>mask</code></td><td><code>number</code></td><td><p>Mask for mouse callbacks, see flags like <a href="module-Flags.html#MK_LBUTTON">MK_LBUTTON</a></p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_playback_dynamic_info" data-kind="function" data-name="on_playback_dynamic_info">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_playback_dynamic_info">on_playback_dynamic_info</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:459</div>
+        </header>
+        <pre class="signature"><code>on_playback_dynamic_info()</code></pre>
+        
+        <div class="description"><p>Called when dynamic info (VBR bitrate etc) changes.</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_playback_dynamic_info_track" data-kind="function" data-name="on_playback_dynamic_info_track">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_playback_dynamic_info_track">on_playback_dynamic_info_track</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:466</div>
+        </header>
+        <pre class="signature"><code>on_playback_dynamic_info_track()</code></pre>
+        
+        <div class="description"><p>Called when Per-track dynamic info (stream track titles etc) changes.<br> Happens less often than <a href="module-Callbacks.html#on_playback_dynamic_info">on_playback_dynamic_info</a>.</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_playback_edited" data-kind="function" data-name="on_playback_edited">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_playback_edited">on_playback_edited</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:474</div>
+        </header>
+        <pre class="signature"><code>on_playback_edited(handle)</code></pre>
+        
+        <div class="description"><p>Called when currently playing file gets edited.<br> It's also called by components that provide tag-like data such as foo_playcount.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>handle</code></td><td><code><a class="type-link" href="FbMetadbHandle.html#FbMetadbHandle">FbMetadbHandle</a></code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_playback_follow_cursor_changed" data-kind="function" data-name="on_playback_follow_cursor_changed">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_playback_follow_cursor_changed">on_playback_follow_cursor_changed</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:451</div>
+        </header>
+        <pre class="signature"><code>on_playback_follow_cursor_changed(state)</code></pre>
+        
+        <div class="description"><p>Called when "playback follow cursor" state is changed.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>state</code></td><td><code>boolean</code></td><td><p>current "playback follow cursor" value</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_playback_new_track" data-kind="function" data-name="on_playback_new_track">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_playback_new_track">on_playback_new_track</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:483</div>
+        </header>
+        <pre class="signature"><code>on_playback_new_track(handle)</code></pre>
+        
+        <div class="description"><p>Playback advanced to the new track.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>handle</code></td><td><code><a class="type-link" href="FbMetadbHandle.html#FbMetadbHandle">FbMetadbHandle</a></code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_playback_order_changed" data-kind="function" data-name="on_playback_order_changed">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_playback_order_changed">on_playback_order_changed</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:491</div>
+        </header>
+        <pre class="signature"><code>on_playback_order_changed(new_order_index)</code></pre>
+        
+        <div class="description"><p>Called when playback order is changed.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>new_order_index</code></td><td><code>any</code></td><td><p>see <a href="module-Flags.html#PlaybackOrder">PlaybackOrder</a> enum</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_playback_pause" data-kind="function" data-name="on_playback_pause">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_playback_pause">on_playback_pause</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:499</div>
+        </header>
+        <pre class="signature"><code>on_playback_pause(state)</code></pre>
+        
+        <div class="description"></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>state</code></td><td><code>boolean</code></td><td><p>true when paused, false when unpaused.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_playback_queue_changed" data-kind="function" data-name="on_playback_queue_changed">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_playback_queue_changed">on_playback_queue_changed</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:505</div>
+        </header>
+        <pre class="signature"><code>on_playback_queue_changed(origin)</code></pre>
+        
+        <div class="description"></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>origin</code></td><td><code>number</code></td><td><p>see <a href="module-Flags.html#QueueChangeOrigin">QueueChangeOrigin</a> enum</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_playback_seek" data-kind="function" data-name="on_playback_seek">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_playback_seek">on_playback_seek</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:511</div>
+        </header>
+        <pre class="signature"><code>on_playback_seek(time)</code></pre>
+        
+        <div class="description"></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>time</code></td><td><code><a class="type-link" href="globals.html#float">float</a></code></td><td><p>new position in seconds</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_playback_starting" data-kind="function" data-name="on_playback_starting">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_playback_starting">on_playback_starting</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:517</div>
+        </header>
+        <pre class="signature"><code>on_playback_starting(cmd, is_paused)</code></pre>
+        
+        <div class="description"><p>Playback process is being initialized.<br> <a href="module-Callbacks.html#on_playback_new_track">on_playback_new_track</a> should be called soon after this when first file is successfully opened for decoding.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>cmd</code></td><td><code>number</code></td><td><p>see <a href="module-Flags.html#PlaybackStartCmd">PlaybackStartCmd</a> enum<br> - 0 Default<br> - 1 Play<br> - 2 Plays the next track from the current playlist according to the current playback order<br> - 3 Plays the previous track from the current playlist according to the current playback order<br> - 4 settrack (internal fb2k value)<br> - 5 Plays a random track from the current playlist<br> - 6 resume (internal fb2k value)</p></td></tr><tr><td><code>is_paused</code></td><td><code>boolean</code></td><td><p>Current paused state</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_playback_stop" data-kind="function" data-name="on_playback_stop">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_playback_stop">on_playback_stop</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:535</div>
+        </header>
+        <pre class="signature"><code>on_playback_stop(reason)</code></pre>
+        
+        <div class="description"></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>reason</code></td><td><code>number</code></td><td><p>see <a href="module-Flags.html#PlaybackStopReason">PlaybackStopReason</a> enum</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_playback_time" data-kind="function" data-name="on_playback_time">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_playback_time">on_playback_time</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:541</div>
+        </header>
+        <pre class="signature"><code>on_playback_time(time)</code></pre>
+        
+        <div class="description"><p>Called every second, for time display.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>time</code></td><td><code><a class="type-link" href="globals.html#float">float</a></code></td><td><p>current playback time in seconds</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_playlist_item_ensure_visible" data-kind="function" data-name="on_playlist_item_ensure_visible">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_playlist_item_ensure_visible">on_playlist_item_ensure_visible</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:549</div>
+        </header>
+        <pre class="signature"><code>on_playlist_item_ensure_visible(playlistIndex, playlistItemIndex)</code></pre>
+        
+        <div class="description"></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>playlistIndex</code></td><td><code>number</code></td><td></td></tr><tr><td><code>playlistItemIndex</code></td><td><code>number</code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_playlist_items_added" data-kind="function" data-name="on_playlist_items_added">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_playlist_items_added">on_playlist_items_added</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:556</div>
+        </header>
+        <pre class="signature"><code>on_playlist_items_added(playlistIndex)</code></pre>
+        
+        <div class="description"></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>playlistIndex</code></td><td><code>number</code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_playlist_items_removed" data-kind="function" data-name="on_playlist_items_removed">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_playlist_items_removed">on_playlist_items_removed</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:562</div>
+        </header>
+        <pre class="signature"><code>on_playlist_items_removed(playlistIndex, new_count)</code></pre>
+        
+        <div class="description"></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>playlistIndex</code></td><td><code>number</code></td><td></td></tr><tr><td><code>new_count</code></td><td><code>number</code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_playlist_items_reordered" data-kind="function" data-name="on_playlist_items_reordered">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_playlist_items_reordered">on_playlist_items_reordered</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:569</div>
+        </header>
+        <pre class="signature"><code>on_playlist_items_reordered(playlistIndex)</code></pre>
+        
+        <div class="description"><p>Changes selection too. Doesn't actually change the set of items that are selected or item having focus, just changes their order.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>playlistIndex</code></td><td><code>number</code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_playlist_items_selection_change" data-kind="function" data-name="on_playlist_items_selection_change">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_playlist_items_selection_change">on_playlist_items_selection_change</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:577</div>
+        </header>
+        <pre class="signature"><code>on_playlist_items_selection_change()</code></pre>
+        
+        <div class="description"><p>Workaround for some 3rd party playlist viewers not working with <a href="module-Callbacks.html#on_selection_changed">on_selection_changed</a>.</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_playlist_stop_after_current_changed" data-kind="function" data-name="on_playlist_stop_after_current_changed">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_playlist_stop_after_current_changed">on_playlist_stop_after_current_changed</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:584</div>
+        </header>
+        <pre class="signature"><code>on_playlist_stop_after_current_changed(state)</code></pre>
+        
+        <div class="description"><p>Called when "stop after current" is enabled/disabled.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>state</code></td><td><code>boolean</code></td><td><p>"stop after current" value</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_playlist_switch" data-kind="function" data-name="on_playlist_switch">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_playlist_switch">on_playlist_switch</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:592</div>
+        </header>
+        <pre class="signature"><code>on_playlist_switch()</code></pre>
+        
+        <div class="description"></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_playlists_changed" data-kind="function" data-name="on_playlists_changed">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_playlists_changed">on_playlists_changed</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:597</div>
+        </header>
+        <pre class="signature"><code>on_playlists_changed()</code></pre>
+        
+        <div class="description"><p>Called when:<br> - Playlists are added/removed/reordered/renamed.<br> - A playlist's lock status changes through the use of <a href="plman.html#SetPlaylistLockedActions">plman.SetPlaylistLockedActions</a> or components such as <b>foo_utils</b> or <b>foo_playlist_attributes</b>.</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_replaygain_mode_changed" data-kind="function" data-name="on_replaygain_mode_changed">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_replaygain_mode_changed">on_replaygain_mode_changed</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:607</div>
+        </header>
+        <pre class="signature"><code>on_replaygain_mode_changed(new_mode)</code></pre>
+        
+        <div class="description"><p>Note: available only in foobar2000 v1.4 and later.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>new_mode</code></td><td><code>number</code></td><td><p>see <a href="module-Flags.html#ReplayGainMode">ReplayGainMode</a> enum</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_run_cmd_async_done" data-kind="function" data-name="on_run_cmd_async_done">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#on_run_cmd_async_done">on_run_cmd_async_done</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:740</div>
+        </header>
+        <pre class="signature"><code>on_run_cmd_async_done(task_id, success, exit_code, stdout, stderr)</code></pre>
+        
+        <div class="description"><p>Called when a process started by <a href="utils.html#RunCmdAsync">utils.RunCmdAsync</a> finishes, fails to start, or times out.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>task_id</code></td><td><code>number</code></td><td><p>Task id returned by <a href="utils.html#RunCmdAsync">utils.RunCmdAsync</a>.<br></p></td></tr><tr><td><code>success</code></td><td><code>boolean</code></td><td><p>true only when the process was started, finished before timeout, and exited with code 0.<br> false when the process fails to start, times out, or exits with a non-zero code.<br></p></td></tr><tr><td><code>exit_code</code></td><td><code>number</code></td><td><p>Process exit code.<br> If the process timed out, this value is 0xFFFFFFFF.<br></p></td></tr><tr><td><code>stdout</code></td><td><code>string</code></td><td><p>Captured standard output.<br></p></td></tr><tr><td><code>stderr</code></td><td><code>string</code></td><td><p>Captured standard error and internal error messages.<br></p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_script_unload" data-kind="function" data-name="on_script_unload">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_script_unload">on_script_unload</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:615</div>
+        </header>
+        <pre class="signature"><code>on_script_unload()</code></pre>
+        
+        <div class="description"><p>Called when:<br> - Panel script is reloaded via context menu > Reload.<br> - Panel script is changed via panel menu > Configure.<br> - fb2k is exiting normally.<br> Not called when:<br> - Script fails with error.<br> - fb2k closed externally (e.g. killed with process manager).<br> - fb2k fails with exception.</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_selection_changed" data-kind="function" data-name="on_selection_changed">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_selection_changed">on_selection_changed</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:629</div>
+        </header>
+        <pre class="signature"><code>on_selection_changed()</code></pre>
+        
+        <div class="description"><p>Called when selection changes based on "File>Preferences>Display>Selection viewers".</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_size" data-kind="function" data-name="on_size">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_size">on_size</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:636</div>
+        </header>
+        <pre class="signature"><code>on_size(width, height)</code></pre>
+        
+        <div class="description"><p>Called when panel is resized.<br> Note: width and height arguments have the same values as <a href="window.html#Width">window.Width</a> and <a href="window.html#Height">window.Height</a>.<br> <b>IMPORTANT</b>: do NOT call <a href="window.html#Repaint">window.Repaint</a> from this callback!</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>width</code></td><td><code>number</code></td><td></td></tr><tr><td><code>height</code></td><td><code>number</code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="on_volume_change" data-kind="function" data-name="on_volume_change">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_volume_change">on_volume_change</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:647</div>
+        </header>
+        <pre class="signature"><code>on_volume_change(val)</code></pre>
+        
+        <div class="description"></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>val</code></td><td><code><a class="type-link" href="globals.html#float">float</a></code></td><td><p>volume level in dB. Minimum is -100. Maximum is 0.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="PerformanceObserverCallback" data-kind="function" data-name="performanceobservercallback">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#PerformanceObserverCallback">PerformanceObserverCallback</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:732</div>
+        </header>
+        <pre class="signature"><code>PerformanceObserverCallback(entries, observer)</code></pre>
+        
+        <div class="description"><p>Callback that will be invoked when observed performance events are recorded. Specified in <a href="PerformanceObserver.html#PerformanceObserver">PerformanceObserver</a> constructor<br></p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>entries</code></td><td><code><a class="type-link" href="PerformanceObserverEntryList.html#PerformanceObserverEntryList">PerformanceObserverEntryList</a></code></td><td><p>The list of performance observer entries.</p></td></tr><tr><td><code>observer</code></td><td><code><a class="type-link" href="PerformanceObserver.html#PerformanceObserver">PerformanceObserver</a></code></td><td><p>The observer object that is receiving the above entries.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article></main>
+    <script src="assets/search-data.js"></script><script src="assets/app.js"></script>
+</body>
+</html>

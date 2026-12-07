@@ -1,4 +1,6 @@
 function JSButton(x, y, w, h, label, name, tooltip_text, fonDown, fonUp, fonDbleClick, N_img, H_img, btn_index, state, hover_color, hover_bar_bottom, btn_font) {
+    // Opt-in only: other panels keep their existing geometry.
+    this.scaleGeometry = function (value) { return value; };
     this.state = state ? state : ButtonStates.normal;
     this.font = btn_font ? btn_font : g_font.normal;	
     this.x = x;
@@ -75,18 +77,18 @@ function JSButton(x, y, w, h, label, name, tooltip_text, fonDown, fonUp, fonDble
 		
 		if(this.name == "Foobar"){
 			if(this.display_label) {
-				this.w = Math.round(gr.CalcTextWidth(this.label, g_font.normal)+this.N_img.Width+this.padding[1]+this.padding[3])+4;			
+				this.w = Math.round(gr.CalcTextWidth(this.label, g_font.normal)+this.N_img.Width+this.padding[1]+this.padding[3])+this.scaleGeometry(4);
 			}				
 		} else {
 			if(!this.display_label){
 				var text2_draw = '';
-				var width_adjustement = -4;
+				var width_adjustement = -this.scaleGeometry(4);
 			} else if(this.upperCase) {
 				var text2_draw = this.label_uppercase;
-				var width_adjustement = 3
+				var width_adjustement = this.scaleGeometry(3)
 			} else {
 				var text2_draw = this.label;			
-				var width_adjustement = 3;				
+				var width_adjustement = this.scaleGeometry(3);
 			}
 			var text_size = this.display_label ? gr.CalcTextWidth(text2_draw, g_font.normal) : 0; 
 			this.w = Math.round(text_size+this.padding[1]+this.padding[3]) + width_adjustement + this.N_img.Width;
@@ -125,13 +127,13 @@ function JSButton(x, y, w, h, label, name, tooltip_text, fonDown, fonUp, fonDble
 		if(this.hover_color && (this.state==ButtonStates.hover || this.state==ButtonStates.down))
 			gr.FillSolidRect(this.x, this.y, this.w, this.h, this.hover_color);
 
-		if((this.name == "search" || this.name == "fullscreen" || this.name == "lightswitch" || this.name == "nowplaying" || this.name == "rightsidebar") && compact_titlebar.isActive() && layout_state.isEqual(0)) {
+		if((this.name == "Configlayout" ||this.name == "search" || this.name == "fullscreen" || this.name == "lightswitch" || this.name == "nowplaying" || this.name == "rightsidebar") && compact_titlebar.isActive() && layout_state.isEqual(0)) {
 			if(this.state==ButtonStates.hover || this.state==ButtonStates.down){
 				//gr.FillSolidRect(this.x, -1, this.w, this.h, colors.settings_btn_hover_bg);
 				//gr.DrawRect(this.x-1, -1, this.w, this.h+1, 1.0, colors.settings_btn_line);
-				gr.FillSolidRect(this.x+this.w-1, 10, 1, this.h-20, colors.settings_btn_line);
+				gr.FillSolidRect(this.x+this.w-1, this.scaleGeometry(10), 1, this.h-this.scaleGeometry(20), colors.settings_btn_line);
 			} else {
-				gr.FillSolidRect(this.x+this.w-1, 10, 1, this.h-20, colors.settings_btn_line);
+				gr.FillSolidRect(this.x+this.w-1, this.scaleGeometry(10), 1, this.h-this.scaleGeometry(20), colors.settings_btn_line);
 			}				
 		}
 		
@@ -165,8 +167,9 @@ function JSButton(x, y, w, h, label, name, tooltip_text, fonDown, fonUp, fonDble
 			text_color = (this.name == "Foobar")?colors.normal_txt:colors.inactive_txt;			
 		}
 		
-		if(!this.display_label || this.label=="") 
+		if(!this.display_label || this.label=="") {
 			var btn_x = this.x+Math.floor((this.w-b_img.Width)/2)+this.img_x_adjustement;
+		}
 		else var btn_x = padding_x+this.img_x_adjustement;
         switch (this.state)
         {    
@@ -177,7 +180,7 @@ function JSButton(x, y, w, h, label, name, tooltip_text, fonDown, fonUp, fonDble
             gr.DrawImage(b_img, btn_x, this.y+Math.floor((this.h-b_img.Height)/2)+this.img_y_adjustement, b_img.Width, b_img.Height, 0, 0, b_img.Width, b_img.Height,0,btn_opacity);
             break;            
         }   
-
+		gr.SetSmoothingMode(0);
 		if(this.display_label && this.label!="") {
 			var text2_draw = (this.upperCase) ? this.label_uppercase : this.label;
 			gr.GdiDrawText(text2_draw, this.font, text_color, padding_x+b_img.Width+this.txt_x_adjustement, this.y+this.txt_y_adjustement, this.w, this.h, DT_LEFT| DT_VCENTER | DT_CALCRECT | DT_NOPREFIX);	

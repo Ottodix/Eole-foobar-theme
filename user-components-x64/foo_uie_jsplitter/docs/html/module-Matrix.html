@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Matrix — JSplitter API</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <a class="brand" href="index.html">JSplitter API</a>
+        <div class="search-box">
+            <input id="doc-search" type="search" placeholder="Search API" autocomplete="off">
+            <div id="search-results" class="search-results" hidden></div>
+        </div>
+        <nav class="nav-groups">
+            <div class="nav-page-tree" data-nav-root="__globals__">
+        <a class="nav-link nav-page-link" href="globals.html">Globals</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div>
+            <div class="nav-group"><div class="nav-title">Namespaces</div><div class="nav-page-tree" data-nav-root="console">
+        <a class="nav-link nav-page-link" href="console.html">console</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="d2d">
+        <a class="nav-link nav-page-link" href="d2d.html">d2d</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="fb">
+        <a class="nav-link nav-page-link" href="fb.html">fb</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="gdi">
+        <a class="nav-link nav-page-link" href="gdi.html">gdi</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="performance">
+        <a class="nav-link nav-page-link" href="performance.html">performance</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="plman">
+        <a class="nav-link nav-page-link" href="plman.html">plman</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="utils">
+        <a class="nav-link nav-page-link" href="utils.html">utils</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="vis">
+        <a class="nav-link nav-page-link" href="vis.html">vis</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="window">
+        <a class="nav-link nav-page-link" href="window.html">window</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div></div><div class="nav-group"><div class="nav-title">Classes</div><div class="nav-page-tree" data-nav-root="ActiveXObject">
+        <a class="nav-link nav-page-link" href="ActiveXObject.html">ActiveXObject</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BinaryReader">
+        <a class="nav-link nav-page-link" href="BinaryReader.html">BinaryReader</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BinaryWriter">
+        <a class="nav-link nav-page-link" href="BinaryWriter.html">BinaryWriter</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BroadcastChannel">
+        <a class="nav-link nav-page-link" href="BroadcastChannel.html">BroadcastChannel</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ButtonObject">
+        <a class="nav-link nav-page-link" href="ButtonObject.html">ButtonObject</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ContextMenuManager">
+        <a class="nav-link nav-page-link" href="ContextMenuManager.html">ContextMenuManager</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DBitmap">
+        <a class="nav-link nav-page-link" href="D2DBitmap.html">D2DBitmap</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DBrush">
+        <a class="nav-link nav-page-link" href="D2DBrush.html">D2DBrush</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DCompileInfo">
+        <a class="nav-link nav-page-link" href="D2DCompileInfo.html">D2DCompileInfo</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DEffect">
+        <a class="nav-link nav-page-link" href="D2DEffect.html">D2DEffect</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DFont">
+        <a class="nav-link nav-page-link" href="D2DFont.html">D2DFont</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DGraphics">
+        <a class="nav-link nav-page-link" href="D2DGraphics.html">D2DGraphics</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DStrokeStyle">
+        <a class="nav-link nav-page-link" href="D2DStrokeStyle.html">D2DStrokeStyle</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="DriveInfo">
+        <a class="nav-link nav-page-link" href="DriveInfo.html">DriveInfo</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="DropTargetAction">
+        <a class="nav-link nav-page-link" href="DropTargetAction.html">DropTargetAction</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Enumerator">
+        <a class="nav-link nav-page-link" href="Enumerator.html">Enumerator</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ErrorEvent">
+        <a class="nav-link nav-page-link" href="ErrorEvent.html">ErrorEvent</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Event">
+        <a class="nav-link nav-page-link" href="Event.html">Event</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="EventTarget">
+        <a class="nav-link nav-page-link" href="EventTarget.html">EventTarget</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbAudioChunk">
+        <a class="nav-link nav-page-link" href="FbAudioChunk.html">FbAudioChunk</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbFileInfo">
+        <a class="nav-link nav-page-link" href="FbFileInfo.html">FbFileInfo</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbMetadbHandle">
+        <a class="nav-link nav-page-link" href="FbMetadbHandle.html">FbMetadbHandle</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbMetadbHandleList">
+        <a class="nav-link nav-page-link" href="FbMetadbHandleList.html">FbMetadbHandleList</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlaybackQueueItem">
+        <a class="nav-link nav-page-link" href="FbPlaybackQueueItem.html">FbPlaybackQueueItem</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlayingItemLocation">
+        <a class="nav-link nav-page-link" href="FbPlayingItemLocation.html">FbPlayingItemLocation</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlaylistRecycler">
+        <a class="nav-link nav-page-link" href="FbPlaylistRecycler.html">FbPlaylistRecycler</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbProfiler">
+        <a class="nav-link nav-page-link" href="FbProfiler.html">FbProfiler</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbTitleFormat">
+        <a class="nav-link nav-page-link" href="FbTitleFormat.html">FbTitleFormat</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbTooltip">
+        <a class="nav-link nav-page-link" href="FbTooltip.html">FbTooltip</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbUiSelectionHolder">
+        <a class="nav-link nav-page-link" href="FbUiSelectionHolder.html">FbUiSelectionHolder</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbWindow">
+        <a class="nav-link nav-page-link" href="FbWindow.html">FbWindow</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiBitmap">
+        <a class="nav-link nav-page-link" href="GdiBitmap.html">GdiBitmap</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiBrush">
+        <a class="nav-link nav-page-link" href="GdiBrush.html">GdiBrush</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiFont">
+        <a class="nav-link nav-page-link" href="GdiFont.html">GdiFont</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiGraphics">
+        <a class="nav-link nav-page-link" href="GdiGraphics.html">GdiGraphics</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiRawBitmap">
+        <a class="nav-link nav-page-link" href="GdiRawBitmap.html">GdiRawBitmap</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HtmlDocument">
+        <a class="nav-link nav-page-link" href="HtmlDocument.html">HtmlDocument</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HtmlNode">
+        <a class="nav-link nav-page-link" href="HtmlNode.html">HtmlNode</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MainMenuManager">
+        <a class="nav-link nav-page-link" href="MainMenuManager.html">MainMenuManager</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MenuObject">
+        <a class="nav-link nav-page-link" href="MenuObject.html">MenuObject</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MessageEvent">
+        <a class="nav-link nav-page-link" href="MessageEvent.html">MessageEvent</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PanelObject">
+        <a class="nav-link nav-page-link" href="PanelObject.html">PanelObject</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PerformanceObserver">
+        <a class="nav-link nav-page-link" href="PerformanceObserver.html">PerformanceObserver</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PerformanceObserverEntryList">
+        <a class="nav-link nav-page-link" href="PerformanceObserverEntryList.html">PerformanceObserverEntryList</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PromiseRejectionEvent">
+        <a class="nav-link nav-page-link" href="PromiseRejectionEvent.html">PromiseRejectionEvent</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="RunResult">
+        <a class="nav-link nav-page-link" href="RunResult.html">RunResult</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="SQLiteDatabase">
+        <a class="nav-link nav-page-link" href="SQLiteDatabase.html">SQLiteDatabase</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="SQLiteStatement">
+        <a class="nav-link nav-page-link" href="SQLiteStatement.html">SQLiteStatement</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="TextReader">
+        <a class="nav-link nav-page-link" href="TextReader.html">TextReader</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="TextWriter">
+        <a class="nav-link nav-page-link" href="TextWriter.html">TextWriter</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ThemeManager">
+        <a class="nav-link nav-page-link" href="ThemeManager.html">ThemeManager</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Visualization">
+        <a class="nav-link nav-page-link" href="Visualization.html">Visualization</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Worker">
+        <a class="nav-link nav-page-link" href="Worker.html">Worker</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="WorkerGlobalScope">
+        <a class="nav-link nav-page-link" href="WorkerGlobalScope.html">WorkerGlobalScope</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div></div><div class="nav-group"><div class="nav-title">Modules</div><div class="nav-page-tree" data-nav-root="module:Callbacks">
+        <a class="nav-link nav-page-link" href="module-Callbacks.html">Callbacks</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Codepages">
+        <a class="nav-link nav-page-link" href="module-Codepages.html">Codepages</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Effects">
+        <a class="nav-link nav-page-link" href="module-Effects.html">Effects</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><a class="nav-link" href="module-ESModules.html">ESModules</a><div class="nav-page-tree" data-nav-root="module:Flags">
+        <a class="nav-link nav-page-link" href="module-Flags.html">Flags</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Helpers">
+        <a class="nav-link nav-page-link" href="module-Helpers.html">Helpers</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Matrix">
+        <a class="nav-link nav-page-link active" href="module-Matrix.html">Matrix</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><a class="nav-link" href="module-TitleFormatting.html">TitleFormatting</a><a class="nav-link" href="module-Visualizations.html">Visualizations</a><a class="nav-link" href="module-WebAssembly.html">WebAssembly</a></div>
+            <div class="nav-group"><div class="nav-title">Tools</div><a class="nav-link " href="audit.html">Documentation audit</a></div>
+        </nav></aside>
+    <main class="content">
+        <div class="page-top"><a href="index.html">Documentation</a><span>/</span><b>Matrix</b></div>
+        
+    <article class="api-item" id="Matrix" data-kind="module" data-name="matrix">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-module">module</span></div>
+                <h2><a class="anchor" href="#Matrix">Matrix</a></h2>
+            </div>
+            <div class="source-location">Matrix.js:1</div>
+        </header>
+        
+        
+        <div class="description"><p>Matrix helpers<br></p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+        
+    <article class="api-item" id="Matrix3x2" data-kind="class" data-name="matrix3x2">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-class">class</span></div>
+                <h2><a class="anchor" href="#Matrix3x2">Matrix3x2</a></h2>
+            </div>
+            <div class="source-location">Matrix.js:6</div>
+        </header>
+        
+        
+        <div class="description"><p>Matrix class to provide helper functions for transforming the image in 3 dimensions.<br> For more information, see: <a href="https://learn.microsoft.com/en-us/windows/win32/api/d2d1helper/nl-d2d1helper-matrix3x2f" target="_blank" rel="noreferrer">https://learn.microsoft.com/en-us/windows/win32/api/d2d1helper/nl-d2d1helper-matrix3x2f</a><br> May be used for <a href="D2DGraphics.html#SetTransform">SetTransform</a>, <a href="D2DGraphics.html#ApplyTransform">ApplyTransform</a> or <a href="module-Effects.html#Effects.Effects">Effects.AffineTransform</a><br></p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="Matrix4x4" data-kind="class" data-name="matrix4x4">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-class">class</span></div>
+                <h2><a class="anchor" href="#Matrix4x4">Matrix4x4</a></h2>
+            </div>
+            <div class="source-location">Matrix.js:158</div>
+        </header>
+        
+        
+        <div class="description"><p>Matrix class to provide helper functions for transforming the image in 3 dimensions.<br> For more information, see: <a href="https://learn.microsoft.com/en-us/windows/win32/api/d2d1_1helper/nl-d2d1_1helper-matrix4x4f" target="_blank" rel="noreferrer">https://learn.microsoft.com/en-us/windows/win32/api/d2d1_1helper/nl-d2d1_1helper-matrix4x4f</a><br> May be used for <a href="module-Effects.html#Effects.Effects">Effects.D3DTransform</a><br></p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="Determinant" data-kind="method" data-name="determinant">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag">static</span></div>
+                <h2><a class="anchor" href="#Determinant">Determinant</a></h2>
+            </div>
+            <div class="source-location">Matrix.js:98</div>
+        </header>
+        <pre class="signature"><code>Determinant(m)</code></pre>
+        
+        <div class="description"><p>Returns determinant for specified matrix.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>m</code></td><td><code>Float32Array</code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="globals.html#float">float</a></code></div>
+        </section>
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="Matrix.Matrix4x4.Determinant" data-kind="method" data-name="determinant">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag">static</span></div>
+                <h2><a class="anchor" href="#Matrix.Matrix4x4.Determinant">Determinant</a></h2>
+            </div>
+            <div class="source-location">Matrix.js:428</div>
+        </header>
+        <pre class="signature"><code>Determinant(m)</code></pre>
+        
+        <div class="description"><p>Returns determinant for specified matrix.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>m</code></td><td><code>Float32Array</code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="globals.html#float">float</a></code></div>
+        </section>
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="Identity" data-kind="method" data-name="identity">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag">static</span></div>
+                <h2><a class="anchor" href="#Identity">Identity</a></h2>
+            </div>
+            <div class="source-location">Matrix.js:16</div>
+        </header>
+        <pre class="signature"><code>Identity()</code></pre>
+        
+        <div class="description"><p>Generates identity matrix.</p></div>
+        
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>Float32Array</code></div>
+        </section>
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="Matrix.Matrix4x4.Identity" data-kind="method" data-name="identity">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag">static</span></div>
+                <h2><a class="anchor" href="#Matrix.Matrix4x4.Identity">Identity</a></h2>
+            </div>
+            <div class="source-location">Matrix.js:168</div>
+        </header>
+        <pre class="signature"><code>Identity()</code></pre>
+        
+        <div class="description"><p>Generates identity matrix.</p></div>
+        
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>Float32Array</code></div>
+        </section>
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="Multiply" data-kind="method" data-name="multiply">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag">static</span></div>
+                <h2><a class="anchor" href="#Multiply">Multiply</a></h2>
+            </div>
+            <div class="source-location">Matrix.js:108</div>
+        </header>
+        <pre class="signature"><code>Multiply(...matrices)</code></pre>
+        
+        <div class="description"><p>Returns product of two or more matrices.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>matrices</code></td><td><code>Array&lt;Float32Array&gt;</code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>Float32Array</code></div>
+        </section>
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="Matrix.Matrix4x4.Multiply" data-kind="method" data-name="multiply">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag">static</span></div>
+                <h2><a class="anchor" href="#Matrix.Matrix4x4.Multiply">Multiply</a></h2>
+            </div>
+            <div class="source-location">Matrix.js:370</div>
+        </header>
+        <pre class="signature"><code>Multiply(...matrices)</code></pre>
+        
+        <div class="description"><p>Returns product of two or more matrices.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>matrices</code></td><td><code>Array&lt;Float32Array&gt;</code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>Float32Array</code></div>
+        </section>
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="PerspectiveProjection" data-kind="method" data-name="perspectiveprojection">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag">static</span></div>
+                <h2><a class="anchor" href="#PerspectiveProjection">PerspectiveProjection</a></h2>
+            </div>
+            <div class="source-location">Matrix.js:304</div>
+        </header>
+        <pre class="signature"><code>PerspectiveProjection(depth)</code></pre>
+        
+        <div class="description"><p>A perspective transformation with a depth value.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>depth</code></td><td><code><a class="type-link" href="globals.html#float">float</a></code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>Float32Array</code></div>
+        </section>
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="Rotation" data-kind="method" data-name="rotation">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag">static</span></div>
+                <h2><a class="anchor" href="#Rotation">Rotation</a></h2>
+            </div>
+            <div class="source-location">Matrix.js:61</div>
+        </header>
+        <pre class="signature"><code>Rotation(angle, centerX, centerY)</code></pre>
+        
+        <div class="description"><p>Creates a rotation transformation that has the specified angle and center point.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>angle</code></td><td><code><a class="type-link" href="globals.html#float">float</a></code></td><td></td></tr><tr><td><code>centerX</code></td><td><code><a class="type-link" href="globals.html#float">float</a></code></td><td></td></tr><tr><td><code>centerY</code></td><td><code><a class="type-link" href="globals.html#float">float</a></code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>Float32Array</code></div>
+        </section>
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="RotationArbitraryAxis" data-kind="method" data-name="rotationarbitraryaxis">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag">static</span></div>
+                <h2><a class="anchor" href="#RotationArbitraryAxis">RotationArbitraryAxis</a></h2>
+            </div>
+            <div class="source-location">Matrix.js:327</div>
+        </header>
+        <pre class="signature"><code>RotationArbitraryAxis(x, y, z, degree)</code></pre>
+        
+        <div class="description"><p>Rotates the projection plane about the axis you specify.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>x</code></td><td><code><a class="type-link" href="globals.html#float">float</a></code></td><td></td></tr><tr><td><code>y</code></td><td><code><a class="type-link" href="globals.html#float">float</a></code></td><td></td></tr><tr><td><code>z</code></td><td><code><a class="type-link" href="globals.html#float">float</a></code></td><td></td></tr><tr><td><code>degree</code></td><td><code><a class="type-link" href="globals.html#float">float</a></code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>Float32Array</code></div>
+        </section>
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="RotationX" data-kind="method" data-name="rotationx">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag">static</span></div>
+                <h2><a class="anchor" href="#RotationX">RotationX</a></h2>
+            </div>
+            <div class="source-location">Matrix.js:216</div>
+        </header>
+        <pre class="signature"><code>RotationX(degreeX)</code></pre>
+        
+        <div class="description"><p>Generates a transform matrix that rotates the projection plane about the X axis.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>degreeX</code></td><td><code><a class="type-link" href="globals.html#float">float</a></code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>Float32Array</code></div>
+        </section>
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="RotationY" data-kind="method" data-name="rotationy">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag">static</span></div>
+                <h2><a class="anchor" href="#RotationY">RotationY</a></h2>
+            </div>
+            <div class="source-location">Matrix.js:234</div>
+        </header>
+        <pre class="signature"><code>RotationY(degreeY)</code></pre>
+        
+        <div class="description"><p>Generates a transform matrix that rotates the projection plane about the Y axis.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>degreeY</code></td><td><code><a class="type-link" href="globals.html#float">float</a></code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>Float32Array</code></div>
+        </section>
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="RotationZ" data-kind="method" data-name="rotationz">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag">static</span></div>
+                <h2><a class="anchor" href="#RotationZ">RotationZ</a></h2>
+            </div>
+            <div class="source-location">Matrix.js:252</div>
+        </header>
+        <pre class="signature"><code>RotationZ(degreeZ)</code></pre>
+        
+        <div class="description"><p>Generates a transform matrix that rotates the projection plane about the Z axis.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>degreeZ</code></td><td><code><a class="type-link" href="globals.html#float">float</a></code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>Float32Array</code></div>
+        </section>
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="Scale" data-kind="method" data-name="scale">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag">static</span></div>
+                <h2><a class="anchor" href="#Scale">Scale</a></h2>
+            </div>
+            <div class="source-location">Matrix.js:44</div>
+        </header>
+        <pre class="signature"><code>Scale(sx, sy, centerX, centerY)</code></pre>
+        
+        <div class="description"><p>Creates a scale transformation that has the specified scale factors and center point.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>sx</code></td><td><code><a class="type-link" href="globals.html#float">float</a></code></td><td></td></tr><tr><td><code>sy</code></td><td><code><a class="type-link" href="globals.html#float">float</a></code></td><td></td></tr><tr><td><code>centerX</code></td><td><code><a class="type-link" href="globals.html#float">float</a></code></td><td></td></tr><tr><td><code>centerY</code></td><td><code><a class="type-link" href="globals.html#float">float</a></code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>Float32Array</code></div>
+        </section>
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="Matrix.Matrix4x4.Scale" data-kind="method" data-name="scale">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag">static</span></div>
+                <h2><a class="anchor" href="#Matrix.Matrix4x4.Scale">Scale</a></h2>
+            </div>
+            <div class="source-location">Matrix.js:199</div>
+        </header>
+        <pre class="signature"><code>Scale(sx, sy, sz)</code></pre>
+        
+        <div class="description"><p>Generates a transform matrix that scales the projection plane in the X, Y, and/or Z direction.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>x</code></td><td><code><a class="type-link" href="globals.html#float">float</a></code></td><td></td></tr><tr><td><code>y</code></td><td><code><a class="type-link" href="globals.html#float">float</a></code></td><td></td></tr><tr><td><code>z</code></td><td><code><a class="type-link" href="globals.html#float">float</a></code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>Float32Array</code></div>
+        </section>
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="Skew" data-kind="method" data-name="skew">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag">static</span></div>
+                <h2><a class="anchor" href="#Skew">Skew</a></h2>
+            </div>
+            <div class="source-location">Matrix.js:80</div>
+        </header>
+        <pre class="signature"><code>Skew(angleX, angleY, centerX, centerY)</code></pre>
+        
+        <div class="description"><p>Creates a skew transformation that has the specified x-axis and y-axis values and center point.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>degreeX</code></td><td><code><a class="type-link" href="globals.html#float">float</a></code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>Float32Array</code></div>
+        </section>
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="SkewX" data-kind="method" data-name="skewx">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag">static</span></div>
+                <h2><a class="anchor" href="#SkewX">SkewX</a></h2>
+            </div>
+            <div class="source-location">Matrix.js:270</div>
+        </header>
+        <pre class="signature"><code>SkewX(degreeX)</code></pre>
+        
+        <div class="description"><p>Generates a transform matrix that skews the projection plane in the X direction.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>degreeX</code></td><td><code><a class="type-link" href="globals.html#float">float</a></code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>Float32Array</code></div>
+        </section>
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="SkewY" data-kind="method" data-name="skewy">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag">static</span></div>
+                <h2><a class="anchor" href="#SkewY">SkewY</a></h2>
+            </div>
+            <div class="source-location">Matrix.js:287</div>
+        </header>
+        <pre class="signature"><code>SkewY(degreeY)</code></pre>
+        
+        <div class="description"><p>Generates a transform matrix that skews the projection plane in the Y direction.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>degreeY</code></td><td><code><a class="type-link" href="globals.html#float">float</a></code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>Float32Array</code></div>
+        </section>
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="TransformPoint" data-kind="method" data-name="transformpoint">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag">static</span></div>
+                <h2><a class="anchor" href="#TransformPoint">TransformPoint</a></h2>
+            </div>
+            <div class="source-location">Matrix.js:144</div>
+        </header>
+        <pre class="signature"><code>TransformPoint(pointX, pointY, m)</code></pre>
+        
+        <div class="description"><p>Uses this matrix m to transform the specified point and returns the result.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>matrices</code></td><td><code>Array&lt;Float32Array&gt;</code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>Object(x, y)</code></div>
+        </section>
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="Translation" data-kind="method" data-name="translation">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag">static</span></div>
+                <h2><a class="anchor" href="#Translation">Translation</a></h2>
+            </div>
+            <div class="source-location">Matrix.js:29</div>
+        </header>
+        <pre class="signature"><code>Translation(dx, dy)</code></pre>
+        
+        <div class="description"><p>Creates a translation transformation that has the specified x and y displacements.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>dx</code></td><td><code><a class="type-link" href="globals.html#float">float</a></code></td><td></td></tr><tr><td><code>dy</code></td><td><code><a class="type-link" href="globals.html#float">float</a></code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>Float32Array</code></div>
+        </section>
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="Matrix.Matrix4x4.Translation" data-kind="method" data-name="translation">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag">static</span></div>
+                <h2><a class="anchor" href="#Matrix.Matrix4x4.Translation">Translation</a></h2>
+            </div>
+            <div class="source-location">Matrix.js:182</div>
+        </header>
+        <pre class="signature"><code>Translation(x, y, z)</code></pre>
+        
+        <div class="description"><p>Generates a transform matrix that translates the projection plane in the X, Y, or Z direction.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>x</code></td><td><code><a class="type-link" href="globals.html#float">float</a></code></td><td></td></tr><tr><td><code>y</code></td><td><code><a class="type-link" href="globals.html#float">float</a></code></td><td></td></tr><tr><td><code>z</code></td><td><code><a class="type-link" href="globals.html#float">float</a></code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>Float32Array</code></div>
+        </section>
+        
+        
+        
+        
+        
+    </article></main>
+    <script src="assets/search-data.js"></script><script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,4 +1,3 @@
-﻿var show_lyrics_btns = window.GetProperty("show lyrics btns", false);
 var ww = 0,
 	wh = 0;
 		
@@ -300,18 +299,13 @@ function on_mouse_wheel(step) {
 }
 
 function on_notify_data(name, info) {
+    if (EoleScaling.onNotify(name, info)) return;
 	let clone;
 	if (ui.id.local && name.startsWith('opt_')) {
 		clone = typeof info === 'string' ? String(info) : info;
 		on_cui_notify(name, clone);
 	}
 	switch (name) {
-		case 'show_lyrics_btns':
-			show_lyrics_btns = info;
-			window.SetProperty("show lyrics btns", show_lyrics_btns);
-			window.Repaint();
-			break;	
-		case "lyrics_state": lyrics_state.value = info; positionButtons(); break;		
 		case 'bio_chkTrackRev':
 			if (!$.server && ppt.showTrackRevOptions) {
 				clone = JSON.parse(JSON.stringify(info));
@@ -360,6 +354,9 @@ function on_notify_data(name, info) {
 			break;
 		case 'bio_getImg':
 			img.grab(info ? true : false);
+			break;
+		case 'bio_artistPhotosPublished':
+			img.refreshArtistPhotos(info[0], info[1]);
 			break;
 		case 'bio_getText':
 			txt.grab();
@@ -470,7 +467,6 @@ function on_paint(gr) {
 	but.draw(gr);
 	resize.drawEd(gr);
 	ui.lines(gr);
-	if(show_lyrics_btns) btns_manager.draw(gr);		
 }
 
 function on_playback_dynamic_info_track() {
@@ -553,6 +549,8 @@ function on_playlists_changed() {
 }
 
 function on_script_unload() {
+	server.cancelArtistPhotos(true);
+	server.cancelCoverDownload();
 	if ($.server) {
 		window.NotifyOthers(`bio_scriptUnload${ppt.serverName}`, 0);
 		timer.clear(timer.img);

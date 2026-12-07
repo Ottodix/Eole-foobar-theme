@@ -1,4 +1,4 @@
-﻿'use strict';
+'use strict';
 
 class Server {
 	constructor() {
@@ -7,6 +7,11 @@ class Server {
 		this.album = '';
 		this.albumArtist = '';
 		this.artist = '';
+		this.photoJob = null;
+		this.photoHistory = new Map();
+		this.photoStopped = false;
+		this.coverJob = null;
+		this.coverSearch = null;
 		this.artistMbid = {};
 		this.artistQid = {};
 		this.auto_corr = 1;
@@ -66,13 +71,22 @@ class Server {
 			'trailing': true
 		});
 
-		this.createImgDlFile();
 		this.checkNotFound();
 		this.setImgRecycler();
 		this.setLanguage();
 	}
 
 	// Methods
+
+	cancelArtistPhotos(unload) {
+		if (unload) this.photoStopped = true;
+		if (this.photoJob) this.photoJob.cancel(unload ? 'panel-unload' : 'artist-or-context-change');
+	}
+
+	cancelCoverDownload() {
+		if (this.coverJob) this.coverJob.cancel();
+		this.coverSearch = null;
+	}
 
 	checkNotFound() {
 		if (!$.file(this.notFound)) $.save(this.notFound, JSON.stringify([{
@@ -104,15 +118,6 @@ class Server {
 		if ((cfg.dlAmRev || cfg.dlLfmRev || cfg.dlWikiRev) && !track_done) {
 			if (ppt.showTrackRevOptions) this.getTrack(tr);
 			else window.NotifyOthers('bio_chkTrackRev', tr);
-		}
-	}
-
-	createImgDlFile() {
-		const n = `${cfg.storageFolder}foo_lastfm_img.vbs`
-		
-		if (!$.file(n)) {
-			const dl_im = 'If (WScript.Arguments.Count <> 2) Then\r\nWScript.Quit\r\nEnd If\r\n\r\nurl = WScript.Arguments(0)\r\nfile = WScript.Arguments(1)\r\n\r\nSet objFSO = Createobject("Scripting.FileSystemObject")\r\nIf objFSO.Fileexists(file) Then\r\nSet objFSO = Nothing\r\nWScript.Quit\r\nEnd If\r\n\r\nSet objXMLHTTP = CreateObject("MSXML2.XMLHTTP")\r\nobjXMLHTTP.open "GET", url, false\r\nobjXMLHTTP.send()\r\n\r\nIf objXMLHTTP.Status = 200 Then\r\nSet objADOStream = CreateObject("ADODB.Stream")\r\nobjADOStream.Open\r\nobjADOStream.Type = 1\r\nobjADOStream.Write objXMLHTTP.ResponseBody\r\nobjADOStream.Position = 0\r\nobjADOStream.SaveToFile file\r\nobjADOStream.Close\r\nSet objADOStream = Nothing\r\nEnd If\r\n\r\nSet objFSO = Nothing\r\nSet objXMLHTTP = Nothing';
-			$.save(n, dl_im, false);
 		}
 	}
 
@@ -223,6 +228,7 @@ class Server {
 		const stndBio = !art.ix || art.ix + 1 > art.arr.length;
 		let artist_done = false;
 		let new_artist = stndBio ? name.artist(art.focus, true) : art.arr[art.ix].name;
+		if (new_artist !== this.artist) this.cancelArtistPhotos();
 		if (new_artist == this.artist && !force || new_artist == '') artist_done = true; else this.artist = new_artist;
 		
 		const album = name.album(art.focus, true);
@@ -275,11 +281,14 @@ class Server {
 					title: title
 				});
 
+				// Photo retries have their own cache/backoff gate; artist_done also covers track changes.
+				if (cfg.dlArtImg && new_artist) {
+					const dl_art = new DldArtImages;
+					dl_art.run(this.artist, force, art, stndBio, supCache);
+				} else {
+					this.cancelArtistPhotos(); if (!artist_done) timer.decelerating();
+				}
 				if (!artist_done) {
-					if (cfg.dlArtImg) {
-						const dl_art = new DldArtImages;
-						dl_art.run(this.artist, force, art, stndBio, supCache);
-					} else timer.decelerating();
 
 					if (cfg.lfmSim && stndBio) {
 						const fo_sim = !panel.isRadio(art.focus) ? panel.cleanPth(cfg.pth.foLfmSim, art.focus, 'server') : panel.cleanPth(cfg.remap.foLfmSim, art.focus, 'remap', this.artist, '', 1);
@@ -407,6 +416,7 @@ class Server {
 			}
 			return;
 		}
+		this.cancelCoverDownload();
 		this.id.album = new_album_id;
 		this.id.composition = new_composition_id;
 

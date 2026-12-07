@@ -1,0 +1,2620 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>fb — JSplitter API</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <a class="brand" href="index.html">JSplitter API</a>
+        <div class="search-box">
+            <input id="doc-search" type="search" placeholder="Search API" autocomplete="off">
+            <div id="search-results" class="search-results" hidden></div>
+        </div>
+        <nav class="nav-groups">
+            <div class="nav-page-tree" data-nav-root="__globals__">
+        <a class="nav-link nav-page-link" href="globals.html">Globals</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div>
+            <div class="nav-group"><div class="nav-title">Namespaces</div><div class="nav-page-tree" data-nav-root="console">
+        <a class="nav-link nav-page-link" href="console.html">console</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="d2d">
+        <a class="nav-link nav-page-link" href="d2d.html">d2d</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="fb">
+        <a class="nav-link nav-page-link active" href="fb.html">fb</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="gdi">
+        <a class="nav-link nav-page-link" href="gdi.html">gdi</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="performance">
+        <a class="nav-link nav-page-link" href="performance.html">performance</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="plman">
+        <a class="nav-link nav-page-link" href="plman.html">plman</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="utils">
+        <a class="nav-link nav-page-link" href="utils.html">utils</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="vis">
+        <a class="nav-link nav-page-link" href="vis.html">vis</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="window">
+        <a class="nav-link nav-page-link" href="window.html">window</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div></div><div class="nav-group"><div class="nav-title">Classes</div><div class="nav-page-tree" data-nav-root="ActiveXObject">
+        <a class="nav-link nav-page-link" href="ActiveXObject.html">ActiveXObject</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BinaryReader">
+        <a class="nav-link nav-page-link" href="BinaryReader.html">BinaryReader</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BinaryWriter">
+        <a class="nav-link nav-page-link" href="BinaryWriter.html">BinaryWriter</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BroadcastChannel">
+        <a class="nav-link nav-page-link" href="BroadcastChannel.html">BroadcastChannel</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ButtonObject">
+        <a class="nav-link nav-page-link" href="ButtonObject.html">ButtonObject</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ContextMenuManager">
+        <a class="nav-link nav-page-link" href="ContextMenuManager.html">ContextMenuManager</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DBitmap">
+        <a class="nav-link nav-page-link" href="D2DBitmap.html">D2DBitmap</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DBrush">
+        <a class="nav-link nav-page-link" href="D2DBrush.html">D2DBrush</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DCompileInfo">
+        <a class="nav-link nav-page-link" href="D2DCompileInfo.html">D2DCompileInfo</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DEffect">
+        <a class="nav-link nav-page-link" href="D2DEffect.html">D2DEffect</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DFont">
+        <a class="nav-link nav-page-link" href="D2DFont.html">D2DFont</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DGraphics">
+        <a class="nav-link nav-page-link" href="D2DGraphics.html">D2DGraphics</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DStrokeStyle">
+        <a class="nav-link nav-page-link" href="D2DStrokeStyle.html">D2DStrokeStyle</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="DriveInfo">
+        <a class="nav-link nav-page-link" href="DriveInfo.html">DriveInfo</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="DropTargetAction">
+        <a class="nav-link nav-page-link" href="DropTargetAction.html">DropTargetAction</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Enumerator">
+        <a class="nav-link nav-page-link" href="Enumerator.html">Enumerator</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ErrorEvent">
+        <a class="nav-link nav-page-link" href="ErrorEvent.html">ErrorEvent</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Event">
+        <a class="nav-link nav-page-link" href="Event.html">Event</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="EventTarget">
+        <a class="nav-link nav-page-link" href="EventTarget.html">EventTarget</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbAudioChunk">
+        <a class="nav-link nav-page-link" href="FbAudioChunk.html">FbAudioChunk</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbFileInfo">
+        <a class="nav-link nav-page-link" href="FbFileInfo.html">FbFileInfo</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbMetadbHandle">
+        <a class="nav-link nav-page-link" href="FbMetadbHandle.html">FbMetadbHandle</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbMetadbHandleList">
+        <a class="nav-link nav-page-link" href="FbMetadbHandleList.html">FbMetadbHandleList</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlaybackQueueItem">
+        <a class="nav-link nav-page-link" href="FbPlaybackQueueItem.html">FbPlaybackQueueItem</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlayingItemLocation">
+        <a class="nav-link nav-page-link" href="FbPlayingItemLocation.html">FbPlayingItemLocation</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlaylistRecycler">
+        <a class="nav-link nav-page-link" href="FbPlaylistRecycler.html">FbPlaylistRecycler</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbProfiler">
+        <a class="nav-link nav-page-link" href="FbProfiler.html">FbProfiler</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbTitleFormat">
+        <a class="nav-link nav-page-link" href="FbTitleFormat.html">FbTitleFormat</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbTooltip">
+        <a class="nav-link nav-page-link" href="FbTooltip.html">FbTooltip</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbUiSelectionHolder">
+        <a class="nav-link nav-page-link" href="FbUiSelectionHolder.html">FbUiSelectionHolder</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbWindow">
+        <a class="nav-link nav-page-link" href="FbWindow.html">FbWindow</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiBitmap">
+        <a class="nav-link nav-page-link" href="GdiBitmap.html">GdiBitmap</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiBrush">
+        <a class="nav-link nav-page-link" href="GdiBrush.html">GdiBrush</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiFont">
+        <a class="nav-link nav-page-link" href="GdiFont.html">GdiFont</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiGraphics">
+        <a class="nav-link nav-page-link" href="GdiGraphics.html">GdiGraphics</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiRawBitmap">
+        <a class="nav-link nav-page-link" href="GdiRawBitmap.html">GdiRawBitmap</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HtmlDocument">
+        <a class="nav-link nav-page-link" href="HtmlDocument.html">HtmlDocument</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HtmlNode">
+        <a class="nav-link nav-page-link" href="HtmlNode.html">HtmlNode</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MainMenuManager">
+        <a class="nav-link nav-page-link" href="MainMenuManager.html">MainMenuManager</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MenuObject">
+        <a class="nav-link nav-page-link" href="MenuObject.html">MenuObject</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MessageEvent">
+        <a class="nav-link nav-page-link" href="MessageEvent.html">MessageEvent</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PanelObject">
+        <a class="nav-link nav-page-link" href="PanelObject.html">PanelObject</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PerformanceObserver">
+        <a class="nav-link nav-page-link" href="PerformanceObserver.html">PerformanceObserver</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PerformanceObserverEntryList">
+        <a class="nav-link nav-page-link" href="PerformanceObserverEntryList.html">PerformanceObserverEntryList</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PromiseRejectionEvent">
+        <a class="nav-link nav-page-link" href="PromiseRejectionEvent.html">PromiseRejectionEvent</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="RunResult">
+        <a class="nav-link nav-page-link" href="RunResult.html">RunResult</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="SQLiteDatabase">
+        <a class="nav-link nav-page-link" href="SQLiteDatabase.html">SQLiteDatabase</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="SQLiteStatement">
+        <a class="nav-link nav-page-link" href="SQLiteStatement.html">SQLiteStatement</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="TextReader">
+        <a class="nav-link nav-page-link" href="TextReader.html">TextReader</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="TextWriter">
+        <a class="nav-link nav-page-link" href="TextWriter.html">TextWriter</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ThemeManager">
+        <a class="nav-link nav-page-link" href="ThemeManager.html">ThemeManager</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Visualization">
+        <a class="nav-link nav-page-link" href="Visualization.html">Visualization</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Worker">
+        <a class="nav-link nav-page-link" href="Worker.html">Worker</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="WorkerGlobalScope">
+        <a class="nav-link nav-page-link" href="WorkerGlobalScope.html">WorkerGlobalScope</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div></div><div class="nav-group"><div class="nav-title">Modules</div><div class="nav-page-tree" data-nav-root="module:Callbacks">
+        <a class="nav-link nav-page-link" href="module-Callbacks.html">Callbacks</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Codepages">
+        <a class="nav-link nav-page-link" href="module-Codepages.html">Codepages</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Effects">
+        <a class="nav-link nav-page-link" href="module-Effects.html">Effects</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><a class="nav-link" href="module-ESModules.html">ESModules</a><div class="nav-page-tree" data-nav-root="module:Flags">
+        <a class="nav-link nav-page-link" href="module-Flags.html">Flags</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Helpers">
+        <a class="nav-link nav-page-link" href="module-Helpers.html">Helpers</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Matrix">
+        <a class="nav-link nav-page-link" href="module-Matrix.html">Matrix</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><a class="nav-link" href="module-TitleFormatting.html">TitleFormatting</a><a class="nav-link" href="module-Visualizations.html">Visualizations</a><a class="nav-link" href="module-WebAssembly.html">WebAssembly</a></div>
+            <div class="nav-group"><div class="nav-title">Tools</div><a class="nav-link " href="audit.html">Documentation audit</a></div>
+        </nav></aside>
+    <main class="content">
+        <div class="page-top"><a href="index.html">Documentation</a><span>/</span><b>fb</b></div>
+        
+    <article class="api-item" id="fb" data-kind="namespace" data-name="fb">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-namespace">namespace</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#fb">fb</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:15</div>
+        </header>
+        
+        
+        <div class="description"><p>Functions for controlling foobar2000 and accessing it's data.</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+        
+    <article class="api-item" id="AlwaysOnTop" data-kind="property" data-name="alwaysontop">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
+                <h2><a class="anchor" href="#AlwaysOnTop">AlwaysOnTop</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:22</div>
+        </header>
+        <pre class="signature"><code>AlwaysOnTop: boolean</code></pre>
+        
+        <div class="description"></div>
+        
+        
+        
+        
+        
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code>fb.AlwaysOnTop = !fb.AlwaysOnTop; <span class="tok-comment">// Toggles the current value.</span></code></pre>
+        </section>
+        
+        
+    </article>
+
+    <article class="api-item" id="ComponentPath" data-kind="property" data-name="componentpath">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag">readonly</span></div>
+                <h2><a class="anchor" href="#ComponentPath">ComponentPath</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:43</div>
+        </header>
+        <pre class="signature"><code>ComponentPath: string</code></pre>
+        
+        <div class="description"></div>
+        
+        
+        
+        
+        
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code>console.log(fb.ComponentPath); <span class="tok-comment">// C:\Users\User\AppData\Roaming\foobar2000\user-components\foo_uie_jsplitter\</span></code></pre>
+        </section>
+        
+        
+    </article>
+
+    <article class="api-item" id="CursorFollowPlayback" data-kind="property" data-name="cursorfollowplayback">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
+                <h2><a class="anchor" href="#CursorFollowPlayback">CursorFollowPlayback</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:53</div>
+        </header>
+        <pre class="signature"><code>CursorFollowPlayback: boolean</code></pre>
+        
+        <div class="description"></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="CustomVolume" data-kind="property" data-name="customvolume">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span><span class="flag">readonly</span></div>
+                <h2><a class="anchor" href="#CustomVolume">CustomVolume</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:60</div>
+        </header>
+        <pre class="signature"><code>CustomVolume: boolean</code></pre>
+        
+        <div class="description"><p>It can be used for displaying the volume from UPnP devices.<br> It will return a value of -1 when using a normal device and that also indicates that <a href="fb.html#Volume">Volume</a> is writable.<br> When a custom volume control is active, you can not use <a href="fb.html#Volume">Volume</a> and must use <a href="fb.html#VolumeUp">VolumeUp</a> / <a href="fb.html#VolumeDown">VolumeDown</a> / <a href="fb.html#VolumeMute">VolumeMute</a>.</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="FoobarPath" data-kind="property" data-name="foobarpath">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag">readonly</span></div>
+                <h2><a class="anchor" href="#FoobarPath">FoobarPath</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:71</div>
+        </header>
+        <pre class="signature"><code>FoobarPath: string</code></pre>
+        
+        <div class="description"></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="IsPaused" data-kind="property" data-name="ispaused">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span><span class="flag">readonly</span></div>
+                <h2><a class="anchor" href="#IsPaused">IsPaused</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:78</div>
+        </header>
+        <pre class="signature"><code>IsPaused: boolean</code></pre>
+        
+        <div class="description"></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="IsPlaying" data-kind="property" data-name="isplaying">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span><span class="flag">readonly</span></div>
+                <h2><a class="anchor" href="#IsPlaying">IsPlaying</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:86</div>
+        </header>
+        <pre class="signature"><code>IsPlaying: boolean</code></pre>
+        
+        <div class="description"></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="PlaybackFollowCursor" data-kind="property" data-name="playbackfollowcursor">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
+                <h2><a class="anchor" href="#PlaybackFollowCursor">PlaybackFollowCursor</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:94</div>
+        </header>
+        <pre class="signature"><code>PlaybackFollowCursor: boolean</code></pre>
+        
+        <div class="description"></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="PlaybackLength" data-kind="property" data-name="playbacklength">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span><span class="flag">readonly</span></div>
+                <h2><a class="anchor" href="#PlaybackLength">PlaybackLength</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:101</div>
+        </header>
+        <pre class="signature"><code>PlaybackLength: <a class="type-link" href="globals.html#float">float</a></code></pre>
+        
+        <div class="description"></div>
+        
+        
+        
+        
+        
+        
+        
+        <section class="member-section">
+            <h3>Examples</h3>
+            <pre class="example"><code>console.log(fb.PlaybackLength); <span class="tok-comment">// 322.843414966166</span></code></pre><pre class="example"><code>console.log(Math.round(fb.PlaybackLength)); <span class="tok-comment">// 323</span></code></pre>
+        </section>
+        
+        
+    </article>
+
+    <article class="api-item" id="PlaybackTime" data-kind="property" data-name="playbacktime">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
+                <h2><a class="anchor" href="#PlaybackTime">PlaybackTime</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:115</div>
+        </header>
+        <pre class="signature"><code>PlaybackTime: <a class="type-link" href="globals.html#float">float</a></code></pre>
+        
+        <div class="description"></div>
+        
+        
+        
+        
+        
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code>fb.PlaybackTime = <span class="tok-number">60</span>; <span class="tok-comment">// Jumps to the 1 minute mark.</span></code></pre>
+        </section>
+        
+        
+    </article>
+
+    <article class="api-item" id="ProfilePath" data-kind="property" data-name="profilepath">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag">readonly</span></div>
+                <h2><a class="anchor" href="#ProfilePath">ProfilePath</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:125</div>
+        </header>
+        <pre class="signature"><code>ProfilePath: string</code></pre>
+        
+        <div class="description"></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="ReplaygainMode" data-kind="property" data-name="replaygainmode">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
+                <h2><a class="anchor" href="#ReplaygainMode">ReplaygainMode</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:132</div>
+        </header>
+        <pre class="signature"><code>ReplaygainMode: number</code></pre>
+        
+        <div class="description"><p>0 - None<br> 1 - Track<br> 2 - Album<br> 3 - Track/Album by Playback Order (only available in foobar2000 v1.3.8 and later) See <a href="module-Flags.html#ReplayGainMode">ReplayGainMode</a> enum</p></div>
+        
+        
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the assigned value is not a valid replay gain mode.</p></div>
+        </section>
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="StopAfterCurrent" data-kind="property" data-name="stopaftercurrent">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
+                <h2><a class="anchor" href="#StopAfterCurrent">StopAfterCurrent</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:146</div>
+        </header>
+        <pre class="signature"><code>StopAfterCurrent: boolean</code></pre>
+        
+        <div class="description"></div>
+        
+        
+        
+        
+        
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code>fb.StopAfterCurrent = !fb.StopAfterCurrent; <span class="tok-comment">// Toggles the current value.</span></code></pre>
+        </section>
+        
+        
+    </article>
+
+    <article class="api-item" id="Version" data-kind="property" data-name="version">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag">readonly</span></div>
+                <h2><a class="anchor" href="#Version">Version</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:156</div>
+        </header>
+        <pre class="signature"><code>Version: string</code></pre>
+        
+        <div class="description"></div>
+        
+        
+        
+        
+        
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code>console.log(fb.Version)
+<span class="tok-comment">// 1.4.1</span></code></pre>
+        </section>
+        
+        
+    </article>
+
+    <article class="api-item" id="Volume" data-kind="property" data-name="volume">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
+                <h2><a class="anchor" href="#Volume">Volume</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:167</div>
+        </header>
+        <pre class="signature"><code>Volume: <a class="type-link" href="globals.html#float">float</a></code></pre>
+        
+        <div class="description"></div>
+        
+        
+        
+        
+        
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code>fb.Volume = <span class="tok-number">0</span>; <span class="tok-comment">// Sets the volume to max. -100 is the minimum.</span></code></pre>
+        </section>
+        
+        
+    </article>
+
+    <article class="api-item" id="Window" data-kind="property" data-name="window">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag">readonly</span></div>
+                <h2><a class="anchor" href="#Window">Window</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:32</div>
+        </header>
+        <pre class="signature"><code>Window: <a class="type-link" href="FbWindow.html#FbWindow">FbWindow</a></code></pre>
+        
+        <div class="description"><p>Access to the main foobar2000 application window. See <a href="FbWindow.html#FbWindow">FbWindow</a> for global state, multi-panel ownership and UI-specific behavior.</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <section class="member-section">
+            <h3>Example source</h3>
+            <div class="source-links"><a class="source-link" href="source-samples-basic-FbWindow.js.html"><span>samples/basic/FbWindow.js</span><small>open source</small></a></div>
+        </section>
+    </article>
+
+    <article class="api-item" id="AcquireUiSelectionHolder" data-kind="method" data-name="acquireuiselectionholder">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
+                <h2><a class="anchor" href="#AcquireUiSelectionHolder">AcquireUiSelectionHolder</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:177</div>
+        </header>
+        <pre class="signature"><code>AcquireUiSelectionHolder()</code></pre>
+        
+        <div class="description"></div>
+        
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="FbUiSelectionHolder.html#FbUiSelectionHolder">FbUiSelectionHolder</a></code></div>
+        </section>
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="AddDirectory" data-kind="method" data-name="adddirectory">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span></div>
+                <h2><a class="anchor" href="#AddDirectory">AddDirectory</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:184</div>
+        </header>
+        <pre class="signature"><code>AddDirectory()</code></pre>
+        
+        <div class="description"></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="AddFiles" data-kind="method" data-name="addfiles">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span></div>
+                <h2><a class="anchor" href="#AddFiles">AddFiles</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:187</div>
+        </header>
+        <pre class="signature"><code>AddFiles()</code></pre>
+        
+        <div class="description"></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="AddLocationsAsync" data-kind="method" data-name="addlocationsasync">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
+                <h2><a class="anchor" href="#AddLocationsAsync">AddLocationsAsync</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:190</div>
+        </header>
+        <pre class="signature"><code>AddLocationsAsync(locations)</code></pre>
+        
+        <div class="description"><p>Converts one or more paths to a list of metadb_handles.<br> The function returns immediately; specified callback <a href="module-Callbacks.html#on_locations_added">on_locations_added</a> receives results when the operation has completed.</p>
+<p>Relative filesystem paths are resolved as described in <a href="utils.html#ReadTextFile">utils.ReadTextFile</a>. URLs and foobar2000 URI paths are passed through unchanged. Each filesystem location is resolved before the asynchronous operation starts.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>locations</code></td><td><code>Array&lt;string&gt;</code></td><td><p>must be an array of strings and it can contain file paths, playlists or urls.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>number</code> — <p>task id (see first parameter of <a href="module-Callbacks.html#on_locations_added">on_locations_added</a>)</p></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If called before foobar2000 is fully initialized.</p></div>
+        </section>
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code><span class="tok-keyword">function</span> on_mouse_lbtn_dblclk() {
+    <span class="tok-keyword">var</span> files = [<span class="tok-string">&quot;z:\\1.mp3&quot;</span>, <span class="tok-string">&quot;z:\\2.flac&quot;</span>];
+    <span class="tok-keyword">var</span> task_id = fb.AddLocationsAsync(files);
+    console.log(<span class="tok-string">&quot;got task_id&quot;</span>, task_id);
+}
+
+<span class="tok-keyword">function</span> on_locations_added(task_id, handle_list) {
+    console.log(<span class="tok-string">&quot;callback task_id&quot;</span>, task_id);
+    console.log(handle_list.Count);
+}</code></pre>
+        </section>
+        
+        
+    </article>
+
+    <article class="api-item" id="CheckClipboardContents" data-kind="method" data-name="checkclipboardcontents">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
+                <h2><a class="anchor" href="#CheckClipboardContents">CheckClipboardContents</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:216</div>
+        </header>
+        <pre class="signature"><code>CheckClipboardContents()</code></pre>
+        
+        <div class="description"><p>Checks Clipboard contents are handles or a file selection from Windows Explorer. Use in conjunction with <a href="fb.html#GetClipboardContents">GetClipboardContents</a>.</p></div>
+        
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>boolean</code></div>
+        </section>
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="ClearPlaylist" data-kind="method" data-name="clearplaylist">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
+                <h2><a class="anchor" href="#ClearPlaylist">ClearPlaylist</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:226</div>
+        </header>
+        <pre class="signature"><code>ClearPlaylist()</code></pre>
+        
+        <div class="description"><p>Clears active playlist.<br> If you wish to clear a specific playlist, use <a href="plman.html#ClearPlaylist">plman.ClearPlaylist</a>(playlistIndex).</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="CopyHandleListToClipboard" data-kind="method" data-name="copyhandlelisttoclipboard">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
+                <h2><a class="anchor" href="#CopyHandleListToClipboard">CopyHandleListToClipboard</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:234</div>
+        </header>
+        <pre class="signature"><code>CopyHandleListToClipboard(handle_list)</code></pre>
+        
+        <div class="description"><p>Note: items can then be pasted in other playlist viewers or in Windows Explorer as files.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>handle_list</code></td><td><code><a class="type-link" href="FbMetadbHandleList.html#FbMetadbHandleList">FbMetadbHandleList</a></code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>boolean</code></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If <b>handle_list</b> is null.</p></div>
+        </section>
+        
+        
+        <section class="member-section">
+            <h3>Examples</h3>
+            <div class="example-caption">Copy playlist items</div><pre class="example"><code><span class="tok-keyword">let</span> handle_list = plman.GetPlaylistSelectedItems(plman.ActivePlaylist);
+fb.CopyHandleListToClipboard(handle_list);</code></pre><div class="example-caption">Cut playlist items</div><pre class="example"><code><span class="tok-keyword">let</span> ap = plman.ActivePlaylist;
+<span class="tok-keyword">if</span> (!plman.GetPlaylistLockedActions(ap).includes(<span class="tok-string">&#39;RemoveItems&#39;</span>)) {
+   <span class="tok-keyword">let</span> handle_list = plman.GetPlaylistSelectedItems(ap);
+   <span class="tok-keyword">if</span> (fb.CopyHandleListToClipboard(handle_list)) {
+       plman.UndoBackup(ap);
+       plman.RemovePlaylistSelection(ap);
+   }
+ }</code></pre>
+        </section>
+        
+        
+    </article>
+
+    <article class="api-item" id="CreateContextMenuManager" data-kind="method" data-name="createcontextmenumanager">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span></div>
+                <h2><a class="anchor" href="#CreateContextMenuManager">CreateContextMenuManager</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:259</div>
+        </header>
+        <pre class="signature"><code>CreateContextMenuManager()</code></pre>
+        
+        <div class="description"></div>
+        
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="ContextMenuManager.html#ContextMenuManager">ContextMenuManager</a></code></div>
+        </section>
+        
+        
+        
+        
+        
+        <section class="member-section">
+            <h3>Example source</h3>
+            <div class="source-links"><a class="source-link" href="source-samples-basic-MainMenuManager-All-In-One.js.html"><span>samples/basic/MainMenuManager All-In-One.js</span><small>open source</small></a></div>
+        </section>
+    </article>
+
+    <article class="api-item" id="CreateHandleList" data-kind="method" data-name="createhandlelist">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag deprecated">deprecated</span></div>
+                <h2><a class="anchor" href="#CreateHandleList">CreateHandleList</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:266</div>
+        </header>
+        <pre class="signature"><code>CreateHandleList()</code></pre>
+        <div class="notice notice-deprecated"><b>Deprecated.</b></div>
+        <div class="description"><p>Returns an empty handle list.<br> Deprecated: use <a href="FbMetadbHandleList.html#FbMetadbHandleList">FbMetadbHandleList</a> constructor instead.</p></div>
+        
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="FbMetadbHandleList.html#FbMetadbHandleList">FbMetadbHandleList</a></code></div>
+        </section>
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="CreateMainMenuManager" data-kind="method" data-name="createmainmenumanager">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span></div>
+                <h2><a class="anchor" href="#CreateMainMenuManager">CreateMainMenuManager</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:277</div>
+        </header>
+        <pre class="signature"><code>CreateMainMenuManager()</code></pre>
+        
+        <div class="description"></div>
+        
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="MainMenuManager.html#MainMenuManager">MainMenuManager</a></code></div>
+        </section>
+        
+        
+        
+        
+        
+        <section class="member-section">
+            <h3>Example source</h3>
+            <div class="source-links"><a class="source-link" href="source-samples-basic-MainMenuManager-All-In-One.js.html"><span>samples/basic/MainMenuManager All-In-One.js</span><small>open source</small></a></div>
+        </section>
+    </article>
+
+    <article class="api-item" id="CreateProfiler" data-kind="method" data-name="createprofiler">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#CreateProfiler">CreateProfiler</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:284</div>
+        </header>
+        <pre class="signature"><code>CreateProfiler(name)</code></pre>
+        
+        <div class="description"></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>name = &#39;&#39;</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td><p>Will be shown in console when used with <a href="FbProfiler.html#Print">Print</a> method.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="FbProfiler.html#FbProfiler">FbProfiler</a></code></div>
+        </section>
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="DoDragDrop" data-kind="method" data-name="dodragdrop">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span></div>
+                <h2><a class="anchor" href="#DoDragDrop">DoDragDrop</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:291</div>
+        </header>
+        <pre class="signature"><code>DoDragDrop(window_id, handle_list, effect, options)</code></pre>
+        
+        <div class="description"><p>Invokes drag-n-drop operation (see <a href="https://docs.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-dodragdrop" target="_blank" rel="noreferrer">https://docs.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-dodragdrop</a>).<br> <br> Quick tips:<br> - If you need only to drag from your panel with copy (i.e. without physically moving them): use only <a href="fb.html#DoDragDrop">DoDragDrop</a>(handles, DROPEFFECT_COPY | DROPEFFECT_LINK).<br> - If you need only to receive drop to your panel with copy: handle <b>on_drop_*()</b> callbacks, while setting action.effect argument to (DROPEFFECT_COPY | DROPEFFECT_LINK).<br> <br> Full drag-n-drop interface description:<br> - Drag-n-drop interface is based on Microsoft IDropSource and IDropTarget interfaces, so a lot of info (including examples) could be gathered from MSDN (IDropSource, IDropTarget, DoDragDrop, DROPEFFECT).<br> - Drag operation is started with DoDragDrop (whether it is called by your panel, or externally) with okEffects argument supplied.<br> - DoDragDrop blocks code execution until the drag operation is finished (callbacks will be called properly though). It returns effect from Action.Effect from on_drag_drop after completion.<br> - (Spider Monkey Panel specific) Drag operation is canceled when any mouse button is pressed.<br> - (Spider Monkey Panel specific) All mouse callbacks are suppressed during drag operation (including on_mouse_lbtn_up, but excluding on_mouse_mbtn_up and on_mouse_rbtn_up).<br> - Every drag callback receives Action argument. Action.Effect contains okEffects from DoDragDrop call. Action.Effect should be changed to the desired effect in the callback. If the returned Action.Effect was not in okEffects or is equal to DROPEFFECT_NONE (=== 0), then drop will be denied: cursor icon will be changed, on_drag_drop won't be called after releasing lmbtn, on_drag_leave will be called instead.<br> - DROPEFFECT_LINK should be used as fallback in case effect argument does not have DROPEFFECT_COPY (===1), since some external drops only allow DROPEFFECT_LINK effect.<br> - Changing effect on key modifiers is nice (to be in line with native Windows behaviour): see the example below.<br> <br> Note: due to the asynchronous nature of event handling, <a href="fb.html#DoDragDrop">DoDragDrop</a> might exit before <a href="module-Callbacks.html#on_drag_drop">on_drag_drop</a> callback is triggered when dropping data on the same panel as the one that had a call to <a href="fb.html#DoDragDrop">DoDragDrop</a>.<br> <br> Related callbacks: <a href="module-Callbacks.html#on_drag_enter">on_drag_enter</a>, <a href="module-Callbacks.html#on_drag_drop">on_drag_drop</a>, <a href="module-Callbacks.html#on_drag_over">on_drag_over</a>, <a href="module-Callbacks.html#on_drag_leave">on_drag_leave</a></p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>window_id</code></td><td><code>number</code></td><td><p>unused</p></td></tr><tr><td><code>handle_list</code></td><td><code><a class="type-link" href="FbMetadbHandleList.html#FbMetadbHandleList">FbMetadbHandleList</a></code></td><td></td></tr><tr><td><code>effect</code></td><td><code>number</code></td><td><p>Allowed effects.</p></td></tr><tr><td><code>options = undefined</code><span class="mini-flag">optional</span></td><td><code>object</code></td><td><p>Customization options for the data displayed in the drag window.</p></td></tr><tr><td><code>options.show_text = true</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>If true, will add track count text.</p></td></tr><tr><td><code>options.use_album_art = true</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>If true, will use album art of the focused item from dragged tracks (if available)</p></td></tr><tr><td><code>options.use_theming = true</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>If true, will use Windows drag window style. Album art and custom image are resized to fit when Windows style is active.</p></td></tr><tr><td><code>options.custom_image = undefined</code><span class="mini-flag">optional</span></td><td><code><a class="type-link" href="GdiBitmap.html#GdiBitmap">GdiBitmap</a></code></td><td><p>(or <a href="D2DBitmap.html#D2DBitmap">D2DBitmap</a> if <a href="window.html#DrawMode">window.DrawMode</a> == 1). Custom dragging image. Will be also displayed if use_album_art is true, but there is no album art available.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>number</code> — <p>Effect that was returned in <a href="module-Callbacks.html#on_drag_drop">on_drag_drop</a>.</p></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If <b>handle_list</b> is null, <b>options</b> is not an object, or the panel host is not fully initialized.</p></div>
+        </section>
+        
+        
+        
+        
+        <section class="member-section">
+            <h3>Example source</h3>
+            <div class="source-links"><a class="source-link" href="source-samples-basic-DragnDrop.js.html"><span>samples/basic/DragnDrop.js</span><small>open source</small></a></div>
+        </section>
+    </article>
+
+    <article class="api-item" id="EnableAdvancedLogging" data-kind="method" data-name="enableadvancedlogging">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#EnableAdvancedLogging">EnableAdvancedLogging</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:340</div>
+        </header>
+        <pre class="signature"><code>EnableAdvancedLogging()</code></pre>
+        
+        <div class="description"><p>For future development purposes (e.g. verbose console output)</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="EnumerateMainMenuCommands" data-kind="method" data-name="enumeratemainmenucommands">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
+                <h2><a class="anchor" href="#EnumerateMainMenuCommands">EnumerateMainMenuCommands</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:348</div>
+        </header>
+        <pre class="signature"><code>EnumerateMainMenuCommands()</code></pre>
+        
+        <div class="description"><p>Returns all main menu items recursivley.<br> It is a JSON array in string form so you need to use JSON.parse on the result.<br> Every item of the array is object with the following properties:<br> <b>Checked</b>: boolean<br> <b>Disabled</b>: boolean<br> <b>FullPath</b>: string, the same full path you'd supply to <a href="fb.html#RunMainMenuCommand">RunMainMenuCommand</a><br> <b>HiddenByDefault</b>: boolean<br> <b>Radio</b>: boolean<br> <b>Type</b>: string ("Fixed" or "Dynamic")<br> <b>Visible</b>: boolean<br></p></div>
+        
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>string</code></div>
+        </section>
+        
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code><span class="tok-keyword">const</span> menuCommands = JSON.parse(fb.EnumerateMainMenuCommands());
+
+<span class="tok-comment">// list all checked commands in the console</span>
+menuCommands
+    .filter(command =&gt; command.Checked)
+    .forEach(({ FullPath }) =&gt; console.log(FullPath));</code></pre>
+        </section>
+        
+        
+    </article>
+
+    <article class="api-item" id="Exit" data-kind="method" data-name="exit">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
+                <h2><a class="anchor" href="#Exit">Exit</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:333</div>
+        </header>
+        <pre class="signature"><code>Exit()</code></pre>
+        
+        <div class="description"></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="GetActiveDSPs" data-kind="method" data-name="getactivedsps">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
+                <h2><a class="anchor" href="#GetActiveDSPs">GetActiveDSPs</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:374</div>
+        </header>
+        <pre class="signature"><code>GetActiveDSPs()</code></pre>
+        
+        <div class="description"><p>Returns array of active DSPs names.</p></div>
+        
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>Array&lt;string&gt;</code></div>
+        </section>
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="GetAudioChunk" data-kind="method" data-name="getaudiochunk">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#GetAudioChunk">GetAudioChunk</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:408</div>
+        </header>
+        <pre class="signature"><code>GetAudioChunk(requested_length, offset)</code></pre>
+        
+        <div class="description"><p>Returns PCM data from the foobar2000 visualisation stream.<br> The stream is created lazily. A negative <b>offset</b> requests data before the current visualisation time; JSplitter automatically maintains the native backlog required for that offset. The first stream initialization may briefly synchronize with the foobar2000 main thread.<br> For repeated real-time processing, prefer <a href="fb.html#GetAudioChunkTo">GetAudioChunkTo</a> to write directly into a reusable <b>Float32Array</b> without creating a transient <a href="FbAudioChunk.html#FbAudioChunk">FbAudioChunk</a>. <a href="FbAudioChunk.html#CopyDataTo">CopyDataTo</a> remains useful when a chunk object is already required, while <a href="FbAudioChunk.html#Data">Data</a> preserves its legacy allocating <b>Array</b> behaviour for compatibility.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>requested_length</code></td><td><code>number</code></td><td></td></tr><tr><td><code>offset = 0</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="FbAudioChunk.html#FbAudioChunk">FbAudioChunk</a></code></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the foobar2000 visualisation stream cannot be created.</p></div>
+        </section>
+        
+        
+        
+        
+        <section class="member-section">
+            <h3>Example source</h3>
+            <div class="source-links"><a class="source-link" href="source-samples-complete-js-vu_meter.js.html"><span>samples/complete/js/vu_meter.js</span><small>open source</small></a></div>
+        </section>
+    </article>
+
+    <article class="api-item" id="GetAudioChunkTo" data-kind="method" data-name="getaudiochunkto">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#GetAudioChunkTo">GetAudioChunkTo</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:423</div>
+        </header>
+        <pre class="signature"><code>GetAudioChunkTo(destination, requested_length, offset, info)</code></pre>
+        
+        <div class="description"><p>Writes interleaved PCM samples from the foobar2000 visualisation stream directly into an existing <b>Float32Array</b>. Unlike <a href="fb.html#GetAudioChunk">GetAudioChunk</a>, this method does not create an <a href="FbAudioChunk.html#FbAudioChunk">FbAudioChunk</a>; after the first sufficiently large native scratch buffer has been established, repeated calls can reuse both the native scratch storage and the JavaScript destination buffer.<br> A negative <b>offset</b> has the same backlog semantics as <a href="fb.html#GetAudioChunk">GetAudioChunk</a>. If <b>info</b> is supplied, it is updated in place with <b>SampleCount</b>, <b>ChannelCount</b>, <b>SampleRate</b> and <b>ChannelConfig</b>.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>destination</code></td><td><code>Float32Array</code></td><td><p>Destination buffer. It must have room for all interleaved PCM sample values.</p></td></tr><tr><td><code>requested_length</code></td><td><code>number</code></td><td></td></tr><tr><td><code>offset = 0</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td></td></tr><tr><td><code>info</code><span class="mini-flag">optional</span></td><td><code>Object</code></td><td><p>Reusable metadata object updated in place.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>number</code> — <p>Number of scalar PCM samples written, or 0 when no chunk is currently available.</p></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the foobar2000 visualisation stream cannot be created, <b>destination</b> is not a <b>Float32Array</b> or is too small, or <b>info</b> is not an object.</p></div>
+        </section>
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="GetAudioStreams" data-kind="method" data-name="getaudiostreams">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#GetAudioStreams">GetAudioStreams</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:383</div>
+        </header>
+        <pre class="signature"><code>GetAudioStreams(handle)</code></pre>
+        
+        <div class="description"><p>Returns the audio streams exposed by the input decoder for <b>handle</b> as array of <a href="globals.html#AudioStreamInfo">AudioStreamInfo</a> objects.<br> Returns an empty array when the file's input decoder does not expose stream information. Related methods: <a href="fb.html#SetAudioStream">SetAudioStream</a>.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>handle</code></td><td><code><a class="type-link" href="FbMetadbHandle.html#FbMetadbHandle">FbMetadbHandle</a></code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>Array&lt;<a class="type-link" href="globals.html#AudioStreamInfo">AudioStreamInfo</a>&gt;</code></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If <b>handle</b> is null or foobar2000&apos;s input stream selector is unavailable.</p></div>
+        </section>
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code><span class="tok-keyword">const</span> handle = fb.GetFocusItem();
+<span class="tok-keyword">if</span> (handle) {
+    <span class="tok-keyword">const</span> streams = fb.GetAudioStreams(handle);
+    <span class="tok-keyword">for</span> (<span class="tok-keyword">const</span> stream <span class="tok-keyword">of</span> streams) {
+        console.log(<span class="tok-string">`#${stream.index}: default=${stream.default}, selected=${stream.selected}`</span>);
+        <span class="tok-keyword">for</span> (<span class="tok-keyword">let</span> i = <span class="tok-number">0</span>; i &lt; stream.info.InfoCount; ++i) {
+            console.log(<span class="tok-string">`  ${stream.info.InfoName(i)}=${stream.info.InfoValue(i)}`</span>);
+        }
+    }
+}</code></pre>
+        </section>
+        
+        
+        <section class="member-section">
+            <h3>Example source</h3>
+            <div class="source-links"><a class="source-link" href="source-samples-basic-Audio-Stream-Selector.js.html"><span>samples/basic/Audio Stream Selector.js</span><small>open source</small></a></div>
+        </section>
+    </article>
+
+    <article class="api-item" id="GetClipboardContents" data-kind="method" data-name="getclipboardcontents">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
+                <h2><a class="anchor" href="#GetClipboardContents">GetClipboardContents</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:438</div>
+        </header>
+        <pre class="signature"><code>GetClipboardContents(window_id)</code></pre>
+        
+        <div class="description"><p>Note: clipboard contents can be handles copied to the clipboard in other components, from <a href="fb.html#CopyHandleListToClipboard">CopyHandleListToClipboard</a> or a file selection, from Windows Explorer and etc.<br> <br> Performance note: validate clipboard content with <a href="fb.html#CheckClipboardContents">CheckClipboardContents</a> before calling this method.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>window_id = 0</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>unused</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="FbMetadbHandleList.html#FbMetadbHandleList">FbMetadbHandleList</a></code></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If called before foobar2000 is fully initialized.</p></div>
+        </section>
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code><span class="tok-keyword">function</span> on_mouse_rbtn_up(x, y) {
+   <span class="tok-keyword">let</span> ap = plman.ActivePlaylist;
+   <span class="tok-keyword">let</span> menu = window.CreatePopupMenu();
+   menu.AppendMenuItem(!plman.GetPlaylistLockedActions(ap).includes(<span class="tok-string">&#39;AddItems&#39;</span>) &amp;&amp; fb.CheckClipboardContents() ? MF_STRING : MF_GRAYED, <span class="tok-number">1</span>, <span class="tok-string">&quot;Paste&quot;</span>); <span class="tok-comment">// see Flags.js for MF_* definitions</span>
+   <span class="tok-keyword">let</span> idx = menu.TrackPopupMenu(x, y);
+   <span class="tok-keyword">if</span> (idx == <span class="tok-number">1</span>) {
+       <span class="tok-keyword">let</span> handle_list  = fb.GetClipboardContents();
+       plman.InsertPlaylistItems(ap, plman.PlaylistItemCount(ap), handle_list );
+   }
+   <span class="tok-keyword">return</span> <span class="tok-literal">true</span>;
+}</code></pre>
+        </section>
+        
+        
+    </article>
+
+    <article class="api-item" id="GetDSPPresets" data-kind="method" data-name="getdsppresets">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
+                <h2><a class="anchor" href="#GetDSPPresets">GetDSPPresets</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:465</div>
+        </header>
+        <pre class="signature"><code>GetDSPPresets()</code></pre>
+        
+        <div class="description"><p>Available only in foobar2000 v1.4 and above. Throws a script error on v1.3. * <br> Returns a JSON array in string form so you need to use JSON.parse() on the result. <br> Related methods: <a href="fb.html#SetDSPPreset">SetDSPPreset</a>.</p></div>
+        
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>string</code></div>
+        </section>
+        
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code><span class="tok-keyword">let</span> str = fb.GetDSPPresets();
+<span class="tok-keyword">let</span> arr = JSON.parse(str);
+console.log(JSON.stringify(arr, <span class="tok-literal">null</span>, <span class="tok-number">4</span>));
+<span class="tok-comment">// [</span>
+<span class="tok-comment">//     {</span>
+<span class="tok-comment">//         &quot;active&quot;: false,</span>
+<span class="tok-comment">//         &quot;name&quot;: &quot;High Filter&quot;</span>
+<span class="tok-comment">//     },</span>
+<span class="tok-comment">//     {</span>
+<span class="tok-comment">//         &quot;active&quot;: true,</span>
+<span class="tok-comment">//         &quot;name&quot;: &quot;R128 Compressor&quot;</span>
+<span class="tok-comment">//     },</span>
+<span class="tok-comment">//     {</span>
+<span class="tok-comment">//         &quot;active&quot;: false,</span>
+<span class="tok-comment">//         &quot;name&quot;: &quot;7.1 upmix&quot;</span>
+<span class="tok-comment">//     }</span>
+<span class="tok-comment">// ]</span></code></pre>
+        </section>
+        
+        
+    </article>
+
+    <article class="api-item" id="GetFocusItem" data-kind="method" data-name="getfocusitem">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
+                <h2><a class="anchor" href="#GetFocusItem">GetFocusItem</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:496</div>
+        </header>
+        <pre class="signature"><code>GetFocusItem(force)</code></pre>
+        
+        <div class="description"></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>force = true</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>When true, it will use the first item of the active playlist if it is unable to get the focus item.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="FbMetadbHandle.html#FbMetadbHandle">FbMetadbHandle</a></code></div>
+        </section>
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="GetLibraryItems" data-kind="method" data-name="getlibraryitems">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
+                <h2><a class="anchor" href="#GetLibraryItems">GetLibraryItems</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:504</div>
+        </header>
+        <pre class="signature"><code>GetLibraryItems()</code></pre>
+        
+        <div class="description"><p>Returns all Media Library items as a handle list.</p></div>
+        
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="FbMetadbHandleList.html#FbMetadbHandleList">FbMetadbHandleList</a></code></div>
+        </section>
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="GetLibraryRelativePath" data-kind="method" data-name="getlibraryrelativepath">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
+                <h2><a class="anchor" href="#GetLibraryRelativePath">GetLibraryRelativePath</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:513</div>
+        </header>
+        <pre class="signature"><code>GetLibraryRelativePath(handle)</code></pre>
+        
+        <div class="description"><p>Note: do not use this while looping through a handle list. Use <a href="FbMetadbHandleList.html#GetLibraryRelativePaths">GetLibraryRelativePaths</a> instead. <br> <br> Returns an empty string when used on track not in Media Library</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>handle</code></td><td><code><a class="type-link" href="FbMetadbHandle.html#FbMetadbHandle">FbMetadbHandle</a></code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>string</code></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If <b>handle</b> is null.</p></div>
+        </section>
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code><span class="tok-comment">// The foobar2000 Media Library is configured to watch &quot;D:\Music&quot; and the</span>
+<span class="tok-comment">// path of the now playing item is &quot;D:\Music\Albums\Artist\Some Album\Some Song.flac&quot;</span>
+<span class="tok-keyword">let</span> handle = fb.GetNowPlaying();
+console.log(fb.GetLibraryRelativePath(handle)); <span class="tok-comment">// Albums\Artist\Some Album\Some Song.flac*</span></code></pre>
+        </section>
+        
+        
+    </article>
+
+    <article class="api-item" id="GetLibraryRoots" data-kind="method" data-name="getlibraryroots">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
+                <h2><a class="anchor" href="#GetLibraryRoots">GetLibraryRoots</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:532</div>
+        </header>
+        <pre class="signature"><code>GetLibraryRoots()</code></pre>
+        
+        <div class="description"><p>Returns unique Media Library root paths inferred from the current Media Library contents.<br> Each root is reconstructed from the absolute path and library-relative path of a library item.<br> Configured library folders that contain no library items cannot be returned.</p></div>
+        
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>Array&lt;string&gt;</code> — <p>Media Library root paths</p></div>
+        </section>
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="GetNowPlaying" data-kind="method" data-name="getnowplaying">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
+                <h2><a class="anchor" href="#GetNowPlaying">GetNowPlaying</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:543</div>
+        </header>
+        <pre class="signature"><code>GetNowPlaying()</code></pre>
+        
+        <div class="description"><p>Get handle of the now playing track.</p></div>
+        
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>?<a class="type-link" href="FbMetadbHandle.html#FbMetadbHandle">FbMetadbHandle</a></code> — <p>null, if nothing is being played.</p></div>
+        </section>
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="GetOutputDevices" data-kind="method" data-name="getoutputdevices">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#GetOutputDevices">GetOutputDevices</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:552</div>
+        </header>
+        <pre class="signature"><code>GetOutputDevices()</code></pre>
+        
+        <div class="description"><p>Available only in foobar2000 v1.4 and above. Throws a script error on v1.3. * <br> Returns a JSON array in string form so you need to use JSON.parse() on the result. <br> Related methods: <a href="fb.html#SetOutputDevice">SetOutputDevice</a>.</p></div>
+        
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>string</code></div>
+        </section>
+        
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code><span class="tok-keyword">let</span> str = fb.GetOutputDevices();
+<span class="tok-keyword">let</span> arr = JSON.parse(str);
+console.log(JSON.stringify(arr, <span class="tok-literal">null</span>, <span class="tok-number">4</span>));
+<span class="tok-comment">// [</span>
+<span class="tok-comment">//     {</span>
+<span class="tok-comment">//         &quot;active&quot;: false,</span>
+<span class="tok-comment">//         &quot;device_id&quot;: &quot;{5243F9AD-C84F-4723-8194-0788FC021BCC}&quot;,</span>
+<span class="tok-comment">//         &quot;name&quot;: &quot;Null Output&quot;,</span>
+<span class="tok-comment">//         &quot;output_id&quot;: &quot;{EEEB07DE-C2C8-44C2-985C-C85856D96DA1}&quot;</span>
+<span class="tok-comment">//     },</span>
+<span class="tok-comment">//     {</span>
+<span class="tok-comment">//         &quot;active&quot;: true,</span>
+<span class="tok-comment">//         &quot;device_id&quot;: &quot;{00000000-0000-0000-0000-000000000000}&quot;,</span>
+<span class="tok-comment">//         &quot;name&quot;: &quot;Primary Sound Driver&quot;,</span>
+<span class="tok-comment">//         &quot;output_id&quot;: &quot;{D41D2423-FBB0-4635-B233-7054F79814AB}&quot;</span>
+<span class="tok-comment">//     },</span>
+<span class="tok-comment">//     {</span>
+<span class="tok-comment">//         &quot;active&quot;: false,</span>
+<span class="tok-comment">//         &quot;device_id&quot;: &quot;{1C4EC038-97DB-48E7-9C9A-05FDED46847B}&quot;,</span>
+<span class="tok-comment">//         &quot;name&quot;: &quot;Speakers (Sound Blaster Z)&quot;,</span>
+<span class="tok-comment">//         &quot;output_id&quot;: &quot;{D41D2423-FBB0-4635-B233-7054F79814AB}&quot;</span>
+<span class="tok-comment">//     },</span>
+<span class="tok-comment">//     {</span>
+<span class="tok-comment">//         &quot;active&quot;: false,</span>
+<span class="tok-comment">//         &quot;device_id&quot;: &quot;{41B86272-3D6C-4A5A-8907-4FE7EBE39E7E}&quot;,</span>
+<span class="tok-comment">//         &quot;name&quot;: &quot;SPDIF-Out (Sound Blaster Z)&quot;,</span>
+<span class="tok-comment">//         &quot;output_id&quot;: &quot;{D41D2423-FBB0-4635-B233-7054F79814AB}&quot;</span>
+<span class="tok-comment">//     },</span>
+<span class="tok-comment">//     {</span>
+<span class="tok-comment">//         &quot;active&quot;: false,</span>
+<span class="tok-comment">//         &quot;device_id&quot;: &quot;{9CDC0FAE-2870-4AFA-8287-E86099D69076}&quot;,</span>
+<span class="tok-comment">//         &quot;name&quot;: &quot;3 - BenQ BL3200 (AMD High Definition Audio Device)&quot;,</span>
+<span class="tok-comment">//         &quot;output_id&quot;: &quot;{D41D2423-FBB0-4635-B233-7054F79814AB}&quot;</span>
+<span class="tok-comment">//     }</span>
+<span class="tok-comment">// ]</span>
+<span class="tok-comment">// Normally, one item in the array has &quot;active&quot; set to true,</span>
+<span class="tok-comment">// indicating the currently configured output device.</span>
+<span class="tok-comment">// If the configured output device is unavailable, the array</span>
+<span class="tok-comment">// may contain no active item.</span></code></pre>
+        </section>
+        
+        
+    </article>
+
+    <article class="api-item" id="GetQueryItems" data-kind="method" data-name="getqueryitems">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#GetQueryItems">GetQueryItems</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:604</div>
+        </header>
+        <pre class="signature"><code>GetQueryItems(handle_list, query)</code></pre>
+        
+        <div class="description"><p>Note: use try/catch to handle invalid queries. An empty handle list will be returned if the query is valid but there are no results.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>handle_list</code></td><td><code><a class="type-link" href="FbMetadbHandleList.html#FbMetadbHandleList">FbMetadbHandleList</a></code></td><td></td></tr><tr><td><code>query</code></td><td><code>string</code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="FbMetadbHandleList.html#FbMetadbHandleList">FbMetadbHandleList</a></code> — <p>Unsorted results.</p></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If <b>handles</b> is null or the query cannot be parsed or processed.</p></div>
+        </section>
+        
+        
+        <section class="member-section">
+            <h3>Examples</h3>
+            <pre class="example"><code><span class="tok-keyword">let</span> a = fb.GetQueryItems(plman.GetPlaylistItems(plman.ActivePlaylist), <span class="tok-string">&quot;rating IS 5&quot;</span>);</code></pre><pre class="example"><code><span class="tok-keyword">let</span> b = fb.GetQueryItems(fb.GetLibraryItems(), <span class="tok-string">&quot;rating IS 5&quot;</span>);</code></pre>
+        </section>
+        
+        
+    </article>
+
+    <article class="api-item" id="GetSelection" data-kind="method" data-name="getselection">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
+                <h2><a class="anchor" href="#GetSelection">GetSelection</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:622</div>
+        </header>
+        <pre class="signature"><code>GetSelection()</code></pre>
+        
+        <div class="description"><p>Gets now playing or selected item according to settings in "File>Preferences>Display>Selection viewers".</p></div>
+        
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>?<a class="type-link" href="FbMetadbHandle.html#FbMetadbHandle">FbMetadbHandle</a></code></div>
+        </section>
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="GetSelections" data-kind="method" data-name="getselections">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
+                <h2><a class="anchor" href="#GetSelections">GetSelections</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:631</div>
+        </header>
+        <pre class="signature"><code>GetSelections(flags)</code></pre>
+        
+        <div class="description"><p>Works like <a href="fb.html#GetSelection">GetSelection</a>, but returns a handle list.<br></p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>flags = 0</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>1 - no now playing</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="FbMetadbHandleList.html#FbMetadbHandleList">FbMetadbHandleList</a></code></div>
+        </section>
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="GetSelectionType" data-kind="method" data-name="getselectiontype">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
+                <h2><a class="anchor" href="#GetSelectionType">GetSelectionType</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:641</div>
+        </header>
+        <pre class="signature"><code>GetSelectionType()</code></pre>
+        
+        <div class="description"><p>Retrieves what the selection type is.</p></div>
+        
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>number</code> — <p>see <a href="module-Flags.html#SelectionType">SelectionType</a> enum<br> 0 - undefined (no item)<br> 1 - active_playlist_selection<br> 2 - caller_active_playlist<br> 3 - playlist_manager<br> 4 - now_playing<br> 5 - keyboard_shortcut_list<br> 6 - media_library_viewer</p></div>
+        </section>
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="IsLibraryEnabled" data-kind="method" data-name="islibraryenabled">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
+                <h2><a class="anchor" href="#IsLibraryEnabled">IsLibraryEnabled</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:657</div>
+        </header>
+        <pre class="signature"><code>IsLibraryEnabled()</code></pre>
+        
+        <div class="description"></div>
+        
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>boolean</code></div>
+        </section>
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="IsLibraryInitialised" data-kind="method" data-name="islibraryinitialised">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#IsLibraryInitialised">IsLibraryInitialised</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:664</div>
+        </header>
+        <pre class="signature"><code>IsLibraryInitialised()</code></pre>
+        
+        <div class="description"><p>Returns true if the library has already been initialized by this time</p></div>
+        
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>boolean</code></div>
+        </section>
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="IsMainMenuCommandChecked" data-kind="method" data-name="ismainmenucommandchecked">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
+                <h2><a class="anchor" href="#IsMainMenuCommandChecked">IsMainMenuCommandChecked</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:672</div>
+        </header>
+        <pre class="signature"><code>IsMainMenuCommandChecked(command)</code></pre>
+        
+        <div class="description"><p>Performance note: don't use in <a href="module-Callbacks.html#on_paint">on_paint</a>.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>command</code></td><td><code>string</code></td><td><p>Path to main menu item</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>boolean</code> — <p>true, if the item is checked.</p></div>
+        </section>
+        
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code>fb.RunMainMenuCommand(<span class="tok-string">&quot;Playback/Scrobble Tracks&quot;</span>); <span class="tok-comment">// available with foo_scrobble</span></code></pre>
+        </section>
+        
+        
+    </article>
+
+    <article class="api-item" id="IsMetadbInMediaLibrary" data-kind="method" data-name="ismetadbinmedialibrary">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
+                <h2><a class="anchor" href="#IsMetadbInMediaLibrary">IsMetadbInMediaLibrary</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:685</div>
+        </header>
+        <pre class="signature"><code>IsMetadbInMediaLibrary(handle)</code></pre>
+        
+        <div class="description"></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>handle</code></td><td><code><a class="type-link" href="FbMetadbHandle.html#FbMetadbHandle">FbMetadbHandle</a></code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>boolean</code></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If <b>handle</b> is null.</p></div>
+        </section>
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code><span class="tok-keyword">let</span> np = fb.GetNowplaying();
+console.log(fb.IsMetadbInMediaLibrary(np)); <span class="tok-comment">// If false, playing track is not in Media Library.</span></code></pre>
+        </section>
+        
+        
+    </article>
+
+    <article class="api-item" id="LoadPlaylist" data-kind="method" data-name="loadplaylist">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span></div>
+                <h2><a class="anchor" href="#LoadPlaylist">LoadPlaylist</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:698</div>
+        </header>
+        <pre class="signature"><code>LoadPlaylist()</code></pre>
+        
+        <div class="description"><p>Loads playlist from file. Equivalent to <b>File</b>><b>Load Playlist...</b>.</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="Next" data-kind="method" data-name="next">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
+                <h2><a class="anchor" href="#Next">Next</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:705</div>
+        </header>
+        <pre class="signature"><code>Next()</code></pre>
+        
+        <div class="description"></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="Pause" data-kind="method" data-name="pause">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
+                <h2><a class="anchor" href="#Pause">Pause</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:712</div>
+        </header>
+        <pre class="signature"><code>Pause()</code></pre>
+        
+        <div class="description"></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="Play" data-kind="method" data-name="play">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
+                <h2><a class="anchor" href="#Play">Play</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:719</div>
+        </header>
+        <pre class="signature"><code>Play()</code></pre>
+        
+        <div class="description"></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="PlayOrPause" data-kind="method" data-name="playorpause">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
+                <h2><a class="anchor" href="#PlayOrPause">PlayOrPause</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:726</div>
+        </header>
+        <pre class="signature"><code>PlayOrPause()</code></pre>
+        
+        <div class="description"></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="Prev" data-kind="method" data-name="prev">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
+                <h2><a class="anchor" href="#Prev">Prev</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:733</div>
+        </header>
+        <pre class="signature"><code>Prev()</code></pre>
+        
+        <div class="description"></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="Random" data-kind="method" data-name="random">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
+                <h2><a class="anchor" href="#Random">Random</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:740</div>
+        </header>
+        <pre class="signature"><code>Random()</code></pre>
+        
+        <div class="description"></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="RegisterMainMenuCommand" data-kind="method" data-name="registermainmenucommand">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
+                <h2><a class="anchor" href="#RegisterMainMenuCommand">RegisterMainMenuCommand</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:747</div>
+        </header>
+        <pre class="signature"><code>RegisterMainMenuCommand(id, name, description)</code></pre>
+        
+        <div class="description"><p>Registers a main menu item that will be displayed under <b>main menu</b> > <b>File</b> > <b>JSplitter</b> > <b>Script commands</b> > <b>{Current panel name}</b>.<br> Being main menu item means you can bind it to global keyboard shortcuts, standard toolbar buttons, panel stack splitter buttons and etc.<br> Execution of the correspoding menu item will trigger <a href="module-Callbacks.html#on_main_menu_dynamic">on_main_menu_dynamic</a> callback.<br> <br> Note: JSplitter uses a combination of panel name and command id to identify and bind the command. Hence all corresponding binds will fail if the id or the panel name is changed. This also means that collision WILL occur if there are two panels with the same name.<br> <br> Related methods: <a href="fb.html#UnregisterMainMenuCommand">UnregisterMainMenuCommand</a><br> Related callbacks: <a href="module-Callbacks.html#on_main_menu_dynamic">on_main_menu_dynamic</a></p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>id</code></td><td><code>number</code></td><td></td></tr><tr><td><code>name</code></td><td><code>string</code></td><td></td></tr><tr><td><code>description = &#39;&#39;</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the panel host is not fully initialized, the command id is already registered, or the command cannot be registered.</p></div>
+        </section>
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="Restart" data-kind="method" data-name="restart">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
+                <h2><a class="anchor" href="#Restart">Restart</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:767</div>
+        </header>
+        <pre class="signature"><code>Restart()</code></pre>
+        
+        <div class="description"></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="RunContextCommand" data-kind="method" data-name="runcontextcommand">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span></div>
+                <h2><a class="anchor" href="#RunContextCommand">RunContextCommand</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:774</div>
+        </header>
+        <pre class="signature"><code>RunContextCommand(command, flags)</code></pre>
+        
+        <div class="description"><p>Shows context menu for currently played track.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>command</code></td><td><code>string</code></td><td></td></tr><tr><td><code>flags = 0</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>0 - default (depends on whether SHIFT key is pressed, flag_view_reduced or flag_view_full is selected)<br> 4 - flag_view_reduced<br> 8 - flag_view_full. This can be useful if you need to run context commands the user may have hidden using File>Preferences>Display>Context Menu<br></p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>boolean</code></div>
+        </section>
+        
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code>fb.RunContextCommand(<span class="tok-string">&quot;Properties&quot;</span>);</code></pre>
+        </section>
+        
+        
+    </article>
+
+    <article class="api-item" id="RunContextCommandWithMetadb" data-kind="method" data-name="runcontextcommandwithmetadb">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span></div>
+                <h2><a class="anchor" href="#RunContextCommandWithMetadb">RunContextCommandWithMetadb</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:790</div>
+        </header>
+        <pre class="signature"><code>RunContextCommandWithMetadb(command, handle_or_handle_list, flags)</code></pre>
+        
+        <div class="description"><p>Shows context menu for supplied tracks.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>command</code></td><td><code>string</code></td><td></td></tr><tr><td><code>handle_or_handle_list</code></td><td><code><a class="type-link" href="FbMetadbHandle.html#FbMetadbHandle">FbMetadbHandle</a>|<a class="type-link" href="FbMetadbHandleList.html#FbMetadbHandleList">FbMetadbHandleList</a></code></td><td><p>Handles on which to apply context menu</p></td></tr><tr><td><code>flags</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Same flags as <a href="fb.html#RunContextCommand">RunContextCommand</a></p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>boolean</code></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If <b>handle_or_handle_list</b> is not an <a href="FbMetadbHandle.html#FbMetadbHandle">FbMetadbHandle</a> or <a href="FbMetadbHandleList.html#FbMetadbHandleList">FbMetadbHandleList</a> object.</p></div>
+        </section>
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="RunMainMenuCommand" data-kind="method" data-name="runmainmenucommand">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span></div>
+                <h2><a class="anchor" href="#RunMainMenuCommand">RunMainMenuCommand</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:801</div>
+        </header>
+        <pre class="signature"><code>RunMainMenuCommand(command)</code></pre>
+        
+        <div class="description"></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>command</code></td><td><code>string</code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>boolean</code></div>
+        </section>
+        
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code>fb.RunMainMenuCommand(<span class="tok-string">&quot;File/Add Location...&quot;</span>);</code></pre>
+        </section>
+        
+        
+    </article>
+
+    <article class="api-item" id="SavePlaylist" data-kind="method" data-name="saveplaylist">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span></div>
+                <h2><a class="anchor" href="#SavePlaylist">SavePlaylist</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:810</div>
+        </header>
+        <pre class="signature"><code>SavePlaylist()</code></pre>
+        
+        <div class="description"></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="SetAudioStream" data-kind="method" data-name="setaudiostream">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
+                <h2><a class="anchor" href="#SetAudioStream">SetAudioStream</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:831</div>
+        </header>
+        <pre class="signature"><code>SetAudioStream(handle, index)</code></pre>
+        
+        <div class="description"><p>Selects an audio stream for <b>handle</b> and stores it as the user's stream preference.<br> <b>Available only in foobar2000 v2.0 and above</b>. Throws an <a href="globals.html#Error">Error</a> when API is unavailable, the file does not support stream selection, or <b>index</b> is out of bounds.<br> If the file is currently playing and the effective selection changes, playback is restarted so the new stream is applied immediately.<br> <br> Related methods: <a href="fb.html#GetAudioStreams">GetAudioStreams</a>.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>handle</code></td><td><code><a class="type-link" href="FbMetadbHandle.html#FbMetadbHandle">FbMetadbHandle</a></code></td><td></td></tr><tr><td><code>index</code></td><td><code>number</code></td><td><p>Zero-based stream index returned by <a href="fb.html#GetAudioStreams">GetAudioStreams</a>.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If <b>handle</b> is null, foobar2000 2.0 stream selection is unavailable, the file does not support audio stream selection, or <b>index</b> is out of bounds.</p></div>
+        </section>
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code><span class="tok-keyword">const</span> handle = fb.GetFocusItem();
+<span class="tok-keyword">if</span> (handle) {
+    <span class="tok-keyword">const</span> streams = fb.GetAudioStreams(handle);
+    <span class="tok-keyword">if</span> (streams.length &gt; <span class="tok-number">1</span>) {
+        fb.SetAudioStream(handle, streams[<span class="tok-number">1</span>].index);
+    }
+}</code></pre>
+        </section>
+        
+        
+    </article>
+
+    <article class="api-item" id="SetDSPPreset" data-kind="method" data-name="setdsppreset">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
+                <h2><a class="anchor" href="#SetDSPPreset">SetDSPPreset</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:813</div>
+        </header>
+        <pre class="signature"><code>SetDSPPreset(idx)</code></pre>
+        
+        <div class="description"><p>Available only in foobar2000 v1.4 and above. Throws a script error on v1.3.<br> <br> Related methods: <a href="fb.html#GetDSPPresets">GetDSPPresets</a>.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>idx</code></td><td><code>number</code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If <b>idx</b> is out of bounds.</p></div>
+        </section>
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code><span class="tok-keyword">let</span> str = fb.GetDSPPresets();
+<span class="tok-keyword">let</span> arr = JSON.parse(str);
+<span class="tok-keyword">let</span> idx; <span class="tok-comment">// find the required DSP from `arr` and assign it to `idx`</span>
+fb.SetDSPPreset(idx);</code></pre>
+        </section>
+        
+        
+    </article>
+
+    <article class="api-item" id="SetOutputDevice" data-kind="method" data-name="setoutputdevice">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
+                <h2><a class="anchor" href="#SetOutputDevice">SetOutputDevice</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:854</div>
+        </header>
+        <pre class="signature"><code>SetOutputDevice(output, device)</code></pre>
+        
+        <div class="description"><p>Available only in foobar2000 v1.4 and above. Throws a script error on v1.3.<br> <br> Related methods: <a href="fb.html#GetOutputDevices">GetOutputDevices</a>.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>output</code></td><td><code>string</code></td><td></td></tr><tr><td><code>device</code></td><td><code>string</code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code><span class="tok-comment">// To actually change device, you&#39;ll need the device_id and output_id</span>
+<span class="tok-comment">// and use them with fb.SetOutputDevice.</span>
+<span class="tok-keyword">let</span> str = fb.GetOutputDevices();
+<span class="tok-keyword">let</span> arr = JSON.parse(str);
+<span class="tok-comment">// Assuming same list from above, switch output to the last device.</span>
+fb.SetOutputDevice(arr[<span class="tok-number">4</span>].output_id, arr[<span class="tok-number">4</span>].device_id);</code></pre>
+        </section>
+        
+        
+    </article>
+
+    <article class="api-item" id="ShowConsole" data-kind="method" data-name="showconsole">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
+                <h2><a class="anchor" href="#ShowConsole">ShowConsole</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:874</div>
+        </header>
+        <pre class="signature"><code>ShowConsole(show)</code></pre>
+        
+        <div class="description"><p>Shows foobar2000 console window or close it (if show=false).</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>show = true</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="ShowLibrarySearchUI" data-kind="method" data-name="showlibrarysearchui">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
+                <h2><a class="anchor" href="#ShowLibrarySearchUI">ShowLibrarySearchUI</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:883</div>
+        </header>
+        <pre class="signature"><code>ShowLibrarySearchUI(query)</code></pre>
+        
+        <div class="description"><p>Opens the Library>Search window populated with the query you set.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>query</code></td><td><code>string</code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="ShowPictureViewer" data-kind="method" data-name="showpictureviewer">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
+                <h2><a class="anchor" href="#ShowPictureViewer">ShowPictureViewer</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:892</div>
+        </header>
+        <pre class="signature"><code>ShowPictureViewer(image_path_or_handle, art_id)</code></pre>
+        
+        <div class="description"><p>Opens the image viewer built in to <b>foobar2000</b>. Pass an image file path, or an <a href="FbMetadbHandle.html#FbMetadbHandle">FbMetadbHandle</a>; with a handle, <a href="module-Flags.html#AlbumArtId">AlbumArtId</a> defaults to <a href="module-Flags.html#front">AlbumArtId.front</a>. Album art is resolved by foobar2000 and may be embedded or external.</p>
+<p>Relative filesystem paths are resolved as described in <a href="utils.html#ReadTextFile">utils.ReadTextFile</a>. This applies to the image-file argument; track handles use foobar2000 artwork lookup.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>image_path_or_handle</code></td><td><code>(string|<a class="type-link" href="FbMetadbHandle.html#FbMetadbHandle">FbMetadbHandle</a>)</code></td><td><p>Image file path or track handle.</p></td></tr><tr><td><code>art_id = AlbumArtId.front</code><span class="mini-flag">optional</span></td><td><code><a class="type-link" href="module-Flags.html#AlbumArtId">AlbumArtId</a></code></td><td><p>Album art type. Used only when the first argument is an <a href="FbMetadbHandle.html#FbMetadbHandle">FbMetadbHandle</a>.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the track handle is invalid, the foobar2000 image viewer API is unavailable, or an image file path cannot be read.</p></div>
+        </section>
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="ShowPlaylistSearchUI" data-kind="method" data-name="showplaylistsearchui">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
+                <h2><a class="anchor" href="#ShowPlaylistSearchUI">ShowPlaylistSearchUI</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:905</div>
+        </header>
+        <pre class="signature"><code>ShowPlaylistSearchUI()</code></pre>
+        
+        <div class="description"><p>Opens the "Playlist Search" window</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="ShowPopupMessage" data-kind="method" data-name="showpopupmessage">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
+                <h2><a class="anchor" href="#ShowPopupMessage">ShowPopupMessage</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:912</div>
+        </header>
+        <pre class="signature"><code>ShowPopupMessage(message, title)</code></pre>
+        
+        <div class="description"></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>message</code></td><td><code>string</code></td><td></td></tr><tr><td><code>title = &#39;JSplitter&#39;</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="ShowPreferences" data-kind="method" data-name="showpreferences">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
+                <h2><a class="anchor" href="#ShowPreferences">ShowPreferences</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:920</div>
+        </header>
+        <pre class="signature"><code>ShowPreferences()</code></pre>
+        
+        <div class="description"></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="Stop" data-kind="method" data-name="stop">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
+                <h2><a class="anchor" href="#Stop">Stop</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:927</div>
+        </header>
+        <pre class="signature"><code>Stop()</code></pre>
+        
+        <div class="description"></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="TitleFormat" data-kind="method" data-name="titleformat">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#TitleFormat">TitleFormat</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:934</div>
+        </header>
+        <pre class="signature"><code>TitleFormat(expression)</code></pre>
+        
+        <div class="description"><p>Performance note: if you use the same query frequently, try caching <a href="FbTitleFormat.html#FbTitleFormat">FbTitleFormat</a> object (by storing it somewhere), instead of creating it every time.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>expression</code></td><td><code>string</code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="FbTitleFormat.html#FbTitleFormat">FbTitleFormat</a></code></div>
+        </section>
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="UnregisterMainMenuCommand" data-kind="method" data-name="unregistermainmenucommand">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
+                <h2><a class="anchor" href="#UnregisterMainMenuCommand">UnregisterMainMenuCommand</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:945</div>
+        </header>
+        <pre class="signature"><code>UnregisterMainMenuCommand(id, name, description)</code></pre>
+        
+        <div class="description"><p>Unregisters a main menu item.<br> <br> Related methods: <a href="fb.html#RegisterMainMenuCommand">RegisterMainMenuCommand</a></p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>id</code></td><td><code>number</code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the panel host is not fully initialized or <b>id</b> is not a registered dynamic main-menu command.</p></div>
+        </section>
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="VolumeDown" data-kind="method" data-name="volumedown">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
+                <h2><a class="anchor" href="#VolumeDown">VolumeDown</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:957</div>
+        </header>
+        <pre class="signature"><code>VolumeDown()</code></pre>
+        
+        <div class="description"></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="VolumeMute" data-kind="method" data-name="volumemute">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
+                <h2><a class="anchor" href="#VolumeMute">VolumeMute</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:964</div>
+        </header>
+        <pre class="signature"><code>VolumeMute()</code></pre>
+        
+        <div class="description"></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="VolumeUp" data-kind="method" data-name="volumeup">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
+                <h2><a class="anchor" href="#VolumeUp">VolumeUp</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:971</div>
+        </header>
+        <pre class="signature"><code>VolumeUp()</code></pre>
+        
+        <div class="description"></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article></main>
+    <script src="assets/search-data.js"></script><script src="assets/app.js"></script>
+</body>
+</html>

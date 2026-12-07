@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Audio Stream Selector.js — JSplitter source example</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <a class="brand" href="index.html">JSplitter API</a>
+        <div class="search-box">
+            <input id="doc-search" type="search" placeholder="Search API" autocomplete="off">
+            <div id="search-results" class="search-results" hidden></div>
+        </div>
+        <nav class="nav-groups">
+            <div class="nav-page-tree" data-nav-root="__globals__">
+        <a class="nav-link nav-page-link" href="globals.html">Globals</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div>
+            <div class="nav-group"><div class="nav-title">Namespaces</div><div class="nav-page-tree" data-nav-root="console">
+        <a class="nav-link nav-page-link" href="console.html">console</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="d2d">
+        <a class="nav-link nav-page-link" href="d2d.html">d2d</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="fb">
+        <a class="nav-link nav-page-link" href="fb.html">fb</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="gdi">
+        <a class="nav-link nav-page-link" href="gdi.html">gdi</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="performance">
+        <a class="nav-link nav-page-link" href="performance.html">performance</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="plman">
+        <a class="nav-link nav-page-link" href="plman.html">plman</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="utils">
+        <a class="nav-link nav-page-link" href="utils.html">utils</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="vis">
+        <a class="nav-link nav-page-link" href="vis.html">vis</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="window">
+        <a class="nav-link nav-page-link" href="window.html">window</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div></div><div class="nav-group"><div class="nav-title">Classes</div><div class="nav-page-tree" data-nav-root="ActiveXObject">
+        <a class="nav-link nav-page-link" href="ActiveXObject.html">ActiveXObject</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BinaryReader">
+        <a class="nav-link nav-page-link" href="BinaryReader.html">BinaryReader</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BinaryWriter">
+        <a class="nav-link nav-page-link" href="BinaryWriter.html">BinaryWriter</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BroadcastChannel">
+        <a class="nav-link nav-page-link" href="BroadcastChannel.html">BroadcastChannel</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ButtonObject">
+        <a class="nav-link nav-page-link" href="ButtonObject.html">ButtonObject</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ContextMenuManager">
+        <a class="nav-link nav-page-link" href="ContextMenuManager.html">ContextMenuManager</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DBitmap">
+        <a class="nav-link nav-page-link" href="D2DBitmap.html">D2DBitmap</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DBrush">
+        <a class="nav-link nav-page-link" href="D2DBrush.html">D2DBrush</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DCompileInfo">
+        <a class="nav-link nav-page-link" href="D2DCompileInfo.html">D2DCompileInfo</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DEffect">
+        <a class="nav-link nav-page-link" href="D2DEffect.html">D2DEffect</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DFont">
+        <a class="nav-link nav-page-link" href="D2DFont.html">D2DFont</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DGraphics">
+        <a class="nav-link nav-page-link" href="D2DGraphics.html">D2DGraphics</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DStrokeStyle">
+        <a class="nav-link nav-page-link" href="D2DStrokeStyle.html">D2DStrokeStyle</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="DriveInfo">
+        <a class="nav-link nav-page-link" href="DriveInfo.html">DriveInfo</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="DropTargetAction">
+        <a class="nav-link nav-page-link" href="DropTargetAction.html">DropTargetAction</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Enumerator">
+        <a class="nav-link nav-page-link" href="Enumerator.html">Enumerator</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ErrorEvent">
+        <a class="nav-link nav-page-link" href="ErrorEvent.html">ErrorEvent</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Event">
+        <a class="nav-link nav-page-link" href="Event.html">Event</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="EventTarget">
+        <a class="nav-link nav-page-link" href="EventTarget.html">EventTarget</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbAudioChunk">
+        <a class="nav-link nav-page-link" href="FbAudioChunk.html">FbAudioChunk</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbFileInfo">
+        <a class="nav-link nav-page-link" href="FbFileInfo.html">FbFileInfo</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbMetadbHandle">
+        <a class="nav-link nav-page-link" href="FbMetadbHandle.html">FbMetadbHandle</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbMetadbHandleList">
+        <a class="nav-link nav-page-link" href="FbMetadbHandleList.html">FbMetadbHandleList</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlaybackQueueItem">
+        <a class="nav-link nav-page-link" href="FbPlaybackQueueItem.html">FbPlaybackQueueItem</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlayingItemLocation">
+        <a class="nav-link nav-page-link" href="FbPlayingItemLocation.html">FbPlayingItemLocation</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlaylistRecycler">
+        <a class="nav-link nav-page-link" href="FbPlaylistRecycler.html">FbPlaylistRecycler</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbProfiler">
+        <a class="nav-link nav-page-link" href="FbProfiler.html">FbProfiler</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbTitleFormat">
+        <a class="nav-link nav-page-link" href="FbTitleFormat.html">FbTitleFormat</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbTooltip">
+        <a class="nav-link nav-page-link" href="FbTooltip.html">FbTooltip</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbUiSelectionHolder">
+        <a class="nav-link nav-page-link" href="FbUiSelectionHolder.html">FbUiSelectionHolder</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbWindow">
+        <a class="nav-link nav-page-link" href="FbWindow.html">FbWindow</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiBitmap">
+        <a class="nav-link nav-page-link" href="GdiBitmap.html">GdiBitmap</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiBrush">
+        <a class="nav-link nav-page-link" href="GdiBrush.html">GdiBrush</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiFont">
+        <a class="nav-link nav-page-link" href="GdiFont.html">GdiFont</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiGraphics">
+        <a class="nav-link nav-page-link" href="GdiGraphics.html">GdiGraphics</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiRawBitmap">
+        <a class="nav-link nav-page-link" href="GdiRawBitmap.html">GdiRawBitmap</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HtmlDocument">
+        <a class="nav-link nav-page-link" href="HtmlDocument.html">HtmlDocument</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HtmlNode">
+        <a class="nav-link nav-page-link" href="HtmlNode.html">HtmlNode</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MainMenuManager">
+        <a class="nav-link nav-page-link" href="MainMenuManager.html">MainMenuManager</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MenuObject">
+        <a class="nav-link nav-page-link" href="MenuObject.html">MenuObject</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MessageEvent">
+        <a class="nav-link nav-page-link" href="MessageEvent.html">MessageEvent</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PanelObject">
+        <a class="nav-link nav-page-link" href="PanelObject.html">PanelObject</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PerformanceObserver">
+        <a class="nav-link nav-page-link" href="PerformanceObserver.html">PerformanceObserver</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PerformanceObserverEntryList">
+        <a class="nav-link nav-page-link" href="PerformanceObserverEntryList.html">PerformanceObserverEntryList</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PromiseRejectionEvent">
+        <a class="nav-link nav-page-link" href="PromiseRejectionEvent.html">PromiseRejectionEvent</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="RunResult">
+        <a class="nav-link nav-page-link" href="RunResult.html">RunResult</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="SQLiteDatabase">
+        <a class="nav-link nav-page-link" href="SQLiteDatabase.html">SQLiteDatabase</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="SQLiteStatement">
+        <a class="nav-link nav-page-link" href="SQLiteStatement.html">SQLiteStatement</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="TextReader">
+        <a class="nav-link nav-page-link" href="TextReader.html">TextReader</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="TextWriter">
+        <a class="nav-link nav-page-link" href="TextWriter.html">TextWriter</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ThemeManager">
+        <a class="nav-link nav-page-link" href="ThemeManager.html">ThemeManager</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Visualization">
+        <a class="nav-link nav-page-link" href="Visualization.html">Visualization</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Worker">
+        <a class="nav-link nav-page-link" href="Worker.html">Worker</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="WorkerGlobalScope">
+        <a class="nav-link nav-page-link" href="WorkerGlobalScope.html">WorkerGlobalScope</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div></div><div class="nav-group"><div class="nav-title">Modules</div><div class="nav-page-tree" data-nav-root="module:Callbacks">
+        <a class="nav-link nav-page-link" href="module-Callbacks.html">Callbacks</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Codepages">
+        <a class="nav-link nav-page-link" href="module-Codepages.html">Codepages</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Effects">
+        <a class="nav-link nav-page-link" href="module-Effects.html">Effects</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><a class="nav-link" href="module-ESModules.html">ESModules</a><div class="nav-page-tree" data-nav-root="module:Flags">
+        <a class="nav-link nav-page-link" href="module-Flags.html">Flags</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Helpers">
+        <a class="nav-link nav-page-link" href="module-Helpers.html">Helpers</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Matrix">
+        <a class="nav-link nav-page-link" href="module-Matrix.html">Matrix</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><a class="nav-link" href="module-TitleFormatting.html">TitleFormatting</a><a class="nav-link" href="module-Visualizations.html">Visualizations</a><a class="nav-link" href="module-WebAssembly.html">WebAssembly</a></div>
+            <div class="nav-group"><div class="nav-title">Tools</div><a class="nav-link " href="audit.html">Documentation audit</a></div>
+        </nav></aside>
+    <main class="content">
+        <div class="page-top"><a href="index.html">Documentation</a><span>/</span><b>Source example</b></div>
+        <header class="source-header">
+            <div class="eyebrow">Example source</div>
+            <h1>samples/basic/Audio Stream Selector.js</h1>
+            <div class="source-references"><b>Referenced by:</b><a href="fb.html#GetAudioStreams">fb.GetAudioStreams</a></div>
+        </header>
+        <pre class="source-code"><code>window.DefineScript(<span class="tok-string">&#39;Audio Stream Selector&#39;</span>);
+
+<span class="tok-comment">// Visual selector for audio streams exposed by the input decoder.</span>
+<span class="tok-comment">// The panel follows the focused playlist item. Click a stream card to select it.</span>
+<span class="tok-comment">// If the focused item is currently playing, SetAudioStream() restarts playback</span>
+<span class="tok-comment">// automatically when the effective stream changes.</span>
+
+include(<span class="tok-string">&quot;docs/Helpers.js&quot;</span>);
+
+<span class="tok-keyword">const</span> MARGIN = <span class="tok-number">12</span>;
+<span class="tok-keyword">const</span> HEADER_HEIGHT = <span class="tok-number">34</span>;
+<span class="tok-keyword">const</span> CARD_GAP = <span class="tok-number">8</span>;
+<span class="tok-keyword">const</span> CARD_PADDING = <span class="tok-number">10</span>;
+<span class="tok-keyword">const</span> CARD_HEADER_HEIGHT = <span class="tok-number">24</span>;
+<span class="tok-keyword">const</span> INFO_LINE_HEIGHT = <span class="tok-number">17</span>;
+<span class="tok-keyword">const</span> SCROLL_STEP = <span class="tok-number">48</span>;
+
+<span class="tok-keyword">const</span> BG = RGB(<span class="tok-number">24</span>, <span class="tok-number">24</span>, <span class="tok-number">24</span>);
+<span class="tok-keyword">const</span> CARD = RGB(<span class="tok-number">38</span>, <span class="tok-number">38</span>, <span class="tok-number">38</span>);
+<span class="tok-keyword">const</span> CARD_HOVER = RGB(<span class="tok-number">46</span>, <span class="tok-number">46</span>, <span class="tok-number">46</span>);
+<span class="tok-keyword">const</span> CARD_SELECTED = RGB(<span class="tok-number">53</span>, <span class="tok-number">70</span>, <span class="tok-number">43</span>);
+<span class="tok-keyword">const</span> BORDER = RGB(<span class="tok-number">70</span>, <span class="tok-number">70</span>, <span class="tok-number">70</span>);
+<span class="tok-keyword">const</span> BORDER_SELECTED = RGB(<span class="tok-number">126</span>, <span class="tok-number">170</span>, <span class="tok-number">85</span>);
+<span class="tok-keyword">const</span> TEXT = RGB(<span class="tok-number">230</span>, <span class="tok-number">230</span>, <span class="tok-number">230</span>);
+<span class="tok-keyword">const</span> TEXT_DIM = RGB(<span class="tok-number">165</span>, <span class="tok-number">165</span>, <span class="tok-number">165</span>);
+<span class="tok-keyword">const</span> TEXT_ACCENT = RGB(<span class="tok-number">190</span>, <span class="tok-number">220</span>, <span class="tok-number">145</span>);
+<span class="tok-keyword">const</span> ERROR = RGB(<span class="tok-number">235</span>, <span class="tok-number">125</span>, <span class="tok-number">125</span>);
+
+<span class="tok-keyword">const</span> fontTitle = gdi.Font(<span class="tok-string">&#39;Segoe UI&#39;</span>, <span class="tok-number">15</span>, <span class="tok-number">1</span>);
+<span class="tok-keyword">const</span> fontHeader = gdi.Font(<span class="tok-string">&#39;Segoe UI&#39;</span>, <span class="tok-number">13</span>, <span class="tok-number">1</span>);
+<span class="tok-keyword">const</span> fontText = gdi.Font(<span class="tok-string">&#39;Segoe UI&#39;</span>, <span class="tok-number">12</span>);
+<span class="tok-keyword">const</span> fontSmall = gdi.Font(<span class="tok-string">&#39;Segoe UI&#39;</span>, <span class="tok-number">11</span>);
+<span class="tok-keyword">const</span> tfTitle = fb.TitleFormat(<span class="tok-string">&#39;%title%[ - %artist%]&#39;</span>);
+
+<span class="tok-keyword">let</span> handle = <span class="tok-literal">null</span>;
+<span class="tok-keyword">let</span> streams = [];
+<span class="tok-keyword">let</span> rows = [];
+<span class="tok-keyword">let</span> hoverIndex = -<span class="tok-number">1</span>;
+<span class="tok-keyword">let</span> scrollY = <span class="tok-number">0</span>;
+<span class="tok-keyword">let</span> contentHeight = <span class="tok-number">0</span>;
+<span class="tok-keyword">let</span> errorText = <span class="tok-string">&#39;&#39;</span>;
+
+<span class="tok-keyword">function</span> clampScroll() {
+    <span class="tok-keyword">const</span> viewport = Math.max(<span class="tok-number">0</span>, window.Height - HEADER_HEIGHT - MARGIN);
+    <span class="tok-keyword">const</span> maxScroll = Math.max(<span class="tok-number">0</span>, contentHeight - viewport);
+    scrollY = Math.max(<span class="tok-number">0</span>, Math.min(scrollY, maxScroll));
+}
+
+<span class="tok-keyword">function</span> streamCardHeight(stream) {
+    <span class="tok-keyword">return</span> CARD_PADDING * <span class="tok-number">2</span> + CARD_HEADER_HEIGHT + stream.info.InfoCount * INFO_LINE_HEIGHT;
+}
+
+<span class="tok-keyword">function</span> rebuildRows() {
+    rows = [];
+    <span class="tok-keyword">let</span> y = HEADER_HEIGHT + MARGIN;
+
+    <span class="tok-keyword">for</span> (<span class="tok-keyword">const</span> stream <span class="tok-keyword">of</span> streams) {
+        <span class="tok-keyword">const</span> height = streamCardHeight(stream);
+        rows.push({ index: stream.index, y, height });
+        y += height + CARD_GAP;
+    }
+
+    contentHeight = Math.max(<span class="tok-number">0</span>, y - (HEADER_HEIGHT + MARGIN));
+    clampScroll();
+}
+
+<span class="tok-keyword">function</span> refresh() {
+    handle = fb.GetFocusItem();
+    streams = [];
+    errorText = <span class="tok-string">&#39;&#39;</span>;
+    hoverIndex = -<span class="tok-number">1</span>;
+    scrollY = <span class="tok-number">0</span>;
+
+    <span class="tok-keyword">if</span> (handle) {
+        <span class="tok-keyword">try</span> {
+            streams = fb.GetAudioStreams(handle);
+        }
+        <span class="tok-keyword">catch</span> (e) {
+            errorText = e <span class="tok-keyword">instanceof</span> Error ? e.message : String(e);
+        }
+    }
+
+    rebuildRows();
+    window.Repaint();
+}
+
+<span class="tok-keyword">function</span> refreshStreamsOnly() {
+    <span class="tok-keyword">if</span> (!handle) <span class="tok-keyword">return</span>;
+
+    <span class="tok-keyword">try</span> {
+        streams = fb.GetAudioStreams(handle);
+        errorText = <span class="tok-string">&#39;&#39;</span>;
+    }
+    <span class="tok-keyword">catch</span> (e) {
+        streams = [];
+        errorText = e <span class="tok-keyword">instanceof</span> Error ? e.message : String(e);
+    }
+
+    rebuildRows();
+    window.Repaint();
+}
+
+<span class="tok-keyword">function</span> getRowAt(x, y) {
+    <span class="tok-keyword">if</span> (x &lt; MARGIN || x &gt;= window.Width - MARGIN) <span class="tok-keyword">return</span> <span class="tok-literal">null</span>;
+
+    <span class="tok-keyword">const</span> contentY = y + scrollY;
+    <span class="tok-keyword">for</span> (<span class="tok-keyword">const</span> row <span class="tok-keyword">of</span> rows) {
+        <span class="tok-keyword">if</span> (contentY &gt;= row.y &amp;&amp; contentY &lt; row.y + row.height) {
+            <span class="tok-keyword">return</span> row;
+        }
+    }
+    <span class="tok-keyword">return</span> <span class="tok-literal">null</span>;
+}
+
+<span class="tok-keyword">function</span> drawHeader(gr) {
+    <span class="tok-keyword">const</span> title = handle ? tfTitle.EvalWithMetadb(handle) : <span class="tok-string">&#39;No focused item&#39;</span>;
+    gr.GdiDrawText(title, fontTitle, TEXT, MARGIN, <span class="tok-number">7</span>, Math.max(<span class="tok-number">0</span>, window.Width - MARGIN * <span class="tok-number">2</span>), <span class="tok-number">24</span>, <span class="tok-number">0x00000020</span> | <span class="tok-number">0x00008000</span>);
+}
+
+<span class="tok-keyword">function</span> drawMessage(gr, text, colour) {
+    gr.GdiDrawText(text, fontText, colour, MARGIN, HEADER_HEIGHT + MARGIN,
+        Math.max(<span class="tok-number">0</span>, window.Width - MARGIN * <span class="tok-number">2</span>), Math.max(<span class="tok-number">0</span>, window.Height - HEADER_HEIGHT - MARGIN * <span class="tok-number">2</span>),
+        <span class="tok-number">0x00000010</span>);
+}
+
+<span class="tok-keyword">function</span> drawStream(gr, stream, row) {
+    <span class="tok-keyword">const</span> x = MARGIN;
+    <span class="tok-keyword">const</span> y = row.y - scrollY;
+    <span class="tok-keyword">const</span> w = Math.max(<span class="tok-number">0</span>, window.Width - MARGIN * <span class="tok-number">2</span>);
+    <span class="tok-keyword">const</span> h = row.height;
+
+    <span class="tok-keyword">if</span> (y + h &lt; HEADER_HEIGHT || y &gt; window.Height) <span class="tok-keyword">return</span>;
+
+    <span class="tok-keyword">const</span> hovered = hoverIndex === stream.index;
+    <span class="tok-keyword">const</span> fill = stream.selected ? CARD_SELECTED : (hovered ? CARD_HOVER : CARD);
+    <span class="tok-keyword">const</span> border = stream.selected ? BORDER_SELECTED : BORDER;
+
+    gr.FillSolidRect(x, y, w, h, fill);
+    gr.DrawRect(x, y, w - <span class="tok-number">1</span>, h - <span class="tok-number">1</span>, <span class="tok-number">1</span>, border);
+
+    <span class="tok-keyword">let</span> flags = [];
+    <span class="tok-keyword">if</span> (stream.selected) flags.push(<span class="tok-string">&#39;selected&#39;</span>);
+    <span class="tok-keyword">if</span> (stream.<span class="tok-keyword">default</span>) flags.push(<span class="tok-string">&#39;default&#39;</span>);
+
+    <span class="tok-keyword">const</span> heading = <span class="tok-string">`Stream ${stream.index}${flags.length ? `</span>  [${flags.join(<span class="tok-string">&#39;, &#39;</span>)}]<span class="tok-string">` : &#39;&#39;}`</span>;
+    gr.GdiDrawText(heading, fontHeader, stream.selected ? TEXT_ACCENT : TEXT,
+        x + CARD_PADDING, y + CARD_PADDING, Math.max(<span class="tok-number">0</span>, w - CARD_PADDING * <span class="tok-number">2</span>), CARD_HEADER_HEIGHT,
+        <span class="tok-number">0x00000020</span> | <span class="tok-number">0x00008000</span>);
+
+    <span class="tok-keyword">let</span> infoY = y + CARD_PADDING + CARD_HEADER_HEIGHT;
+    <span class="tok-keyword">for</span> (<span class="tok-keyword">let</span> i = <span class="tok-number">0</span>; i &lt; stream.info.InfoCount; ++i) {
+        <span class="tok-keyword">const</span> name = stream.info.InfoName(i);
+        <span class="tok-keyword">const</span> value = stream.info.InfoValue(i);
+        gr.GdiDrawText(<span class="tok-string">`${name}: ${value}`</span>, fontSmall, TEXT_DIM,
+            x + CARD_PADDING, infoY, Math.max(<span class="tok-number">0</span>, w - CARD_PADDING * <span class="tok-number">2</span>), INFO_LINE_HEIGHT,
+            <span class="tok-number">0x00000020</span> | <span class="tok-number">0x00008000</span>);
+        infoY += INFO_LINE_HEIGHT;
+    }
+}
+
+<span class="tok-keyword">function</span> on_paint(gr) {
+    gr.FillSolidRect(<span class="tok-number">0</span>, <span class="tok-number">0</span>, window.Width, window.Height, BG);
+    drawHeader(gr);
+
+    <span class="tok-keyword">if</span> (!handle) {
+        drawMessage(gr, <span class="tok-string">&#39;Focus a playlist item to inspect its audio streams.&#39;</span>, TEXT_DIM);
+        <span class="tok-keyword">return</span>;
+    }
+
+    <span class="tok-keyword">if</span> (errorText) {
+        drawMessage(gr, <span class="tok-string">`GetAudioStreams failed:\n${errorText}`</span>, ERROR);
+        <span class="tok-keyword">return</span>;
+    }
+
+    <span class="tok-keyword">if</span> (!streams.length) {
+        drawMessage(gr, <span class="tok-string">&#39;The input decoder does not expose selectable audio streams for this file.&#39;</span>, TEXT_DIM);
+        <span class="tok-keyword">return</span>;
+    }
+
+    <span class="tok-keyword">for</span> (<span class="tok-keyword">let</span> i = <span class="tok-number">0</span>; i &lt; streams.length; ++i) {
+        drawStream(gr, streams[i], rows[i]);
+    }
+}
+
+<span class="tok-keyword">function</span> on_mouse_move(x, y) {
+    <span class="tok-keyword">const</span> row = getRowAt(x, y);
+    <span class="tok-keyword">const</span> next = row ? row.index : -<span class="tok-number">1</span>;
+    <span class="tok-keyword">if</span> (next !== hoverIndex) {
+        hoverIndex = next;
+        window.Repaint();
+    }
+}
+
+<span class="tok-keyword">function</span> on_mouse_leave() {
+    <span class="tok-keyword">if</span> (hoverIndex !== -<span class="tok-number">1</span>) {
+        hoverIndex = -<span class="tok-number">1</span>;
+        window.Repaint();
+    }
+}
+
+<span class="tok-keyword">function</span> on_mouse_lbtn_up(x, y) {
+    <span class="tok-keyword">const</span> row = getRowAt(x, y);
+    <span class="tok-keyword">if</span> (!row || !handle) <span class="tok-keyword">return</span>;
+
+    <span class="tok-keyword">const</span> stream = streams.find(item =&gt; item.index === row.index);
+    <span class="tok-keyword">if</span> (!stream || stream.selected) <span class="tok-keyword">return</span>;
+
+    <span class="tok-keyword">try</span> {
+        fb.SetAudioStream(handle, stream.index);
+        refreshStreamsOnly();
+    }
+    <span class="tok-keyword">catch</span> (e) {
+        errorText = e <span class="tok-keyword">instanceof</span> Error ? e.message : String(e);
+        window.Repaint();
+    }
+}
+
+<span class="tok-keyword">function</span> on_mouse_wheel(step) {
+    scrollY -= step * SCROLL_STEP;
+    clampScroll();
+    window.Repaint();
+}
+
+<span class="tok-keyword">function</span> on_size() {
+    clampScroll();
+}
+
+<span class="tok-keyword">function</span> on_item_focus_change() {
+    refresh();
+}
+
+<span class="tok-keyword">function</span> on_playlist_switch() {
+    refresh();
+}
+
+refresh();
+</code></pre></main>
+    <script src="assets/search-data.js"></script><script src="assets/app.js"></script>
+</body>
+</html>

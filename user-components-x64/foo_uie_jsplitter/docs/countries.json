@@ -1,0 +1,2030 @@
+﻿{
+    "caseInsensitive": true,
+    "countries": [
+        {
+            "alpha2": "AD",
+            "alpha3": "AND",
+            "names": [
+                "Andorra"
+            ],
+            "flag": "🇦🇩"
+        },
+        {
+            "alpha2": "AE",
+            "alpha3": "ARE",
+            "names": [
+                "United Arab Emirates"
+            ],
+            "flag": "🇦🇪"
+        },
+        {
+            "alpha2": "AF",
+            "alpha3": "AFG",
+            "names": [
+                "Afghanistan"
+            ],
+            "flag": "🇦🇫"
+        },
+        {
+            "alpha2": "AG",
+            "alpha3": "ATG",
+            "names": [
+                "Antigua and Barbuda"
+            ],
+            "flag": "🇦🇬"
+        },
+        {
+            "alpha2": "AI",
+            "alpha3": "AIA",
+            "names": [
+                "Anguilla"
+            ],
+            "flag": "🇦🇮"
+        },
+        {
+            "alpha2": "AL",
+            "alpha3": "ALB",
+            "names": [
+                "Albania"
+            ],
+            "flag": "🇦🇱"
+        },
+        {
+            "alpha2": "AM",
+            "alpha3": "ARM",
+            "names": [
+                "Armenia"
+            ],
+            "flag": "🇦🇲"
+        },
+        {
+            "alpha2": "AO",
+            "alpha3": "AGO",
+            "names": [
+                "Angola"
+            ],
+            "flag": "🇦🇴"
+        },
+        {
+            "alpha2": "AQ",
+            "alpha3": "ATA",
+            "names": [
+                "Antarctica"
+            ],
+            "flag": "🇦🇶"
+        },
+        {
+            "alpha2": "AR",
+            "alpha3": "ARG",
+            "names": [
+                "Argentina"
+            ],
+            "flag": "🇦🇷"
+        },
+        {
+            "alpha2": "AS",
+            "alpha3": "ASM",
+            "names": [
+                "American Samoa"
+            ],
+            "flag": "🇦🇸"
+        },
+        {
+            "alpha2": "AT",
+            "alpha3": "AUT",
+            "names": [
+                "Austria"
+            ],
+            "flag": "🇦🇹"
+        },
+        {
+            "alpha2": "AU",
+            "alpha3": "AUS",
+            "names": [
+                "Australia"
+            ],
+            "flag": "🇦🇺"
+        },
+        {
+            "alpha2": "AW",
+            "alpha3": "ABW",
+            "names": [
+                "Aruba"
+            ],
+            "flag": "🇦🇼"
+        },
+        {
+            "alpha2": "AX",
+            "alpha3": "ALA",
+            "names": [
+                "Aland Islands"
+            ],
+            "flag": "🇦🇽"
+        },
+        {
+            "alpha2": "AZ",
+            "alpha3": "AZE",
+            "names": [
+                "Azerbaijan"
+            ],
+            "flag": "🇦🇿"
+        },
+        {
+            "alpha2": "BA",
+            "alpha3": "BIH",
+            "names": [
+                "Bosnia and Herzegovina"
+            ],
+            "flag": "🇧🇦"
+        },
+        {
+            "alpha2": "BB",
+            "alpha3": "BRB",
+            "names": [
+                "Barbados"
+            ],
+            "flag": "🇧🇧"
+        },
+        {
+            "alpha2": "BD",
+            "alpha3": "BGD",
+            "names": [
+                "Bangladesh"
+            ],
+            "flag": "🇧🇩"
+        },
+        {
+            "alpha2": "BE",
+            "alpha3": "BEL",
+            "names": [
+                "Belgium"
+            ],
+            "flag": "🇧🇪"
+        },
+        {
+            "alpha2": "BF",
+            "alpha3": "BFA",
+            "names": [
+                "Burkina Faso"
+            ],
+            "flag": "🇧🇫"
+        },
+        {
+            "alpha2": "BG",
+            "alpha3": "BGR",
+            "names": [
+                "Bulgaria"
+            ],
+            "flag": "🇧🇬"
+        },
+        {
+            "alpha2": "BH",
+            "alpha3": "BHR",
+            "names": [
+                "Bahrain"
+            ],
+            "flag": "🇧🇭"
+        },
+        {
+            "alpha2": "BI",
+            "alpha3": "BDI",
+            "names": [
+                "Burundi"
+            ],
+            "flag": "🇧🇮"
+        },
+        {
+            "alpha2": "BJ",
+            "alpha3": "BEN",
+            "names": [
+                "Benin"
+            ],
+            "flag": "🇧🇯"
+        },
+        {
+            "alpha2": "BL",
+            "alpha3": "BLM",
+            "names": [
+                "Saint Barthelemy"
+            ],
+            "flag": "🇧🇱"
+        },
+        {
+            "alpha2": "BM",
+            "alpha3": "BMU",
+            "names": [
+                "Bermuda"
+            ],
+            "flag": "🇧🇲"
+        },
+        {
+            "alpha2": "BN",
+            "alpha3": "BRN",
+            "names": [
+                "Brunei Darussalam",
+                "Brunei"
+            ],
+            "flag": "🇧🇳"
+        },
+        {
+            "alpha2": "BO",
+            "alpha3": "BOL",
+            "names": [
+                "Bolivia"
+            ],
+            "flag": "🇧🇴"
+        },
+        {
+            "alpha2": "BQ",
+            "alpha3": "BES",
+            "names": [
+                "Caribbean Netherlands"
+            ],
+            "flag": "🇧🇶"
+        },
+        {
+            "alpha2": "BR",
+            "alpha3": "BRA",
+            "names": [
+                "Brazil"
+            ],
+            "flag": "🇧🇷"
+        },
+        {
+            "alpha2": "BS",
+            "alpha3": "BHS",
+            "names": [
+                "Bahamas"
+            ],
+            "flag": "🇧🇸"
+        },
+        {
+            "alpha2": "BT",
+            "alpha3": "BTN",
+            "names": [
+                "Bhutan"
+            ],
+            "flag": "🇧🇹"
+        },
+        {
+            "alpha2": "BV",
+            "alpha3": "BVT",
+            "names": [
+                "Bouvet Island"
+            ],
+            "flag": "🇧🇻"
+        },
+        {
+            "alpha2": "BW",
+            "alpha3": "BWA",
+            "names": [
+                "Botswana"
+            ],
+            "flag": "🇧🇼"
+        },
+        {
+            "alpha2": "BY",
+            "alpha3": "BLR",
+            "names": [
+                "Belarus"
+            ],
+            "flag": "🇧🇾"
+        },
+        {
+            "alpha2": "BZ",
+            "alpha3": "BLZ",
+            "names": [
+                "Belize"
+            ],
+            "flag": "🇧🇿"
+        },
+        {
+            "alpha2": "CA",
+            "alpha3": "CAN",
+            "names": [
+                "Canada"
+            ],
+            "flag": "🇨🇦"
+        },
+        {
+            "alpha2": "CC",
+            "alpha3": "CCK",
+            "names": [
+                "Cocos (Keeling) Islands"
+            ],
+            "flag": "🇨🇨"
+        },
+        {
+            "alpha2": "CD",
+            "alpha3": "COD",
+            "names": [
+                "Democratic Republic of the Congo",
+                "Congo, the Democratic Republic of the",
+                "The Democratic Republic of the Congo"
+            ],
+            "flag": "🇨🇩"
+        },
+        {
+            "alpha2": "CF",
+            "alpha3": "CAF",
+            "names": [
+                "Central African Republic"
+            ],
+            "flag": "🇨🇫"
+        },
+        {
+            "alpha2": "CG",
+            "alpha3": "COG",
+            "names": [
+                "Congo"
+            ],
+            "flag": "🇨🇬"
+        },
+        {
+            "alpha2": "CH",
+            "alpha3": "CHE",
+            "names": [
+                "Switzerland"
+            ],
+            "flag": "🇨🇭"
+        },
+        {
+            "alpha2": "CI",
+            "alpha3": "CIV",
+            "names": [
+                "Cote d'Ivoire",
+                "Ivory Coast"
+            ],
+            "flag": "🇨🇮"
+        },
+        {
+            "alpha2": "CK",
+            "alpha3": "COK",
+            "names": [
+                "Cook Islands"
+            ],
+            "flag": "🇨🇰"
+        },
+        {
+            "alpha2": "CL",
+            "alpha3": "CHL",
+            "names": [
+                "Chile"
+            ],
+            "flag": "🇨🇱"
+        },
+        {
+            "alpha2": "CM",
+            "alpha3": "CMR",
+            "names": [
+                "Cameroon"
+            ],
+            "flag": "🇨🇲"
+        },
+        {
+            "alpha2": "CN",
+            "alpha3": "CHN",
+            "names": [
+                "China"
+            ],
+            "flag": "🇨🇳"
+        },
+        {
+            "alpha2": "CO",
+            "alpha3": "COL",
+            "names": [
+                "Colombia"
+            ],
+            "flag": "🇨🇴"
+        },
+        {
+            "alpha2": "CR",
+            "alpha3": "CRI",
+            "names": [
+                "Costa Rica"
+            ],
+            "flag": "🇨🇷"
+        },
+        {
+            "alpha2": "CU",
+            "alpha3": "CUB",
+            "names": [
+                "Cuba"
+            ],
+            "flag": "🇨🇺"
+        },
+        {
+            "alpha2": "CV",
+            "alpha3": "CPV",
+            "names": [
+                "Cape Verde"
+            ],
+            "flag": "🇨🇻"
+        },
+        {
+            "alpha2": "CW",
+            "alpha3": "CUW",
+            "names": [
+                "Curaçao"
+            ],
+            "flag": "🇨🇼"
+        },
+        {
+            "alpha2": "CX",
+            "alpha3": "CXR",
+            "names": [
+                "Christmas Island"
+            ],
+            "flag": "🇨🇽"
+        },
+        {
+            "alpha2": "CY",
+            "alpha3": "CYP",
+            "names": [
+                "Cyprus"
+            ],
+            "flag": "🇨🇾"
+        },
+        {
+            "alpha2": "CZ",
+            "alpha3": "CZE",
+            "names": [
+                "Czech Republic"
+            ],
+            "flag": "🇨🇿"
+        },
+        {
+            "alpha2": "DE",
+            "alpha3": "DEU",
+            "names": [
+                "Germany"
+            ],
+            "flag": "🇩🇪"
+        },
+        {
+            "alpha2": "DJ",
+            "alpha3": "DJI",
+            "names": [
+                "Djibouti"
+            ],
+            "flag": "🇩🇯"
+        },
+        {
+            "alpha2": "DK",
+            "alpha3": "DNK",
+            "names": [
+                "Denmark"
+            ],
+            "flag": "🇩🇰"
+        },
+        {
+            "alpha2": "DM",
+            "alpha3": "DMA",
+            "names": [
+                "Dominica"
+            ],
+            "flag": "🇩🇲"
+        },
+        {
+            "alpha2": "DO",
+            "alpha3": "DOM",
+            "names": [
+                "Dominican Republic"
+            ],
+            "flag": "🇩🇴"
+        },
+        {
+            "alpha2": "DZ",
+            "alpha3": "DZA",
+            "names": [
+                "Algeria"
+            ],
+            "flag": "🇩🇿"
+        },
+        {
+            "alpha2": "EC",
+            "alpha3": "ECU",
+            "names": [
+                "Ecuador"
+            ],
+            "flag": "🇪🇨"
+        },
+        {
+            "alpha2": "EE",
+            "alpha3": "EST",
+            "names": [
+                "Estonia"
+            ],
+            "flag": "🇪🇪"
+        },
+        {
+            "alpha2": "EG",
+            "alpha3": "EGY",
+            "names": [
+                "Egypt"
+            ],
+            "flag": "🇪🇬"
+        },
+        {
+            "alpha2": "EH",
+            "alpha3": "ESH",
+            "names": [
+                "Western Sahara"
+            ],
+            "flag": "🇪🇭"
+        },
+        {
+            "alpha2": "ER",
+            "alpha3": "ERI",
+            "names": [
+                "Eritrea"
+            ],
+            "flag": "🇪🇷"
+        },
+        {
+            "alpha2": "ES",
+            "alpha3": "ESP",
+            "names": [
+                "Spain"
+            ],
+            "flag": "🇪🇸"
+        },
+        {
+            "alpha2": "ET",
+            "alpha3": "ETH",
+            "names": [
+                "Ethiopia"
+            ],
+            "flag": "🇪🇹"
+        },
+        {
+            "alpha2": "FI",
+            "alpha3": "FIN",
+            "names": [
+                "Finland"
+            ],
+            "flag": "🇫🇮"
+        },
+        {
+            "alpha2": "FJ",
+            "alpha3": "FJI",
+            "names": [
+                "Fiji"
+            ],
+            "flag": "🇫🇯"
+        },
+        {
+            "alpha2": "FK",
+            "alpha3": "FLK",
+            "names": [
+                "Falkland Islands",
+                "Falkland Islands (Malvinas)"
+            ],
+            "flag": "🇫🇰"
+        },
+        {
+            "alpha2": "FM",
+            "alpha3": "FSM",
+            "names": [
+                "Micronesia",
+                "Federated States of Micronesia",
+                "Micronesia, Federated States of"
+            ],
+            "flag": "🇫🇲"
+        },
+        {
+            "alpha2": "FO",
+            "alpha3": "FRO",
+            "names": [
+                "Faroe Islands"
+            ],
+            "flag": "🇫🇴"
+        },
+        {
+            "alpha2": "FR",
+            "alpha3": "FRA",
+            "names": [
+                "France"
+            ],
+            "flag": "🇫🇷"
+        },
+        {
+            "alpha2": "GA",
+            "alpha3": "GAB",
+            "names": [
+                "Gabon"
+            ],
+            "flag": "🇬🇦"
+        },
+        {
+            "alpha2": "GB",
+            "alpha3": "GBR",
+            "names": [
+                "United Kingdom"
+            ],
+            "flag": "🇬🇧"
+        },
+        {
+            "alpha2": "GD",
+            "alpha3": "GRD",
+            "names": [
+                "Grenada"
+            ],
+            "flag": "🇬🇩"
+        },
+        {
+            "alpha2": "GE",
+            "alpha3": "GEO",
+            "names": [
+                "Georgia"
+            ],
+            "flag": "🇬🇪"
+        },
+        {
+            "alpha2": "GF",
+            "alpha3": "GUF",
+            "names": [
+                "French Guiana"
+            ],
+            "flag": "🇬🇫"
+        },
+        {
+            "alpha2": "GG",
+            "alpha3": "GGY",
+            "names": [
+                "Guernsey"
+            ],
+            "flag": "🇬🇬"
+        },
+        {
+            "alpha2": "GH",
+            "alpha3": "GHA",
+            "names": [
+                "Ghana"
+            ],
+            "flag": "🇬🇭"
+        },
+        {
+            "alpha2": "GI",
+            "alpha3": "GIB",
+            "names": [
+                "Gibraltar"
+            ],
+            "flag": "🇬🇮"
+        },
+        {
+            "alpha2": "GL",
+            "alpha3": "GRL",
+            "names": [
+                "Greenland"
+            ],
+            "flag": "🇬🇱"
+        },
+        {
+            "alpha2": "GM",
+            "alpha3": "GMB",
+            "names": [
+                "Gambia"
+            ],
+            "flag": "🇬🇲"
+        },
+        {
+            "alpha2": "GN",
+            "alpha3": "GIN",
+            "names": [
+                "Guinea"
+            ],
+            "flag": "🇬🇳"
+        },
+        {
+            "alpha2": "GP",
+            "alpha3": "GLP",
+            "names": [
+                "Guadeloupe"
+            ],
+            "flag": "🇬🇵"
+        },
+        {
+            "alpha2": "GQ",
+            "alpha3": "GNQ",
+            "names": [
+                "Equatorial Guinea"
+            ],
+            "flag": "🇬🇶"
+        },
+        {
+            "alpha2": "GR",
+            "alpha3": "GRC",
+            "names": [
+                "Greece"
+            ],
+            "flag": "🇬🇷"
+        },
+        {
+            "alpha2": "GS",
+            "alpha3": "SGS",
+            "names": [
+                "South Georgia and the South Sandwich Islands"
+            ],
+            "flag": "🇬🇸"
+        },
+        {
+            "alpha2": "GT",
+            "alpha3": "GTM",
+            "names": [
+                "Guatemala"
+            ],
+            "flag": "🇬🇹"
+        },
+        {
+            "alpha2": "GU",
+            "alpha3": "GUM",
+            "names": [
+                "Guam"
+            ],
+            "flag": "🇬🇺"
+        },
+        {
+            "alpha2": "GW",
+            "alpha3": "GNB",
+            "names": [
+                "Guinea-Bissau"
+            ],
+            "flag": "🇬🇼"
+        },
+        {
+            "alpha2": "GY",
+            "alpha3": "GUY",
+            "names": [
+                "Guyana"
+            ],
+            "flag": "🇬🇾"
+        },
+        {
+            "alpha2": "HK",
+            "alpha3": "HKG",
+            "names": [
+                "Hong Kong"
+            ],
+            "flag": "🇭🇰"
+        },
+        {
+            "alpha2": "HM",
+            "alpha3": "HMD",
+            "names": [
+                "Heard Island and McDonald Islands"
+            ],
+            "flag": "🇭🇲"
+        },
+        {
+            "alpha2": "HN",
+            "alpha3": "HND",
+            "names": [
+                "Honduras"
+            ],
+            "flag": "🇭🇳"
+        },
+        {
+            "alpha2": "HR",
+            "alpha3": "HRV",
+            "names": [
+                "Croatia"
+            ],
+            "flag": "🇭🇷"
+        },
+        {
+            "alpha2": "HT",
+            "alpha3": "HTI",
+            "names": [
+                "Haiti"
+            ],
+            "flag": "🇭🇹"
+        },
+        {
+            "alpha2": "HU",
+            "alpha3": "HUN",
+            "names": [
+                "Hungary"
+            ],
+            "flag": "🇭🇺"
+        },
+        {
+            "alpha2": "ID",
+            "alpha3": "IDN",
+            "names": [
+                "Indonesia"
+            ],
+            "flag": "🇮🇩"
+        },
+        {
+            "alpha2": "IE",
+            "alpha3": "IRL",
+            "names": [
+                "Ireland"
+            ],
+            "flag": "🇮🇪"
+        },
+        {
+            "alpha2": "IL",
+            "alpha3": "ISR",
+            "names": [
+                "Israel"
+            ],
+            "flag": "🇮🇱"
+        },
+        {
+            "alpha2": "IM",
+            "alpha3": "IMN",
+            "names": [
+                "Isle of Man"
+            ],
+            "flag": "🇮🇲"
+        },
+        {
+            "alpha2": "IN",
+            "alpha3": "IND",
+            "names": [
+                "India"
+            ],
+            "flag": "🇮🇳"
+        },
+        {
+            "alpha2": "IO",
+            "alpha3": "IOT",
+            "names": [
+                "British Indian Ocean Territory"
+            ],
+            "flag": "🇮🇴"
+        },
+        {
+            "alpha2": "IQ",
+            "alpha3": "IRQ",
+            "names": [
+                "Iraq"
+            ],
+            "flag": "🇮🇶"
+        },
+        {
+            "alpha2": "IR",
+            "alpha3": "IRN",
+            "names": [
+                "Iran",
+                "Iran, Islamic Republic of",
+                "Islamic Republic of Iran"
+            ],
+            "flag": "🇮🇷"
+        },
+        {
+            "alpha2": "IS",
+            "alpha3": "ISL",
+            "names": [
+                "Iceland"
+            ],
+            "flag": "🇮🇸"
+        },
+        {
+            "alpha2": "IT",
+            "alpha3": "ITA",
+            "names": [
+                "Italy"
+            ],
+            "flag": "🇮🇹"
+        },
+        {
+            "alpha2": "JE",
+            "alpha3": "JEY",
+            "names": [
+                "Jersey"
+            ],
+            "flag": "🇯🇪"
+        },
+        {
+            "alpha2": "JM",
+            "alpha3": "JAM",
+            "names": [
+                "Jamaica"
+            ],
+            "flag": "🇯🇲"
+        },
+        {
+            "alpha2": "JO",
+            "alpha3": "JOR",
+            "names": [
+                "Jordan"
+            ],
+            "flag": "🇯🇴"
+        },
+        {
+            "alpha2": "JP",
+            "alpha3": "JPN",
+            "names": [
+                "Japan"
+            ],
+            "flag": "🇯🇵"
+        },
+        {
+            "alpha2": "KE",
+            "alpha3": "KEN",
+            "names": [
+                "Kenya"
+            ],
+            "flag": "🇰🇪"
+        },
+        {
+            "alpha2": "KG",
+            "alpha3": "KGZ",
+            "names": [
+                "Kyrgyzstan"
+            ],
+            "flag": "🇰🇬"
+        },
+        {
+            "alpha2": "KH",
+            "alpha3": "KHM",
+            "names": [
+                "Cambodia"
+            ],
+            "flag": "🇰🇭"
+        },
+        {
+            "alpha2": "KI",
+            "alpha3": "KIR",
+            "names": [
+                "Kiribati"
+            ],
+            "flag": "🇰🇮"
+        },
+        {
+            "alpha2": "KM",
+            "alpha3": "COM",
+            "names": [
+                "Comoros"
+            ],
+            "flag": "🇰🇲"
+        },
+        {
+            "alpha2": "KN",
+            "alpha3": "KNA",
+            "names": [
+                "Saint Kitts and Nevis"
+            ],
+            "flag": "🇰🇳"
+        },
+        {
+            "alpha2": "KP",
+            "alpha3": "PRK",
+            "names": [
+                "Democratic People's Republic of Korea",
+                "Korea, Democratic People's Republic of",
+                "North Korea"
+            ],
+            "flag": "🇰🇵"
+        },
+        {
+            "alpha2": "KR",
+            "alpha3": "KOR",
+            "names": [
+                "Republic of South Korea",
+                "Republic of Korea",
+                "South Korea"
+            ],
+            "flag": "🇰🇷"
+        },
+        {
+            "alpha2": "KW",
+            "alpha3": "KWT",
+            "names": [
+                "Kuwait"
+            ],
+            "flag": "🇰🇼"
+        },
+        {
+            "alpha2": "KY",
+            "alpha3": "CYM",
+            "names": [
+                "Cayman Islands"
+            ],
+            "flag": "🇰🇾"
+        },
+        {
+            "alpha2": "KZ",
+            "alpha3": "KAZ",
+            "names": [
+                "Kazakhstan"
+            ],
+            "flag": "🇰🇿"
+        },
+        {
+            "alpha2": "LA",
+            "alpha3": "LAO",
+            "names": [
+                "Laos",
+                "Lao People's Democratic Republic"
+            ],
+            "flag": "🇱🇦"
+        },
+        {
+            "alpha2": "LB",
+            "alpha3": "LBN",
+            "names": [
+                "Lebanon"
+            ],
+            "flag": "🇱🇧"
+        },
+        {
+            "alpha2": "LC",
+            "alpha3": "LCA",
+            "names": [
+                "Saint Lucia"
+            ],
+            "flag": "🇱🇨"
+        },
+        {
+            "alpha2": "LI",
+            "alpha3": "LIE",
+            "names": [
+                "Liechtenstein"
+            ],
+            "flag": "🇱🇮"
+        },
+        {
+            "alpha2": "LK",
+            "alpha3": "LKA",
+            "names": [
+                "Sri Lanka"
+            ],
+            "flag": "🇱🇰"
+        },
+        {
+            "alpha2": "LR",
+            "alpha3": "LBR",
+            "names": [
+                "Liberia"
+            ],
+            "flag": "🇱🇷"
+        },
+        {
+            "alpha2": "LS",
+            "alpha3": "LSO",
+            "names": [
+                "Lesotho"
+            ],
+            "flag": "🇱🇸"
+        },
+        {
+            "alpha2": "LT",
+            "alpha3": "LTU",
+            "names": [
+                "Lithuania"
+            ],
+            "flag": "🇱🇹"
+        },
+        {
+            "alpha2": "LU",
+            "alpha3": "LUX",
+            "names": [
+                "Luxembourg"
+            ],
+            "flag": "🇱🇺"
+        },
+        {
+            "alpha2": "LV",
+            "alpha3": "LVA",
+            "names": [
+                "Latvia"
+            ],
+            "flag": "🇱🇻"
+        },
+        {
+            "alpha2": "LY",
+            "alpha3": "LBY",
+            "names": [
+                "Libyan Arab Jamahiriya",
+                "Libya"
+            ],
+            "flag": "🇱🇾"
+        },
+        {
+            "alpha2": "MA",
+            "alpha3": "MAR",
+            "names": [
+                "Morocco"
+            ],
+            "flag": "🇲🇦"
+        },
+        {
+            "alpha2": "MC",
+            "alpha3": "MCO",
+            "names": [
+                "Monaco"
+            ],
+            "flag": "🇲🇨"
+        },
+        {
+            "alpha2": "MD",
+            "alpha3": "MDA",
+            "names": [
+                "Moldova",
+                "Moldova, Republic of",
+                "Republic of Moldova"
+            ],
+            "flag": "🇲🇩"
+        },
+        {
+            "alpha2": "ME",
+            "alpha3": "MNE",
+            "names": [
+                "Montenegro"
+            ],
+            "flag": "🇲🇪"
+        },
+        {
+            "alpha2": "MF",
+            "alpha3": "MAF",
+            "names": [
+                "Saint Martin"
+            ],
+            "flag": "🇲🇫"
+        },
+        {
+            "alpha2": "MG",
+            "alpha3": "MDG",
+            "names": [
+                "Madagascar"
+            ],
+            "flag": "🇲🇬"
+        },
+        {
+            "alpha2": "MH",
+            "alpha3": "MHL",
+            "names": [
+                "Marshall Islands"
+            ],
+            "flag": "🇲🇭"
+        },
+        {
+            "alpha2": "MK",
+            "alpha3": "MKD",
+            "names": [
+                "Macedonia",
+                "Macedonia, the Former Yugoslav Republic of",
+                "The Former Yugoslav Republic of Macedonia"
+            ],
+            "flag": "🇲🇰"
+        },
+        {
+            "alpha2": "ML",
+            "alpha3": "MLI",
+            "names": [
+                "Mali"
+            ],
+            "flag": "🇲🇱"
+        },
+        {
+            "alpha2": "MM",
+            "alpha3": "MMR",
+            "names": [
+                "Myanmar"
+            ],
+            "flag": "🇲🇲"
+        },
+        {
+            "alpha2": "MN",
+            "alpha3": "MNG",
+            "names": [
+                "Mongolia"
+            ],
+            "flag": "🇲🇳"
+        },
+        {
+            "alpha2": "MO",
+            "alpha3": "MAC",
+            "names": [
+                "Macao"
+            ],
+            "flag": "🇲🇴"
+        },
+        {
+            "alpha2": "MP",
+            "alpha3": "MNP",
+            "names": [
+                "Northern Mariana Islands"
+            ],
+            "flag": "🇲🇵"
+        },
+        {
+            "alpha2": "MQ",
+            "alpha3": "MTQ",
+            "names": [
+                "Martinique"
+            ],
+            "flag": "🇲🇶"
+        },
+        {
+            "alpha2": "MR",
+            "alpha3": "MRT",
+            "names": [
+                "Mauritania"
+            ],
+            "flag": "🇲🇷"
+        },
+        {
+            "alpha2": "MS",
+            "alpha3": "MSR",
+            "names": [
+                "Montserrat"
+            ],
+            "flag": "🇲🇸"
+        },
+        {
+            "alpha2": "MT",
+            "alpha3": "MLT",
+            "names": [
+                "Malta"
+            ],
+            "flag": "🇲🇹"
+        },
+        {
+            "alpha2": "MU",
+            "alpha3": "MUS",
+            "names": [
+                "Mauritius"
+            ],
+            "flag": "🇲🇺"
+        },
+        {
+            "alpha2": "MV",
+            "alpha3": "MDV",
+            "names": [
+                "Maldives"
+            ],
+            "flag": "🇲🇻"
+        },
+        {
+            "alpha2": "MW",
+            "alpha3": "MWI",
+            "names": [
+                "Malawi"
+            ],
+            "flag": "🇲🇼"
+        },
+        {
+            "alpha2": "MX",
+            "alpha3": "MEX",
+            "names": [
+                "Mexico"
+            ],
+            "flag": "🇲🇽"
+        },
+        {
+            "alpha2": "MY",
+            "alpha3": "MYS",
+            "names": [
+                "Malaysia"
+            ],
+            "flag": "🇲🇾"
+        },
+        {
+            "alpha2": "MZ",
+            "alpha3": "MOZ",
+            "names": [
+                "Mozambique"
+            ],
+            "flag": "🇲🇿"
+        },
+        {
+            "alpha2": "NA",
+            "alpha3": "NAM",
+            "names": [
+                "Namibia"
+            ],
+            "flag": "🇳🇦"
+        },
+        {
+            "alpha2": "NC",
+            "alpha3": "NCL",
+            "names": [
+                "New Caledonia"
+            ],
+            "flag": "🇳🇨"
+        },
+        {
+            "alpha2": "NE",
+            "alpha3": "NER",
+            "names": [
+                "Niger"
+            ],
+            "flag": "🇳🇪"
+        },
+        {
+            "alpha2": "NF",
+            "alpha3": "NFK",
+            "names": [
+                "Norfolk Island"
+            ],
+            "flag": "🇳🇫"
+        },
+        {
+            "alpha2": "NG",
+            "alpha3": "NGA",
+            "names": [
+                "Nigeria"
+            ],
+            "flag": "🇳🇬"
+        },
+        {
+            "alpha2": "NI",
+            "alpha3": "NIC",
+            "names": [
+                "Nicaragua"
+            ],
+            "flag": "🇳🇮"
+        },
+        {
+            "alpha2": "NL",
+            "alpha3": "NLD",
+            "names": [
+                "Netherlands"
+            ],
+            "flag": "🇳🇱"
+        },
+        {
+            "alpha2": "NO",
+            "alpha3": "NOR",
+            "names": [
+                "Norway"
+            ],
+            "flag": "🇳🇴"
+        },
+        {
+            "alpha2": "NP",
+            "alpha3": "NPL",
+            "names": [
+                "Nepal"
+            ],
+            "flag": "🇳🇵"
+        },
+        {
+            "alpha2": "NR",
+            "alpha3": "NRU",
+            "names": [
+                "Nauru"
+            ],
+            "flag": "🇳🇷"
+        },
+        {
+            "alpha2": "NU",
+            "alpha3": "NIU",
+            "names": [
+                "Niue"
+            ],
+            "flag": "🇳🇺"
+        },
+        {
+            "alpha2": "NZ",
+            "alpha3": "NZL",
+            "names": [
+                "New Zealand"
+            ],
+            "flag": "🇳🇿"
+        },
+        {
+            "alpha2": "OM",
+            "alpha3": "OMN",
+            "names": [
+                "Oman"
+            ],
+            "flag": "🇴🇲"
+        },
+        {
+            "alpha2": "PA",
+            "alpha3": "PAN",
+            "names": [
+                "Panama"
+            ],
+            "flag": "🇵🇦"
+        },
+        {
+            "alpha2": "PE",
+            "alpha3": "PER",
+            "names": [
+                "Peru"
+            ],
+            "flag": "🇵🇪"
+        },
+        {
+            "alpha2": "PF",
+            "alpha3": "PYF",
+            "names": [
+                "French Polynesia"
+            ],
+            "flag": "🇵🇫"
+        },
+        {
+            "alpha2": "PG",
+            "alpha3": "PNG",
+            "names": [
+                "Papua New Guinea"
+            ],
+            "flag": "🇵🇬"
+        },
+        {
+            "alpha2": "PH",
+            "alpha3": "PHL",
+            "names": [
+                "Philippines"
+            ],
+            "flag": "🇵🇭"
+        },
+        {
+            "alpha2": "PK",
+            "alpha3": "PAK",
+            "names": [
+                "Pakistan"
+            ],
+            "flag": "🇵🇰"
+        },
+        {
+            "alpha2": "PL",
+            "alpha3": "POL",
+            "names": [
+                "Poland"
+            ],
+            "flag": "🇵🇱"
+        },
+        {
+            "alpha2": "PM",
+            "alpha3": "SPM",
+            "names": [
+                "Saint Pierre and Miquelon"
+            ],
+            "flag": "🇵🇲"
+        },
+        {
+            "alpha2": "PN",
+            "alpha3": "PCN",
+            "names": [
+                "Pitcairn"
+            ],
+            "flag": "🇵🇳"
+        },
+        {
+            "alpha2": "PR",
+            "alpha3": "PRI",
+            "names": [
+                "Puerto Rico"
+            ],
+            "flag": "🇵🇷"
+        },
+        {
+            "alpha2": "PS",
+            "alpha3": "PSE",
+            "names": [
+                "Palestinian Territory",
+                "Occupied Palestinian Territory",
+                "Palestine",
+                "Palestinian Territory, Occupied"
+            ],
+            "flag": "🇵🇸"
+        },
+        {
+            "alpha2": "PT",
+            "alpha3": "PRT",
+            "names": [
+                "Portugal"
+            ],
+            "flag": "🇵🇹"
+        },
+        {
+            "alpha2": "PW",
+            "alpha3": "PLW",
+            "names": [
+                "Palau"
+            ],
+            "flag": "🇵🇼"
+        },
+        {
+            "alpha2": "PY",
+            "alpha3": "PRY",
+            "names": [
+                "Paraguay"
+            ],
+            "flag": "🇵🇾"
+        },
+        {
+            "alpha2": "QA",
+            "alpha3": "QAT",
+            "names": [
+                "Qatar"
+            ],
+            "flag": "🇶🇦"
+        },
+        {
+            "alpha2": "RE",
+            "alpha3": "REU",
+            "names": [
+                "Reunion",
+                "Réunion"
+            ],
+            "flag": "🇷🇪"
+        },
+        {
+            "alpha2": "RO",
+            "alpha3": "ROU",
+            "names": [
+                "Romania"
+            ],
+            "flag": "🇷🇴"
+        },
+        {
+            "alpha2": "RS",
+            "alpha3": "SRB",
+            "names": [
+                "Serbia"
+            ],
+            "flag": "🇷🇸"
+        },
+        {
+            "alpha2": "RU",
+            "alpha3": "RUS",
+            "names": [
+                "Russia",
+                "Russian Federation"
+            ],
+            "flag": "🇷🇺"
+        },
+        {
+            "alpha2": "RW",
+            "alpha3": "RWA",
+            "names": [
+                "Rwanda"
+            ],
+            "flag": "🇷🇼"
+        },
+        {
+            "alpha2": "SA",
+            "alpha3": "SAU",
+            "names": [
+                "Saudi Arabia"
+            ],
+            "flag": "🇸🇦"
+        },
+        {
+            "alpha2": "SB",
+            "alpha3": "SLB",
+            "names": [
+                "Solomon Islands"
+            ],
+            "flag": "🇸🇧"
+        },
+        {
+            "alpha2": "SC",
+            "alpha3": "SYC",
+            "names": [
+                "Seychelles"
+            ],
+            "flag": "🇸🇨"
+        },
+        {
+            "alpha2": "SD",
+            "alpha3": "SDN",
+            "names": [
+                "Sudan"
+            ],
+            "flag": "🇸🇩"
+        },
+        {
+            "alpha2": "SE",
+            "alpha3": "SWE",
+            "names": [
+                "Sweden"
+            ],
+            "flag": "🇸🇪"
+        },
+        {
+            "alpha2": "SG",
+            "alpha3": "SGP",
+            "names": [
+                "Singapore"
+            ],
+            "flag": "🇸🇬"
+        },
+        {
+            "alpha2": "SH",
+            "alpha3": "SHN",
+            "names": [
+                "Saint Helena, Ascension and Tristan Da Cunha",
+                "Saint Helena"
+            ],
+            "flag": "🇸🇭"
+        },
+        {
+            "alpha2": "SI",
+            "alpha3": "SVN",
+            "names": [
+                "Slovenia"
+            ],
+            "flag": "🇸🇮"
+        },
+        {
+            "alpha2": "SJ",
+            "alpha3": "SJM",
+            "names": [
+                "Svalbard and Jan Mayen"
+            ],
+            "flag": "🇸🇯"
+        },
+        {
+            "alpha2": "SK",
+            "alpha3": "SVK",
+            "names": [
+                "Slovakia"
+            ],
+            "flag": "🇸🇰"
+        },
+        {
+            "alpha2": "SL",
+            "alpha3": "SLE",
+            "names": [
+                "Sierra Leone"
+            ],
+            "flag": "🇸🇱"
+        },
+        {
+            "alpha2": "SM",
+            "alpha3": "SMR",
+            "names": [
+                "San Marino"
+            ],
+            "flag": "🇸🇲"
+        },
+        {
+            "alpha2": "SN",
+            "alpha3": "SEN",
+            "names": [
+                "Senegal"
+            ],
+            "flag": "🇸🇳"
+        },
+        {
+            "alpha2": "SO",
+            "alpha3": "SOM",
+            "names": [
+                "Somalia"
+            ],
+            "flag": "🇸🇴"
+        },
+        {
+            "alpha2": "SR",
+            "alpha3": "SUR",
+            "names": [
+                "Suriname"
+            ],
+            "flag": "🇸🇷"
+        },
+        {
+            "alpha2": "SS",
+            "alpha3": "SSD",
+            "names": [
+                "South Sudan"
+            ],
+            "flag": "🇸🇸"
+        },
+        {
+            "alpha2": "ST",
+            "alpha3": "STP",
+            "names": [
+                "Sao Tome and Principe"
+            ],
+            "flag": "🇸🇹"
+        },
+        {
+            "alpha2": "SV",
+            "alpha3": "SLV",
+            "names": [
+                "El Salvador"
+            ],
+            "flag": "🇸🇻"
+        },
+        {
+            "alpha2": "SY",
+            "alpha3": "SYR",
+            "names": [
+                "Syrian Arab Republic"
+            ],
+            "flag": "🇸🇾"
+        },
+        {
+            "alpha2": "SZ",
+            "alpha3": "SWZ",
+            "names": [
+                "Swaziland"
+            ],
+            "flag": "🇸🇿"
+        },
+        {
+            "alpha2": "TC",
+            "alpha3": "TCA",
+            "names": [
+                "Turks and Caicos Islands"
+            ],
+            "flag": "🇹🇨"
+        },
+        {
+            "alpha2": "TD",
+            "alpha3": "TCD",
+            "names": [
+                "Chad"
+            ],
+            "flag": "🇹🇩"
+        },
+        {
+            "alpha2": "TF",
+            "alpha3": "ATF",
+            "names": [
+                "French Southern Territories"
+            ],
+            "flag": "🇹🇫"
+        },
+        {
+            "alpha2": "TG",
+            "alpha3": "TGO",
+            "names": [
+                "Togo"
+            ],
+            "flag": "🇹🇬"
+        },
+        {
+            "alpha2": "TH",
+            "alpha3": "THA",
+            "names": [
+                "Thailand"
+            ],
+            "flag": "🇹🇭"
+        },
+        {
+            "alpha2": "TJ",
+            "alpha3": "TJK",
+            "names": [
+                "Tajikistan"
+            ],
+            "flag": "🇹🇯"
+        },
+        {
+            "alpha2": "TK",
+            "alpha3": "TKL",
+            "names": [
+                "Tokelau"
+            ],
+            "flag": "🇹🇰"
+        },
+        {
+            "alpha2": "TL",
+            "alpha3": "TLS",
+            "names": [
+                "Timor-Leste"
+            ],
+            "flag": "🇹🇱"
+        },
+        {
+            "alpha2": "TM",
+            "alpha3": "TKM",
+            "names": [
+                "Turkmenistan"
+            ],
+            "flag": "🇹🇲"
+        },
+        {
+            "alpha2": "TN",
+            "alpha3": "TUN",
+            "names": [
+                "Tunisia"
+            ],
+            "flag": "🇹🇳"
+        },
+        {
+            "alpha2": "TO",
+            "alpha3": "TON",
+            "names": [
+                "Tonga"
+            ],
+            "flag": "🇹🇴"
+        },
+        {
+            "alpha2": "TR",
+            "alpha3": "TUR",
+            "names": [
+                "Turkey"
+            ],
+            "flag": "🇹🇷"
+        },
+        {
+            "alpha2": "TT",
+            "alpha3": "TTO",
+            "names": [
+                "Trinidad and Tobago"
+            ],
+            "flag": "🇹🇹"
+        },
+        {
+            "alpha2": "TV",
+            "alpha3": "TUV",
+            "names": [
+                "Tuvalu"
+            ],
+            "flag": "🇹🇻"
+        },
+        {
+            "alpha2": "TW",
+            "alpha3": "TWN",
+            "names": [
+                "Taiwan"
+            ],
+            "flag": "🇹🇼"
+        },
+        {
+            "alpha2": "TZ",
+            "alpha3": "TZA",
+            "names": [
+                "Tanzania",
+                "Tanzania, United Republic of",
+                "United Republic of Tanzania"
+            ],
+            "flag": "🇹🇿"
+        },
+        {
+            "alpha2": "UA",
+            "alpha3": "UKR",
+            "names": [
+                "Ukraine"
+            ],
+            "flag": "🇺🇦"
+        },
+        {
+            "alpha2": "UG",
+            "alpha3": "UGA",
+            "names": [
+                "Uganda"
+            ],
+            "flag": "🇺🇬"
+        },
+        {
+            "alpha2": "UM",
+            "alpha3": "UMI",
+            "names": [
+                "United States Minor Outlying Islands"
+            ],
+            "flag": "🇺🇲"
+        },
+        {
+            "alpha2": "US",
+            "alpha3": "USA",
+            "names": [
+                "United States",
+                "U.S.",
+                "United States of America"
+            ],
+            "flag": "🇺🇸"
+        },
+        {
+            "alpha2": "UY",
+            "alpha3": "URY",
+            "names": [
+                "Uruguay"
+            ],
+            "flag": "🇺🇾"
+        },
+        {
+            "alpha2": "UZ",
+            "alpha3": "UZB",
+            "names": [
+                "Uzbekistan"
+            ],
+            "flag": "🇺🇿"
+        },
+        {
+            "alpha2": "VA",
+            "alpha3": "VAT",
+            "names": [
+                "Vatican City",
+                "Holy See (Vatican City State)"
+            ],
+            "flag": "🇻🇦"
+        },
+        {
+            "alpha2": "VC",
+            "alpha3": "VCT",
+            "names": [
+                "Saint Vincent and the Grenadines"
+            ],
+            "flag": "🇻🇨"
+        },
+        {
+            "alpha2": "VE",
+            "alpha3": "VEN",
+            "names": [
+                "Venezuela"
+            ],
+            "flag": "🇻🇪"
+        },
+        {
+            "alpha2": "VG",
+            "alpha3": "VGB",
+            "names": [
+                "British Virgin Islands",
+                "Virgin Islands, British"
+            ],
+            "flag": "🇻🇬"
+        },
+        {
+            "alpha2": "VI",
+            "alpha3": "VIR",
+            "names": [
+                "US Virgin Islands",
+                "U.S. Virgin Islands",
+                "Virgin Islands, U.S."
+            ],
+            "flag": "🇻🇮"
+        },
+        {
+            "alpha2": "VN",
+            "alpha3": "VNM",
+            "names": [
+                "Vietnam"
+            ],
+            "flag": "🇻🇳"
+        },
+        {
+            "alpha2": "VU",
+            "alpha3": "VUT",
+            "names": [
+                "Vanuatu"
+            ],
+            "flag": "🇻🇺"
+        },
+        {
+            "alpha2": "WF",
+            "alpha3": "WLF",
+            "names": [
+                "Wallis and Futuna"
+            ],
+            "flag": "🇼🇫"
+        },
+        {
+            "alpha2": "WS",
+            "alpha3": "WSM",
+            "names": [
+                "Samoa"
+            ],
+            "flag": "🇼🇸"
+        },
+        {
+            "alpha2": "XK",
+            "alpha3": "",
+            "names": [
+                "Kosovo"
+            ],
+            "flag": "🇽🇰"
+        },
+        {
+            "alpha2": "YE",
+            "alpha3": "YEM",
+            "names": [
+                "Yemen"
+            ],
+            "flag": "🇾🇪"
+        },
+        {
+            "alpha2": "YT",
+            "alpha3": "MYT",
+            "names": [
+                "Mayotte"
+            ],
+            "flag": "🇾🇹"
+        },
+        {
+            "alpha2": "ZA",
+            "alpha3": "ZAF",
+            "names": [
+                "South Africa"
+            ],
+            "flag": "🇿🇦"
+        },
+        {
+            "alpha2": "ZM",
+            "alpha3": "ZMB",
+            "names": [
+                "Zambia"
+            ],
+            "flag": "🇿🇲"
+        },
+        {
+            "alpha2": "ZW",
+            "alpha3": "ZWE",
+            "names": [
+                "Zimbabwe"
+            ],
+            "flag": "🇿🇼"
+        }
+    ]
+}

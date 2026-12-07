@@ -181,8 +181,7 @@ class Settings {
 		if (!$.file(this.radioParser)) $.save(this.radioParser, radioParser, true);
 		if ($.file(this.bio)) return;
 		const orig_cfg = `${fb.ProfilePath}yttm\\biography.cfg`;
-		const orig_cfg_copied = $.file(`${cfg.storageFolder}foo_lastfm_img.vbs`);
-		if ($.file(orig_cfg) && !orig_cfg_copied) {
+		if ($.file(orig_cfg)) {
 			try {
 				fso.CopyFile(orig_cfg, this.bio);
 				this.cfg = $.jsonParse(this.bio, {}, 'file');
