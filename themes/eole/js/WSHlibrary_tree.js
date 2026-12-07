@@ -420,7 +420,6 @@ oTagSwitcherBar = function() {
     this.getImages = function() {
 		if(properties.darklayout) icon_theme_subfolder = "\\white";
 		else icon_theme_subfolder = "";
-		this.images.library_tree = treeImage(gdi.Image(theme_img_path + "\\icons"+icon_theme_subfolder+"\\icon_tree.png"));
 		if(this.hide_bt) this.setHideButton();
 		size = EoleScaling.scale(24); 
 		this.images.search_history_icon = gdi.LoadSVG(theme_img_path  + "\\icons"+icon_theme_subfolder+"\\search_history.svg",size);
