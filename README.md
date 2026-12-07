@@ -1,11 +1,11 @@
 # Eole Foobar theme
 
 This is a skin for the [foobar2000](https://www.foobar2000.org) audio player.
-This theme requires Foobar2000 32bit, version 1.4 or newer.
+This theme requires Foobar2000 32-bit, version 1.4 or newer.
 Follow the [instructions below](https://github.com/Ottodix/Eole-foobar-theme#installation) to install it properly.
 
 > [!WARNING]
-> The components required for this theme do not work with foobar 64bit
+> This version works with Foobar 32-bit. There is a [working 64-bit version of this skin there](https://github.com/Ottodix/Eole-foobar-theme/tree/x64)
 
 ## Contribute to the theme
 
