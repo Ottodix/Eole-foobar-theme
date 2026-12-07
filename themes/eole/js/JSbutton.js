@@ -77,7 +77,7 @@ function JSButton(x, y, w, h, label, name, tooltip_text, fonDown, fonUp, fonDble
 		
 		if(this.name == "Foobar"){
 			if(this.display_label) {
-				this.w = Math.round(gr.CalcTextWidth(this.label, g_font.normal)+this.N_img.Width+this.padding[1]+this.padding[3])+this.scaleGeometry(4);
+				this.w = Math.round(gr.CalcTextWidth(this.label, this.font)+this.N_img.Width+this.padding[1]+this.padding[3])+this.scaleGeometry(4);
 			}				
 		} else {
 			if(!this.display_label){
