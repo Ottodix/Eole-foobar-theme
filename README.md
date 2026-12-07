@@ -5,7 +5,7 @@ This theme requires Foobar2000 32-bit, version 1.4 or newer.
 Follow the [instructions below](https://github.com/Ottodix/Eole-foobar-theme#installation) to install it properly.
 
 > [!WARNING]
-> This version works with Foobar 32-bit. There is a [working x64 HiDPI version of this skin there](https://github.com/Ottodix/Eole-foobar-theme/tree/x64)
+> This version works with Foobar 32-bit. There is a [working x64 HiDPI version of this skin there](https://github.com/Ottodix/Eole-foobar-theme/tree/x64). Those enhancements have been mostly coded by [eepytofu](https://github.com/eepytofu/) and [NeroWolfe75](https://github.com/NeroWolfe75)
 
 ## Contribute to the theme
 
