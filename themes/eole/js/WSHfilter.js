@@ -1108,8 +1108,6 @@ oTagSwitcherBar = function() {
 		else icon_theme_subfolder = "";
 		this.images.library_tree = filterImage(gdi.Image(theme_img_path + "\\icons"+icon_theme_subfolder+"\\icon_tree.png"));
 		if(this.hide_bt) this.setHideButton();
-		this.images.search_history_icon = filterImage(gdi.Image(theme_img_path  + "\\icons"+icon_theme_subfolder+"\\search_history.png"));
-		this.images.search_history_hover_icon = filterImage(gdi.Image(theme_img_path  + "\\icons"+icon_theme_subfolder+"\\search_history_hover.png"));
 		size = EoleScaling.scale(24); 
 		this.images.search_history_icon = gdi.LoadSVG(theme_img_path  + "\\icons"+icon_theme_subfolder+"\\search_history.svg",size);
 		this.images.search_history_hover_icon = gdi.LoadSVG(theme_img_path  + "\\icons"+icon_theme_subfolder+"\\search_history_hover.svg",size);		
