@@ -1,6 +1,6 @@
 # Eole Foobar theme - x64 HiDPI version
 
-This is a skin for the [foobar2000](https://www.foobar2000.org) audio player.
+This is a community-maintained skin for the [foobar2000](https://www.foobar2000.org) audio player. 
 This theme requires Foobar2000 64-bit, version 2.0 or newer.
 Follow the [instructions below](https://github.com/Ottodix/Eole-foobar-theme#installation) to install it properly.
 
@@ -41,6 +41,8 @@ That's it! Enjoy your music!
 - Most panels have a settings menu which can be accessed with a right click. You can also look for the hamburger (3 dots) menu icons. And if you want to get your hands dirty and edit a panel, press `SHIFT` when right clicking and click `Configure` to see which files contain the related scripts.
 
 ## Credits
+- [eepytofu](https://github.com/eepytofu/) - 64-bit port
+- [NeroWolfe75](https://github.com/NeroWolfe75) - HiDPI version
 - [dima-lur](https://github.com/dima-lur) — [JSplitter](https://github.com/dima-lur/jsplitter)
 - [TheQwertiest](https://github.com/TheQwertiest): original Spider Monkey Panel [foo_spider_monkey_panel](https://github.com/TheQwertiest/foo_spider_monkey_panel)
 - [marc2003](https://github.com/marc2k3): original [foo_jscript_panel](https://github.com/marc2k3/foo_jscript_panel)
