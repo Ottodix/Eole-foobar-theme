@@ -1,4 +1,4 @@
-# Eole Foobar theme
+# Eole Foobar theme - x64 HiDPI version
 
 This is a skin for the [foobar2000](https://www.foobar2000.org) audio player.
 This theme requires Foobar2000 64-bit, version 2.0 or newer.
