@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="32px" height="32px" viewBox="-4 -4 32 32">
+  <polyline fill="none" stroke="#fff" stroke-miterlimit="10" points="18.053,10.617 18.053,7.617 5.947,7.617 5.947,10.617"/>
+  <line fill="none" stroke="#fff" stroke-width="0.75" stroke-miterlimit="10" x1="12.096" y1="16.383" x2="12.096" y2="12.383"/>
+  <polyline fill="none" stroke="#fff" stroke-width="0.75" stroke-miterlimit="10" points="13.922,13.779 12.115,11.976 10.31,13.782"/>
+</svg>

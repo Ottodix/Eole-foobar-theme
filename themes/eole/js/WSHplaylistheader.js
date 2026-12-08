@@ -49,8 +49,8 @@ var main_txt_space = 0;
 var black_images = {
 	playlist_increase_icon : gdi.LoadSVG(theme_img_path + "\\icons\\filter_increase.svg",EoleScaling.scale(24)),
 	playlist_increase_hover_icon : gdi.LoadSVG(theme_img_path + "\\icons\\filter_increase_hover.svg",EoleScaling.scale(24)),
-	playlist_decrease_icon : gdi.LoadSVG(theme_img_path + "\\icons\\filter_increase.svg",EoleScaling.scale(24)),
-	playlist_decrease_hover_icon : gdi.LoadSVG(theme_img_path + "\\icons\\filter_increase_hover.svg",EoleScaling.scale(24)),
+	playlist_decrease_icon : gdi.Image(theme_img_path + "\\icons\\playlist_decrease_icon.png"),
+	playlist_decrease_hover_icon : gdi.Image(theme_img_path + "\\icons\\playlist_decrease_hover_icon.png"),
 
 	nowplaying_off_icon : gdi.Image(theme_img_path + "\\icons\\nowplaying_off.png"),
 	nowplaying_off_hover_icon : gdi.Image(theme_img_path + "\\icons\\nowplaying_off_hover.png"),
@@ -247,7 +247,12 @@ function SimpleButton(x, y, w, h, text, tooltip_text, fonClick, fonDbleClick, N_
         case ButtonStates.hover:
         default:
             // Scale the destination from the original asset, never a previously resized bitmap.
-			gr.DrawImage(b_img, this.x, this.y, b_img.Width, b_img.Height, 0, 0, b_img.Width, b_img.Height,0,this.opacity);
+			var imageWidth = b_img.Width, imageHeight = b_img.Height;
+			if (this.text === "filtersToggle") {
+				imageWidth = EoleScaling.scale(imageWidth);
+				imageHeight = EoleScaling.scale(imageHeight);
+			}
+			gr.DrawImage(b_img, this.x, this.y, imageWidth, imageHeight, 0, 0, b_img.Width, b_img.Height,0,this.opacity);
             break;
         }
 
@@ -1000,11 +1005,15 @@ function on_mouse_move(x, y, m) {
     if (old == cur_btn) {
 		cur_btn && cur_btn.onMouse("move", x, y);
         if (g_down) return;
+        if (cur_btn && cur_btn.text === "filtersToggle" && cur_btn.state !== ButtonStates.hover) {
+            cur_btn.changeState(ButtonStates.hover);
+            window.Repaint();
+        }
     } else if (g_down && cur_btn && cur_btn.state != ButtonStates.down) {
 		cur_btn.onMouse("move", x, y);
         cur_btn.changeState(ButtonStates.down);
         return;
-    } else if(plman.PlaylistItemCount(plman.ActivePlaylist)>0) {
+    } else if(properties.displayToggleBtns || plman.PlaylistItemCount(plman.ActivePlaylist)>0) {
 		var repaint = false;
         if(old){
 			old.changeState(ButtonStates.normal);
