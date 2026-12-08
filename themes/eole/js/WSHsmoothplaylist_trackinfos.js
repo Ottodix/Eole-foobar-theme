@@ -2331,6 +2331,10 @@ oBrowser = function(name) {
 	}
 
 	this.getAdditionalFields = (arr_t) => {
+        if(layout_state.isEqual(1) && properties.doubleRowText) {
+            var count = String(arr_t[4] == null ? '' : arr_t[4]).trim();
+            return properties.showPlaycount && /^\d+$/.test(count) ? ' (' + count + ')' : '';
+        }
 		var add_infos = "";
 		if(properties.showPlaycount){
 			add_infos+=arr_t[4];
@@ -2647,6 +2651,15 @@ oBrowser = function(name) {
 								var track_num = arr_t[0] == "?" ? "" : arr_t[0];
                                 var track_num_part = arr_t[0] == "?" ? "-    " : parseInt(track_num,10)+"    ";
 								var add_infos = this.getAdditionalFields(arr_t);
+                                var miniCodecInfo = '', miniCodecWidth = 0;
+                                if(layout_state.isEqual(1) && properties.doubleRowText) {
+                                    var codec = properties.showCodec ? String(arr_t[6] || '').trim().toUpperCase() : '';
+                                    if(codec === '?') codec = '';
+                                    var bitrate = properties.showBitrate ? String(arr_t[5] || '').trim() : '';
+                                    bitrate = /^\d+(?:\.\d+)?$/.test(bitrate) && Number(bitrate) > 0 ? bitrate + 'k' : '';
+                                    miniCodecInfo = codec && bitrate ? codec + ' \u2022 ' + bitrate : codec || bitrate;
+                                    if(miniCodecInfo) miniCodecWidth = Math.ceil(gr.CalcTextWidth(miniCodecInfo, smoothFonts.min1));
+                                }
 
                                 var track_title_part = arr_e[1];
                                 var track_time_part = arr_t[1];
@@ -2738,6 +2751,9 @@ oBrowser = function(name) {
 
                                         var tx = ax + left_margin;
                                         var tw = aw - left_margin;
+                                        var artist_text_w = layout_state.isEqual(1) && miniCodecInfo ?
+                                            Math.max(0, tw - Math.max(cColumns.track_time_part, miniCodecWidth) - 18 - smoothPx(4)) :
+                                            tw-cColumns.track_time_part-15;
 
 										if(properties.showToolTip) {
 											if((tw-cColumns.track_time_part-15-(this.rows[i].rating_length+5))<(this.rows[i].title_part_w-10)){
@@ -2747,10 +2763,10 @@ oBrowser = function(name) {
 
                                         if(track_time_part == "ON AIR") {
                                             gr.GdiDrawText(g_radio_title, smoothFonts.normal, colors.normal_txt, tx+10, ay_1, tw-cColumns.track_time_part-15-(this.rows[i].rating_length+10), ah_1, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
-                                            gr.GdiDrawText(g_radio_artist,smoothFonts.min1, colors.fadedsmall_txt, tx+10, ay_2, tw-cColumns.track_time_part-15, ah_2, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+                                            gr.GdiDrawText(g_radio_artist,smoothFonts.min1, colors.fadedsmall_txt, tx+10, ay_2, artist_text_w, ah_2, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
                                         } else {
                                             gr.GdiDrawText(track_title_part, smoothFonts.normal, colors.normal_txt, tx+10, ay_1, tw-cColumns.track_time_part-15-(this.rows[i].rating_length+10), ah_1, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
-                                            gr.GdiDrawText(track_artist_part, smoothFonts.italicmin1, colors.fadedsmall_txt, tx+10, ay_2, tw-cColumns.track_time_part-15, ah_2, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+                                            gr.GdiDrawText(track_artist_part, smoothFonts.italicmin1, colors.fadedsmall_txt, tx+10, ay_2, artist_text_w, ah_2, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
                                         };
                                         gr.GdiDrawText(track_time_part, smoothFonts.normal, colors.normal_txt, tx+tw-cColumns.track_time_part-8, ay_1, cColumns.track_time_part, ah_1, DT_RIGHT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
 
@@ -2789,11 +2805,11 @@ oBrowser = function(name) {
 												gr.DrawRect(ax+22-properties.track_gradient_size, ay, ax+current_size+6, ah-1,1,colors.albumartprogressbar_rectline)
 												if(track_time_part == "ON AIR") {
 													gr.GdiDrawText(g_radio_title, smoothFonts.normal, colors.albumartprogressbar_txt, tx+11, ay_1, Math.min(text_limit,tw-cColumns.track_time_part-15-this.rows[i].rating_length), ah_1, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_NOPREFIX);
-													gr.GdiDrawText((g_radio_artist!=""?g_radio_artist:track_artist_part), smoothFonts.italicmin1, colors.albumartprogressbar_txt, tx+11, ay_2, Math.min(text_limit,tw-cColumns.track_time_part-15), ah_2, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_NOPREFIX);
+													gr.GdiDrawText((g_radio_artist!=""?g_radio_artist:track_artist_part), smoothFonts.italicmin1, colors.albumartprogressbar_txt, tx+11, ay_2, Math.min(text_limit,artist_text_w), ah_2, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_NOPREFIX);
 												} else {
 													var margin_left = tx+10 - progress_x;
 													gr.GdiDrawText(track_title_part, smoothFonts.normal, colors.albumartprogressbar_txt, progress_x + margin_left, ay_1, Math.min(progress_w-margin_left,tw-cColumns.track_time_part-15-this.rows[i].rating_length), ah_1, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_NOPREFIX);
-													gr.GdiDrawText(track_artist_part, smoothFonts.italicmin1, colors.albumartprogressbar_txt, progress_x + margin_left, ay_2, Math.min(progress_w-margin_left,tw-cColumns.track_time_part-15), ah_2, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_NOPREFIX);
+													gr.GdiDrawText(track_artist_part, smoothFonts.italicmin1, colors.albumartprogressbar_txt, progress_x + margin_left, ay_2, Math.min(progress_w-margin_left,artist_text_w), ah_2, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_NOPREFIX);
 												};
 
 											} else {
@@ -2971,6 +2987,9 @@ oBrowser = function(name) {
 
                                         var tx = ax + left_margin;
                                         var tw = aw - left_margin;
+                                        var artist_text_w = layout_state.isEqual(1) && miniCodecInfo ?
+                                            Math.max(0, tw - Math.max(cColumns.track_time_part, miniCodecWidth) - 18 - smoothPx(4)) :
+                                            tw-cColumns.track_time_part-15;
 
 										if(properties.showToolTip) {
 											if((tw-cColumns.track_time_part-15-(this.rows[i].rating_length+5))<(this.rows[i].title_part_w-10)){
@@ -2981,7 +3000,7 @@ oBrowser = function(name) {
 										}
 
                                         if(!properties.doubleRowShowCover) gr.GdiDrawText(track_num_part, smoothFonts.light, colors.tracknumber_txt, ax+8, ay_1, cColumns.track_num_part, ah_1, DT_RIGHT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
-                                        gr.GdiDrawText(track_artist_part, smoothFonts.italicmin1, colors.fadedsmall_txt, tx+10, ay_2, tw-cColumns.track_time_part-15, ah_2, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+                                        gr.GdiDrawText(track_artist_part, smoothFonts.italicmin1, colors.fadedsmall_txt, tx+10, ay_2, artist_text_w, ah_2, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
                                         gr.GdiDrawText(track_title_part, smoothFonts.normal, colors.normal_txt, tx+10, ay_1, tw-cColumns.track_time_part-15-(this.rows[i].rating_length+5), ah_1, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
                                         gr.GdiDrawText(track_time_part, smoothFonts.normal, colors.normal_txt, tx+tw-cColumns.track_time_part-8, ay_1, cColumns.track_time_part, ah_1, DT_RIGHT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
                                         // rating Stars
@@ -2998,6 +3017,12 @@ oBrowser = function(name) {
 											};
 										} catch(e){}
                                     };
+                                    if(layout_state.isEqual(1) && miniCodecInfo) {
+                                        var codecWidth = Math.min(Math.max(cColumns.track_time_part, miniCodecWidth), Math.max(0, tw - 18));
+                                        if(codecWidth > 0) gr.GdiDrawText(miniCodecInfo, smoothFonts.min1, colors.faded_txt,
+                                            tx+tw-codecWidth-8, ay_2, codecWidth, ah_2,
+                                            DT_RIGHT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+                                    }
                                 } else {
 
                                     // calc text part width + dtaw text
