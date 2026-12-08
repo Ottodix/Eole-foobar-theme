@@ -22,6 +22,7 @@ function refreshSmoothGeometry() {
 }
 // Typography only: g_fsize and the legacy geometry zoom remain unchanged.
 var smoothFonts = {};
+var smoothEmptyText = {};
 function updateSmoothFonts() {
     get_font();
     var dpi = Number(window.DPI), ratio = 1, source = null;
@@ -33,6 +34,7 @@ function updateSmoothFonts() {
     Object.keys(g_font).forEach(function(key) { if (g_font[key] && typeof g_font[key].Size === 'number') smoothFonts[key] = adapt(g_font[key]); });
     smoothFonts.light = adapt(g_font_light);
     smoothFonts.lightmin1 = adapt(g_font_lightmin1);
+    smoothEmptyText = {};
 }
 function updateSmoothSearchFont(box) {
     box.font_search = box.font_empty = smoothFonts.normal;
@@ -3297,35 +3299,35 @@ oBrowser = function(name) {
                     } catch(e) {};
                 };
 
-            } else if(g_first_populate_done){ // no track, playlist is empty
-					var px = 0;
-					var py = this.y + Math.round(this.h  / 2)-1 - wh * 0.05;
-					if(g_filterbox.inputbox.text!='') {
-						var text1 = "0 matches";
-						if(properties.lockOnNowPlaying) var text2 = "in the played tracks";
-						else var text2 = "in the current playlist";
-					} else if(properties.lockOnNowPlaying){
-						var text1 = "No sound...";
-						var text2 = "Nothing played";
-					} else {
-						var playlistname = plman.GetPlaylistName(g_active_playlist);
-						if(playlistname==globalProperties.selection_playlist || playlistname==globalProperties.playing_playlist) {
-							var text1 = playlistname;
-							var text2 = "No music found.";
-						} else {
-							var text1 = playlistname;
-							var text2 = "This playlist is empty.";
-						}
-					}
-					gr.GdiDrawText(text1, smoothFonts.plus5, colors.normal_txt, this.x, py - 40, this.w, 36, DT_CENTER | DT_BOTTOM | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
-					gr.FillSolidRect(this.x+this.w/2-75,py, 150, 1, colors.border);
-					gr.GdiDrawText(text2, smoothFonts.italicplus1, colors.faded_txt, this.x, py + 6, this.w, 20, DT_CENTER | DT_TOP | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
             } else { // no track, playlist is empty
-					var px = 0;
-					var py = this.y + Math.round(this.h  / 2)-1;
-					gr.GdiDrawText("Loading...", smoothFonts.plus5, colors.normal_txt, this.x, py - 40, this.w, 35, DT_CENTER | DT_BOTTOM | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
-					gr.FillSolidRect(this.x+this.w/2-75,py, 150, 1, colors.border);
-					gr.GdiDrawText("Playlist viewer", smoothFonts.italicplus1, colors.faded_txt, this.x, py + 6, this.w, 20, DT_CENTER | DT_TOP | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+                var py = this.y + Math.round(this.h / 2) - 1 - (g_first_populate_done ? wh * 0.05 : 0);
+                if(!g_first_populate_done) {
+                    var text1 = "Loading...";
+                    var text2 = "Playlist viewer";
+                } else if(g_filterbox.inputbox.text != "") {
+                    var text1 = "0 matches";
+                    var text2 = properties.lockOnNowPlaying ? "in the played tracks" : "in the current playlist";
+                } else if(properties.lockOnNowPlaying) {
+                    var text1 = "No sound...";
+                    var text2 = "Nothing played";
+                } else {
+                    var playlistname = plman.GetPlaylistName(g_active_playlist);
+                    var text1 = playlistname;
+                    var text2 = playlistname == globalProperties.selection_playlist || playlistname == globalProperties.playing_playlist ? "No music found." : "This playlist is empty.";
+                }
+                if(smoothEmptyText.title !== text1) {
+                    smoothEmptyText.title = text1;
+                    smoothEmptyText.titleHeight = Math.max(1, Math.ceil(gr.CalcTextHeight(text1, smoothFonts.plus5)));
+                }
+                if(smoothEmptyText.subtitle !== text2) {
+                    smoothEmptyText.subtitle = text2;
+                    smoothEmptyText.subtitleHeight = Math.max(1, Math.ceil(gr.CalcTextHeight(text2, smoothFonts.italicplus1)));
+                }
+                var titleHeight = Math.max(g_first_populate_done ? 36 : 35, smoothEmptyText.titleHeight);
+                var titleBottom = py - (g_first_populate_done ? 4 : 5);
+                gr.GdiDrawText(text1, smoothFonts.plus5, colors.normal_txt, this.x, titleBottom - titleHeight, this.w, titleHeight, DT_CENTER | DT_BOTTOM | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+                gr.FillSolidRect(this.x + this.w / 2 - 75, py, 150, 1, colors.border);
+                gr.GdiDrawText(text2, smoothFonts.italicplus1, colors.faded_txt, this.x, py + 6, this.w, Math.max(20, smoothEmptyText.subtitleHeight), DT_CENTER | DT_TOP | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
             };
 
 			this.drawLeftLine = layout_state.isEqual(0) && !(main_panel_state.isEqual(1) && window.Name=='BottomPlaylist');

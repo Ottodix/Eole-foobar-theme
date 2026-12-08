@@ -1,4 +1,5 @@
 // Typography is opt-in for this panel; common fonts and tooltip remain untouched.
+var browserEmptyText = {};
 var browserFonts = {}, browserFontSize = 12, browserDateFont = null;
 function updateBrowserFonts() {
     get_font();
@@ -13,6 +14,7 @@ function updateBrowserFonts() {
     });
     browserFontSize = Math.max(1, g_fsize * ratio);
     browserDateFont = gdi.Font('Segoe UI', browserFontSize, 2);
+    browserEmptyText = {};
 }
 function invalidateBrowserText() {
     brw.get_metrics_called = false;
@@ -5303,27 +5305,37 @@ oBrowser = function(name) {
             if(this.groups_draw.length == 0) { // library empty
                 var px = 0;
                 var py = this.y + Math.floor(this.h / 2);
-				if(this.firstInitialisation) {
-					gr.GdiDrawText("Loading...",  browserFonts.plus10, colors.normal_txt, px, py - 80, this.w, 35, DT_CENTER | DT_TOP | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
-					gr.FillSolidRect(Math.round(this.w/2) -125, py-46, 250, 1, colors.border);
-					gr.GdiDrawText("Library browser", browserFonts.italicplus2, colors.faded_txt, px, py - 38, this.w, 20, DT_CENTER | DT_TOP | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
-				}
-				else {
-					var playlistname=plman.GetPlaylistName(this.SourcePlaylistIdx);
-					if(LibraryItems_counter<1){
-						gr.GdiDrawText("No music found.",  browserFonts.plus10, colors.normal_txt, px, py - 80, this.w, 35, DT_CENTER | DT_TOP | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
-						gr.FillSolidRect(Math.round(this.w/2) -125, py-46, 250, 1, colors.border);
-						gr.GdiDrawText("Click here to configure the Media Library.", browserFonts.italicplus2, colors.faded_txt, px, py - 38, this.w, 20, DT_CENTER | DT_TOP | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
-					} else if(playlistname==globalProperties.selection_playlist || playlistname==globalProperties.playing_playlist) {
-						gr.FillSolidRect(Math.round(this.w/2) -150, py-46, 300, 1, colors.border);
-						gr.GdiDrawText(playlistname+" :",  browserFonts.plus10, colors.normal_txt, px, py - 80, this.w, 35, DT_CENTER | DT_TOP | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
-						gr.GdiDrawText("Nothing to show.", browserFonts.italicplus2, colors.faded_txt, px, py - 38, this.w, 20, DT_CENTER | DT_TOP | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
-					} else {
-						gr.GdiDrawText(playlistname+" :", browserFonts.plus10, colors.normal_txt, px, py - 80, this.w, 35, DT_CENTER | DT_TOP | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
-						gr.FillSolidRect(Math.round(this.w/2) -125, py-46, 250, 1, colors.border);
-						gr.GdiDrawText("This playlist is empty.", browserFonts.italicplus2, colors.faded_txt, px, py - 38, this.w, 20, DT_CENTER | DT_TOP | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
-					}
-				}
+                var lineWidth = 250;
+                if(this.firstInitialisation) {
+                    var text1 = "Loading...";
+                    var text2 = "Library browser";
+                } else {
+                    var playlistname = plman.GetPlaylistName(this.SourcePlaylistIdx);
+                    if(LibraryItems_counter < 1) {
+                        var text1 = "No music found.";
+                        var text2 = "Click here to configure the Media Library.";
+                    } else {
+                        var text1 = playlistname + " :";
+                        if(playlistname == globalProperties.selection_playlist || playlistname == globalProperties.playing_playlist) {
+                            lineWidth = 300;
+                            var text2 = "Nothing to show.";
+                        } else {
+                            var text2 = "This playlist is empty.";
+                        }
+                    }
+                }
+                if(browserEmptyText.title !== text1) {
+                    browserEmptyText.title = text1;
+                    browserEmptyText.titleHeight = Math.max(1, Math.ceil(gr.CalcTextHeight(text1, browserFonts.plus10)));
+                }
+                if(browserEmptyText.subtitle !== text2) {
+                    browserEmptyText.subtitle = text2;
+                    browserEmptyText.subtitleHeight = Math.max(1, Math.ceil(gr.CalcTextHeight(text2, browserFonts.italicplus2)));
+                }
+                var titleY = Math.min(py - 80, py - 46 - browserEmptyText.titleHeight);
+                gr.GdiDrawText(text1, browserFonts.plus10, colors.normal_txt, px, titleY, this.w, Math.max(35, browserEmptyText.titleHeight), DT_CENTER | DT_TOP | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+                gr.FillSolidRect(Math.round(this.w / 2) - lineWidth / 2, py - 46, lineWidth, 1, colors.border);
+                gr.GdiDrawText(text2, browserFonts.italicplus2, colors.faded_txt, px, py - 38, this.w, Math.max(20, browserEmptyText.subtitleHeight), DT_CENTER | DT_TOP | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
             }
 
         }
