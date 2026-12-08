@@ -47,26 +47,12 @@ var rightpadding=6;
 var main_txt_space = 0;
 
 var black_images = {
-	playlist_increase_icon : gdi.LoadSVG(theme_img_path + "\\icons\\filter_increase.svg",EoleScaling.scale(24)),
-	playlist_increase_hover_icon : gdi.LoadSVG(theme_img_path + "\\icons\\filter_increase_hover.svg",EoleScaling.scale(24)),
 	playlist_decrease_icon : gdi.LoadSVG(theme_img_path + "\\icons\\filter_increase.svg",EoleScaling.scale(24)),
 	playlist_decrease_hover_icon : gdi.LoadSVG(theme_img_path + "\\icons\\filter_increase_hover.svg",EoleScaling.scale(24)),
-
-	nowplaying_off_icon : gdi.Image(theme_img_path + "\\icons\\nowplaying_off.png"),
-	nowplaying_off_hover_icon : gdi.Image(theme_img_path + "\\icons\\nowplaying_off_hover.png"),
-	nowplaying_on_icon : gdi.Image(theme_img_path + "\\icons\\nowplaying_on.png"),
-	nowplaying_on_hover_icon : gdi.Image(theme_img_path + "\\icons\\nowplaying_on_hover.png")
 }
 var white_images = {
-	playlist_increase_icon : gdi.Image(theme_img_path + "\\icons\\white\\playlist_increase.png"),
-	playlist_increase_hover_icon : gdi.Image(theme_img_path + "\\icons\\white\\playlist_increase_hover.png"),
-	playlist_decrease_icon : gdi.Image(theme_img_path + "\\icons\\white\\playlist_decrease_icon.png"),
-	playlist_decrease_hover_icon : gdi.Image(theme_img_path + "\\icons\\white\\playlist_decrease_hover_icon.png"),
-
-	nowplaying_off_icon : gdi.Image(theme_img_path + "\\icons\\white\\nowplaying_off.png"),
-	nowplaying_off_hover_icon : gdi.Image(theme_img_path + "\\icons\\white\\nowplaying_off_hover.png"),
-	nowplaying_on_icon : gdi.Image(theme_img_path + "\\icons\\white\\nowplaying_on.png"),
-	nowplaying_on_hover_icon : gdi.Image(theme_img_path + "\\icons\\white\\nowplaying_on_hover.png")
+	playlist_decrease_icon : gdi.LoadSVG(theme_img_path + "\\icons\\white\\filter_increase.svg",EoleScaling.scale(24)),
+	playlist_decrease_hover_icon : gdi.LoadSVG(theme_img_path + "\\icons\\white\\filter_increase_hover.svg",EoleScaling.scale(24)),
 }
 
 
@@ -124,9 +110,6 @@ buttons = {
 		positionButtons();
 		window.Repaint();
     },black_images.playlist_decrease_icon,black_images.playlist_decrease_hover_icon,ButtonStates.normal,224),
-    /*NowPlayingToggle: new SimpleButton(18, 8, 35, 21, "NowPlayingToggle", function () {
-		nowplayingplaylist_state.toggleValue();
-    },false,black_images.nowplaying_on_icon,black_images.nowplaying_on_hover_icon,ButtonStates.normal,224)*/
 }
 
 function positionButtons(){
@@ -136,17 +119,9 @@ function positionButtons(){
     buttons.Settings.w = buttons.Settings.h = buttons.filtersToggle.h = EoleScaling.scale(21);
     buttons.filtersToggle.w = EoleScaling.scale(50);
 	buttons.filtersToggle.x=ww-EoleScaling.scale(38);
-	//buttons.NowPlayingToggle.x=ww-84;
 	buttons.Settings.x=ww-EoleScaling.scale(40);
 
 	if(properties.darklayout){
-		/*if(nowplayingplaylist_state.isActive()){
-			buttons.NowPlayingToggle.N_img = white_images.nowplaying_on_icon
-			buttons.NowPlayingToggle.H_img = white_images.nowplaying_on_hover_icon
-		} else {
-			buttons.NowPlayingToggle.N_img = white_images.nowplaying_off_icon
-			buttons.NowPlayingToggle.H_img = white_images.nowplaying_off_hover_icon
-		}	*/
 
 		buttons.filtersToggle.N_img = white_images.playlist_decrease_icon;
 		buttons.filtersToggle.H_img = white_images.playlist_decrease_hover_icon;
@@ -154,13 +129,6 @@ function positionButtons(){
 		buttons.Settings.N_img = settings_off
 		buttons.Settings.H_img = settings_hover
 	} else {
-		/*if(nowplayingplaylist_state.isActive()){
-			buttons.NowPlayingToggle.N_img = black_images.nowplaying_on_icon
-			buttons.NowPlayingToggle.H_img = black_images.nowplaying_on_hover_icon
-		} else {
-			buttons.NowPlayingToggle.N_img = black_images.nowplaying_off_icon
-			buttons.NowPlayingToggle.H_img = black_images.nowplaying_off_hover_icon
-		}	*/
 
 		buttons.filtersToggle.N_img = black_images.playlist_decrease_icon;
 		buttons.filtersToggle.H_img = black_images.playlist_decrease_hover_icon;
@@ -170,11 +138,9 @@ function positionButtons(){
 	}
 	if(!properties.displayToggleBtns){
 		buttons.filtersToggle.changeState(ButtonStates.hide);
-		//buttons.NowPlayingToggle.changeState(ButtonStates.hide);
 		buttons.Settings.changeState(ButtonStates.normal);
 	} else {
 		buttons.filtersToggle.changeState(ButtonStates.normal);
-		//buttons.NowPlayingToggle.changeState(ButtonStates.normal);
 		buttons.Settings.changeState(ButtonStates.hide);
 	}
 }

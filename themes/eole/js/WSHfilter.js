@@ -849,7 +849,7 @@ oFilterBox = function() {
 		if(properties.darklayout) icon_theme_subfolder = "\\white";
 		else icon_theme_subfolder = "";
 
-		size = Math.round(24*window.DPI/96); 
+		size = EoleScaling.scale(24);
 		this.images.search_icon = gdi.LoadSVG(theme_img_path + "\\icons"+icon_theme_subfolder+"\\search_icon.svg",size);				
 		this.search_bt = new button(this.images.search_icon, this.images.search_icon, this.images.search_icon,"search_bt", "Filter items");
 
@@ -4875,8 +4875,6 @@ function get_images() {
 	images.loading_draw = images.loading;
     images.noartist = gdi.Image(theme_img_path+"\\no_artist.png");
 
-	images.filters_increase_icon = gdi.LoadSVG(theme_img_path + "\\icons\\"+theme_path+"filter_increase.svg",EoleScaling.scale(24));
-	images.filters_increase_hover_icon = gdi.Image(theme_img_path + "\\icons\\"+theme_path+"filter_increase_hover.png");
 	images.filters_decrease_icon = gdi.LoadSVG(theme_img_path + "\\icons\\"+theme_path+"filter_decrease.svg",EoleScaling.scale(34)); 
 	images.filters_decrease_hover_icon = gdi.LoadSVG(theme_img_path + "\\icons\\"+theme_path+"filter_decrease_hover.svg",EoleScaling.scale(34)); 
 };
