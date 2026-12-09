@@ -4865,12 +4865,7 @@ function get_images() {
     gb.FillSolidRect(0, 0, 150, 150, colors.normal_txt & 0x10ffffff);
     images.all.ReleaseGraphics(gb);
 
-    /*var img_loading = gdi.Image(images.path+"load.png");
-    var iw = Math.round(properties.rowHeight-30);
-    //images.loading_draw = img_loading.Resize(iw, iw, 7);
-    images.loading_draw = img_loading;*/
-
-	images.loading = gdi.Image(images.path+"load.png");
+	images.loading = gdi.LoadSVG(theme_img_path + "\\icons\\"+theme_path+"loading.svg",EoleScaling.scale(24));
 	images.loading_draw = images.loading;
     images.noartist = gdi.Image(theme_img_path+"\\no_artist.png");
 

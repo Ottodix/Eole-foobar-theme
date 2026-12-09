@@ -3,44 +3,44 @@
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
 <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
 	 width="32px" height="32px" viewBox="0 0 32 32" enable-background="new 0 0 32 32" xml:space="preserve">
-<path opacity="0.54" fill="#010202" enable-background="new    " d="M16,0.375c8.63,0,15.625,6.996,15.625,15.625
+<path opacity="0.08" fill="#010202" enable-background="new    " d="M16,0.375c8.63,0,15.625,6.996,15.625,15.625
 	c0,8.63-6.995,15.625-15.625,15.625C7.371,31.625,0.375,24.63,0.375,16C0.375,7.371,7.371,0.375,16,0.375z"/>
-<path display="none" fill="none" stroke="#FFFFFF" stroke-width="0.75" stroke-miterlimit="10" d="M15.432,11.334l4.024-1
+<path display="none" fill="none" stroke="#000" stroke-width="0.75" stroke-miterlimit="10" d="M15.432,11.334l4.024-1
 	L17.279,6.94"/>
-<path display="none" fill="none" stroke="#FFFFFF" stroke-width="0.75" stroke-miterlimit="10" d="M21.971,18.298
+<path display="none" fill="none" stroke="#000" stroke-width="0.75" stroke-miterlimit="10" d="M21.971,18.298
 	c-0.979,2.325-3.283,3.961-5.97,3.961c-3.574,0-6.472-2.892-6.472-6.458c0-3.566,2.897-6.458,6.472-6.458
 	c1.117,0,2.167,0.283,3.085,0.779"/>
-<polyline display="none" fill="none" stroke="#FFFFFF" stroke-width="0.75" stroke-miterlimit="10" points="14.6,15.824 
+<polyline display="none" fill="none" stroke="#000" stroke-width="0.75" stroke-miterlimit="10" points="14.6,15.824 
 	16.179,14.247 16.179,18.212 "/>
-<path fill="none" stroke="#FFFFFF" stroke-width="0.75" stroke-miterlimit="10" d="M14.562,22.193
+<path fill="none" stroke="#000" stroke-width="0.75" stroke-miterlimit="10" d="M14.562,22.193
 	c-0.766-0.535-4.455-3.25-5.858-4.211c-0.059-0.039-0.127-0.058-0.196-0.058H6.216v-4.063h2.291c0.069,0,0.138-0.021,0.196-0.06
 	c1.844-1.26,4.653-3.404,5.858-4.307L14.562,22.193L14.562,22.193z"/>
 <g display="none">
 	<g display="inline">
 		<g>
 			
-				<line fill="none" stroke="#FFFFFF" stroke-width="0.75" stroke-miterlimit="10" x1="18.473" y1="11.675" x2="18.473" y2="20.344"/>
+				<line fill="none" stroke="#000" stroke-width="0.75" stroke-miterlimit="10" x1="18.473" y1="11.675" x2="18.473" y2="20.344"/>
 		</g>
 	</g>
 	<g>
 		<g display="inline">
 			
-				<line fill="none" stroke="#FFFFFF" stroke-width="0.75" stroke-miterlimit="10" x1="22.938" y1="11.942" x2="22.938" y2="20.077"/>
+				<line fill="none" stroke="#000" stroke-width="0.75" stroke-miterlimit="10" x1="22.938" y1="11.942" x2="22.938" y2="20.077"/>
 		</g>
 	</g>
 	<g>
 		<g display="inline">
 			
-				<line fill="none" stroke="#FFFFFF" stroke-width="0.75" stroke-miterlimit="10" x1="20.406" y1="13.207" x2="20.406" y2="18.813"/>
+				<line fill="none" stroke="#000" stroke-width="0.75" stroke-miterlimit="10" x1="20.406" y1="13.207" x2="20.406" y2="18.813"/>
 		</g>
 	</g>
 	<g>
 		<g display="inline">
 			
-				<line fill="none" stroke="#FFFFFF" stroke-width="0.75" stroke-miterlimit="10" x1="17.875" y1="14.473" x2="17.875" y2="17.548"/>
+				<line fill="none" stroke="#000" stroke-width="0.75" stroke-miterlimit="10" x1="17.875" y1="14.473" x2="17.875" y2="17.548"/>
 		</g>
 	</g>
 </g>
-<line fill="none" stroke="#FFFFFF" stroke-width="0.75" stroke-miterlimit="10" x1="17.819" y1="12.805" x2="24.176" y2="19.165"/>
-<line fill="none" stroke="#FFFFFF" stroke-width="0.75" stroke-miterlimit="10" x1="17.777" y1="19.165" x2="24.103" y2="12.837"/>
+<line fill="none" stroke="#000" stroke-width="0.75" stroke-miterlimit="10" x1="17.819" y1="12.805" x2="24.176" y2="19.165"/>
+<line fill="none" stroke="#000" stroke-width="0.75" stroke-miterlimit="10" x1="17.777" y1="19.165" x2="24.103" y2="12.837"/>
 </svg>

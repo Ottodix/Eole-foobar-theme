@@ -31,25 +31,24 @@ function invalidateBrowserText() {
     g_filterbox.onFontChanged();
 }
 // Panel-local logical geometry; fonts and mouse coordinates are already physical.
-function browserPx(value) { return EoleScaling.scale(value); }
-function browserImage(image) { return EoleScaling.getFactor() === 1 ? image : image.Resize(Math.max(1, browserPx(image.Width)), Math.max(1, browserPx(image.Height)), 2); }
+function browserImage(image) { return EoleScaling.getFactor() === 1 ? image : image.Resize(Math.max(1, EoleScaling.scale(image.Width)), Math.max(1, EoleScaling.scale(image.Height)), 2); }
 var browserScrollBase = Object.assign({}, cScrollBar);
 var browserScroll = Object.assign({}, cScrollBar);
 function browserGrid(width, logicalCover, logicalMargin, dense, fontSize) {
-    var w = Math.max(1, width), size = Math.max(1, browserPx(logicalCover));
+    var w = Math.max(1, width), size = Math.max(1, EoleScaling.scale(logicalCover));
     var columns, margin, cell, row;
     if (dense) {
         columns = Math.max(1, Math.ceil(w / size));
         size = Math.max(1, size - Math.round((columns * size - w) / columns));
         margin = 0; cell = row = size;
     } else {
-        margin = Math.min(browserPx(logicalMargin), Math.max(0, Math.floor((w - 1) / 2)));
+        margin = Math.min(EoleScaling.scale(logicalMargin), Math.max(0, Math.floor((w - 1) / 2)));
         size = Math.min(size, Math.max(1, w - 2 * margin));
         columns = Math.max(1, Math.floor((w - 2 * margin) / size));
         while (columns > 1 && w - columns * size < margin * (columns + 1)) columns--;
         margin = Math.round((w - size * columns) / (columns + 1));
         cell = size + margin; margin = Math.round(margin / 2);
-        row = fontSize * 2 + size + browserPx(30);
+        row = fontSize * 2 + size + EoleScaling.scale(30);
     }
     return {coverRealWith:size,totalColumns:columns,marginLR:margin,thumbnailWidth:cell,rowHeight:row};
 }
@@ -71,7 +70,6 @@ function refreshBrowserScale() {
     window.Repaint();
 }
 var found=false;
-var imgFolderPath = theme_img_path + "\\graphic_browser\\";
 var doubleClick=false;
 var now_playing_img1 = gdi.LoadSVG(theme_img_path + "\\icons\\playing_track_1.svg",EoleScaling.scale(24));
 var now_playing_img0 = gdi.LoadSVG(theme_img_path + "\\icons\\playing_track_0.svg",EoleScaling.scale(24));
@@ -358,15 +356,16 @@ var cover = {
     max_w: 0,
     type: 0,
     image_cache_max_width: 350,
-    load_img: gdi.Image(imgFolderPath+"load.png"),
-    extend_img: gdi.Image(imgFolderPath+"cover_extend2.png"),
-    retract_img: gdi.Image(imgFolderPath+"cover_retract2.png"),
+    load_img: gdi.LoadSVG(theme_img_path + "\\icons\\loading.svg",EoleScaling.scale(24)),
+    extend_img: gdi.LoadSVG(theme_img_path + "\\icons\\showlist_on.svg",EoleScaling.scale(24)),
+    retract_img: gdi.LoadSVG(theme_img_path + "\\icons\\showlist_off.svg",EoleScaling.scale(24)),
 	btn_play: play_img,
     nocover_img: gdi.Image(theme_img_path+"\\no_cover.png"),
     stream_img: gdi.Image(theme_img_path+"\\stream_icon.png"),
 	marginBottom:30,
     masks: window.GetProperty("COVER album art masks (for disk cache)","*front*.*;*cover*.*;*folder*.*;*.*"),
 };
+console.log("cover.extend_img.Width "+cover.extend_img.Width);
 var cover_path = new RegExp("(artwork)|(cover)|(scan)|(image)");
 var cover_img = cover.masks.split(";");
 var avoidShowNowPlaying = false;
@@ -551,7 +550,7 @@ oFilterBox = function() {
 	};
 
 	this.setSize = (w, h, font_size) => {
-		this.paddingLeft = browserPx(30); this.paddingTop = browserPx(2); this.paddingBottom = browserPx(2);
+		this.paddingLeft = EoleScaling.scale(30); this.paddingTop = EoleScaling.scale(2); this.paddingBottom = EoleScaling.scale(2);
         this.w = Math.max(1,w);
 		this.h = h;
 		this.inputbox.paddingVertical = cFilterBox.paddingInboxCursor;
@@ -1397,9 +1396,9 @@ oShowList = function(parentPanelName) {
     this.MarginLeft = 8;
     this.MarginRightStandard = 42;
     this.MarginRightFromCover = 10;
-    this.CoverSize = browserPx(properties.showlistCoverMaxSize);
+    this.CoverSize = EoleScaling.scale(properties.showlistCoverMaxSize);
 	this.coverRealSize = this.CoverSize;
-	this.marginCover = browserPx(properties.showlistCoverMargin);
+	this.marginCover = EoleScaling.scale(properties.showlistCoverMargin);
 	this.cover_shadow = null;
     this.columns = [];
     this.rows_ = [];
@@ -2226,8 +2225,8 @@ oShowList = function(parentPanelName) {
 			this.heightMin = properties.showlistheightMin;
 		}
 
-		this.marginCover = browserPx(properties.showlistCoverMargin);
-		this.CoverSize = browserPx(properties.showlistCoverMaxSize);
+		this.marginCover = EoleScaling.scale(properties.showlistCoverMargin);
+		this.CoverSize = EoleScaling.scale(properties.showlistCoverMaxSize);
 		this.totalColsVisMax=1;
 		var decrement_count = 1;
 		while(this.CoverSize > properties.showlistCoverMinSize && this.totalColsVisMax==1){
@@ -2581,12 +2580,12 @@ oHeaderBar = function(name) {
 	this.mainTxt="";
 	this.timeTxt="";
 	this.itemsTxt="";
-	this.rightpadding = browserPx(140);
-	this.MarginLeft = browserPx(23);
-	this.MarginRight = browserPx(28);
-	this.padding_top = browserPx(9);
-	this.btn_left_margin = browserPx(25);
-	this.white_space = browserPx(4);
+	this.rightpadding = EoleScaling.scale(140);
+	this.MarginLeft = EoleScaling.scale(23);
+	this.MarginRight = EoleScaling.scale(28);
+	this.padding_top = EoleScaling.scale(9);
+	this.btn_left_margin = EoleScaling.scale(25);
+	this.white_space = EoleScaling.scale(4);
 	this.RightTextLength = 0;
 	this.mainTxtLength = 0;
 	this.mainTxtX = 0;
@@ -2595,7 +2594,7 @@ oHeaderBar = function(name) {
 	this.h = 0;
 	this.tooltipActivated = false;
 	this.setSize = function(x, y, w, h) {
-		this.MarginLeft = browserPx(23); this.MarginRight = browserPx(28); this.padding_top = browserPx(9); this.white_space = browserPx(4);
+		this.MarginLeft = EoleScaling.scale(23); this.MarginRight = EoleScaling.scale(28); this.padding_top = EoleScaling.scale(9); this.white_space = EoleScaling.scale(4);
         if (this.SettingsButton) this.SettingsButton.y = this.padding_top - 1;
 		this.x=x;
 		this.y=y;
@@ -2797,45 +2796,45 @@ oHeaderBar = function(name) {
 			if(properties.displayToggleBtns){
 				this.hide_filters_bt.hide = false;
 				this.hide_filters_bt.draw(gr, this.x, this.y, 255);
-				this.btn_left_margin = browserPx(30);
-				this.FullLibraryButton.draw(gr,this.MarginLeft+browserPx(4),this.padding_top-2,255);
+				this.btn_left_margin = EoleScaling.scale(30);
+				this.FullLibraryButton.draw(gr,this.MarginLeft+EoleScaling.scale(4),this.padding_top-2,255);
 			}
 			else {
-				this.btn_left_margin = browserPx(24);
+				this.btn_left_margin = EoleScaling.scale(24);
 				this.FullLibraryButton.draw(gr,this.MarginLeft-3,this.padding_top-2,255);
 			}
 		} else if(!libraryfilter_state.isActive()) {
 			if(properties.displayToggleBtns){
 				this.hide_filters_bt.hide = false;
 				this.hide_filters_bt.draw(gr, this.x, this.y, 255);
-				this.btn_left_margin = browserPx(10);
-			} else this.btn_left_margin = browserPx(4);
+				this.btn_left_margin = EoleScaling.scale(10);
+			} else this.btn_left_margin = EoleScaling.scale(4);
 		} else {
 			this.FullLibraryButton.hide = true;
 			this.hide_filters_bt.hide = true;
-			this.btn_left_margin = browserPx(4);
+			this.btn_left_margin = EoleScaling.scale(4);
 		}
 
-		this.rightpadding=browserPx(105);
+		this.rightpadding=EoleScaling.scale(105);
 
-		this.SettingsButton.x = ww-browserPx(47);
+		this.SettingsButton.x = ww-EoleScaling.scale(47);
 		this.SettingsButton.draw(gr,this.SettingsButton.x,this.SettingsButton.y,255);
 
 		if(properties.showGridModeButton){
-			this.GridModeButton.draw(gr,this.SettingsButton.x-this.SettingsButton.w-browserPx(16),this.SettingsButton.y-1,255);
-			var gridmode_width = this.SettingsButton.w+browserPx(15);
+			this.GridModeButton.draw(gr,this.SettingsButton.x-this.SettingsButton.w-EoleScaling.scale(16),this.SettingsButton.y-1,255);
+			var gridmode_width = this.SettingsButton.w+EoleScaling.scale(15);
 		} else var gridmode_width = 0;
 
 		if(properties.showCoverResizer) {
 			brw.drawResizeButton(gr,ww-this.rightpadding-5-this.MarginRight-gridmode_width,Math.round((this.h-brw.resize_bt.img[0].Height)/2));
-			this.resize_bt_w = brw.resize_bt.w+browserPx(34);
+			this.resize_bt_w = brw.resize_bt.w+EoleScaling.scale(34);
 		} else this.resize_bt_w = 0;
 
 		this.mainTxtX = this.MarginLeft+this.btn_left_margin;
 
 		if(this.RightTextLength<0) {
 			this.RightTextLength = gr.CalcTextWidth(this.itemsTxt+this.timeTxt,browserFonts.italicmin2);
-			if(brw.showFilterBox) g_filterbox.setSize(ww-this.resize_bt_w-this.rightpadding-this.RightTextLength-this.MarginRight-this.mainTxtX+browserPx(20), cFilterBox.h, browserFontSize+2);
+			if(brw.showFilterBox) g_filterbox.setSize(ww-this.resize_bt_w-this.rightpadding-this.RightTextLength-this.MarginRight-this.mainTxtX+EoleScaling.scale(20), cFilterBox.h, browserFontSize+2);
 		}
 
 		if(!brw.showFilterBox) {
@@ -2848,9 +2847,9 @@ oHeaderBar = function(name) {
 			gr.GdiDrawText(this.mainTxt, browserFonts.italicplus2, colors.normal_txt, this.mainTxtX, 1, this.mainTxtSpace, this.h-2, DT_VCENTER | DT_END_ELLIPSIS | DT_CALCRECT | DT_NOPREFIX);
 		}
 		if(covers_loading_progress<101 && properties.show_covers_progress)
-			gr.GdiDrawText("Cover loading progress: "+covers_loading_progress+"%", browserFonts.italicmin1, colors.faded_txt, this.mainTxtX, 0, ww+browserPx(60)-this.resize_bt_w-this.rightpadding-this.MarginRight-this.mainTxtX-gridmode_width, this.h, DT_VCENTER | DT_RIGHT | DT_CALCRECT | DT_NOPREFIX | DT_END_ELLIPSIS);
+			gr.GdiDrawText("Cover loading progress: "+covers_loading_progress+"%", browserFonts.italicmin1, colors.faded_txt, this.mainTxtX, 0, ww+EoleScaling.scale(60)-this.resize_bt_w-this.rightpadding-this.MarginRight-this.mainTxtX-gridmode_width, this.h, DT_VCENTER | DT_RIGHT | DT_CALCRECT | DT_NOPREFIX | DT_END_ELLIPSIS);
 		else
-			gr.GdiDrawText(this.timeTxt+this.itemsTxt, browserFonts.italicmin1, colors.faded_txt, this.mainTxtX, 0, ww+browserPx(60)-this.resize_bt_w-this.rightpadding-this.MarginRight-this.mainTxtX-gridmode_width, this.h, DT_VCENTER | DT_RIGHT | DT_END_ELLIPSIS | DT_CALCRECT | DT_NOPREFIX);
+			gr.GdiDrawText(this.timeTxt+this.itemsTxt, browserFonts.italicmin1, colors.faded_txt, this.mainTxtX, 0, ww+EoleScaling.scale(60)-this.resize_bt_w-this.rightpadding-this.MarginRight-this.mainTxtX-gridmode_width, this.h, DT_VCENTER | DT_RIGHT | DT_END_ELLIPSIS | DT_CALCRECT | DT_NOPREFIX);
 	}
 	this.isHover_Settings = function(x,y){
 		if(x>this.MarginLeft-7 && x<this.MarginLeft+23 && y>this.padding_top && y<this.padding_top+23) return true;
@@ -4367,9 +4366,9 @@ oBrowser = function(name) {
 	this.searched_track_rawpath = "";
 	this.repaint_rect = false;
 	if(properties.showheaderbar)
-		this.headerBarHeight = browserPx(properties.CoverGridNoText?39:43);
+		this.headerBarHeight = EoleScaling.scale(properties.CoverGridNoText?39:43);
 	else
-		this.headerBarHeight = browserPx(properties.CoverGridNoText?0:4);
+		this.headerBarHeight = EoleScaling.scale(properties.CoverGridNoText?0:4);
 
    timers.firstPopulate = setTimeout(function(){
 		if(!brw.finishLoading && brw.firstInitialisation) eval(name+".populate(13)");
@@ -4412,9 +4411,9 @@ oBrowser = function(name) {
 	}
 	this.showheaderbar = function(){
 		if(properties.showheaderbar)
-			this.headerBarHeight = browserPx(properties.CoverGridNoText?39:43);
+			this.headerBarHeight = EoleScaling.scale(properties.CoverGridNoText?39:43);
 		else
-			this.headerBarHeight = browserPx(properties.CoverGridNoText?0:4);
+			this.headerBarHeight = EoleScaling.scale(properties.CoverGridNoText?0:4);
 		if(properties.showheaderbar){
 			g_headerbar.setDisplayedInfo();
 			g_headerbar.setSize(0,0,this.w,this.headerBarHeight);
@@ -4474,7 +4473,7 @@ oBrowser = function(name) {
 			// set margins betweens album stamps
 			this.marginTop = 0;
 			this.marginBot = 2;
-			this.CoverMarginTop = browserPx(15);
+			this.CoverMarginTop = EoleScaling.scale(15);
 		}
 	}
 	this.on_init();
@@ -4515,7 +4514,7 @@ oBrowser = function(name) {
 		this.get_metrics_called = true;
 		this.firstRowHeight = gr.CalcTextHeight("Wcgregor", browserFonts.plus2);
 		this.secondRowHeight = gr.CalcTextHeight("Wcgregor", browserFonts.italic);
-		this.setResizeButton(browserPx(65),browserPx(14));
+		this.setResizeButton(EoleScaling.scale(65),EoleScaling.scale(14));
 	}
 
     this.get_albums = function(start, str_comp){
@@ -5212,9 +5211,9 @@ oBrowser = function(name) {
 							}
 
 							if(i == g_showlist.idx)
-								gr.DrawImage(cover.retract_img, ax + awhalf-11, coverTop+awhalf-11, 22, 22, 0, 0, 22, 22);
+								gr.DrawImage(cover.retract_img, Math.round(ax + awhalf-cover.extend_img.Width/2), Math.round(coverTop+awhalf-cover.extend_img.Height/2), cover.extend_img.Width, cover.extend_img.Height, 0, 0, cover.extend_img.Width, cover.extend_img.Height);
 							else
-								gr.DrawImage(cover.extend_img, ax + awhalf-11, coverTop+awhalf-11, 22, 22, 0, 0, 22, 22);
+								gr.DrawImage(cover.extend_img, Math.round(ax + awhalf-cover.extend_img.Width/2), Math.round(coverTop+awhalf-cover.extend_img.Height/2), cover.extend_img.Width, cover.extend_img.Height, 0, 0, cover.extend_img.Width, cover.extend_img.Height);
 						} else if(this.activeIndex<0 && g_cursor.getActiveZone()=="cover"+i) {
 							g_cursor.setCursor(IDC_ARROW,25);
 						}
@@ -5793,7 +5792,7 @@ oBrowser = function(name) {
 		this.refreshDates();
 		on_size(window.Width, window.Height);
 	}    
-    this.setResizeButton(browserPx(65),browserPx(14));
+    this.setResizeButton(EoleScaling.scale(65),EoleScaling.scale(14));
 	this.stopFlashNowPlaying = function (){
 		cNowPlaying.flashEnable = false;
 		cNowPlaying.flashescounter = 0;
@@ -6261,10 +6260,10 @@ function toggleBlurWallpaper(wallpaper_blur_state){
 
 // ============================================= JScript Callbacks ===========================================================
 function on_size(w, h) {
-    cFilterBox.h = browserPx(40); cFilterBox.paddingInboxCursor = browserPx(7);
+    cFilterBox.h = EoleScaling.scale(40); cFilterBox.paddingInboxCursor = EoleScaling.scale(7);
     w = typeof w === "number" ? w : window.Width;
     h = typeof h === "number" ? h : window.Height;
-    ["normalWidth","activeWidth","hoverWidth","downWidth","minHeight"].forEach(function(key) { browserScroll[key] = browserPx(browserScrollBase[key]); });
+    ["normalWidth","activeWidth","hoverWidth","downWidth","minHeight"].forEach(function(key) { browserScroll[key] = EoleScaling.scale(browserScrollBase[key]); });
     ww = Math.max(1,w);
     wh = Math.max(1,h);
 	if(window.IsVisible || first_on_size){
@@ -7320,7 +7319,7 @@ function on_colours_changed() {
 	g_showlist.setImages();
 	g_filterbox.on_init();
 	g_headerbar.onColorsChanged();
-	brw.setResizeButton(browserPx(65),browserPx(14));
+	brw.setResizeButton(EoleScaling.scale(65),EoleScaling.scale(14));
 	if(g_scrollbar.isVisible) g_scrollbar.setCursorButton();
     brw.repaint();
 }

@@ -2122,10 +2122,10 @@ function get_images(){
 	}
 	var theme_btns = "controls_Dark";
 	images.mini_pause_img = gdi.LoadSVG(theme_img_path + "\\controls_Dark\\pause_btn.svg",EoleScaling.scale(32));
-	images.mini_mini_pause_img = gdi.Image(theme_img_path + "\\"+theme_btns+"\\pause_btn_mini_mini.png");
+	images.mini_mini_pause_img = gdi.LoadSVG(theme_img_path + "\\controls_Dark\\pause_btn.svg",EoleScaling.scale(25));
 	images.pause_img = gdi.LoadSVG(theme_img_path + "\\controls_Dark\\pause_btn.svg",EoleScaling.scale(32));
 	images.random_img = gdi.LoadSVG(theme_img_path + "\\controls_Dark\\play_random.svg",EoleScaling.scale(60));	
-	images.random_img_mini = gdi.Image(theme_img_path + "\\"+theme_btns+"\\play_random_mini.png");
+	images.random_img_mini = gdi.LoadSVG(theme_img_path + "\\controls_Dark\\play_random.svg",EoleScaling.scale(48));		
 	images.nothing_played = gdi.Image(theme_img_path + "\\"+theme_path+"\\nothing_played.png");
 	images.nothing_played_mini = gdi.Image(theme_img_path + "\\"+theme_path+"\\nothing_played_mini.png");
 	images.nothing_played_compact = gdi.Image(theme_img_path + "\\"+theme_path+"\\nothing_played_compact.png");

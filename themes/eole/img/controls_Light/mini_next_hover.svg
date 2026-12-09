@@ -3,9 +3,9 @@
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
 <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
 	 width="21px" height="21px" viewBox="0 0 21 21" enable-background="new 0 0 21 21" xml:space="preserve">
-<path opacity="0.54" fill-rule="evenodd" clip-rule="evenodd" d="M10.5,0.5c5.523,0,10,4.478,10,10c0,5.523-4.477,10-10,10
+<path opacity="0.08" fill-rule="evenodd" clip-rule="evenodd" d="M10.5,0.5c5.523,0,10,4.478,10,10c0,5.523-4.477,10-10,10
 	c-5.522,0-10-4.477-10-10C0.5,4.978,4.978,0.5,10.5,0.5z"/>
-<polyline fill-rule="evenodd" clip-rule="evenodd" fill="none" stroke="#FFFFFF" stroke-miterlimit="10" points="8,5.5 14,10.5 
+<polyline fill-rule="evenodd" clip-rule="evenodd" fill="none" stroke="#000" stroke-miterlimit="10" points="8,5.5 14,10.5 
 	8,15.5 "/>
-<rect x="4.875" y="4.875" display="none" fill-rule="evenodd" clip-rule="evenodd" fill="none" stroke="#FFFFFF" stroke-miterlimit="10" width="11.25" height="11.25"/>
+<rect x="4.875" y="4.875" display="none" fill-rule="evenodd" clip-rule="evenodd" fill="none" stroke="#000" stroke-miterlimit="10" width="11.25" height="11.25"/>
 </svg>

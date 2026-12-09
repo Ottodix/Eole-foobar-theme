@@ -5425,7 +5425,12 @@ function get_metrics(finalize_groups, preserveRows) {
 
 function get_images() {
     var gb;
-
+	if(properties.darklayout) {
+		theme_path = "white\\";
+	} else {
+		theme_path = "";
+	}
+	
 	if(properties.AlbumArtProgressbar || properties.darklayout || (properties.doubleRowText && properties.doubleRowShowCover)){
 		images.now_playing_1 = gdi.LoadSVG(theme_img_path + "\\icons\\white\\playing_track_1.svg",EoleScaling.scale(24));
 		images.now_playing_0 = gdi.LoadSVG(theme_img_path + "\\icons\\white\\playing_track_0.svg",EoleScaling.scale(24));
@@ -5434,11 +5439,7 @@ function get_images() {
 		images.now_playing_0 = gdi.LoadSVG(theme_img_path + "\\icons\\playing_track_0.svg",EoleScaling.scale(24));
 	}
 	images.now_playing_black = gdi.LoadSVG(theme_img_path + "\\icons\\playing_track_0.svg",EoleScaling.scale(24));
-	if(properties.darklayout) {
-		images.playing_playlist = gdi.LoadSVG(theme_img_path + "\\icons\\white\\playing_track_1.svg",EoleScaling.scale(24));
-	} else {
-		images.playing_playlist = gdi.LoadSVG(theme_img_path + "\\icons\\playing_track_1.svg",EoleScaling.scale(24));
-	}
+	images.playing_playlist = gdi.LoadSVG(theme_img_path + "\\icons\\"+theme_path+"playing_track_1.svg",EoleScaling.scale(24));
 
 	g_filterbox.getImages();
     // PLAY icon
@@ -5452,7 +5453,7 @@ function get_images() {
     DrawPolyStar(gb, 16-2, 16, 38, 1, 3, 2, colors.normal_bg, colors.normal_txt, 90, 255);
     images.play_off.ReleaseGraphics(gb);
 
-    var img_loading = gdi.Image(images.path+"load.png");
+    var img_loading = gdi.LoadSVG(theme_img_path + "\\icons\\"+theme_path+"loading.svg",EoleScaling.scale(24));
     images.loading_cover = img_loading;
     images.loading_cover_group = img_loading;
     images.loading_cover_resized = false;
