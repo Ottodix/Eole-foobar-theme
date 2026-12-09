@@ -73,10 +73,10 @@ function refreshBrowserScale() {
 var found=false;
 var imgFolderPath = theme_img_path + "\\graphic_browser\\";
 var doubleClick=false;
-var now_playing_img1 = gdi.LoadSVG(theme_img_path + "\\graphic_browser\\now_playing_track1.svg",EoleScaling.scale(24));
-var now_playing_img0 = gdi.LoadSVG(theme_img_path + "\\graphic_browser\\now_playing_track0.svg",EoleScaling.scale(24));
-var now_playing_progress1 = gdi.LoadSVG(theme_img_path + "\\graphic_browser\\now_playing_progress1.svg",EoleScaling.scale(24));
-var now_playing_progress0 = gdi.LoadSVG(theme_img_path + "\\graphic_browser\\now_playing_progress0.svg",EoleScaling.scale(24));
+var now_playing_img1 = gdi.LoadSVG(theme_img_path + "\\icons\\playing_track_1.svg",EoleScaling.scale(24));
+var now_playing_img0 = gdi.LoadSVG(theme_img_path + "\\icons\\playing_track_0.svg",EoleScaling.scale(24));
+var now_playing_progress1 = gdi.LoadSVG(theme_img_path + "\\icons\\white\\playing_track_1.svg",EoleScaling.scale(24));
+var now_playing_progress0 = gdi.LoadSVG(theme_img_path + "\\icons\\white\\playing_track_0.svg",EoleScaling.scale(24));
 var FocusOnNowPlaying=false;
 var Update_Required_function="";
 var randomStartTime = 0;
@@ -298,27 +298,6 @@ var TF = {
 	meta_changed: fb.TitleFormat("$if2(%album artist%,'Unknown artist(s)') ^^ $if2(%album%,'Single(s)')")
 }
 
-black_images = {
-	filter_off_icon : gdi.Image(theme_img_path + "\\icons\\library_filter_off.png"),
-	filter_off_hover_icon : gdi.Image(theme_img_path + "\\icons\\library_filter_off_hover.png"),
-	filter_on_icon : gdi.Image(theme_img_path + "\\icons\\library_filter_on.png"),
-	filter_on_hover_icon : gdi.Image(theme_img_path + "\\icons\\library_filter_on_hover.png"),
-	nowplaying_off_icon : gdi.Image(theme_img_path + "\\icons\\nowplaying_off.png"),
-	nowplaying_off_hover_icon : gdi.Image(theme_img_path + "\\icons\\nowplaying_off_hover.png"),
-	nowplaying_on_icon : gdi.Image(theme_img_path + "\\icons\\nowplaying_on.png"),
-	nowplaying_on_hover_icon : gdi.Image(theme_img_path + "\\icons\\nowplaying_on_hover.png"),
-}
-white_images = {
-	filter_off_icon : gdi.Image(theme_img_path + "\\icons\\white\\library_filter_off.png"),
-	filter_off_hover_icon : gdi.Image(theme_img_path + "\\icons\\white\\library_filter_off_hover.png"),
-	filter_on_icon : gdi.Image(theme_img_path + "\\icons\\white\\library_filter_on.png"),
-	filter_on_hover_icon : gdi.Image(theme_img_path + "\\icons\\white\\library_filter_on_hover.png"),
-	nowplaying_off_icon : gdi.Image(theme_img_path + "\\icons\\white\\nowplaying_off.png"),
-	nowplaying_off_hover_icon : gdi.Image(theme_img_path + "\\icons\\white\\nowplaying_off_hover.png"),
-	nowplaying_on_icon : gdi.Image(theme_img_path + "\\icons\\white\\nowplaying_on.png"),
-	nowplaying_on_hover_icon : gdi.Image(theme_img_path + "\\icons\\white\\nowplaying_on_hover.png"),
-}
-
 cFilterBox = {
     x: 50,
     y: 0,
@@ -382,7 +361,6 @@ var cover = {
     load_img: gdi.Image(imgFolderPath+"load.png"),
     extend_img: gdi.Image(imgFolderPath+"cover_extend2.png"),
     retract_img: gdi.Image(imgFolderPath+"cover_retract2.png"),
-   // btn_play: gdi.Image(imgFolderPath+"btn_play.png"),
 	btn_play: play_img,
     nocover_img: gdi.Image(theme_img_path+"\\no_cover.png"),
     stream_img: gdi.Image(theme_img_path+"\\stream_icon.png"),

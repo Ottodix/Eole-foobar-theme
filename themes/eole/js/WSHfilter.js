@@ -4852,12 +4852,11 @@ function get_images() {
 
 	if(properties.darklayout) {
 		var theme_path = "white\\";
-		images.playing_playlist = gdi.LoadSVG(theme_img_path + "\\graphic_browser\\now_playing_progress1.svg",EoleScaling.scale(24));
 	} else {
-		images.playing_playlist = gdi.LoadSVG(theme_img_path + "\\graphic_browser\\now_playing_track1.svg",EoleScaling.scale(24));
-		var theme_path = "";
+		var theme_path = "";		
+		
 	}
-
+	images.playing_playlist = gdi.LoadSVG(theme_img_path + "\\icons\\"+theme_path+"playing_track_1.svg",EoleScaling.scale(24));
     if(properties.showHeaderBar) g_filterbox.getImages();
 	if(properties.showTagSwitcherBar) g_tagswitcherbar.getImages();
 

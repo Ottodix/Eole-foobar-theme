@@ -4903,13 +4903,13 @@ function get_images() {
 	if(properties.darklayout) icon_theme_subfolder = "\\white";
 	else icon_theme_subfolder = "";
 
+	size = EoleScaling.scale(24);
 	if(properties.darklayout) {
-		images.playing_playlist = gdi.Image(theme_img_path + "\\graphic_browser\\now_playing_progress1.png");
+		images.playing_playlist = gdi.LoadSVG(theme_img_path + "\\icons\\white\\playing_track_1.svg",size);
 	} else {
-		images.playing_playlist = gdi.Image(theme_img_path + "\\graphic_browser\\now_playing_track1.png");
+		images.playing_playlist = gdi.LoadSVG(theme_img_path + "\\icons\\playing_track_1.svg",size);
 	}
-
-	images.search_icon = gdi.Image(theme_img_path + "\\icons"+icon_theme_subfolder+"\\search_icon.png");
+	images.search_icon =gdi.LoadSVG(theme_img_path + "\\icons"+icon_theme_subfolder+"\\search_icon.svg",size);	
 
 	images.settings_off = gdi.CreateImage(23, 23);
 	gb = images.settings_off.GetGraphics();

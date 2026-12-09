@@ -2573,15 +2573,15 @@ function get_images() {
 
 		if(!properties.emphasisOnActive){
 			if(!properties.darklayout){
-				images_array.now_playing_1 = gdi.LoadSVG(theme_img_path + "\\graphic_browser\\now_playing_track1.svg",EoleScaling.scale(24));
-				images_array.now_playing_0 = gdi.LoadSVG(theme_img_path + "\\graphic_browser\\now_playing_track0.svg",EoleScaling.scale(24));
+				images_array.now_playing_1 = gdi.LoadSVG(theme_img_path + "\\icons\\playing_track_1.svg",EoleScaling.scale(24));
+				images_array.now_playing_0 = gdi.LoadSVG(theme_img_path + "\\icons\\playing_track_0.svg",EoleScaling.scale(24));
 			} else {
-				images_array.now_playing_1 = gdi.LoadSVG(theme_img_path + "\\graphic_browser\\now_playing_progress1.svg",EoleScaling.scale(24));
-				images_array.now_playing_0 =  gdi.LoadSVG(theme_img_path + "\\graphic_browser\\now_playing_progress0.svg",EoleScaling.scale(24));
+				images_array.now_playing_1 = gdi.LoadSVG(theme_img_path + "\\icons\\white\\playing_track_1.svg",EoleScaling.scale(24));
+				images_array.now_playing_0 = gdi.LoadSVG(theme_img_path + "\\icons\\white\\playing_track_0.svg",EoleScaling.scale(24));
 			}		
 		} else {
-			images_array.now_playing_1 = gdi.Image(theme_img_path + "\\icons\\"+adapted_color_theme+"now_playing_off.png");
-			images_array.now_playing_0 = gdi.Image(theme_img_path + "\\icons\\"+adapted_color_theme+"now_playing_on.png");
+			images_array.now_playing_1 = gdi.LoadSVG(theme_img_path + "\\icons\\"+adapted_color_theme+"playing_track_1.svg",EoleScaling.scale(24));
+			images_array.now_playing_0 = gdi.LoadSVG(theme_img_path + "\\icons\\"+adapted_color_theme+"playing_track_0.svg",EoleScaling.scale(24));
 		}
 		return images_array;
 	};
