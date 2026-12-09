@@ -58,17 +58,10 @@ var animationStartTime = 0;
 var animationCounter = 0;
 var Pause_width = 34;
 function coverPx(value) { return EoleScaling.scale(value); }
-var coverButtonSources = {};
 var coverButtonFactor = null;
-function scaleCoverButton(image) {
-    if (!image || EoleScaling.getFactor() === 1) return image;
-    var w = coverPx(image.Width), h = coverPx(image.Height);
-    return isFinite(w) && isFinite(h) && w > 0 && h > 0 ? image.Resize(Math.round(w), Math.round(h), 2) : image;
-}
 function refreshCoverScale() {
     if (coverButtonFactor !== EoleScaling.getFactor()) {
-        Object.keys(coverButtonSources).forEach(function(key) { images[key] = scaleCoverButton(coverButtonSources[key]); });
-        coverButtonFactor = EoleScaling.getFactor();
+        get_images();
     }
     bar_margin = coverPx(4);
     bar_width = coverPx(2);
@@ -1281,10 +1274,6 @@ function get_images(){
 	images.nothing_played_compact = gdi.Image(theme_img_path + "\\"+theme_path+"\\nothing_played_compact.png");
 	images.nothing_played_supercompact = gdi.Image(theme_img_path + "\\"+theme_path+"\\nothing_played_supercompact.png");
 
-	['mini_pause_img','mini_mini_pause_img','pause_img','random_img','random_img_mini'].forEach(function(key) {
-        coverButtonSources[key] = images[key];
-        images[key] = scaleCoverButton(images[key]);
-    });
 	images.pause_img = gdi.LoadSVG(theme_img_path + "\\controls_Dark\\pause_btn.svg",EoleScaling.scale(32));
 	images.mini_pause_img = gdi.LoadSVG(theme_img_path + "\\controls_Dark\\pause_btn.svg",EoleScaling.scale(32));	
 	images.mini_mini_pause_img = gdi.LoadSVG(theme_img_path + "\\controls_Dark\\pause_btn.svg",EoleScaling.scale(25));	
