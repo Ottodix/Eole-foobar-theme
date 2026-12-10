@@ -3,12 +3,6 @@
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
 <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
 	 width="32px" height="32px" viewBox="-4 -4 32 32" enable-background="new -4 -4 32 32" xml:space="preserve">
-<radialGradient id="SVGID_1_" cx="11.834" cy="11.833" r="11.333" gradientTransform="matrix(1.3236 0 0 1.1765 -3.8288 -2.0883)" gradientUnits="userSpaceOnUse">
-	<stop  offset="0.305" style="stop-color:#FFFFFF"/>
-	<stop  offset="0.9064" style="stop-color:#FFFFFF;stop-opacity:0.1347"/>
-	<stop  offset="1" style="stop-color:#FFFFFF;stop-opacity:0"/>
-</radialGradient>
-<ellipse opacity="0.9" fill="url(#SVGID_1_)" cx="11.834" cy="11.833" rx="15" ry="13.333"/>
 <polyline fill="none" stroke="#000000" stroke-miterlimit="10" points="18.053,10.617 18.053,7.617 5.947,7.617 5.947,10.617 "/>
 <line fill="none" stroke="#000000" stroke-width="0.75" stroke-miterlimit="10" x1="12.096" y1="19.383" x2="12.096" y2="15.383"/>
 <polyline fill="none" stroke="#000000" stroke-width="0.75" stroke-miterlimit="10" points="13.922,16.779 12.115,14.977 
