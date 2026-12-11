@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>StrokeStyle.js — JSplitter source example</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <a class="brand" href="index.html">JSplitter API</a>
+        <div class="search-box">
+            <input id="doc-search" type="search" placeholder="Search API" autocomplete="off">
+            <div id="search-results" class="search-results" hidden></div>
+        </div>
+        <nav class="nav-groups">
+            <div class="nav-page-tree" data-nav-root="__globals__">
+        <a class="nav-link nav-page-link" href="globals.html">Globals</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div>
+            <div class="nav-group"><div class="nav-title">Namespaces</div><div class="nav-page-tree" data-nav-root="console">
+        <a class="nav-link nav-page-link" href="console.html">console</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="d2d">
+        <a class="nav-link nav-page-link" href="d2d.html">d2d</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="fb">
+        <a class="nav-link nav-page-link" href="fb.html">fb</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="gdi">
+        <a class="nav-link nav-page-link" href="gdi.html">gdi</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="performance">
+        <a class="nav-link nav-page-link" href="performance.html">performance</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="plman">
+        <a class="nav-link nav-page-link" href="plman.html">plman</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="utils">
+        <a class="nav-link nav-page-link" href="utils.html">utils</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="vis">
+        <a class="nav-link nav-page-link" href="vis.html">vis</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="window">
+        <a class="nav-link nav-page-link" href="window.html">window</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div></div><div class="nav-group"><div class="nav-title">Classes</div><div class="nav-page-tree" data-nav-root="ActiveXObject">
+        <a class="nav-link nav-page-link" href="ActiveXObject.html">ActiveXObject</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BinaryReader">
+        <a class="nav-link nav-page-link" href="BinaryReader.html">BinaryReader</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BinaryWriter">
+        <a class="nav-link nav-page-link" href="BinaryWriter.html">BinaryWriter</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BroadcastChannel">
+        <a class="nav-link nav-page-link" href="BroadcastChannel.html">BroadcastChannel</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ButtonObject">
+        <a class="nav-link nav-page-link" href="ButtonObject.html">ButtonObject</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ContextMenuManager">
+        <a class="nav-link nav-page-link" href="ContextMenuManager.html">ContextMenuManager</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DBitmap">
+        <a class="nav-link nav-page-link" href="D2DBitmap.html">D2DBitmap</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DBrush">
+        <a class="nav-link nav-page-link" href="D2DBrush.html">D2DBrush</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DCompileInfo">
+        <a class="nav-link nav-page-link" href="D2DCompileInfo.html">D2DCompileInfo</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DEffect">
+        <a class="nav-link nav-page-link" href="D2DEffect.html">D2DEffect</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DFont">
+        <a class="nav-link nav-page-link" href="D2DFont.html">D2DFont</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DGraphics">
+        <a class="nav-link nav-page-link" href="D2DGraphics.html">D2DGraphics</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DStrokeStyle">
+        <a class="nav-link nav-page-link" href="D2DStrokeStyle.html">D2DStrokeStyle</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="DriveInfo">
+        <a class="nav-link nav-page-link" href="DriveInfo.html">DriveInfo</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="DropTargetAction">
+        <a class="nav-link nav-page-link" href="DropTargetAction.html">DropTargetAction</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Enumerator">
+        <a class="nav-link nav-page-link" href="Enumerator.html">Enumerator</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ErrorEvent">
+        <a class="nav-link nav-page-link" href="ErrorEvent.html">ErrorEvent</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Event">
+        <a class="nav-link nav-page-link" href="Event.html">Event</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="EventTarget">
+        <a class="nav-link nav-page-link" href="EventTarget.html">EventTarget</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbAudioChunk">
+        <a class="nav-link nav-page-link" href="FbAudioChunk.html">FbAudioChunk</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbFileInfo">
+        <a class="nav-link nav-page-link" href="FbFileInfo.html">FbFileInfo</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbMetadbHandle">
+        <a class="nav-link nav-page-link" href="FbMetadbHandle.html">FbMetadbHandle</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbMetadbHandleList">
+        <a class="nav-link nav-page-link" href="FbMetadbHandleList.html">FbMetadbHandleList</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlaybackQueueItem">
+        <a class="nav-link nav-page-link" href="FbPlaybackQueueItem.html">FbPlaybackQueueItem</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlayingItemLocation">
+        <a class="nav-link nav-page-link" href="FbPlayingItemLocation.html">FbPlayingItemLocation</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlaylistRecycler">
+        <a class="nav-link nav-page-link" href="FbPlaylistRecycler.html">FbPlaylistRecycler</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbProfiler">
+        <a class="nav-link nav-page-link" href="FbProfiler.html">FbProfiler</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbTitleFormat">
+        <a class="nav-link nav-page-link" href="FbTitleFormat.html">FbTitleFormat</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbTooltip">
+        <a class="nav-link nav-page-link" href="FbTooltip.html">FbTooltip</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbUiSelectionHolder">
+        <a class="nav-link nav-page-link" href="FbUiSelectionHolder.html">FbUiSelectionHolder</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbWindow">
+        <a class="nav-link nav-page-link" href="FbWindow.html">FbWindow</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiBitmap">
+        <a class="nav-link nav-page-link" href="GdiBitmap.html">GdiBitmap</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiBrush">
+        <a class="nav-link nav-page-link" href="GdiBrush.html">GdiBrush</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiFont">
+        <a class="nav-link nav-page-link" href="GdiFont.html">GdiFont</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiGraphics">
+        <a class="nav-link nav-page-link" href="GdiGraphics.html">GdiGraphics</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiRawBitmap">
+        <a class="nav-link nav-page-link" href="GdiRawBitmap.html">GdiRawBitmap</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HtmlDocument">
+        <a class="nav-link nav-page-link" href="HtmlDocument.html">HtmlDocument</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HtmlNode">
+        <a class="nav-link nav-page-link" href="HtmlNode.html">HtmlNode</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MainMenuManager">
+        <a class="nav-link nav-page-link" href="MainMenuManager.html">MainMenuManager</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MenuObject">
+        <a class="nav-link nav-page-link" href="MenuObject.html">MenuObject</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MessageEvent">
+        <a class="nav-link nav-page-link" href="MessageEvent.html">MessageEvent</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PanelObject">
+        <a class="nav-link nav-page-link" href="PanelObject.html">PanelObject</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PerformanceObserver">
+        <a class="nav-link nav-page-link" href="PerformanceObserver.html">PerformanceObserver</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PerformanceObserverEntryList">
+        <a class="nav-link nav-page-link" href="PerformanceObserverEntryList.html">PerformanceObserverEntryList</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PromiseRejectionEvent">
+        <a class="nav-link nav-page-link" href="PromiseRejectionEvent.html">PromiseRejectionEvent</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="RunResult">
+        <a class="nav-link nav-page-link" href="RunResult.html">RunResult</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="SQLiteDatabase">
+        <a class="nav-link nav-page-link" href="SQLiteDatabase.html">SQLiteDatabase</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="SQLiteStatement">
+        <a class="nav-link nav-page-link" href="SQLiteStatement.html">SQLiteStatement</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="TextReader">
+        <a class="nav-link nav-page-link" href="TextReader.html">TextReader</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="TextWriter">
+        <a class="nav-link nav-page-link" href="TextWriter.html">TextWriter</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ThemeManager">
+        <a class="nav-link nav-page-link" href="ThemeManager.html">ThemeManager</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Visualization">
+        <a class="nav-link nav-page-link" href="Visualization.html">Visualization</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Worker">
+        <a class="nav-link nav-page-link" href="Worker.html">Worker</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="WorkerGlobalScope">
+        <a class="nav-link nav-page-link" href="WorkerGlobalScope.html">WorkerGlobalScope</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div></div><div class="nav-group"><div class="nav-title">Modules</div><div class="nav-page-tree" data-nav-root="module:Callbacks">
+        <a class="nav-link nav-page-link" href="module-Callbacks.html">Callbacks</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Codepages">
+        <a class="nav-link nav-page-link" href="module-Codepages.html">Codepages</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Effects">
+        <a class="nav-link nav-page-link" href="module-Effects.html">Effects</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><a class="nav-link" href="module-ESModules.html">ESModules</a><div class="nav-page-tree" data-nav-root="module:Flags">
+        <a class="nav-link nav-page-link" href="module-Flags.html">Flags</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Helpers">
+        <a class="nav-link nav-page-link" href="module-Helpers.html">Helpers</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Matrix">
+        <a class="nav-link nav-page-link" href="module-Matrix.html">Matrix</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><a class="nav-link" href="module-TitleFormatting.html">TitleFormatting</a><a class="nav-link" href="module-Visualizations.html">Visualizations</a><a class="nav-link" href="module-WebAssembly.html">WebAssembly</a></div>
+            <div class="nav-group"><div class="nav-title">Tools</div><a class="nav-link " href="audit.html">Documentation audit</a></div>
+        </nav></aside>
+    <main class="content">
+        <div class="page-top"><a href="index.html">Documentation</a><span>/</span><b>Source example</b></div>
+        <header class="source-header">
+            <div class="eyebrow">Example source</div>
+            <h1>samples/d2d/StrokeStyle.js</h1>
+            <div class="source-references"><b>Referenced by:</b><a href="d2d.html#StrokeStyle">d2d.StrokeStyle</a><a href="D2DStrokeStyle.html#D2DStrokeStyle">D2DStrokeStyle</a><a href="D2DGraphics.html#DrawEllipse">D2DGraphics#DrawEllipse</a><a href="D2DGraphics.html#DrawLine">D2DGraphics#DrawLine</a><a href="D2DGraphics.html#DrawLines">D2DGraphics#DrawLines</a><a href="D2DGraphics.html#DrawPolygon">D2DGraphics#DrawPolygon</a><a href="D2DGraphics.html#DrawRect">D2DGraphics#DrawRect</a><a href="D2DGraphics.html#DrawRoundRect">D2DGraphics#DrawRoundRect</a></div>
+        </header>
+        <pre class="source-code"><code><span class="tok-string">&quot;use strict&quot;</span>;
+
+window.DrawMode = <span class="tok-number">1</span>;
+
+include(<span class="tok-string">`${fb.ComponentPath}\\docs\\Flags.js`</span>);
+
+<span class="tok-keyword">const</span> BG = <span class="tok-number">0xFFF5F6F7</span>;
+<span class="tok-keyword">const</span> PANEL = <span class="tok-number">0xFFFFFFFF</span>;
+<span class="tok-keyword">const</span> BORDER = <span class="tok-number">0xFFD7DADF</span>;
+<span class="tok-keyword">const</span> TEXT = <span class="tok-number">0xFF202327</span>;
+<span class="tok-keyword">const</span> MUTED = <span class="tok-number">0xFF737980</span>;
+<span class="tok-keyword">const</span> ACCENT = <span class="tok-number">0xFF3169C6</span>;
+<span class="tok-keyword">const</span> GUIDE = <span class="tok-number">0xFFB8BDC4</span>;
+
+<span class="tok-keyword">const</span> fontTitle = gdi.Font(<span class="tok-string">&quot;Segoe UI&quot;</span>, <span class="tok-number">22</span>, <span class="tok-number">1</span>);
+<span class="tok-keyword">const</span> fontSection = gdi.Font(<span class="tok-string">&quot;Segoe UI&quot;</span>, <span class="tok-number">15</span>, <span class="tok-number">1</span>);
+<span class="tok-keyword">const</span> fontLabel = gdi.Font(<span class="tok-string">&quot;Segoe UI&quot;</span>, <span class="tok-number">12</span>, <span class="tok-number">0</span>);
+<span class="tok-keyword">const</span> fontSmall = gdi.Font(<span class="tok-string">&quot;Segoe UI&quot;</span>, <span class="tok-number">10</span>, <span class="tok-number">0</span>);
+
+<span class="tok-comment">// StrokeStyle objects are device-independent resources. Create them once and</span>
+<span class="tok-comment">// reuse them from on_paint instead of rebuilding a style every frame.</span>
+<span class="tok-keyword">const</span> joinStyles = [
+    [<span class="tok-string">&quot;Miter&quot;</span>, d2d.StrokeStyle({ lineJoin: LineJoin.Miter })],
+    [<span class="tok-string">&quot;Bevel&quot;</span>, d2d.StrokeStyle({ lineJoin: LineJoin.Bevel })],
+    [<span class="tok-string">&quot;Round&quot;</span>, d2d.StrokeStyle({ lineJoin: LineJoin.Round })],
+    [<span class="tok-string">&quot;Miter or bevel&quot;</span>, d2d.StrokeStyle({ lineJoin: LineJoin.MiterOrBevel, miterLimit: <span class="tok-number">2</span> })]
+];
+
+<span class="tok-keyword">const</span> capStyles = [
+    [<span class="tok-string">&quot;Flat&quot;</span>, d2d.StrokeStyle({ startCap: CapStyle.Flat, endCap: CapStyle.Flat })],
+    [<span class="tok-string">&quot;Square&quot;</span>, d2d.StrokeStyle({ startCap: CapStyle.Square, endCap: CapStyle.Square })],
+    [<span class="tok-string">&quot;Round&quot;</span>, d2d.StrokeStyle({ startCap: CapStyle.Round, endCap: CapStyle.Round })],
+    [<span class="tok-string">&quot;Triangle&quot;</span>, d2d.StrokeStyle({ startCap: CapStyle.Triangle, endCap: CapStyle.Triangle })]
+];
+
+<span class="tok-keyword">const</span> dashStyles = [ <span class="tok-comment">// Predefined dot styles automatically use a round dash cap when dashCap is omitted.</span>
+    [<span class="tok-string">&quot;Solid&quot;</span>, d2d.StrokeStyle({ dashStyle: DashStyle.Solid })],
+    [<span class="tok-string">&quot;Dash&quot;</span>, d2d.StrokeStyle({ dashStyle: DashStyle.Dash })],
+    [<span class="tok-string">&quot;Dot&quot;</span>, d2d.StrokeStyle({ dashStyle: DashStyle.Dot })],
+    [<span class="tok-string">&quot;Dash dot&quot;</span>, d2d.StrokeStyle({ dashStyle: DashStyle.DashDot })],
+    [<span class="tok-string">&quot;Dash dot dot&quot;</span>, d2d.StrokeStyle({ dashStyle: DashStyle.DashDotDot })],
+    [<span class="tok-string">&quot;Custom 4,2,1,2&quot;</span>, d2d.StrokeStyle({
+        dashes: [<span class="tok-number">4</span>, <span class="tok-number">2</span>, <span class="tok-number">1</span>, <span class="tok-number">2</span>],
+        dashCap: CapStyle.Round
+    })]
+];
+
+<span class="tok-keyword">const</span> shapeStyles = {
+    rect: d2d.StrokeStyle({
+        dashStyle: DashStyle.Dash,
+        dashCap: CapStyle.Round
+    }),
+    roundRect: d2d.StrokeStyle({
+        dashStyle: DashStyle.DashDot,
+        lineJoin: LineJoin.Round
+    }),
+    ellipse: d2d.StrokeStyle({
+        dashStyle: DashStyle.Dot
+    }),
+    polygon: d2d.StrokeStyle({
+        lineJoin: LineJoin.Round,
+        startCap: CapStyle.Round,
+        endCap: CapStyle.Round
+    })
+};
+
+<span class="tok-keyword">let</span> ww = <span class="tok-number">0</span>;
+<span class="tok-keyword">let</span> wh = <span class="tok-number">0</span>;
+
+<span class="tok-keyword">function</span> on_size(width, height) {
+    ww = width;
+    wh = height;
+}
+
+<span class="tok-keyword">function</span> card(gr, x, y, w, h) {
+    gr.FillSolidRect(x, y, w, h, PANEL);
+    gr.DrawRect(x, y, w, h, <span class="tok-number">1</span>, BORDER);
+}
+
+<span class="tok-keyword">function</span> label(gr, text, x, y, w, h, small = <span class="tok-literal">false</span>) {
+    gr.DrawText(text, small ? fontSmall : fontLabel, TEXT, x, y, w, h,
+        DT_CENTER | DT_VCENTER | DT_SINGLELINE);
+}
+
+<span class="tok-keyword">function</span> sectionTitle(gr, text, x, y, w) {
+    gr.DrawText(text, fontSection, TEXT, x, y, w, <span class="tok-number">28</span>, DT_LEFT | DT_VCENTER | DT_SINGLELINE);
+}
+
+<span class="tok-keyword">function</span> drawJoinSection(gr, x, y, w, h) {
+    sectionTitle(gr, <span class="tok-string">&quot;Line joins&quot;</span>, x, y, w);
+    y += <span class="tok-number">32</span>;
+    h -= <span class="tok-number">32</span>;
+
+    <span class="tok-keyword">const</span> gap = <span class="tok-number">10</span>;
+    <span class="tok-keyword">const</span> cw = (w - gap * (joinStyles.length - <span class="tok-number">1</span>)) / joinStyles.length;
+
+    <span class="tok-keyword">for</span> (<span class="tok-keyword">let</span> i = <span class="tok-number">0</span>; i &lt; joinStyles.length; ++i) {
+        <span class="tok-keyword">const</span> cx = x + i * (cw + gap);
+        card(gr, cx, y, cw, h);
+        label(gr, joinStyles[i][<span class="tok-number">0</span>], cx, y + <span class="tok-number">5</span>, cw, <span class="tok-number">22</span>);
+
+        <span class="tok-keyword">const</span> top = y + <span class="tok-number">37</span>;
+        <span class="tok-keyword">const</span> bottom = y + h - <span class="tok-number">18</span>;
+        <span class="tok-keyword">const</span> mid = cx + cw / <span class="tok-number">2</span>;
+        <span class="tok-keyword">const</span> inset = Math.max(<span class="tok-number">18</span>, cw * <span class="tok-number">0.18</span>);
+        gr.DrawLines(ACCENT, <span class="tok-number">12</span>, [
+            cx + inset, bottom,
+            mid, top,
+            cx + cw - inset, bottom
+        ], joinStyles[i][<span class="tok-number">1</span>]);
+    }
+}
+
+<span class="tok-keyword">function</span> drawCapSection(gr, x, y, w, h) {
+    sectionTitle(gr, <span class="tok-string">&quot;Line caps&quot;</span>, x, y, w);
+    y += <span class="tok-number">32</span>;
+    h -= <span class="tok-number">32</span>;
+
+    <span class="tok-keyword">const</span> gap = <span class="tok-number">10</span>;
+    <span class="tok-keyword">const</span> cw = (w - gap * (capStyles.length - <span class="tok-number">1</span>)) / capStyles.length;
+
+    <span class="tok-keyword">for</span> (<span class="tok-keyword">let</span> i = <span class="tok-number">0</span>; i &lt; capStyles.length; ++i) {
+        <span class="tok-keyword">const</span> cx = x + i * (cw + gap);
+        card(gr, cx, y, cw, h);
+        label(gr, capStyles[i][<span class="tok-number">0</span>], cx, y + <span class="tok-number">5</span>, cw, <span class="tok-number">22</span>);
+
+        <span class="tok-keyword">const</span> cy = y + h * <span class="tok-number">0.63</span>;
+        <span class="tok-keyword">const</span> x1 = cx + Math.max(<span class="tok-number">30</span>, cw * <span class="tok-number">0.24</span>);
+        <span class="tok-keyword">const</span> x2 = cx + cw - Math.max(<span class="tok-number">30</span>, cw * <span class="tok-number">0.24</span>);
+
+        <span class="tok-comment">// Guides make the amount by which each cap extends past the endpoints visible.</span>
+        gr.DrawLine(x1, cy - <span class="tok-number">22</span>, x1, cy + <span class="tok-number">22</span>, <span class="tok-number">1</span>, GUIDE);
+        gr.DrawLine(x2, cy - <span class="tok-number">22</span>, x2, cy + <span class="tok-number">22</span>, <span class="tok-number">1</span>, GUIDE);
+        gr.DrawLine(x1, cy, x2, cy, <span class="tok-number">14</span>, ACCENT, capStyles[i][<span class="tok-number">1</span>]);
+    }
+}
+
+<span class="tok-keyword">function</span> drawDashSection(gr, x, y, w, h) {
+    sectionTitle(gr, <span class="tok-string">&quot;Dash styles&quot;</span>, x, y, w);
+    y += <span class="tok-number">32</span>;
+    h -= <span class="tok-number">32</span>;
+
+    <span class="tok-keyword">const</span> cols = <span class="tok-number">3</span>;
+    <span class="tok-keyword">const</span> rows = <span class="tok-number">2</span>;
+    <span class="tok-keyword">const</span> gapX = <span class="tok-number">10</span>;
+    <span class="tok-keyword">const</span> gapY = <span class="tok-number">8</span>;
+    <span class="tok-keyword">const</span> cw = (w - gapX * (cols - <span class="tok-number">1</span>)) / cols;
+    <span class="tok-keyword">const</span> ch = (h - gapY * (rows - <span class="tok-number">1</span>)) / rows;
+
+    <span class="tok-keyword">for</span> (<span class="tok-keyword">let</span> i = <span class="tok-number">0</span>; i &lt; dashStyles.length; ++i) {
+        <span class="tok-keyword">const</span> col = i % cols;
+        <span class="tok-keyword">const</span> row = Math.floor(i / cols);
+        <span class="tok-keyword">const</span> cx = x + col * (cw + gapX);
+        <span class="tok-keyword">const</span> cy = y + row * (ch + gapY);
+        card(gr, cx, cy, cw, ch);
+        label(gr, dashStyles[i][<span class="tok-number">0</span>], cx, cy + <span class="tok-number">2</span>, cw, <span class="tok-number">20</span>, <span class="tok-literal">true</span>);
+        gr.DrawLine(cx + <span class="tok-number">16</span>, cy + ch * <span class="tok-number">0.65</span>, cx + cw - <span class="tok-number">16</span>, cy + ch * <span class="tok-number">0.65</span>,
+            <span class="tok-number">6</span>, ACCENT, dashStyles[i][<span class="tok-number">1</span>]);
+    }
+}
+
+<span class="tok-keyword">function</span> drawShapeSection(gr, x, y, w, h) {
+    sectionTitle(gr, <span class="tok-string">&quot;Shapes using StrokeStyle&quot;</span>, x, y, w);
+    y += <span class="tok-number">32</span>;
+    h -= <span class="tok-number">32</span>;
+
+    <span class="tok-keyword">const</span> gap = <span class="tok-number">10</span>;
+    <span class="tok-keyword">const</span> cw = (w - gap * <span class="tok-number">3</span>) / <span class="tok-number">4</span>;
+
+    <span class="tok-keyword">for</span> (<span class="tok-keyword">let</span> i = <span class="tok-number">0</span>; i &lt; <span class="tok-number">4</span>; ++i) {
+        card(gr, x + i * (cw + gap), y, cw, h);
+    }
+
+    <span class="tok-keyword">const</span> inset = <span class="tok-number">22</span>;
+    <span class="tok-keyword">const</span> sy = y + <span class="tok-number">36</span>;
+    <span class="tok-keyword">const</span> sh = h - <span class="tok-number">54</span>;
+
+    <span class="tok-keyword">let</span> cx = x;
+    label(gr, <span class="tok-string">&quot;DrawRect&quot;</span>, cx, y + <span class="tok-number">4</span>, cw, <span class="tok-number">22</span>);
+    gr.DrawRect(cx + inset, sy, cw - inset * <span class="tok-number">2</span>, sh, <span class="tok-number">5</span>, ACCENT, shapeStyles.rect);
+
+    cx = x + (cw + gap);
+    label(gr, <span class="tok-string">&quot;DrawRoundRect&quot;</span>, cx, y + <span class="tok-number">4</span>, cw, <span class="tok-number">22</span>);
+    gr.DrawRoundRect(cx + inset, sy, cw - inset * <span class="tok-number">2</span>, sh, <span class="tok-number">16</span>, <span class="tok-number">16</span>, <span class="tok-number">5</span>, ACCENT, shapeStyles.roundRect);
+
+    cx = x + <span class="tok-number">2</span> * (cw + gap);
+    label(gr, <span class="tok-string">&quot;DrawEllipse&quot;</span>, cx, y + <span class="tok-number">4</span>, cw, <span class="tok-number">22</span>);
+    gr.DrawEllipse(cx + inset, sy, cw - inset * <span class="tok-number">2</span>, sh, <span class="tok-number">5</span>, ACCENT, shapeStyles.ellipse);
+
+    cx = x + <span class="tok-number">3</span> * (cw + gap);
+    label(gr, <span class="tok-string">&quot;DrawPolygon&quot;</span>, cx, y + <span class="tok-number">4</span>, cw, <span class="tok-number">22</span>);
+    gr.DrawPolygon(ACCENT, <span class="tok-number">7</span>, [
+        cx + cw * <span class="tok-number">0.50</span>, sy,
+        cx + cw - inset, sy + sh * <span class="tok-number">0.38</span>,
+        cx + cw * <span class="tok-number">0.72</span>, sy + sh,
+        cx + cw * <span class="tok-number">0.28</span>, sy + sh,
+        cx + inset, sy + sh * <span class="tok-number">0.38</span>
+    ], shapeStyles.polygon);
+}
+
+<span class="tok-keyword">function</span> on_paint(gr) {
+    gr.SetSmoothingMode(<span class="tok-number">2</span>);
+    gr.FillSolidRect(<span class="tok-number">0</span>, <span class="tok-number">0</span>, ww, wh, BG);
+
+    <span class="tok-keyword">const</span> margin = <span class="tok-number">18</span>;
+
+    <span class="tok-comment">// Keep the sample readable at small panel sizes: the layout may grow with the</span>
+    <span class="tok-comment">// panel, but it never shrinks below this canvas. If the panel is smaller, the</span>
+    <span class="tok-comment">// normal window clipping simply hides the part that is outside the viewport.</span>
+    <span class="tok-keyword">const</span> contentW = Math.max(<span class="tok-number">900</span>, ww - margin * <span class="tok-number">2</span>);
+
+    gr.DrawText(<span class="tok-string">&quot;Direct2D StrokeStyle&quot;</span>, fontTitle, TEXT,
+        margin, <span class="tok-number">10</span>, contentW, <span class="tok-number">34</span>, DT_LEFT | DT_VCENTER | DT_SINGLELINE);
+    gr.DrawText(<span class="tok-string">&quot;Reusable caps, joins and dash patterns for DrawLine / DrawLines / DrawPolygon and shape outlines&quot;</span>,
+        fontSmall, MUTED, margin, <span class="tok-number">43</span>, contentW, <span class="tok-number">22</span>, DT_LEFT | DT_VCENTER | DT_SINGLELINE);
+
+    <span class="tok-keyword">const</span> top = <span class="tok-number">75</span>;
+    <span class="tok-keyword">const</span> bottom = <span class="tok-number">18</span>;
+    <span class="tok-keyword">const</span> availableH = Math.max(<span class="tok-number">590</span>, wh - top - bottom);
+    <span class="tok-keyword">const</span> rowGap = <span class="tok-number">14</span>;
+    <span class="tok-keyword">const</span> row1 = Math.max(<span class="tok-number">170</span>, availableH * <span class="tok-number">0.29</span>);
+    <span class="tok-keyword">const</span> row2 = Math.max(<span class="tok-number">170</span>, availableH * <span class="tok-number">0.27</span>);
+    <span class="tok-keyword">const</span> row3 = Math.max(<span class="tok-number">220</span>, availableH - row1 - row2 - rowGap * <span class="tok-number">2</span>);
+
+    drawJoinSection(gr, margin, top, contentW, row1);
+
+    <span class="tok-keyword">const</span> halfGap = <span class="tok-number">14</span>;
+    <span class="tok-keyword">const</span> halfW = (contentW - halfGap) / <span class="tok-number">2</span>;
+    <span class="tok-keyword">const</span> secondY = top + row1 + rowGap;
+    drawCapSection(gr, margin, secondY, halfW, row2);
+    drawDashSection(gr, margin + halfW + halfGap, secondY, halfW, row2);
+
+    <span class="tok-keyword">const</span> thirdY = secondY + row2 + rowGap;
+    drawShapeSection(gr, margin, thirdY, contentW, row3);
+}
+</code></pre></main>
+    <script src="assets/search-data.js"></script><script src="assets/app.js"></script>
+</body>
+</html>

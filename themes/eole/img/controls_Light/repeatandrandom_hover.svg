@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 16.0.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 width="32px" height="32px" viewBox="0 0 32 32" enable-background="new 0 0 32 32" xml:space="preserve">
+<path opacity="0.08" fill-rule="evenodd" clip-rule="evenodd" fill="#010202" d="M16,0.375c8.63,0,15.625,6.996,15.625,15.625
+	c0,8.63-6.995,15.625-15.625,15.625C7.371,31.625,0.375,24.63,0.375,16C0.375,7.371,7.371,0.375,16,0.375z"/>
+<path display="none" fill-rule="evenodd" clip-rule="evenodd" fill="none" stroke="#000" stroke-width="0.75" stroke-miterlimit="10" d="
+	M15.432,11.334l4.024-1L17.279,6.94"/>
+<path fill-rule="evenodd" clip-rule="evenodd" fill="none" stroke="#000" stroke-width="0.75" stroke-miterlimit="10" d="
+	M21.97,18.298c-0.979,2.325-3.282,3.961-5.969,3.961c-3.574,0-6.472-2.892-6.472-6.458c0-3.566,2.897-6.458,6.472-6.458
+	c1.117,0,2.167,0.283,3.085,0.779"/>
+<path display="none" fill="none" stroke="#000" stroke-width="0.75" stroke-miterlimit="10" d="M16,9.35
+	c1.114,0,2.165,0.282,3.081,0.778c2.014,1.092,3.382,3.222,3.382,5.672c0,0.884-0.178,1.726-0.501,2.494
+	c-0.979,2.323-3.278,3.956-5.961,3.956c-3.569,0-6.463-2.888-6.463-6.45C9.538,12.238,12.432,9.35,16,9.35z"/>
+<polyline display="none" fill="none" stroke="#000" stroke-width="0.75" stroke-miterlimit="10" points="14.6,15.824 
+	16.179,14.247 16.179,18.212 "/>
+<path display="none" fill="none" stroke="#000" stroke-width="0.75" stroke-miterlimit="10" d="M14.562,22.193
+	c-0.766-0.535-4.455-3.25-5.858-4.21c-0.059-0.039-0.127-0.058-0.196-0.058H6.216v-4.063h2.291c0.069,0,0.138-0.021,0.196-0.06
+	c1.844-1.26,4.653-3.404,5.858-4.307V22.193z"/>
+<g display="none">
+	<g display="inline">
+		<g>
+			
+				<line fill="none" stroke="#000" stroke-width="0.75" stroke-miterlimit="10" x1="25.472" y1="10.675" x2="25.472" y2="21.344"/>
+		</g>
+	</g>
+	<g display="inline">
+		<g>
+			
+				<line fill="none" stroke="#000" stroke-width="0.75" stroke-miterlimit="10" x1="22.938" y1="11.942" x2="22.938" y2="20.077"/>
+		</g>
+	</g>
+	<g display="inline">
+		<g>
+			
+				<line fill="none" stroke="#000" stroke-width="0.75" stroke-miterlimit="10" x1="20.406" y1="13.207" x2="20.406" y2="18.813"/>
+		</g>
+	</g>
+	<g display="inline">
+		<g>
+			
+				<line fill="none" stroke="#000" stroke-width="0.75" stroke-miterlimit="10" x1="17.875" y1="14.473" x2="17.875" y2="17.548"/>
+		</g>
+	</g>
+</g>
+<line display="none" fill="none" stroke="#000" stroke-width="0.75" stroke-miterlimit="10" x1="18.22" y1="12.202" x2="25.782" y2="19.768"/>
+<line display="none" fill="none" stroke="#000" stroke-width="0.75" stroke-miterlimit="10" x1="18.171" y1="19.768" x2="25.696" y2="12.24"/>
+<path fill="none" stroke="#000" stroke-width="0.75" stroke-miterlimit="10" d="M21.061,16.325v-0.646
+	c0-1.19,2.088-1.716,2.088-2.98c0-1.107-1.061-1.532-2.11-1.532c-0.969,0-2.03,0.517-2.157,1.55 M21.06,17.438
+	c0-0.193,0-0.222,0-0.515"/>
+</svg>

@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>DragnDrop.js — JSplitter source example</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <a class="brand" href="index.html">JSplitter API</a>
+        <div class="search-box">
+            <input id="doc-search" type="search" placeholder="Search API" autocomplete="off">
+            <div id="search-results" class="search-results" hidden></div>
+        </div>
+        <nav class="nav-groups">
+            <div class="nav-page-tree" data-nav-root="__globals__">
+        <a class="nav-link nav-page-link" href="globals.html">Globals</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div>
+            <div class="nav-group"><div class="nav-title">Namespaces</div><div class="nav-page-tree" data-nav-root="console">
+        <a class="nav-link nav-page-link" href="console.html">console</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="d2d">
+        <a class="nav-link nav-page-link" href="d2d.html">d2d</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="fb">
+        <a class="nav-link nav-page-link" href="fb.html">fb</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="gdi">
+        <a class="nav-link nav-page-link" href="gdi.html">gdi</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="performance">
+        <a class="nav-link nav-page-link" href="performance.html">performance</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="plman">
+        <a class="nav-link nav-page-link" href="plman.html">plman</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="utils">
+        <a class="nav-link nav-page-link" href="utils.html">utils</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="vis">
+        <a class="nav-link nav-page-link" href="vis.html">vis</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="window">
+        <a class="nav-link nav-page-link" href="window.html">window</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div></div><div class="nav-group"><div class="nav-title">Classes</div><div class="nav-page-tree" data-nav-root="ActiveXObject">
+        <a class="nav-link nav-page-link" href="ActiveXObject.html">ActiveXObject</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BinaryReader">
+        <a class="nav-link nav-page-link" href="BinaryReader.html">BinaryReader</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BinaryWriter">
+        <a class="nav-link nav-page-link" href="BinaryWriter.html">BinaryWriter</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BroadcastChannel">
+        <a class="nav-link nav-page-link" href="BroadcastChannel.html">BroadcastChannel</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ButtonObject">
+        <a class="nav-link nav-page-link" href="ButtonObject.html">ButtonObject</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ContextMenuManager">
+        <a class="nav-link nav-page-link" href="ContextMenuManager.html">ContextMenuManager</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DBitmap">
+        <a class="nav-link nav-page-link" href="D2DBitmap.html">D2DBitmap</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DBrush">
+        <a class="nav-link nav-page-link" href="D2DBrush.html">D2DBrush</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DCompileInfo">
+        <a class="nav-link nav-page-link" href="D2DCompileInfo.html">D2DCompileInfo</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DEffect">
+        <a class="nav-link nav-page-link" href="D2DEffect.html">D2DEffect</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DFont">
+        <a class="nav-link nav-page-link" href="D2DFont.html">D2DFont</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DGraphics">
+        <a class="nav-link nav-page-link" href="D2DGraphics.html">D2DGraphics</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DStrokeStyle">
+        <a class="nav-link nav-page-link" href="D2DStrokeStyle.html">D2DStrokeStyle</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="DriveInfo">
+        <a class="nav-link nav-page-link" href="DriveInfo.html">DriveInfo</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="DropTargetAction">
+        <a class="nav-link nav-page-link" href="DropTargetAction.html">DropTargetAction</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Enumerator">
+        <a class="nav-link nav-page-link" href="Enumerator.html">Enumerator</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ErrorEvent">
+        <a class="nav-link nav-page-link" href="ErrorEvent.html">ErrorEvent</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Event">
+        <a class="nav-link nav-page-link" href="Event.html">Event</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="EventTarget">
+        <a class="nav-link nav-page-link" href="EventTarget.html">EventTarget</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbAudioChunk">
+        <a class="nav-link nav-page-link" href="FbAudioChunk.html">FbAudioChunk</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbFileInfo">
+        <a class="nav-link nav-page-link" href="FbFileInfo.html">FbFileInfo</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbMetadbHandle">
+        <a class="nav-link nav-page-link" href="FbMetadbHandle.html">FbMetadbHandle</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbMetadbHandleList">
+        <a class="nav-link nav-page-link" href="FbMetadbHandleList.html">FbMetadbHandleList</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlaybackQueueItem">
+        <a class="nav-link nav-page-link" href="FbPlaybackQueueItem.html">FbPlaybackQueueItem</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlayingItemLocation">
+        <a class="nav-link nav-page-link" href="FbPlayingItemLocation.html">FbPlayingItemLocation</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlaylistRecycler">
+        <a class="nav-link nav-page-link" href="FbPlaylistRecycler.html">FbPlaylistRecycler</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbProfiler">
+        <a class="nav-link nav-page-link" href="FbProfiler.html">FbProfiler</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbTitleFormat">
+        <a class="nav-link nav-page-link" href="FbTitleFormat.html">FbTitleFormat</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbTooltip">
+        <a class="nav-link nav-page-link" href="FbTooltip.html">FbTooltip</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbUiSelectionHolder">
+        <a class="nav-link nav-page-link" href="FbUiSelectionHolder.html">FbUiSelectionHolder</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbWindow">
+        <a class="nav-link nav-page-link" href="FbWindow.html">FbWindow</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiBitmap">
+        <a class="nav-link nav-page-link" href="GdiBitmap.html">GdiBitmap</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiBrush">
+        <a class="nav-link nav-page-link" href="GdiBrush.html">GdiBrush</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiFont">
+        <a class="nav-link nav-page-link" href="GdiFont.html">GdiFont</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiGraphics">
+        <a class="nav-link nav-page-link" href="GdiGraphics.html">GdiGraphics</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiRawBitmap">
+        <a class="nav-link nav-page-link" href="GdiRawBitmap.html">GdiRawBitmap</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HtmlDocument">
+        <a class="nav-link nav-page-link" href="HtmlDocument.html">HtmlDocument</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HtmlNode">
+        <a class="nav-link nav-page-link" href="HtmlNode.html">HtmlNode</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MainMenuManager">
+        <a class="nav-link nav-page-link" href="MainMenuManager.html">MainMenuManager</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MenuObject">
+        <a class="nav-link nav-page-link" href="MenuObject.html">MenuObject</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MessageEvent">
+        <a class="nav-link nav-page-link" href="MessageEvent.html">MessageEvent</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PanelObject">
+        <a class="nav-link nav-page-link" href="PanelObject.html">PanelObject</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PerformanceObserver">
+        <a class="nav-link nav-page-link" href="PerformanceObserver.html">PerformanceObserver</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PerformanceObserverEntryList">
+        <a class="nav-link nav-page-link" href="PerformanceObserverEntryList.html">PerformanceObserverEntryList</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PromiseRejectionEvent">
+        <a class="nav-link nav-page-link" href="PromiseRejectionEvent.html">PromiseRejectionEvent</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="RunResult">
+        <a class="nav-link nav-page-link" href="RunResult.html">RunResult</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="SQLiteDatabase">
+        <a class="nav-link nav-page-link" href="SQLiteDatabase.html">SQLiteDatabase</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="SQLiteStatement">
+        <a class="nav-link nav-page-link" href="SQLiteStatement.html">SQLiteStatement</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="TextReader">
+        <a class="nav-link nav-page-link" href="TextReader.html">TextReader</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="TextWriter">
+        <a class="nav-link nav-page-link" href="TextWriter.html">TextWriter</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ThemeManager">
+        <a class="nav-link nav-page-link" href="ThemeManager.html">ThemeManager</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Visualization">
+        <a class="nav-link nav-page-link" href="Visualization.html">Visualization</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Worker">
+        <a class="nav-link nav-page-link" href="Worker.html">Worker</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="WorkerGlobalScope">
+        <a class="nav-link nav-page-link" href="WorkerGlobalScope.html">WorkerGlobalScope</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div></div><div class="nav-group"><div class="nav-title">Modules</div><div class="nav-page-tree" data-nav-root="module:Callbacks">
+        <a class="nav-link nav-page-link" href="module-Callbacks.html">Callbacks</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Codepages">
+        <a class="nav-link nav-page-link" href="module-Codepages.html">Codepages</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Effects">
+        <a class="nav-link nav-page-link" href="module-Effects.html">Effects</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><a class="nav-link" href="module-ESModules.html">ESModules</a><div class="nav-page-tree" data-nav-root="module:Flags">
+        <a class="nav-link nav-page-link" href="module-Flags.html">Flags</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Helpers">
+        <a class="nav-link nav-page-link" href="module-Helpers.html">Helpers</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Matrix">
+        <a class="nav-link nav-page-link" href="module-Matrix.html">Matrix</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><a class="nav-link" href="module-TitleFormatting.html">TitleFormatting</a><a class="nav-link" href="module-Visualizations.html">Visualizations</a><a class="nav-link" href="module-WebAssembly.html">WebAssembly</a></div>
+            <div class="nav-group"><div class="nav-title">Tools</div><a class="nav-link " href="audit.html">Documentation audit</a></div>
+        </nav></aside>
+    <main class="content">
+        <div class="page-top"><a href="index.html">Documentation</a><span>/</span><b>Source example</b></div>
+        <header class="source-header">
+            <div class="eyebrow">Example source</div>
+            <h1>samples/basic/DragnDrop.js</h1>
+            <div class="source-references"><b>Referenced by:</b><a href="module-Callbacks.html#on_drag_drop">module:Callbacks.on_drag_drop</a><a href="module-Callbacks.html#on_drag_enter">module:Callbacks.on_drag_enter</a><a href="module-Callbacks.html#on_drag_leave">module:Callbacks.on_drag_leave</a><a href="module-Callbacks.html#on_drag_over">module:Callbacks.on_drag_over</a><a href="fb.html#DoDragDrop">fb.DoDragDrop</a></div>
+        </header>
+        <pre class="source-code"><code><span class="tok-comment">// This sample demonstrates a basic drag-n-drop implementation.</span>
+<span class="tok-comment">// Don&#39;t forget to open some playlist viewer to see all the performed actions.</span>
+<span class="tok-comment">//</span>
+<span class="tok-comment">// CTRL, SHIFT, ALT and their combination will modify the action</span>
+<span class="tok-comment">// that will be performed on item (you can try that by moving file in Windows Explorer).</span>
+<span class="tok-comment">//</span>
+<span class="tok-comment">// Warning: drag-n-drop is an advanced technique, so beware!</span>
+<span class="tok-comment">//</span>
+
+window.DefineScript(<span class="tok-string">&#39;Drag n drop&#39;</span>, { author: <span class="tok-string">&#39;TheQwertiest&#39;</span>, features: { drag_n_drop: <span class="tok-literal">true</span> } });
+
+include(<span class="tok-string">&#39;docs/Flags.js&#39;</span>);
+
+<span class="tok-keyword">const</span> fso = <span class="tok-keyword">new</span> ActiveXObject(<span class="tok-string">&#39;Scripting.FileSystemObject&#39;</span>);
+<span class="tok-keyword">const</span> font = gdi.Font(<span class="tok-string">&#39;Segoe Ui&#39;</span>, <span class="tok-number">12</span>);
+<span class="tok-keyword">const</span> g_drop_effect = {
+    none:   <span class="tok-number">0</span>,
+    copy:   <span class="tok-number">1</span>,
+    move:   <span class="tok-number">2</span>,
+    link:   <span class="tok-number">4</span>,
+    scroll: <span class="tok-number">0x80000000</span>
+};
+
+<span class="tok-keyword">let</span> ww, wh;
+
+<span class="tok-keyword">let</span> mouse_in = <span class="tok-literal">false</span>;
+<span class="tok-keyword">let</span> mouse_down = <span class="tok-literal">false</span>;
+<span class="tok-keyword">let</span> mouse_on_item = <span class="tok-literal">false</span>;
+
+<span class="tok-keyword">let</span> last_pressed_coord = {};
+
+<span class="tok-keyword">let</span> is_dragging = <span class="tok-literal">false</span>;
+<span class="tok-keyword">let</span> is_internal_drag_n_drop_active = <span class="tok-literal">false</span>;
+
+<span class="tok-keyword">let</span> status_text = <span class="tok-string">&#39;Start dragging to or from the panel&#39;</span>;
+<span class="tok-keyword">let</span> status_text_2 = <span class="tok-string">&#39;&#39;</span>;
+
+
+<span class="tok-comment">////////////////////////////</span>
+<span class="tok-comment">// Callbacks</span>
+<span class="tok-comment">////////////////////////////</span>
+
+<span class="tok-keyword">function</span> on_paint(gr) {
+    gr.SetTextRenderingHint(TextRenderingHint.ClearTypeGridFit);
+    
+    gr.FillSolidRect(<span class="tok-number">0</span>, <span class="tok-number">60</span>, ww/<span class="tok-number">2</span>, wh - <span class="tok-number">60</span>, <span class="tok-number">0xFF83FFFF</span>);
+    gr.FillSolidRect(ww/<span class="tok-number">2</span>, <span class="tok-number">60</span>, ww/<span class="tok-number">2</span>, wh - <span class="tok-number">60</span>, <span class="tok-number">0xFFFF83FF</span>);
+    
+    gr.DrawString(status_text, font, <span class="tok-number">0xFF000000</span>, <span class="tok-number">0</span>, <span class="tok-number">0</span>, ww, <span class="tok-number">30</span>, <span class="tok-number">0x11000000</span>);
+    gr.DrawString(status_text_2, font, <span class="tok-number">0xFF000000</span>, <span class="tok-number">0</span>, <span class="tok-number">30</span>, ww, <span class="tok-number">30</span>, <span class="tok-number">0x11000000</span>);
+    
+    gr.DrawString(<span class="tok-string">&#39;Drag from here or from outside&#39;</span>, font, <span class="tok-number">0xFF000000</span>, <span class="tok-number">0</span>, <span class="tok-number">60</span>, ww/<span class="tok-number">2</span>, wh - <span class="tok-number">60</span>, <span class="tok-number">0x11000000</span>);
+    gr.DrawString(<span class="tok-string">&#39;Drop here or outside&#39;</span>, font, <span class="tok-number">0xFF000000</span>, ww/<span class="tok-number">2</span>, <span class="tok-number">60</span>, ww/<span class="tok-number">2</span>, wh - <span class="tok-number">60</span>, <span class="tok-number">0x11000000</span>);
+}
+
+<span class="tok-keyword">function</span> on_size(w,h) {
+    ww = w;
+    wh = h;
+}
+
+<span class="tok-keyword">function</span> on_mouse_move(x,y,m){
+    <span class="tok-keyword">if</span> (!mouse_down) {
+        <span class="tok-keyword">return</span> <span class="tok-literal">true</span>;
+    }
+
+    <span class="tok-keyword">if</span> (!is_dragging &amp;&amp; mouse_on_item) {
+        <span class="tok-keyword">let</span> drag_diff = Math.sqrt((Math.pow(last_pressed_coord.x - x, <span class="tok-number">2</span>) + Math.pow(last_pressed_coord.y - y, <span class="tok-number">2</span>)));
+        <span class="tok-keyword">if</span> (drag_diff &gt;= <span class="tok-number">7</span>) {
+            last_pressed_coord = {
+                x: <span class="tok-literal">undefined</span>,
+                y: <span class="tok-literal">undefined</span>
+            };
+
+            perform_internal_drag_n_drop();
+        }
+    }
+
+    <span class="tok-keyword">return</span> <span class="tok-literal">true</span>;
+}
+
+<span class="tok-keyword">function</span> on_mouse_lbtn_down(x, y, m) {
+    mouse_down = <span class="tok-literal">true</span>;
+    
+    last_pressed_coord.x = x;
+    last_pressed_coord.y = y;
+
+    mouse_on_item = trace_start_zone(x,y);
+
+    <span class="tok-keyword">return</span> <span class="tok-literal">true</span>;
+}
+
+<span class="tok-keyword">function</span> on_mouse_lbtn_up(x, y, m) {   
+    mouse_down = <span class="tok-literal">false</span>;
+    
+    last_pressed_coord = {
+        x: <span class="tok-literal">undefined</span>,
+        y: <span class="tok-literal">undefined</span>
+    };
+
+    mouse_on_item = <span class="tok-literal">false</span>;
+
+    <span class="tok-keyword">return</span> <span class="tok-literal">true</span>;
+}
+
+<span class="tok-keyword">function</span> on_drag_enter(action, x, y, mask) {
+    mouse_in = <span class="tok-literal">true</span>;
+    mouse_down = <span class="tok-literal">true</span>;
+
+    <span class="tok-keyword">if</span> (!is_dragging) {
+        is_dragging = <span class="tok-literal">true</span>;
+    }
+
+    <span class="tok-keyword">if</span> (trace_end_zone(x, y)) {
+        action.Effect = (action.Effect &amp; g_drop_effect.move)
+                || (action.Effect &amp; g_drop_effect.copy)
+                || (action.Effect &amp; g_drop_effect.link);
+        action.Text = get_text_from_effect(action.Effect, action.IsInternal);
+    }
+    <span class="tok-keyword">else</span> {        
+        action.Effect = g_drop_effect.none;
+    }
+}
+
+<span class="tok-keyword">function</span> on_drag_leave() {
+    <span class="tok-keyword">if</span> (is_dragging) {
+        is_dragging = <span class="tok-literal">false</span>;
+    }
+
+    mouse_in = <span class="tok-literal">false</span>;
+    mouse_down = <span class="tok-literal">false</span>;
+
+    status_text_2 = <span class="tok-string">&#39;Item was dragged outside or dropped on no-drop zone&#39;</span>;
+    window.Repaint(); 
+}
+
+<span class="tok-keyword">function</span> on_drag_over(action, x, y, mask) {
+    <span class="tok-keyword">if</span> (trace_end_zone(x, y)) {
+        action.Effect = filter_effect_by_modifiers(action.Effect);
+        action.Text = get_text_from_effect(action.Effect, action.IsInternal);
+    }
+    <span class="tok-keyword">else</span> {
+        action.Effect = g_drop_effect.none;
+    }
+    
+    <span class="tok-keyword">if</span> (status_text_2 !== <span class="tok-string">&#39;Item is being dragged&#39;</span>) {
+        status_text_2 = <span class="tok-string">&#39;Item is being dragged&#39;</span>;
+        window.Repaint(); 
+    }
+}
+
+<span class="tok-keyword">function</span> on_drag_drop(action, x, y, m) {
+    <span class="tok-keyword">this</span>.mouse_down = <span class="tok-literal">false</span>; <span class="tok-comment">///&lt; because on_drag_drop suppresses on_mouse_lbtn_up call</span>
+
+    <span class="tok-keyword">if</span> (!is_dragging || !trace_end_zone(x, y)) {
+        is_dragging = <span class="tok-literal">false</span>;
+        action.Effect = g_drop_effect.none;
+        
+        <span class="tok-keyword">return</span>;
+    }
+
+    <span class="tok-keyword">let</span> ctrl_pressed = utils.IsKeyPressed(VK_CONTROL);
+
+    <span class="tok-keyword">if</span> (action.IsInternal) {        
+        <span class="tok-keyword">let</span> copy_drop = ctrl_pressed &amp;&amp; ((action.Effect &amp; <span class="tok-number">1</span>) || (action.Effect &amp; <span class="tok-number">4</span>));
+        drop(copy_drop);
+
+        <span class="tok-comment">// Suppress native drop, since we&#39;ve handled it ourselves</span>
+        action.Effect = g_drop_effect.none;
+                
+        status_text_2 = <span class="tok-string">&#39;Item from playlist was dropped and &#39;</span>;
+        status_text_2 += copy_drop ? <span class="tok-string">&#39;copied&#39;</span> : <span class="tok-string">&#39;moved&#39;</span>;            
+        window.Repaint();        
+    }
+    <span class="tok-keyword">else</span> {
+        action.Effect = filter_effect_by_modifiers(action.Effect);
+        <span class="tok-keyword">if</span> (g_drop_effect.none !== action.Effect) {
+            external_drop(action);
+            status_text_2 = <span class="tok-string">&#39;Item from outside was dropped and &#39;</span>;
+            status_text_2 += g_drop_effect.move &amp; action.Effect ? <span class="tok-string">&#39;moved&#39;</span> : <span class="tok-string">&#39;copied&#39;</span>;
+            window.Repaint();    
+        }
+        <span class="tok-keyword">else</span> {
+            is_dragging = <span class="tok-literal">false</span>;
+            
+            status_text_2 = <span class="tok-string">&#39;Item from outside was dropped but the action was forbidden&#39;</span>;            
+            window.Repaint(); 
+        }
+    }
+}
+
+<span class="tok-comment">////////////////////////////</span>
+<span class="tok-comment">// Methods</span>
+<span class="tok-comment">////////////////////////////</span>
+
+<span class="tok-keyword">function</span> trace_start_zone(x,y) {
+    <span class="tok-keyword">return</span> x &gt;= <span class="tok-number">0</span> &amp;&amp; x &lt; ww/<span class="tok-number">2</span> &amp;&amp; y &gt;= <span class="tok-number">60</span> &amp;&amp; y &lt; wh;
+}
+
+<span class="tok-keyword">function</span> trace_end_zone(x,y) {
+    <span class="tok-keyword">return</span> x &gt;= ww/<span class="tok-number">2</span> &amp;&amp; x &lt; ww &amp;&amp; y &gt;= <span class="tok-number">60</span> &amp;&amp; y &lt; wh;
+}
+
+<span class="tok-keyword">function</span> perform_internal_drag_n_drop() {
+    <span class="tok-keyword">let</span> cur_selected_index = <span class="tok-number">0</span>;
+    <span class="tok-keyword">let</span> cur_playlist_idx = plman.ActivePlaylist;
+    
+    is_dragging = <span class="tok-literal">true</span>;
+    
+    plman.ClearPlaylistSelection(cur_playlist_idx);
+    plman.SetPlaylistSelectionSingle(cur_playlist_idx, cur_selected_index, <span class="tok-literal">true</span>);
+    plman.SetPlaylistFocusItem(cur_playlist_idx, cur_selected_index);
+    
+    <span class="tok-keyword">let</span> cur_playlist_size = plman.PlaylistItemCount(cur_playlist_idx);
+    <span class="tok-keyword">let</span> cur_playlist_selection = plman.GetPlaylistSelectedItems(cur_playlist_idx);
+    
+    <span class="tok-keyword">let</span> effect = fb.DoDragDrop(<span class="tok-number">0</span>, cur_playlist_selection, g_drop_effect.copy | g_drop_effect.move | g_drop_effect.link);
+
+    <span class="tok-keyword">if</span> (is_dragging) {
+        <span class="tok-comment">// If drag operation was not cancelled, then it means that nor on_drag_drop, nor on_drag_leave event handlers</span>
+        <span class="tok-comment">// were triggered, which means that the items were most likely dropped inside the panel</span>
+        <span class="tok-comment">// (and relevant methods were not called because of async event processing)        </span>
+        <span class="tok-keyword">return</span>;
+    }
+
+    <span class="tok-keyword">function</span> can_handle_move_drop() {
+        <span class="tok-comment">// We can handle the &#39;move drop&#39; properly only when playlist is still in the same state</span>
+        <span class="tok-keyword">return</span> cur_playlist_size === plman.PlaylistItemCount(cur_playlist_idx)
+            &amp;&amp; plman.IsPlaylistItemSelected(cur_playlist_idx, cur_selected_index);
+    }
+
+    <span class="tok-keyword">if</span> (g_drop_effect.none === effect &amp;&amp; can_handle_move_drop()) {
+        <span class="tok-comment">// DROPEFFECT_NONE needs special handling, because on NT it</span>
+        <span class="tok-comment">// is returned for some move operations, instead of DROPEFFECT_MOVE.</span>
+        <span class="tok-comment">// See Q182219 for the details.</span>
+
+        <span class="tok-keyword">let</span> items_to_remove = [];
+        <span class="tok-keyword">let</span> playlist_items = plman.GetPlaylistItems(cur_playlist_idx);
+        [cur_selected_index].forEach(<span class="tok-keyword">function</span> (idx) {
+            <span class="tok-keyword">let</span> cur_item = playlist_items[idx];
+            <span class="tok-keyword">if</span> (cur_item.RawPath.startsWith(<span class="tok-string">&#39;file://&#39;</span>) &amp;&amp; !fso.FileExists(cur_item.Path)) {
+                items_to_remove.push(idx);
+            }
+        });
+
+        <span class="tok-keyword">if</span> (items_to_remove.length) {
+            plman.ClearPlaylistSelection(cur_playlist_idx);
+            plman.SetPlaylistSelection(cur_playlist_idx, items_to_remove, <span class="tok-literal">true</span>);
+            plman.RemovePlaylistSelection(cur_playlist_idx);
+        }
+    }
+    <span class="tok-keyword">else</span> <span class="tok-keyword">if</span> (g_drop_effect.move === effect &amp;&amp; can_handle_move_drop()) {
+        plman.RemovePlaylistSelection(cur_playlist_idx);
+    }
+}
+
+<span class="tok-keyword">function</span> drop(copy_selection) {
+    <span class="tok-keyword">let</span> cur_playlist_idx = plman.ActivePlaylist;
+    
+    <span class="tok-keyword">if</span> (!is_dragging) {
+        <span class="tok-keyword">return</span>;
+    }
+
+    is_dragging = <span class="tok-literal">false</span>;
+
+    <span class="tok-keyword">let</span> drop_idx = plman.PlaylistItemCount(cur_playlist_idx);
+    <span class="tok-keyword">if</span> (!copy_selection) {
+        plman.MovePlaylistSelection(cur_playlist_idx, drop_idx);
+        plman.SetPlaylistFocusItem(cur_playlist_idx, drop_idx + <span class="tok-number">1</span>);
+    }
+    <span class="tok-keyword">else</span> {
+        plman.UndoBackup(cur_playlist_idx);
+
+        <span class="tok-keyword">let</span> cur_selection = plman.GetPlaylistSelectedItems(cur_playlist_idx);        
+        plman.ClearPlaylistSelection(cur_playlist_idx);
+        plman.InsertPlaylistItems(cur_playlist_idx, drop_idx, cur_selection, <span class="tok-literal">true</span>);
+        plman.SetPlaylistFocusItem(cur_playlist_idx, drop_idx);
+    }
+}
+
+<span class="tok-keyword">function</span> external_drop(action) {
+    <span class="tok-keyword">let</span> cur_playlist_idx = plman.ActivePlaylist;
+    
+    plman.ClearPlaylistSelection(cur_playlist_idx);
+
+    <span class="tok-keyword">let</span> playlist_idx;
+    <span class="tok-keyword">if</span> (!plman.PlaylistCount) {
+        playlist_idx = plman.CreatePlaylist(<span class="tok-number">0</span>, <span class="tok-string">&#39;Default&#39;</span>);
+        plman.ActivePlaylist = playlist_idx;
+    }
+    <span class="tok-keyword">else</span> {
+        playlist_idx = cur_playlist_idx;
+        plman.UndoBackup(cur_playlist_idx);
+    }
+
+    action.Playlist = playlist_idx;
+    action.ToSelect = <span class="tok-literal">true</span>;
+    action.Base = plman.PlaylistItemCount(cur_playlist_idx);
+
+    is_dragging = <span class="tok-literal">false</span>;
+}
+
+<span class="tok-keyword">function</span> filter_effect_by_modifiers(effect) {
+    <span class="tok-keyword">let</span> ctrl_pressed = utils.IsKeyPressed(VK_CONTROL);
+    <span class="tok-keyword">let</span> shift_pressed = utils.IsKeyPressed(VK_SHIFT);
+    <span class="tok-keyword">let</span> alt_pressed = utils.IsKeyPressed(VK_ALT);
+
+    <span class="tok-keyword">if</span> (ctrl_pressed &amp;&amp; shift_pressed &amp;&amp; !alt_pressed
+        || alt_pressed &amp;&amp; !ctrl_pressed &amp;&amp; !shift_pressed) {
+        <span class="tok-comment">// Link only</span>
+        <span class="tok-keyword">return</span> (effect &amp; g_drop_effect.link);
+    }
+
+    <span class="tok-keyword">if</span> (ctrl_pressed &amp;&amp; !shift_pressed &amp;&amp; !alt_pressed) {
+        <span class="tok-comment">// Copy (also via link)        </span>
+        <span class="tok-keyword">return</span> (effect &amp; g_drop_effect.copy) || (effect &amp; g_drop_effect.link);
+    }
+
+    <span class="tok-keyword">if</span> (shift_pressed) {
+        <span class="tok-comment">// Move only</span>
+        <span class="tok-keyword">return</span> (effect &amp; g_drop_effect.move);
+    }
+
+    <span class="tok-comment">// Move &gt; Copy &gt; Link    </span>
+    <span class="tok-keyword">return</span> (effect &amp; g_drop_effect.move) || (effect &amp; g_drop_effect.copy) || (effect &amp; g_drop_effect.link);
+}
+
+<span class="tok-keyword">function</span> get_text_from_effect(effect, is_internal) {
+    <span class="tok-keyword">switch</span> (effect) {
+        <span class="tok-keyword">case</span> g_drop_effect.move:
+        {
+            <span class="tok-keyword">if</span> (is_internal) {
+                <span class="tok-keyword">return</span> <span class="tok-string">&#39;Moving from inside&#39;</span>;
+            }
+            <span class="tok-keyword">return</span> <span class="tok-string">&#39;Moving from outside&#39;</span>;
+        }
+        <span class="tok-keyword">case</span> g_drop_effect.copy:
+        {
+            <span class="tok-keyword">if</span> (is_internal) {
+                <span class="tok-keyword">return</span> <span class="tok-string">&#39;Copying from inside&#39;</span>;
+            }
+            <span class="tok-keyword">return</span> <span class="tok-string">&#39;Copying from outside&#39;</span>;
+        }
+        <span class="tok-keyword">case</span> g_drop_effect.link:
+        {
+            <span class="tok-keyword">return</span> <span class="tok-string">&#39;Linking from outside&#39;</span>;
+        }
+        <span class="tok-keyword">default</span>:
+            <span class="tok-keyword">return</span> <span class="tok-string">&#39;&#39;</span>;
+    }
+}</code></pre></main>
+    <script src="assets/search-data.js"></script><script src="assets/app.js"></script>
+</body>
+</html>

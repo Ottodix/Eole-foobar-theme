@@ -1,3 +1,105 @@
+function measureNowPlayingTooltipRows(gr, infos, rows) {
+    infos.line1_width = infos.line2_width = infos.line3_width = -1;
+    infos.tooltip_line1 = infos.tooltip_line2 = infos.tooltip_line3 = false;
+    infos.tooltipRows = rows.map(function(row,index) {
+        var width=gr.CalcTextWidth(row.text,row.font), overflow=row.w>0 && width>row.w;
+        infos['line'+(index+1)+'_width']=width;
+        infos['tooltip_line'+(index+1)]=overflow;
+        return {x:row.x,y:row.y,w:row.w,h:row.h,text:row.text,overflow:overflow};
+    });
+}
+function updateNowPlayingTextTooltip(infos,x,y) {
+    var row=(infos.metadb && infos.tooltipRows || []).find(function(r) { return r.w>0 && r.h>0 && x>=r.x && x<r.x+r.w && y>=r.y && y<r.y+r.h; });
+    infos.isHover=!!row;
+    var text=row && row.overflow ? row.text : '';
+    if(text && (!infos.tooltip_activated || infos.tooltipText!==text)) {
+        if(infos.tooltip_activated) g_tooltip.Deactivate();
+        infos.tooltip_activated=true;infos.tooltipText=text;
+        g_tooltip.ActivateDelay(text,x+10,y+20,globalProperties.tooltip_button_delay,1200,false,'trackinfos');
+    } else if(!text && infos.tooltip_activated) {
+        infos.tooltip_activated=false;infos.tooltipText='';g_tooltip.Deactivate();
+    }
+}
+function ratingButtonAt(x,y) {
+    if (!g_infos.metadb || !trackinfostext_state.isActive()) return -1;
+    for(var i=0;i<rbutton.length;i++) {
+        var b=rbutton[i];
+        if(b.visible && x>=b.x && x<b.x+b.width && y>=b.y && y<b.y+b.height) return i;
+    }
+    return -1;
+}
+// Physical GDI heights feed one layout shared by paint and rating hit-testing.
+var nowPlayingLayout = null;
+function calculateNowPlayingLayout(gr, w, h, infos) {
+    w = Math.max(0,w); h = Math.max(0,h);
+    var px = function(n) { return EoleScaling.scale(n); }, gap = px(5), pad = px(9);
+    // Keep a small artwork area; reserve rating and text before sizing the cover.
+    var width = Math.max(0,w-2*pad), budget = Math.max(0,h-Math.min(w,h/5));
+    var rows = [
+        {text:infos.txt_line1 || '',font:nowPlayingFonts.italicplus5,color:colors.normal_txt},
+        {text:((infos.txt_line2 && infos.show_info) || properties.doubleRowText) ? infos.txt_line2 : infos.txt_line3,font:nowPlayingFonts.min1,color:colors.faded_txt}
+    ];
+    if (properties.doubleRowText && infos.txt_line2 && infos.txt_line3) rows.push({text:infos.txt_line3,font:nowPlayingFonts.min2,color:colors.faded_txt});
+    rows = rows.filter(function(row) { return !!row.text; });
+    rows.forEach(function(row) { row.h = Math.ceil(gr.CalcTextHeight('WcLrego9',row.font)); });
+    var star = Math.max(1,Math.min(px(17),Math.floor(width/5))), rating = properties.showRating && infos.metadb;
+    function needed() { return pad*2 + (rating?star+gap:0) + rows.reduce(function(sum,row) { return sum+row.h+gap; },0); }
+    while(rows.length>1 && needed()>budget) rows.pop();
+    if(needed()>budget) rating=false;
+    if(needed()>budget) rows=[];
+    var height = Math.min(h,rows.length || rating ? needed() : 0), y = h-height+pad-2;
+    var rects=[], stars=[];
+    if(rating) {
+        var spacing=Math.min(px(10),Math.max(0,(width-5*star)/4)), left=(w-(5*star+4*spacing))/2;
+        for(var i=0;i<6;i++) stars.push({x:left+(i-1)*(star+spacing),y:y+3,w:star,h:star,visible:true});
+        y+=star+gap;
+    }
+    rows.forEach(function(row) { rects.push({x:pad,y:y,w:width,h:row.h,text:row.text,font:row.font,color:row.color}); y+=row.h+gap; });
+    return {height:height,coverHeight:Math.max(1,h-height),rows:rects,stars:stars};
+}
+function updateNowPlayingLayout(gr) {
+    nowPlayingLayout = calculateNowPlayingLayout(gr,ww,wh,g_infos);
+    if (!trackinfostext_state.isActive()) nowPlayingLayout = {height:0,coverHeight:Math.max(1,wh),rows:[],stars:[]};
+    rbutton.forEach(function(button,i) {
+        var r=nowPlayingLayout.stars[i];button.visible=!!r;
+        if(r){button.x=r.x;button.y=r.y;button.width=r.w;button.height=r.h;}
+    });
+    g_infos.setSize(ww,nowPlayingLayout.height);
+    measureNowPlayingTooltipRows(gr,g_infos,g_infos.metadb ? nowPlayingLayout.rows : []);
+    if(typeof g_infos.tooltipX === 'number') updateNowPlayingTextTooltip(g_infos,g_infos.tooltipX,g_infos.tooltipY);
+    TextBtn_info.setSize(0,wh-nowPlayingLayout.height,ww,nowPlayingLayout.height);
+    var coverKey = [ww,nowPlayingLayout.coverHeight,trackinfostext_state.isActive(),properties.showRating,properties.coverNoPadding].join(':');
+    if(g_cover.layoutKey !== coverKey) {
+        g_cover.layoutKey=coverKey;
+        g_cover.setSize(ww,nowPlayingLayout.coverHeight);
+    }
+}
+// Panel-local text fonts; rating, artwork and geometry retain their original metrics.
+var nowPlayingFonts = {};
+function updateNowPlayingFonts() {
+    get_font();
+    var dpi = Number(window.DPI), ratio = 1, source = null;
+    if (g_instancetype === 0 && isFinite(dpi) && dpi > 0) {
+        try { source = window.GetFontCUI(FontTypeCUI.items); } catch (e) {}
+        if (source && isFinite(source.Size) && source.Size > 0) ratio = EoleScaling.getFactor() / (dpi / 96);
+    }
+    ['italicplus5','min1','min2'].forEach(function(key) {
+        var font = g_font[key];
+        nowPlayingFonts[key] = ratio === 1 ? font : gdi.Font(font.Name, Math.max(1,font.Size * ratio), font.Style);
+    });
+}
+function invalidateNowPlayingText() {
+    if (typeof g_infos === 'undefined' || !g_infos) return;
+    g_infos.tooltipRows = [];
+    g_infos.line1_width = g_infos.line2_width = g_infos.line3_width = -1;
+    g_infos.tooltip_line1 = g_infos.tooltip_line2 = g_infos.tooltip_line3 = false;
+}
+function refreshNowPlayingTypography() {
+    updateNowPlayingFonts();
+    invalidateNowPlayingText();
+    if(typeof g_cover !== 'undefined' && g_cover && typeof TextBtn_info !== 'undefined') on_size(window.Width,window.Height);
+    window.Repaint();
+}
 var colors = {};
 var properties = {
 	panelName: 'WSHcoverpanel',
@@ -9,6 +111,7 @@ var properties = {
 	darklayout: window.GetProperty("_DISPLAY: Main layout:Dark", true),
     minimode_dark_theme: window.GetProperty("MINIMODE dark theme", true),
     library_dark_theme: window.GetProperty("LIBRARY dark theme", true),
+    lyrics_dark_theme: window.GetProperty("LYRICS dark theme", false),
     visualization_dark_theme: window.GetProperty("VISUALIZATION dark theme", true),
     playlists_dark_theme: window.GetProperty("PLAYLISTS dark theme", false),
     bio_dark_theme: window.GetProperty("BIO dark theme", true),
@@ -74,7 +177,7 @@ var g_down = false;
 var g_dble_click = false;
 
 var Update_Required_function = "";
-var rating_x, imgw = 19.5,
+var rating_x, imgw = 15,
 	imgh = imgw;
 var is_hover_rating = false;
 var rating_hover_id = false;
@@ -98,7 +201,7 @@ g_tfo = {
 	artist: fb.TitleFormat("$if2(%artist%,)"),
 	album: fb.TitleFormat("$if(%album%,  |  %album%,)"),
 	bitrate: fb.TitleFormat("$if(%codec_profile%, | %codec_profile% | %bitrate%,  | %bitrate%)"),
-	defaultinfos: fb.TitleFormat((globalProperties.use_ratings_file_tags ? "$meta(rating)" : "%rating%") + " ^^ $if2(%title%,) ^^ $if2(%artist%,)$if(%album%,  |  %album%,)$if(%date%,' ('%date%')') ^^ %codec%$if(%codec_profile%, | %codec_profile%)$if(%bitrate%, | %bitrate%K) ^^ $if2(%play_count%,0)"),
+	defaultinfos: fb.TitleFormat((globalProperties.use_ratings_file_tags ? "$meta(rating)" : "%rating%") + " ^^ $if2(%title%,) ^^ $if2(%artist%,)$if(%album%,  |  %album%,)$if(%date%,' ('%date%')') ^^ %codec%$if(%codec_profile%, | %codec_profile%)$if(%bitrate%, | %bitrate%K) ^^ $if2(" + tf_play_count + ",0)"),
 }
 function setCustominfos(){
 	g_tfo.customInfos = fb.TitleFormat((globalProperties.use_ratings_file_tags ? "$meta(rating)" : "%rating%") + " ^^ $if2(%title%,) ^^ "+properties.customInfos);
@@ -334,6 +437,7 @@ function on_paint(gr) {
 			g_cover.setArtwork(img_blank_cover,true,true)
 		}
 	}
+	updateNowPlayingLayout(gr);
 	setButtonStates();
 	g_cover.draw(gr,0,0);
 	
@@ -356,29 +460,18 @@ function on_size(w, h) {
     ww = w;
     wh = h;
 	calculate_visu_margin_left();
-	g_cover.setSize(ww,wh-(trackinfostext_state.isActive()?track_infos_height+(properties.showRating?rating_height:0):0));
-
-	g_infos.setSize(w,track_infos_height+(properties.showRating?rating_height:0));
-
-	rating_spacing = Math.min(10, (ww-imgw*5) / 5);
-
-	// set wallpaper
-	if(properties.showwallpaper){
-		g_wallpaperImg = setWallpaperImg(globalProperties.default_wallpaper, fb.GetNowPlaying());
-	} else update_wallpaper = true;
-
-	var img_rating_w = imgw * 5 + rating_spacing * 4;
-	rating_x = (ww - img_rating_w) / 2;
-	for(var i = 0; i < rbutton.length; i++){
-		index=i-1;
-		rbutton[i].setx(rating_x + imgw * index + rating_spacing * index);
-	}
-	TextBtn_info.setSize(0, wh-track_infos_height-rating_height, ww, track_infos_height+rating_height);
+    var image = gdi.CreateImage(1,1), gr = image.GetGraphics();
+    updateNowPlayingLayout(gr);
+    image.ReleaseGraphics(gr);
+    if(properties.showwallpaper) g_wallpaperImg = setWallpaperImg(globalProperties.default_wallpaper,fb.GetNowPlaying());
+    else update_wallpaper = true;
 }
 
 function on_mouse_lbtn_up(x, y, m) {
     g_down = false;
 	g_resizing.on_mouse("lbtn_up", x, y, m);
+    var ratingButton = ratingButtonAt(x,y);
+    if(ratingButton >= 0) { cur_btn=null; rbutton[ratingButton].MouseUp(x,y,ratingButton+1); g_dble_click=false; return; }
     if (cur_btn && cur_btn.state!=ButtonStates.hide && !g_dble_click && g_cover.isHover) {
         cur_btn.onClick();
         window.Repaint();
@@ -389,6 +482,7 @@ function on_mouse_lbtn_up(x, y, m) {
     g_dble_click=false;
 }
 function on_mouse_lbtn_down(x, y, m) {
+	if(ratingButtonAt(x,y)>=0) { cur_btn=null;g_down=false;return; }
 	var isResizing = g_resizing.on_mouse("lbtn_down", x, y, m);
 	if(!isResizing){
 		g_down = true;
@@ -403,6 +497,7 @@ function on_mouse_lbtn_down(x, y, m) {
 }
 
 function on_mouse_lbtn_dblclk(x, y) {
+    if(ratingButtonAt(x,y)>=0) return;
     g_dble_click=true;
 	if(fb.IsPlaying) {
 		switch(true){
@@ -444,7 +539,8 @@ function on_mouse_move(x, y, m) {
 			rightplaylist_width.decrement(5);
 		}
 	} else {
-		g_cover.onMouse("move", x, y, m);
+		if(ratingButtonAt(x,y)>=0) { g_cover.onMouse("leave",-1,-1);cur_btn=null; }
+        else g_cover.onMouse("move", x, y, m);
 		g_infos.onMouse("move", x, y, m);
 		if(properties.showRating){
 			old_rating_hover_id = rating_hover_id;
@@ -763,27 +859,14 @@ oCover = function() {
 		//w = w - this.padding[1] - this.padding[3];
 		//h = h - this.padding[0] - this.padding[2];
 
-		if(globalProperties.keepProportion) {
-			if(this.artwork.Height>=this.artwork.Width) {
-				
-				this.resize_ratio = this.artwork.Width / this.artwork.Height;
-				//this.h = Math.min(h,w);
-			//	this.w = this.h * this.resize_ratio;
-				this.w_resized = this.h * this.resize_ratio;
-				this.h_resized = this.h;
-			} else {
-				this.resize_ratio = this.artwork.Height / this.artwork.Width;
-				//this.w = w;
-				//this.h = w * this.resize_ratio;
-				this.h_resized = h * this.resize_ratio;
-				this.w_resized = h;
-			}
-		} else {
-			this.w = h;
-			this.h = h;
-			this.w_resized = h;
-			this.h_resized = h;
-		}
+        w = Math.max(1,w); h = Math.max(1,h);
+        if(globalProperties.keepProportion) {
+            var ratio = Math.min(w / this.artwork.Width,h / this.artwork.Height);
+            this.w_resized = Math.max(1,Math.floor(this.artwork.Width*ratio));
+            this.h_resized = Math.max(1,Math.floor(this.artwork.Height*ratio));
+        } else {
+            this.w_resized = this.h_resized = Math.max(1,Math.floor(Math.min(w,h)));
+        }
 		this.artwork_resized = FormatCover(this.artwork,this.w_resized+2,this.h_resized+2,properties.rawBitmap);
 		this.resized = true;
 		this.mask_applied = false;
@@ -799,8 +882,8 @@ oCover = function() {
 			if(!properties.coverNoPadding) this.padding = this.padding_noinfos;
 			else this.padding = this.nopadding;
 		}
-		this.w = w - this.padding[1] - this.padding[3];
-		this.h = h - this.padding[0] - this.padding[2];		
+		this.w = Math.max(1,w - this.padding[1] - this.padding[3]);
+		this.h = Math.max(1,h - this.padding[0] - this.padding[2]);
 		if(this.isSetArtwork()) {
 			this.resize();
 		}
@@ -982,6 +1065,9 @@ function setDarkLayout(){
 			case 3:
 				properties.darklayout = properties.visualization_dark_theme;
 			break;
+			case 4:
+				properties.darklayout = properties.lyrics_dark_theme;
+			break;
 		}
 	} else properties.darklayout = properties.minimode_dark_theme;
 }
@@ -1001,10 +1087,16 @@ function on_layout_change() {
 	adaptButtons();
 }
 function on_notify_data(name, info) {
+    if (EoleScaling.onNotify(name, info)) { refreshNowPlayingTypography(); return; }
     switch(name) {
 		case "setGlobalParameter":
 			setGlobalParameter(info[0],info[1]);
 		break;	
+		case "use_lastfm_play_count":
+			globalProperties.use_lastfm_play_count = info;
+			window.SetProperty("GLOBAL use Last.fm play counts", globalProperties.use_lastfm_play_count);
+			window.Reload();
+		break;
 		case "use_ratings_file_tags":
 			globalProperties.use_ratings_file_tags = info;
 			window.SetProperty("GLOBAL use ratings in file tags", globalProperties.use_ratings_file_tags);
@@ -1175,6 +1267,9 @@ function on_notify_data(name, info) {
 		case "nowplayingbio_state":
 			nowplayingbio_state.value=info;
 		break;
+		case "nowplayinglyrics_state":
+			nowplayinglyrics_state.value=info;
+		break;
 		case "nowplayingvisu_state":
 			nowplayingvisu_state.value=info;
 		break;
@@ -1187,6 +1282,9 @@ function on_notify_data(name, info) {
 		case "trackinfosbio_state":
 			trackinfosbio_state.value=info;
 		break;
+		case "trackinfoslyrics_state":
+			trackinfoslyrics_state.value=info;
+		break;		
 		case "trackinfosvisu_state":
 			trackinfosvisu_state.value=info;
 		break;		
@@ -1199,6 +1297,12 @@ function on_notify_data(name, info) {
 		case "bio_stick_to_dark_theme":
 			properties.bio_stick_to_dark_theme = info;
 			window.SetProperty("BIO stick to dark theme", properties.bio_stick_to_dark_theme);
+			on_layout_change();
+			window.Repaint();
+		break;
+		case "lyrics_dark_theme":
+			properties.lyrics_dark_theme = info;
+			window.SetProperty("LYRICS dark theme", properties.lyrics_dark_theme);
 			on_layout_change();
 			window.Repaint();
 		break;
@@ -1316,17 +1420,17 @@ function ButtonUI_R() {
 	}
 
 	this.Paint = function(gr, button_n, y) {
-		this.y = y;
+		if (!this.visible) return;
 		var rating_to_draw = (rating_hover_id!==false?rating_hover_id:g_infos.rating);
 		this.img = ((rating_to_draw - button_n) >= 0) ? img_rating_on : img_rating_off;
 		if(button_n!=1)
-		gr.DrawImage(this.img, this.x, this.y, this.width, this.height, 0, 0, this.width, this.height, 0);
+		gr.DrawImage(this.img, this.x, this.y, this.width, this.height, 0, 0, this.img.Width, this.img.Height, 0);
 	}
 
 	this.MouseMove = function(x, y, i) {
-		if (g_infos.metadb) {
+		if (this.visible && g_infos.metadb) {
 			var half_rating_space = Math.ceil(rating_spacing/2)+1;
-			if (x > this.x - half_rating_space && x < this.x + this.width + half_rating_space && y > this.y && y < this.y + this.height) {
+			if (x >= this.x && x < this.x + this.width && y >= this.y && y < this.y + this.height) {
 				rating_hover_id = i;
 				if(g_cursor.getActiveZone()!="rating"+i) {
 					g_cursor.setCursor(IDC_HAND,"rating"+i);
@@ -1339,9 +1443,9 @@ function ButtonUI_R() {
 		return false;
 	}
 	this.MouseUp = function(x, y, i) {
-		if (g_infos.metadb) {
+		if (this.visible && g_infos.metadb) {
 			var half_rating_space = Math.ceil(rating_spacing/2)+1;
-			if (x > this.x - half_rating_space && x < this.x + this.width + half_rating_space && y > this.y && y < this.y + this.height) {
+			if (x >= this.x && x < this.x + this.width && y >= this.y && y < this.y + this.height) {
 				var derating_flag = (i == g_infos.rating ? true : false);
 				g_avoid_metadb_updated = true;
 				if (derating_flag) {
@@ -1367,7 +1471,8 @@ function oInfos() {
 	this.x = 0;
 	this.y = 0;
 	this.txt_line1 = this.txt_line2 = this.txt_line3 = "";
-	this.line1_width = this.line2_width = this.line3_width = -1;
+	this.tooltipRows = [];
+		this.line1_width = this.line2_width = this.line3_width = -1;
 	this.tooltip_line1 = this.tooltip_line2 = this.tooltip_line3 = false;
 	this.filler = false;
 	this.padding = Array(10,15,0,15);
@@ -1485,6 +1590,7 @@ function oInfos() {
 		this.txt_line1 = row1;
 		this.txt_line2 = row2;
 		this.txt_line3 = row3;
+		this.tooltipRows = [];
 		this.line1_width = this.line2_width = this.line3_width = -1;
 		this.tooltip_line1 = this.tooltip_line2 = this.tooltip_line3 = false;
 		this.album_infos = album_infos;
@@ -1505,6 +1611,9 @@ function oInfos() {
 	};
 	this.cycle_infos = function() {
 		this.show_info = !this.show_info;
+        this.tooltipRows = [];
+        this.line2_width = -1;
+        this.tooltip_line2 = false;
 		window.RepaintRect(this.x, rbutton[0].height +10, ww-this.padding[1]-this.padding[3], this.h);
 	};
     this.setTimerCycle = function() {
@@ -1522,45 +1631,19 @@ function oInfos() {
 		this.txt_width = this.w-this.padding[1]-this.padding[3];
 		this.tooltipVisibility();
     };
-	this.tooltipVisibility = function(){
-		this.tooltip_line1 = (this.line1_width>0 && this.line1_width<this.txt_width);
-		this.tooltip_line2 = (this.line2_width>0 && this.line2_width<this.txt_width);
-		this.tooltip_line3 = (this.line3_width>0 && properties.doubleRowText && this.txt_line3 !="" && this.line3_width<this.txt_width);
-	}
-	this.draw = function(gr, x, y) {
-		if(!this.metadb) return
-		this.y = y+track_infos_margin_top;
-
-		if (properties.showRating) {
-			for (var i = 1; i < rbutton.length + 1; i++) {
-				rbutton[i - 1].Paint(gr, i, y+9);
-			}
-			var text_y_adj = 18;
-		} else var text_y_adj = 2;
-
-		var double_row = (properties.doubleRowText && this.txt_line3 !="" && this.txt_line2 !="");
-
-		if(this.line1_width<0) {
-			this.line1_width = gr.CalcTextWidth(this.txt_line1, g_font.italicplus5);
-			this.tooltip_line1 = (this.line1_width>this.txt_width);
-		}
-		gr.GdiDrawText(this.txt_line1, g_font.italicplus5, colors.normal_txt, this.x, this.y + (properties.showRating ? rbutton[0].height-10 : 5) + text_y_adj + (double_row?0:2), this.txt_width, 34, DT_CENTER | DT_VCENTER | DT_CALCRECT | DT_NOPREFIX | DT_END_ELLIPSIS);
-
-		var line2 = ((this.txt_line2 !="" && this.show_info) || double_row) ? this.txt_line2 : this.txt_line3;
-		if(this.line2_width<0) {
-			this.line2_width = gr.CalcTextWidth(line2, g_font.min1);
-			this.tooltip_line2 = (this.line2_width>this.txt_width);
-		}
-		gr.GdiDrawText(line2, g_font.min1, colors.faded_txt, this.x, this.y+(double_row?29:37)+text_y_adj, this.txt_width, 30, DT_CENTER | DT_VCENTER | DT_CALCRECT | DT_NOPREFIX | DT_END_ELLIPSIS);
-
-		if(double_row) {
-			if(this.line3_width<0) {
-				this.line3_width = gr.CalcTextWidth(this.txt_line3, g_font.min2);
-				this.tooltip_line3 = (this.line3_width>this.txt_width);
-			}
-			gr.GdiDrawText(this.txt_line3, g_font.min2, colors.faded_txt, this.x, this.y+43+text_y_adj, this.txt_width, 30, DT_CENTER | DT_VCENTER | DT_CALCRECT | DT_NOPREFIX | DT_END_ELLIPSIS);
-		}
+    this.tooltipVisibility = function() {
+        // Measurements are refreshed from the actual layout after setSize.
     };
+
+    this.draw = function(gr, x, y) {
+        if (!this.metadb || !nowPlayingLayout) return;
+        this.y = wh-nowPlayingLayout.height;
+        if(nowPlayingLayout.stars.length) rbutton.forEach(function(button,i) { button.Paint(gr,i+1,button.y); });
+        nowPlayingLayout.rows.forEach(function(row) {
+            gr.GdiDrawText(row.text,row.font,row.color,row.x,row.y,row.w,row.h,DT_CENTER | DT_VCENTER | DT_CALCRECT | DT_NOPREFIX | DT_END_ELLIPSIS);
+        });
+    };
+
     this.onMouse = function (state, x, y, m) {
 		switch(state){
 			case 'lbtn_down':
@@ -1575,22 +1658,12 @@ function oInfos() {
 				this.down_x = x;
 				this.down_y = y;
 			break;
-			case 'move':
-				if(x>this.x && x<this.x+this.w && y>this.y + rbutton[0].height + (properties.doubleRowText?0:2) && y<this.y+this.h){
-					this.isHover = true;
-					if(this.tooltip_line1 || this.tooltip_line2 || this.tooltip_line3){
-						this.tooltip_activated = true;
-						g_tooltip.ActivateDelay(this.txt_line1+"\n"+this.txt_line2+"\n"+this.txt_line3, x+10, y+20, globalProperties.tooltip_button_delay, 1200, false, "trackinfos");
-					} else if(this.tooltip_activated){
-						this.tooltip_activated = false;
-						g_tooltip.Deactivate();
-					}
-				} else if(this.tooltip_activated){
-					this.tooltip_activated = false;
-					g_tooltip.Deactivate();
-				}
-			break;
+            case 'move':
+                this.tooltipX=x;this.tooltipY=y;
+                updateNowPlayingTextTooltip(this,x,y);
+            break;
 			case 'leave':
+                this.tooltipX=this.tooltipY=undefined;
 				if(this.isHover){
 					this.isHover = false;
 				}
@@ -2037,7 +2110,7 @@ function get_colors(){
 	colors.btns = GetGrey(255);
 }
 function on_font_changed(){
-	get_font();
+	refreshNowPlayingTypography();
 }
 function get_images(){
 	if(properties.darklayout) {
@@ -2048,28 +2121,15 @@ function get_images(){
 		var theme_inverse_path = "controls_Dark";
 	}
 	var theme_btns = "controls_Dark";
-	images.mini_pause_img = gdi.Image(theme_img_path + "\\"+theme_btns+"\\pause_btn_mini.png");
-	images.mini_mini_pause_img = gdi.Image(theme_img_path + "\\"+theme_btns+"\\pause_btn_mini_mini.png");
-	images.pause_img = gdi.Image(theme_img_path + "\\"+theme_btns+"\\pause_btn.png");
-	images.random_img = gdi.Image(theme_img_path + "\\"+theme_btns+"\\play_random.png");
-	images.random_img_mini = gdi.Image(theme_img_path + "\\"+theme_btns+"\\play_random_mini.png");
-	images.nothing_played = gdi.Image(theme_img_path + "\\"+theme_path+"\\nothing_played.png");
-	images.nothing_played_mini = gdi.Image(theme_img_path + "\\"+theme_path+"\\nothing_played_mini.png");
-	images.nothing_played_compact = gdi.Image(theme_img_path + "\\"+theme_path+"\\nothing_played_compact.png");
-	images.nothing_played_supercompact = gdi.Image(theme_img_path + "\\"+theme_path+"\\nothing_played_supercompact.png");
-
-	images.rating0_img_hover = gdi.Image(theme_img_path + "\\" + theme_path + "\\rating_0_hover.png");
-	images.rating0_img = gdi.Image(theme_img_path + "\\" + theme_path + "\\rating_0.png");
-	images.rating1_img_hover = gdi.Image(theme_img_path + "\\" + theme_path + "\\rating_1_hover.png");
-	images.rating1_img = gdi.Image(theme_img_path + "\\" + theme_path + "\\rating_1.png");
-	images.rating2_img_hover = gdi.Image(theme_img_path + "\\" + theme_path + "\\rating_2_hover.png");
-	images.rating2_img = gdi.Image(theme_img_path + "\\" + theme_path + "\\rating_2.png");
-	images.rating3_img_hover = gdi.Image(theme_img_path + "\\" + theme_path + "\\rating_3_hover.png");
-	images.rating3_img = gdi.Image(theme_img_path + "\\" + theme_path + "\\rating_3.png");
-	images.rating4_img_hover = gdi.Image(theme_img_path + "\\" + theme_path + "\\rating_4_hover.png");
-	images.rating4_img = gdi.Image(theme_img_path + "\\" + theme_path + "\\rating_4.png");
-	images.rating5_img_hover = gdi.Image(theme_img_path + "\\" + theme_path + "\\rating_5_hover.png");
-	images.rating5_img = gdi.Image(theme_img_path + "\\" + theme_path + "\\rating_5.png");
+	images.mini_pause_img = gdi.LoadSVG(theme_img_path + "\\controls_Dark\\pause_btn.svg",EoleScaling.scale(32));
+	images.mini_mini_pause_img = gdi.LoadSVG(theme_img_path + "\\controls_Dark\\pause_btn.svg",EoleScaling.scale(25));
+	images.pause_img = gdi.LoadSVG(theme_img_path + "\\controls_Dark\\pause_btn.svg",EoleScaling.scale(32));
+	images.random_img = gdi.LoadSVG(theme_img_path + "\\controls_Dark\\play_random.svg",EoleScaling.scale(60));	
+	images.random_img_mini = gdi.LoadSVG(theme_img_path + "\\controls_Dark\\play_random.svg",EoleScaling.scale(48));		
+	images.nothing_played = gdi.LoadSVG(theme_img_path + "\\"+theme_path+"\\nothing_played.svg",EoleScaling.scale(80));	
+	images.nothing_played_mini = gdi.LoadSVG(theme_img_path + "\\"+theme_path+"\\nothing_played_mini.svg",EoleScaling.scale(55));	
+	images.nothing_played_compact = gdi.LoadSVG(theme_img_path + "\\"+theme_path+"\\nothing_played_compact.svg",EoleScaling.scale(58));
+	images.nothing_played_supercompact = gdi.LoadSVG(theme_img_path + "\\"+theme_path+"\\nothing_played_supercompact.svg",EoleScaling.scale(49));
 	
 	var img_width = 70;
 	var img_height = 70;
@@ -2114,24 +2174,9 @@ function get_images(){
 	images.nowplaying_img = nowplaying_img;
 
 	var gb;
-	pointArr = {
-		p1: Array(9, 1, 6.4, 6, 1, 6.6, 4.6, 10.6, 4, 16.2, 9, 13.4, 14, 16.2, 13.6, 10.6, 17, 6.6, 11.6, 6),
-		p2: Array(2,1,2,16,8,12,14,16,14,1)
-	}
 
-	img_rating_on = gdi.CreateImage(imgw, imgh);
-	gb = img_rating_on.GetGraphics();
-		gb.SetSmoothingMode(2);
-		gb.FillPolygon(colors.rating_icon_on, 0, pointArr.p1);
-		gb.SetSmoothingMode(0);
-	img_rating_on.ReleaseGraphics(gb);
-
-	img_rating_off = gdi.CreateImage(imgw, imgh);
-	gb = img_rating_off.GetGraphics();
-		gb.SetSmoothingMode(2);
-		gb.FillPolygon(colors.rating_icon_off, 0, pointArr.p1);
-		gb.SetSmoothingMode(0);
-	img_rating_off.ReleaseGraphics(gb);
+	img_rating_on = gdi.LoadSVG(theme_img_path + "\\"+theme_path+"\\star.svg",EoleScaling.scale(imgw));
+	img_rating_off = gdi.LoadSVG(theme_img_path + "\\"+theme_path+"\\star_off.svg",EoleScaling.scale(imgw));
 	
 	img_blank_cover = gdi.CreateImage(10, 10);
 	gb = img_blank_cover.GetGraphics();
@@ -2166,7 +2211,7 @@ function on_init(){
 	get_colors();
 	get_images();
 	setButtons();
-	get_font();
+	updateNowPlayingFonts();
 	g_infos = new oInfos();
 	on_layout_change();
 	initbutton();

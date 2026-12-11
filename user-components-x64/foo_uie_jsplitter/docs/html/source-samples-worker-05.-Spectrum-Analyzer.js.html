@@ -1,0 +1,984 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>05. Spectrum Analyzer.js — JSplitter source example</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <a class="brand" href="index.html">JSplitter API</a>
+        <div class="search-box">
+            <input id="doc-search" type="search" placeholder="Search API" autocomplete="off">
+            <div id="search-results" class="search-results" hidden></div>
+        </div>
+        <nav class="nav-groups">
+            <div class="nav-page-tree" data-nav-root="__globals__">
+        <a class="nav-link nav-page-link" href="globals.html">Globals</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div>
+            <div class="nav-group"><div class="nav-title">Namespaces</div><div class="nav-page-tree" data-nav-root="console">
+        <a class="nav-link nav-page-link" href="console.html">console</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="d2d">
+        <a class="nav-link nav-page-link" href="d2d.html">d2d</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="fb">
+        <a class="nav-link nav-page-link" href="fb.html">fb</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="gdi">
+        <a class="nav-link nav-page-link" href="gdi.html">gdi</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="performance">
+        <a class="nav-link nav-page-link" href="performance.html">performance</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="plman">
+        <a class="nav-link nav-page-link" href="plman.html">plman</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="utils">
+        <a class="nav-link nav-page-link" href="utils.html">utils</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="vis">
+        <a class="nav-link nav-page-link" href="vis.html">vis</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="window">
+        <a class="nav-link nav-page-link" href="window.html">window</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div></div><div class="nav-group"><div class="nav-title">Classes</div><div class="nav-page-tree" data-nav-root="ActiveXObject">
+        <a class="nav-link nav-page-link" href="ActiveXObject.html">ActiveXObject</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BinaryReader">
+        <a class="nav-link nav-page-link" href="BinaryReader.html">BinaryReader</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BinaryWriter">
+        <a class="nav-link nav-page-link" href="BinaryWriter.html">BinaryWriter</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BroadcastChannel">
+        <a class="nav-link nav-page-link" href="BroadcastChannel.html">BroadcastChannel</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ButtonObject">
+        <a class="nav-link nav-page-link" href="ButtonObject.html">ButtonObject</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ContextMenuManager">
+        <a class="nav-link nav-page-link" href="ContextMenuManager.html">ContextMenuManager</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DBitmap">
+        <a class="nav-link nav-page-link" href="D2DBitmap.html">D2DBitmap</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DBrush">
+        <a class="nav-link nav-page-link" href="D2DBrush.html">D2DBrush</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DCompileInfo">
+        <a class="nav-link nav-page-link" href="D2DCompileInfo.html">D2DCompileInfo</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DEffect">
+        <a class="nav-link nav-page-link" href="D2DEffect.html">D2DEffect</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DFont">
+        <a class="nav-link nav-page-link" href="D2DFont.html">D2DFont</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DGraphics">
+        <a class="nav-link nav-page-link" href="D2DGraphics.html">D2DGraphics</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DStrokeStyle">
+        <a class="nav-link nav-page-link" href="D2DStrokeStyle.html">D2DStrokeStyle</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="DriveInfo">
+        <a class="nav-link nav-page-link" href="DriveInfo.html">DriveInfo</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="DropTargetAction">
+        <a class="nav-link nav-page-link" href="DropTargetAction.html">DropTargetAction</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Enumerator">
+        <a class="nav-link nav-page-link" href="Enumerator.html">Enumerator</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ErrorEvent">
+        <a class="nav-link nav-page-link" href="ErrorEvent.html">ErrorEvent</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Event">
+        <a class="nav-link nav-page-link" href="Event.html">Event</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="EventTarget">
+        <a class="nav-link nav-page-link" href="EventTarget.html">EventTarget</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbAudioChunk">
+        <a class="nav-link nav-page-link" href="FbAudioChunk.html">FbAudioChunk</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbFileInfo">
+        <a class="nav-link nav-page-link" href="FbFileInfo.html">FbFileInfo</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbMetadbHandle">
+        <a class="nav-link nav-page-link" href="FbMetadbHandle.html">FbMetadbHandle</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbMetadbHandleList">
+        <a class="nav-link nav-page-link" href="FbMetadbHandleList.html">FbMetadbHandleList</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlaybackQueueItem">
+        <a class="nav-link nav-page-link" href="FbPlaybackQueueItem.html">FbPlaybackQueueItem</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlayingItemLocation">
+        <a class="nav-link nav-page-link" href="FbPlayingItemLocation.html">FbPlayingItemLocation</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlaylistRecycler">
+        <a class="nav-link nav-page-link" href="FbPlaylistRecycler.html">FbPlaylistRecycler</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbProfiler">
+        <a class="nav-link nav-page-link" href="FbProfiler.html">FbProfiler</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbTitleFormat">
+        <a class="nav-link nav-page-link" href="FbTitleFormat.html">FbTitleFormat</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbTooltip">
+        <a class="nav-link nav-page-link" href="FbTooltip.html">FbTooltip</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbUiSelectionHolder">
+        <a class="nav-link nav-page-link" href="FbUiSelectionHolder.html">FbUiSelectionHolder</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbWindow">
+        <a class="nav-link nav-page-link" href="FbWindow.html">FbWindow</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiBitmap">
+        <a class="nav-link nav-page-link" href="GdiBitmap.html">GdiBitmap</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiBrush">
+        <a class="nav-link nav-page-link" href="GdiBrush.html">GdiBrush</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiFont">
+        <a class="nav-link nav-page-link" href="GdiFont.html">GdiFont</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiGraphics">
+        <a class="nav-link nav-page-link" href="GdiGraphics.html">GdiGraphics</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiRawBitmap">
+        <a class="nav-link nav-page-link" href="GdiRawBitmap.html">GdiRawBitmap</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HtmlDocument">
+        <a class="nav-link nav-page-link" href="HtmlDocument.html">HtmlDocument</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HtmlNode">
+        <a class="nav-link nav-page-link" href="HtmlNode.html">HtmlNode</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MainMenuManager">
+        <a class="nav-link nav-page-link" href="MainMenuManager.html">MainMenuManager</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MenuObject">
+        <a class="nav-link nav-page-link" href="MenuObject.html">MenuObject</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MessageEvent">
+        <a class="nav-link nav-page-link" href="MessageEvent.html">MessageEvent</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PanelObject">
+        <a class="nav-link nav-page-link" href="PanelObject.html">PanelObject</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PerformanceObserver">
+        <a class="nav-link nav-page-link" href="PerformanceObserver.html">PerformanceObserver</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PerformanceObserverEntryList">
+        <a class="nav-link nav-page-link" href="PerformanceObserverEntryList.html">PerformanceObserverEntryList</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PromiseRejectionEvent">
+        <a class="nav-link nav-page-link" href="PromiseRejectionEvent.html">PromiseRejectionEvent</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="RunResult">
+        <a class="nav-link nav-page-link" href="RunResult.html">RunResult</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="SQLiteDatabase">
+        <a class="nav-link nav-page-link" href="SQLiteDatabase.html">SQLiteDatabase</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="SQLiteStatement">
+        <a class="nav-link nav-page-link" href="SQLiteStatement.html">SQLiteStatement</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="TextReader">
+        <a class="nav-link nav-page-link" href="TextReader.html">TextReader</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="TextWriter">
+        <a class="nav-link nav-page-link" href="TextWriter.html">TextWriter</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ThemeManager">
+        <a class="nav-link nav-page-link" href="ThemeManager.html">ThemeManager</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Visualization">
+        <a class="nav-link nav-page-link" href="Visualization.html">Visualization</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Worker">
+        <a class="nav-link nav-page-link" href="Worker.html">Worker</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="WorkerGlobalScope">
+        <a class="nav-link nav-page-link" href="WorkerGlobalScope.html">WorkerGlobalScope</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div></div><div class="nav-group"><div class="nav-title">Modules</div><div class="nav-page-tree" data-nav-root="module:Callbacks">
+        <a class="nav-link nav-page-link" href="module-Callbacks.html">Callbacks</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Codepages">
+        <a class="nav-link nav-page-link" href="module-Codepages.html">Codepages</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Effects">
+        <a class="nav-link nav-page-link" href="module-Effects.html">Effects</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><a class="nav-link" href="module-ESModules.html">ESModules</a><div class="nav-page-tree" data-nav-root="module:Flags">
+        <a class="nav-link nav-page-link" href="module-Flags.html">Flags</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Helpers">
+        <a class="nav-link nav-page-link" href="module-Helpers.html">Helpers</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Matrix">
+        <a class="nav-link nav-page-link" href="module-Matrix.html">Matrix</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><a class="nav-link" href="module-TitleFormatting.html">TitleFormatting</a><a class="nav-link" href="module-Visualizations.html">Visualizations</a><a class="nav-link" href="module-WebAssembly.html">WebAssembly</a></div>
+            <div class="nav-group"><div class="nav-title">Tools</div><a class="nav-link " href="audit.html">Documentation audit</a></div>
+        </nav></aside>
+    <main class="content">
+        <div class="page-top"><a href="index.html">Documentation</a><span>/</span><b>Source example</b></div>
+        <header class="source-header">
+            <div class="eyebrow">Example source</div>
+            <h1>samples/worker/05. Spectrum Analyzer.js</h1>
+            <div class="source-references"><b>Referenced by:</b><a href="Worker.html#Worker">Worker</a></div>
+        </header>
+        <pre class="source-code"><code><span class="tok-string">&#39;use strict&#39;</span>;
+
+<span class="tok-comment">// Worker sample 5: Spectrum Analyzer</span>
+<span class="tok-comment">// Demonstrates: real-time audio/FFT analysis in a Worker, direct panel rendering and</span>
+<span class="tok-comment">// transferable Float32Array frame ping-pong. The Worker sends only spectrum levels/peaks;</span>
+<span class="tok-comment">// on_paint() draws them directly with the panel graphics object, so no offscreen bitmap is</span>
+<span class="tok-comment">// created per frame. After a frame has painted, the previous Float32Array is transferred back</span>
+<span class="tok-comment">// to the Worker and reused for a later frame. After the first two frames, the same two buffers</span>
+<span class="tok-comment">// ping-pong between Worker and panel.</span>
+<span class="tok-comment">//</span>
+<span class="tok-comment">// Main mode runs the same analysis engine on the panel thread for comparison. GDI/D2D selects</span>
+<span class="tok-comment">// the panel rendering backend only; both modes use the same spectrum data and direct paint path.</span>
+<span class="tok-comment">// Use the in-panel switches to compare execution mode, rendering backend, FFT size and rate limit.</span>
+<span class="tok-comment">// Only one completed Worker frame is allowed in flight at a time; the next frame starts after</span>
+<span class="tok-comment">// the previous one has been painted and acknowledged.</span>
+
+<span class="tok-keyword">let</span> engineMode = <span class="tok-string">&#39;worker&#39;</span>;
+<span class="tok-keyword">let</span> drawMode = <span class="tok-number">1</span>;
+<span class="tok-keyword">let</span> fftSize = <span class="tok-number">4096</span>;
+<span class="tok-keyword">let</span> rateMode = <span class="tok-string">&#39;60&#39;</span>;
+window.DrawMode = drawMode;
+<span class="tok-keyword">const</span> BAR_WIDTH = <span class="tok-number">5</span>;
+<span class="tok-keyword">const</span> BAR_GAP = <span class="tok-number">2</span>;
+<span class="tok-keyword">const</span> BAR_COLOUR = <span class="tok-number">0xFF42A5F5</span>;
+<span class="tok-keyword">const</span> SPECTRUM_TOP = <span class="tok-number">92</span>;
+<span class="tok-keyword">const</span> MIN_FREQUENCY = <span class="tok-number">30</span>;
+<span class="tok-keyword">const</span> MAX_FREQUENCY = <span class="tok-number">16000</span>;
+
+<span class="tok-keyword">const</span> DT_LEFT = <span class="tok-number">0x0000</span>;
+<span class="tok-keyword">const</span> DT_CENTER = <span class="tok-number">0x0001</span>;
+<span class="tok-keyword">const</span> DT_VCENTER = <span class="tok-number">0x0004</span>;
+<span class="tok-keyword">const</span> DT_SINGLELINE = <span class="tok-number">0x0020</span>;
+<span class="tok-keyword">const</span> DT_NOPREFIX = <span class="tok-number">0x0800</span>;
+<span class="tok-keyword">const</span> DT_END_ELLIPSIS = <span class="tok-number">0x8000</span>;
+<span class="tok-keyword">let</span> INFO_FONT = gdi.Font(<span class="tok-string">&#39;Segoe UI&#39;</span>, <span class="tok-number">12</span>);
+<span class="tok-keyword">let</span> switchingRenderer = <span class="tok-literal">false</span>;
+
+<span class="tok-keyword">let</span> frame = <span class="tok-literal">null</span>;
+<span class="tok-keyword">let</span> frameReturn = <span class="tok-literal">null</span>;
+<span class="tok-keyword">let</span> frameNeedsAck = <span class="tok-literal">false</span>;
+<span class="tok-keyword">let</span> timing = { audio: <span class="tok-number">0</span>, analysis: <span class="tok-number">0</span>, pack: <span class="tok-number">0</span>, total: <span class="tok-number">0</span>, interval: <span class="tok-number">0</span> };
+<span class="tok-keyword">let</span> frameSequence = <span class="tok-number">0</span>;
+<span class="tok-keyword">let</span> lastPaintedSequence = -<span class="tok-number">1</span>;
+<span class="tok-keyword">let</span> frameFps = <span class="tok-number">0</span>;
+<span class="tok-keyword">let</span> paintFps = <span class="tok-number">0</span>;
+<span class="tok-keyword">let</span> frameCount = <span class="tok-number">0</span>;
+<span class="tok-keyword">let</span> paintCount = <span class="tok-number">0</span>;
+<span class="tok-keyword">let</span> frameWindowStart = performance.now();
+<span class="tok-keyword">let</span> paintWindowStart = frameWindowStart;
+
+<span class="tok-keyword">function</span> createSpectrumEngine(currentFftSize, minFrequencyLimit, maxFrequencyLimit) {
+    <span class="tok-keyword">const</span> FFT_SIZE = currentFftSize;
+    <span class="tok-keyword">let</span> bandCount = <span class="tok-number">1</span>;
+    <span class="tok-keyword">let</span> bandSampleRate = <span class="tok-number">0</span>;
+    <span class="tok-keyword">let</span> windowLength = <span class="tok-number">0</span>;
+
+    <span class="tok-keyword">const</span> real = <span class="tok-keyword">new</span> Float64Array(FFT_SIZE);
+    <span class="tok-keyword">const</span> imag = <span class="tok-keyword">new</span> Float64Array(FFT_SIZE);
+    <span class="tok-keyword">const</span> magnitudes = <span class="tok-keyword">new</span> Float64Array((FFT_SIZE &gt;&gt; <span class="tok-number">1</span>) + <span class="tok-number">1</span>);
+    <span class="tok-keyword">let</span> pcm = <span class="tok-keyword">new</span> Float32Array(<span class="tok-number">131072</span>);
+    <span class="tok-keyword">const</span> chunkInfo = { SampleCount: <span class="tok-number">0</span>, ChannelCount: <span class="tok-number">0</span>, SampleRate: <span class="tok-number">0</span>, ChannelConfig: <span class="tok-number">0</span> };
+    <span class="tok-keyword">let</span> targets = <span class="tok-keyword">new</span> Float64Array(<span class="tok-number">1</span>);
+    <span class="tok-keyword">let</span> smoothed = <span class="tok-keyword">new</span> Float64Array(<span class="tok-number">1</span>);
+    <span class="tok-keyword">let</span> peaks = <span class="tok-keyword">new</span> Float64Array(<span class="tok-number">1</span>);
+    <span class="tok-keyword">let</span> peakVelocity = <span class="tok-keyword">new</span> Float64Array(<span class="tok-number">1</span>);
+    <span class="tok-keyword">let</span> peakHold = <span class="tok-keyword">new</span> Float64Array(<span class="tok-number">1</span>);
+    <span class="tok-keyword">let</span> windowCoefficients = <span class="tok-keyword">new</span> Float64Array(<span class="tok-number">1</span>);
+    <span class="tok-keyword">let</span> bandStart = <span class="tok-keyword">new</span> Int32Array(<span class="tok-number">1</span>);
+    <span class="tok-keyword">let</span> bandEnd = <span class="tok-keyword">new</span> Int32Array(<span class="tok-number">1</span>);
+    <span class="tok-keyword">let</span> bandPosition0 = <span class="tok-keyword">new</span> Float64Array(<span class="tok-number">1</span>);
+    <span class="tok-keyword">let</span> bandPosition1 = <span class="tok-keyword">new</span> Float64Array(<span class="tok-number">1</span>);
+
+    <span class="tok-keyword">function</span> ensureWindow(length) {
+        length = Math.max(<span class="tok-number">1</span>, Math.min(FFT_SIZE, length | <span class="tok-number">0</span>));
+        <span class="tok-keyword">if</span> (length === windowLength) <span class="tok-keyword">return</span> windowCoefficients;
+
+        windowLength = length;
+        windowCoefficients = <span class="tok-keyword">new</span> Float64Array(length);
+        <span class="tok-keyword">if</span> (length === <span class="tok-number">1</span>) {
+            windowCoefficients[<span class="tok-number">0</span>] = <span class="tok-number">1</span>;
+        } <span class="tok-keyword">else</span> {
+            <span class="tok-keyword">const</span> scale = <span class="tok-number">2</span> * Math.PI / (length - <span class="tok-number">1</span>);
+            <span class="tok-keyword">for</span> (<span class="tok-keyword">let</span> i = <span class="tok-number">0</span>; i &lt; length; ++i) {
+                windowCoefficients[i] = <span class="tok-number">0.5</span> - <span class="tok-number">0.5</span> * Math.cos(scale * i);
+            }
+        }
+        <span class="tok-keyword">return</span> windowCoefficients;
+    }
+
+    <span class="tok-keyword">function</span> fft() {
+        <span class="tok-keyword">let</span> j = <span class="tok-number">0</span>;
+        <span class="tok-keyword">for</span> (<span class="tok-keyword">let</span> i = <span class="tok-number">1</span>; i &lt; FFT_SIZE; ++i) {
+            <span class="tok-keyword">let</span> bit = FFT_SIZE &gt;&gt; <span class="tok-number">1</span>;
+            <span class="tok-keyword">while</span> (j &amp; bit) {
+                j ^= bit;
+                bit &gt;&gt;= <span class="tok-number">1</span>;
+            }
+            j ^= bit;
+            <span class="tok-keyword">if</span> (i &lt; j) {
+                <span class="tok-keyword">let</span> temp = real[i]; real[i] = real[j]; real[j] = temp;
+                temp = imag[i]; imag[i] = imag[j]; imag[j] = temp;
+            }
+        }
+
+        <span class="tok-keyword">for</span> (<span class="tok-keyword">let</span> length = <span class="tok-number">2</span>; length &lt;= FFT_SIZE; length &lt;&lt;= <span class="tok-number">1</span>) {
+            <span class="tok-keyword">const</span> angle = -<span class="tok-number">2</span> * Math.PI / length;
+            <span class="tok-keyword">const</span> wLenCos = Math.cos(angle);
+            <span class="tok-keyword">const</span> wLenSin = Math.sin(angle);
+
+            <span class="tok-keyword">for</span> (<span class="tok-keyword">let</span> i = <span class="tok-number">0</span>; i &lt; FFT_SIZE; i += length) {
+                <span class="tok-keyword">let</span> wCos = <span class="tok-number">1</span>;
+                <span class="tok-keyword">let</span> wSin = <span class="tok-number">0</span>;
+                <span class="tok-keyword">const</span> half = length &gt;&gt; <span class="tok-number">1</span>;
+
+                <span class="tok-keyword">for</span> (<span class="tok-keyword">let</span> k = <span class="tok-number">0</span>; k &lt; half; ++k) {
+                    <span class="tok-keyword">const</span> even = i + k;
+                    <span class="tok-keyword">const</span> odd = even + half;
+                    <span class="tok-keyword">const</span> oddReal = real[odd] * wCos - imag[odd] * wSin;
+                    <span class="tok-keyword">const</span> oddImag = real[odd] * wSin + imag[odd] * wCos;
+                    <span class="tok-keyword">const</span> evenReal = real[even];
+                    <span class="tok-keyword">const</span> evenImag = imag[even];
+
+                    real[even] = evenReal + oddReal;
+                    imag[even] = evenImag + oddImag;
+                    real[odd] = evenReal - oddReal;
+                    imag[odd] = evenImag - oddImag;
+
+                    <span class="tok-keyword">const</span> nextCos = wCos * wLenCos - wSin * wLenSin;
+                    wSin = wCos * wLenSin + wSin * wLenCos;
+                    wCos = nextCos;
+                }
+            }
+        }
+    }
+
+    <span class="tok-keyword">function</span> configureBands(sampleRate) {
+        <span class="tok-keyword">if</span> (sampleRate === bandSampleRate) <span class="tok-keyword">return</span>;
+        bandSampleRate = sampleRate;
+
+        <span class="tok-keyword">const</span> nyquist = sampleRate * <span class="tok-number">0.5</span>;
+        <span class="tok-keyword">const</span> minFrequency = Math.min(minFrequencyLimit, nyquist * <span class="tok-number">0.5</span>);
+        <span class="tok-keyword">const</span> maxFrequency = Math.max(minFrequency + <span class="tok-number">1</span>, Math.min(maxFrequencyLimit, nyquist * <span class="tok-number">0.96</span>));
+        <span class="tok-keyword">const</span> ratio = maxFrequency / minFrequency;
+        <span class="tok-keyword">const</span> half = FFT_SIZE &gt;&gt; <span class="tok-number">1</span>;
+
+        <span class="tok-keyword">for</span> (<span class="tok-keyword">let</span> band = <span class="tok-number">0</span>; band &lt; bandCount; ++band) {
+            <span class="tok-keyword">const</span> t0 = band / bandCount;
+            <span class="tok-keyword">const</span> t1 = (band + <span class="tok-number">1</span>) / bandCount;
+            <span class="tok-keyword">const</span> f0 = minFrequency * Math.pow(ratio, t0);
+            <span class="tok-keyword">const</span> f1 = minFrequency * Math.pow(ratio, t1);
+            <span class="tok-keyword">const</span> fftScale = FFT_SIZE / sampleRate;
+            <span class="tok-keyword">const</span> binPosition0 = f0 * fftScale;
+            <span class="tok-keyword">const</span> binPosition1 = f1 * fftScale;
+            <span class="tok-keyword">const</span> bin0 = Math.max(<span class="tok-number">1</span>, Math.floor(binPosition0));
+            <span class="tok-keyword">const</span> bin1 = Math.min(half + <span class="tok-number">1</span>, Math.max(bin0 + <span class="tok-number">1</span>, Math.ceil(binPosition1)));
+            bandPosition0[band] = binPosition0;
+            bandPosition1[band] = binPosition1;
+            bandStart[band] = bin0;
+            bandEnd[band] = bin1;
+        }
+    }
+
+    <span class="tok-keyword">function</span> updateDynamics(dt, stopped = <span class="tok-literal">false</span>) {
+        <span class="tok-keyword">const</span> attack = <span class="tok-number">1</span> - Math.exp(-dt / <span class="tok-number">0.018</span>);
+        <span class="tok-keyword">const</span> release = <span class="tok-number">1</span> - Math.exp(-dt / <span class="tok-number">0.095</span>);
+        <span class="tok-keyword">const</span> gravity = <span class="tok-number">3.0</span>;
+        <span class="tok-keyword">const</span> peakHoldSeconds = <span class="tok-number">0.10</span>;
+        <span class="tok-keyword">const</span> inactiveEpsilon = <span class="tok-number">1e-3</span>;
+
+        <span class="tok-keyword">for</span> (<span class="tok-keyword">let</span> i = <span class="tok-number">0</span>; i &lt; bandCount; ++i) {
+            <span class="tok-keyword">const</span> target = targets[i];
+            <span class="tok-keyword">let</span> level = smoothed[i] || <span class="tok-number">0</span>;
+            level += (target - level) * (target &gt;= level ? attack : release);
+            level = Math.max(<span class="tok-number">0</span>, Math.min(<span class="tok-number">0.98</span>, level));
+            smoothed[i] = level;
+
+            <span class="tok-keyword">let</span> peak = peaks[i] || <span class="tok-number">0</span>;
+            <span class="tok-keyword">if</span> (level &gt;= peak) {
+                peak = level;
+                peakVelocity[i] = <span class="tok-number">0</span>;
+                peakHold[i] = peakHoldSeconds;
+            } <span class="tok-keyword">else</span> {
+                <span class="tok-keyword">const</span> hold = Math.max(<span class="tok-number">0</span>, (peakHold[i] || <span class="tok-number">0</span>) - dt);
+                peakHold[i] = hold;
+                <span class="tok-keyword">if</span> (hold &lt;= <span class="tok-number">0</span>) {
+                    <span class="tok-keyword">let</span> velocity = (peakVelocity[i] || <span class="tok-number">0</span>) + gravity * dt;
+                    peak -= velocity * dt;
+                    peakVelocity[i] = velocity;
+                    <span class="tok-keyword">if</span> (peak &lt;= level) {
+                        peak = level;
+                        peakVelocity[i] = <span class="tok-number">0</span>;
+                    }
+                }
+            }
+            peak = Math.max(level, Math.min(<span class="tok-number">0.98</span>, peak));
+
+            <span class="tok-keyword">if</span> (stopped) {
+                <span class="tok-keyword">if</span> (level &lt; inactiveEpsilon) {
+                    level = <span class="tok-number">0</span>;
+                    smoothed[i] = <span class="tok-number">0</span>;
+                }
+                <span class="tok-keyword">if</span> (level === <span class="tok-number">0</span> &amp;&amp; peak &lt; inactiveEpsilon) {
+                    peak = <span class="tok-number">0</span>;
+                    peakVelocity[i] = <span class="tok-number">0</span>;
+                    peakHold[i] = <span class="tok-number">0</span>;
+                }
+            }
+
+            peaks[i] = peak;
+        }
+    }
+
+    <span class="tok-keyword">function</span> analyse(data, sampleCount, channels, sampleRate, available, dt, stopped) {
+        <span class="tok-keyword">const</span> required = sampleCount * channels;
+        <span class="tok-keyword">if</span> (!data || !sampleCount || !channels || !sampleRate || available &lt; required) {
+            targets.fill(<span class="tok-number">0</span>);
+            updateDynamics(dt, stopped);
+            <span class="tok-keyword">return</span>;
+        }
+
+        <span class="tok-keyword">const</span> used = Math.min(sampleCount, FFT_SIZE);
+        <span class="tok-keyword">const</span> firstFrame = sampleCount - used;
+        <span class="tok-keyword">const</span> window = ensureWindow(used);
+
+        real.fill(<span class="tok-number">0</span>);
+        imag.fill(<span class="tok-number">0</span>);
+
+        <span class="tok-keyword">for</span> (<span class="tok-keyword">let</span> frameIndex = <span class="tok-number">0</span>; frameIndex &lt; used; ++frameIndex) {
+            <span class="tok-keyword">let</span> mono = <span class="tok-number">0</span>;
+            <span class="tok-keyword">const</span> sourceOffset = (firstFrame + frameIndex) * channels;
+            <span class="tok-keyword">for</span> (<span class="tok-keyword">let</span> channel = <span class="tok-number">0</span>; channel &lt; channels; ++channel) {
+                mono += Number(data[sourceOffset + channel]) || <span class="tok-number">0</span>;
+            }
+            mono /= channels;
+            real[frameIndex] = mono * window[frameIndex];
+        }
+
+        fft();
+        configureBands(sampleRate);
+
+        <span class="tok-keyword">const</span> coherentGain = used &gt; <span class="tok-number">1</span> ? <span class="tok-number">4</span> / used : <span class="tok-number">1</span>;
+        <span class="tok-keyword">const</span> half = FFT_SIZE &gt;&gt; <span class="tok-number">1</span>;
+        <span class="tok-keyword">for</span> (<span class="tok-keyword">let</span> bin = <span class="tok-number">0</span>; bin &lt;= half; ++bin) {
+            magnitudes[bin] = Math.hypot(real[bin], imag[bin]) * coherentGain;
+        }
+
+        <span class="tok-keyword">for</span> (<span class="tok-keyword">let</span> band = <span class="tok-number">0</span>; band &lt; bandCount; ++band) {
+            <span class="tok-keyword">const</span> binPosition0 = bandPosition0[band];
+            <span class="tok-keyword">const</span> binPosition1 = bandPosition1[band];
+            <span class="tok-keyword">let</span> bandMagnitude = <span class="tok-number">0</span>;
+
+            <span class="tok-keyword">if</span> (binPosition1 - binPosition0 &lt; <span class="tok-number">1</span>) {
+                <span class="tok-comment">// A logarithmic band can be narrower than a single FFT bin at low frequencies.</span>
+                <span class="tok-comment">// Interpolate the magnitude at the geometric centre of such a band instead,</span>
+                <span class="tok-comment">// preserving independent motion without increasing the FFT size.</span>
+                <span class="tok-keyword">const</span> centrePosition = Math.sqrt(binPosition0 * binPosition1);
+                <span class="tok-keyword">const</span> position = Math.max(<span class="tok-number">1</span>, Math.min(half, centrePosition));
+                <span class="tok-keyword">const</span> bin = Math.floor(position);
+                <span class="tok-keyword">const</span> nextBin = Math.min(half, bin + <span class="tok-number">1</span>);
+                <span class="tok-keyword">const</span> fraction = position - bin;
+                bandMagnitude = magnitudes[bin] + (magnitudes[nextBin] - magnitudes[bin]) * fraction;
+            } <span class="tok-keyword">else</span> {
+                <span class="tok-keyword">let</span> energy = <span class="tok-number">0</span>;
+                <span class="tok-keyword">const</span> bin0 = bandStart[band];
+                <span class="tok-keyword">const</span> bin1 = bandEnd[band];
+
+                <span class="tok-keyword">for</span> (<span class="tok-keyword">let</span> bin = bin0; bin &lt; bin1; ++bin) {
+                    <span class="tok-keyword">const</span> magnitude = magnitudes[bin];
+                    energy += magnitude * magnitude;
+                }
+
+                bandMagnitude = Math.sqrt(energy / Math.max(<span class="tok-number">1</span>, bin1 - bin0));
+            }
+
+            <span class="tok-keyword">const</span> db = <span class="tok-number">20</span> * Math.log10(Math.max(<span class="tok-number">1e-12</span>, bandMagnitude));
+            <span class="tok-keyword">const</span> level = Math.max(<span class="tok-number">0</span>, Math.min(<span class="tok-number">1</span>, (db + <span class="tok-number">72</span>) / <span class="tok-number">72</span>));
+            targets[band] = Math.min(<span class="tok-number">0.98</span>, level);
+        }
+
+        updateDynamics(dt, stopped);
+    }
+
+    <span class="tok-keyword">function</span> makeSpectrumFrame() {
+        <span class="tok-keyword">const</span> length = bandCount * <span class="tok-number">2</span>;
+        <span class="tok-keyword">if</span> (!(outputFrame <span class="tok-keyword">instanceof</span> Float32Array) || outputFrame.length !== length) {
+            outputFrame = <span class="tok-keyword">new</span> Float32Array(length);
+        }
+
+        <span class="tok-keyword">const</span> frame = outputFrame;
+        <span class="tok-keyword">for</span> (<span class="tok-keyword">let</span> i = <span class="tok-number">0</span>; i &lt; bandCount; ++i) {
+            <span class="tok-keyword">const</span> at = i * <span class="tok-number">2</span>;
+            frame[at] = smoothed[i];
+            frame[at + <span class="tok-number">1</span>] = peaks[i];
+        }
+        <span class="tok-keyword">return</span> frame;
+    }
+
+    <span class="tok-keyword">let</span> outputFrame = <span class="tok-literal">null</span>;
+
+    <span class="tok-keyword">return</span> {
+        configure: <span class="tok-keyword">function</span> (count) {
+            <span class="tok-keyword">const</span> nextCount = Math.max(<span class="tok-number">1</span>, count | <span class="tok-number">0</span>);
+            <span class="tok-keyword">if</span> (nextCount === bandCount) <span class="tok-keyword">return</span>;
+            bandCount = nextCount;
+            targets = <span class="tok-keyword">new</span> Float64Array(bandCount);
+            smoothed = <span class="tok-keyword">new</span> Float64Array(bandCount);
+            peaks = <span class="tok-keyword">new</span> Float64Array(bandCount);
+            peakVelocity = <span class="tok-keyword">new</span> Float64Array(bandCount);
+            peakHold = <span class="tok-keyword">new</span> Float64Array(bandCount);
+            bandStart = <span class="tok-keyword">new</span> Int32Array(bandCount);
+            bandEnd = <span class="tok-keyword">new</span> Int32Array(bandCount);
+            bandPosition0 = <span class="tok-keyword">new</span> Float64Array(bandCount);
+            bandPosition1 = <span class="tok-keyword">new</span> Float64Array(bandCount);
+            bandSampleRate = <span class="tok-number">0</span>;
+            outputFrame = <span class="tok-literal">null</span>;
+        },
+
+        setOutputFrame: <span class="tok-keyword">function</span> (frame) {
+            <span class="tok-keyword">const</span> expectedLength = bandCount * <span class="tok-number">2</span>;
+            outputFrame = frame <span class="tok-keyword">instanceof</span> Float32Array &amp;&amp; frame.length === expectedLength
+                ? frame
+                : <span class="tok-literal">null</span>;
+        },
+
+        renderFrame: <span class="tok-keyword">function</span> (interval, frameTime) {
+            <span class="tok-keyword">const</span> dt = Math.max(<span class="tok-number">0.001</span>, Math.min(<span class="tok-number">0.2</span>, (interval &gt; <span class="tok-number">0</span> ? interval : frameTime) / <span class="tok-number">1000</span>));
+            <span class="tok-keyword">const</span> audioStart = performance.now();
+            <span class="tok-keyword">let</span> data = <span class="tok-literal">null</span>;
+            <span class="tok-keyword">let</span> sampleCount = <span class="tok-number">0</span>;
+            <span class="tok-keyword">let</span> channels = <span class="tok-number">0</span>;
+            <span class="tok-keyword">let</span> sampleRate = <span class="tok-number">0</span>;
+            <span class="tok-keyword">let</span> available = <span class="tok-number">0</span>;
+
+            <span class="tok-keyword">if</span> (<span class="tok-keyword">typeof</span> fb.GetAudioChunkTo === <span class="tok-string">&#39;function&#39;</span>) {
+                available = fb.GetAudioChunkTo(pcm, <span class="tok-number">0.06</span>, -<span class="tok-number">0.03</span>, chunkInfo);
+                data = pcm;
+                sampleCount = chunkInfo.SampleCount;
+                channels = chunkInfo.ChannelCount;
+                sampleRate = chunkInfo.SampleRate;
+            } <span class="tok-keyword">else</span> {
+                <span class="tok-keyword">const</span> chunk = fb.GetAudioChunk(<span class="tok-number">0.06</span>, -<span class="tok-number">0.03</span>);
+                <span class="tok-keyword">if</span> (chunk) {
+                    sampleCount = chunk.SampleCount;
+                    channels = chunk.ChannelCount;
+                    sampleRate = chunk.SampleRate;
+                    <span class="tok-keyword">const</span> required = sampleCount * channels;
+                    <span class="tok-keyword">if</span> (<span class="tok-keyword">typeof</span> chunk.CopyDataTo === <span class="tok-string">&#39;function&#39;</span>) {
+                        <span class="tok-keyword">if</span> (pcm.length &lt; required) pcm = <span class="tok-keyword">new</span> Float32Array(required);
+                        available = chunk.CopyDataTo(pcm);
+                        data = pcm;
+                    } <span class="tok-keyword">else</span> {
+                        data = chunk.Data;
+                        available = data ? data.length : <span class="tok-number">0</span>;
+                    }
+                }
+            }
+            <span class="tok-keyword">const</span> audioEnd = performance.now();
+
+            analyse(data, sampleCount, channels, sampleRate, available, dt, !fb.IsPlaying);
+            <span class="tok-keyword">const</span> analysisEnd = performance.now();
+
+            <span class="tok-keyword">const</span> frame = makeSpectrumFrame();
+            <span class="tok-keyword">const</span> packEnd = performance.now();
+
+            <span class="tok-keyword">return</span> {
+                frame,
+                timing: {
+                    audio: audioEnd - audioStart,
+                    analysis: analysisEnd - audioEnd,
+                    pack: packEnd - analysisEnd,
+                    total: packEnd - audioStart,
+                    interval
+                }
+            };
+        }
+    };
+}
+
+<span class="tok-keyword">function</span> makeWorkerSource(currentFftSize, currentRate) {
+    <span class="tok-keyword">return</span> String.raw<span class="tok-string">`
+&#39;use strict&#39;;
+
+const TARGET_FPS = ${currentRate === &#39;60&#39; ? 60 : 120};
+const FRAME_TIME = 1000 / TARGET_FPS;
+const UNCAPPED = ${currentRate === &#39;max&#39;};
+const createSpectrumEngine = ${createSpectrumEngine.toString()};
+const engine = createSpectrumEngine(${currentFftSize}, ${MIN_FREQUENCY}, ${MAX_FREQUENCY});
+
+let configured = false;
+let waitingForPanel = false;
+let timerId = 0;
+let lastFrameStart = 0;
+let sequence = 0;
+const frameMessage = { frame: null, sequence: 0, timing: null };
+
+function scheduleNext() {
+    if (!configured || waitingForPanel || timerId) return;
+    const elapsed = performance.now() - lastFrameStart;
+    const delay = UNCAPPED ? 0 : Math.max(0, FRAME_TIME - elapsed);
+
+    timerId = setTimeout(function () {
+        timerId = 0;
+        produceFrame();
+    }, delay);
+}
+
+function produceFrame() {
+    if (!configured || waitingForPanel) return;
+
+    const frameStart = performance.now();
+    const interval = lastFrameStart ? frameStart - lastFrameStart : 0;
+    lastFrameStart = frameStart;
+
+    const result = engine.renderFrame(interval, FRAME_TIME);
+    const frame = result.frame;
+
+    // Ownership of this ArrayBuffer moves to the panel. The Worker does not retain another
+    // output buffer; the panel returns its previous displayed frame with the ACK after paint.
+    engine.setOutputFrame(null);
+    waitingForPanel = true;
+    frameMessage.frame = frame;
+    frameMessage.sequence = ++sequence;
+    frameMessage.timing = result.timing;
+    try {
+        postMessage(frameMessage, [frame.buffer]);
+    } finally {
+        frameMessage.frame = null;
+        frameMessage.timing = null;
+    }
+}
+
+onmessage = function (event) {
+    const message = event.data;
+
+    if (message.type === &#39;config&#39;) {
+        engine.configure(message.count);
+        configured = true;
+        scheduleNext();
+        return;
+    }
+
+    if (message.type === &#39;next&#39;) {
+        waitingForPanel = false;
+        engine.setOutputFrame(message.frame || null);
+        scheduleNext();
+    }
+};
+`</span>;
+}
+
+<span class="tok-keyword">let</span> worker = <span class="tok-literal">null</span>;
+<span class="tok-keyword">let</span> mainEngine = <span class="tok-literal">null</span>;
+<span class="tok-keyword">let</span> mainTimerId = <span class="tok-number">0</span>;
+<span class="tok-keyword">let</span> mainLastFrameStart = <span class="tok-number">0</span>;
+<span class="tok-keyword">let</span> mainSequence = <span class="tok-number">0</span>;
+<span class="tok-keyword">let</span> mainWaitingForPaint = <span class="tok-literal">false</span>;
+<span class="tok-keyword">const</span> workerNextMessage = { type: <span class="tok-string">&#39;next&#39;</span>, frame: <span class="tok-literal">null</span> };
+
+<span class="tok-keyword">function</span> resetCounters() {
+    frame = <span class="tok-literal">null</span>;
+    frameReturn = <span class="tok-literal">null</span>;
+    frameNeedsAck = <span class="tok-literal">false</span>;
+    timing = { audio: <span class="tok-number">0</span>, analysis: <span class="tok-number">0</span>, pack: <span class="tok-number">0</span>, total: <span class="tok-number">0</span>, interval: <span class="tok-number">0</span> };
+    frameSequence = <span class="tok-number">0</span>;
+    lastPaintedSequence = -<span class="tok-number">1</span>;
+    frameFps = <span class="tok-number">0</span>;
+    paintFps = <span class="tok-number">0</span>;
+    frameCount = <span class="tok-number">0</span>;
+    paintCount = <span class="tok-number">0</span>;
+    frameWindowStart = performance.now();
+    paintWindowStart = frameWindowStart;
+}
+
+<span class="tok-keyword">function</span> recordFrame(nextFrame, sequence, nextTiming) {
+    <span class="tok-keyword">const</span> previousFrame = frame;
+    frame = nextFrame <span class="tok-keyword">instanceof</span> Float32Array ? nextFrame : previousFrame;
+    frameReturn = frame !== previousFrame ? previousFrame : <span class="tok-literal">null</span>;
+    frameNeedsAck = engineMode === <span class="tok-string">&#39;worker&#39;</span>;
+    frameSequence = sequence;
+    timing = nextTiming;
+
+    ++frameCount;
+    <span class="tok-keyword">const</span> now = performance.now();
+    <span class="tok-keyword">const</span> elapsed = now - frameWindowStart;
+    <span class="tok-keyword">if</span> (elapsed &gt;= <span class="tok-number">500</span>) {
+        frameFps = frameCount * <span class="tok-number">1000</span> / elapsed;
+        frameCount = <span class="tok-number">0</span>;
+        frameWindowStart = now;
+    }
+
+    window.Repaint();
+}
+
+<span class="tok-keyword">function</span> stopEngine() {
+    <span class="tok-keyword">if</span> (worker) {
+        worker.terminate();
+        worker = <span class="tok-literal">null</span>;
+    }
+    <span class="tok-keyword">if</span> (mainTimerId) {
+        clearTimeout(mainTimerId);
+        mainTimerId = <span class="tok-number">0</span>;
+    }
+    mainEngine = <span class="tok-literal">null</span>;
+    mainLastFrameStart = <span class="tok-number">0</span>;
+    mainSequence = <span class="tok-number">0</span>;
+    mainWaitingForPaint = <span class="tok-literal">false</span>;
+}
+
+<span class="tok-keyword">function</span> getFrameTime() {
+    <span class="tok-keyword">return</span> <span class="tok-number">1000</span> / (rateMode === <span class="tok-string">&#39;60&#39;</span> ? <span class="tok-number">60</span> : <span class="tok-number">120</span>);
+}
+
+<span class="tok-keyword">function</span> scheduleMain() {
+    <span class="tok-keyword">if</span> (engineMode !== <span class="tok-string">&#39;main&#39;</span> || !mainEngine || mainTimerId || mainWaitingForPaint) <span class="tok-keyword">return</span>;
+    <span class="tok-keyword">const</span> elapsed = performance.now() - mainLastFrameStart;
+    <span class="tok-keyword">const</span> delay = rateMode === <span class="tok-string">&#39;max&#39;</span> ? <span class="tok-number">0</span> : Math.max(<span class="tok-number">0</span>, getFrameTime() - elapsed);
+
+    mainTimerId = setTimeout(<span class="tok-keyword">function</span> () {
+        mainTimerId = <span class="tok-number">0</span>;
+        renderMainFrame();
+    }, delay);
+}
+
+<span class="tok-keyword">function</span> renderMainFrame() {
+    <span class="tok-keyword">if</span> (engineMode !== <span class="tok-string">&#39;main&#39;</span> || !mainEngine) <span class="tok-keyword">return</span>;
+
+    <span class="tok-keyword">const</span> frameStart = performance.now();
+    <span class="tok-keyword">const</span> interval = mainLastFrameStart ? frameStart - mainLastFrameStart : <span class="tok-number">0</span>;
+    mainLastFrameStart = frameStart;
+
+    <span class="tok-keyword">const</span> result = mainEngine.renderFrame(interval, getFrameTime());
+    mainWaitingForPaint = <span class="tok-literal">true</span>;
+    recordFrame(result.frame, ++mainSequence, result.timing);
+}
+
+<span class="tok-keyword">function</span> startEngine() {
+    switchingRenderer = <span class="tok-literal">true</span>;
+    stopEngine();
+    resetCounters();
+
+    <span class="tok-keyword">try</span> {
+        window.DrawMode = drawMode;
+        INFO_FONT = gdi.Font(<span class="tok-string">&#39;Segoe UI&#39;</span>, <span class="tok-number">12</span>);
+    } <span class="tok-keyword">finally</span> {
+        switchingRenderer = <span class="tok-literal">false</span>;
+    }
+
+    <span class="tok-keyword">if</span> (engineMode === <span class="tok-string">&#39;worker&#39;</span>) {
+        <span class="tok-keyword">const</span> currentWorker = <span class="tok-keyword">new</span> Worker(makeWorkerSource(fftSize, rateMode), <span class="tok-string">&#39;spectrum-analyzer&#39;</span>);
+        worker = currentWorker;
+
+        currentWorker.onmessage = <span class="tok-keyword">function</span> (event) {
+            <span class="tok-keyword">if</span> (worker !== currentWorker) <span class="tok-keyword">return</span>;
+            recordFrame(event.data.frame, event.data.sequence, event.data.timing);
+        };
+
+        currentWorker.onerror = <span class="tok-keyword">function</span> (event) {
+            <span class="tok-keyword">if</span> (worker === currentWorker) console.log(<span class="tok-string">`Worker error: ${event.message}`</span>);
+        };
+    } <span class="tok-keyword">else</span> {
+        mainEngine = createSpectrumEngine(fftSize, MIN_FREQUENCY, MAX_FREQUENCY);
+    }
+
+    sendSize();
+    window.Repaint();
+}
+
+<span class="tok-keyword">function</span> sendSize() {
+    <span class="tok-keyword">const</span> width = Math.max(<span class="tok-number">1</span>, window.Width);
+    <span class="tok-keyword">const</span> count = Math.max(<span class="tok-number">1</span>, Math.floor((width + BAR_GAP) / (BAR_WIDTH + BAR_GAP)));
+
+    <span class="tok-keyword">if</span> (engineMode === <span class="tok-string">&#39;worker&#39;</span>) {
+        <span class="tok-keyword">if</span> (!worker) <span class="tok-keyword">return</span>;
+        worker.postMessage({ type: <span class="tok-string">&#39;config&#39;</span>, count });
+    } <span class="tok-keyword">else</span> {
+        <span class="tok-keyword">if</span> (!mainEngine) <span class="tok-keyword">return</span>;
+        mainEngine.configure(count);
+        scheduleMain();
+    }
+}
+
+<span class="tok-keyword">function</span> on_size() {
+    sendSize();
+}
+
+<span class="tok-keyword">const</span> SETTINGS_Y = <span class="tok-number">42</span>;
+<span class="tok-keyword">const</span> SETTINGS_H = <span class="tok-number">24</span>;
+<span class="tok-keyword">const</span> ENGINE_MAIN = { x: <span class="tok-number">66</span>, y: SETTINGS_Y, w: <span class="tok-number">50</span>, h: SETTINGS_H };
+<span class="tok-keyword">const</span> ENGINE_WORKER = { x: <span class="tok-number">120</span>, y: SETTINGS_Y, w: <span class="tok-number">62</span>, h: SETTINGS_H };
+<span class="tok-keyword">const</span> RENDERER_GDI = { x: <span class="tok-number">272</span>, y: SETTINGS_Y, w: <span class="tok-number">46</span>, h: SETTINGS_H };
+<span class="tok-keyword">const</span> RENDERER_D2D = { x: <span class="tok-number">322</span>, y: SETTINGS_Y, w: <span class="tok-number">52</span>, h: SETTINGS_H };
+<span class="tok-keyword">const</span> FFT_1024 = { x: <span class="tok-number">426</span>, y: SETTINGS_Y, w: <span class="tok-number">52</span>, h: SETTINGS_H };
+<span class="tok-keyword">const</span> FFT_2048 = { x: <span class="tok-number">482</span>, y: SETTINGS_Y, w: <span class="tok-number">52</span>, h: SETTINGS_H };
+<span class="tok-keyword">const</span> FFT_4096 = { x: <span class="tok-number">538</span>, y: SETTINGS_Y, w: <span class="tok-number">52</span>, h: SETTINGS_H };
+<span class="tok-keyword">const</span> RATE_60 = { x: <span class="tok-number">644</span>, y: SETTINGS_Y, w: <span class="tok-number">40</span>, h: SETTINGS_H };
+<span class="tok-keyword">const</span> RATE_120 = { x: <span class="tok-number">688</span>, y: SETTINGS_Y, w: <span class="tok-number">46</span>, h: SETTINGS_H };
+<span class="tok-keyword">const</span> RATE_MAX = { x: <span class="tok-number">738</span>, y: SETTINGS_Y, w: <span class="tok-number">46</span>, h: SETTINGS_H };
+
+<span class="tok-keyword">function</span> contains(rect, x, y) {
+    <span class="tok-keyword">return</span> x &gt;= rect.x &amp;&amp; x &lt; rect.x + rect.w &amp;&amp; y &gt;= rect.y &amp;&amp; y &lt; rect.y + rect.h;
+}
+
+<span class="tok-keyword">function</span> drawChoice(gr, rect, text, selected) {
+    gr.FillSolidRect(rect.x, rect.y, rect.w, rect.h, selected ? <span class="tok-number">0xFF355D7A</span> : <span class="tok-number">0xFF20262E</span>);
+    gr.DrawText(text, INFO_FONT, selected ? <span class="tok-number">0xFFFFFFFF</span> : <span class="tok-number">0xFFB7C1CB</span>,
+        rect.x, rect.y, rect.w, rect.h, DT_CENTER | DT_VCENTER | DT_SINGLELINE | DT_NOPREFIX);
+}
+
+<span class="tok-keyword">function</span> on_mouse_lbtn_up(x, y) {
+    <span class="tok-keyword">let</span> nextEngine = engineMode;
+    <span class="tok-keyword">let</span> nextMode = drawMode;
+    <span class="tok-keyword">let</span> nextFft = fftSize;
+    <span class="tok-keyword">let</span> nextRate = rateMode;
+
+    <span class="tok-keyword">if</span> (contains(ENGINE_MAIN, x, y)) nextEngine = <span class="tok-string">&#39;main&#39;</span>;
+    <span class="tok-keyword">else</span> <span class="tok-keyword">if</span> (contains(ENGINE_WORKER, x, y)) nextEngine = <span class="tok-string">&#39;worker&#39;</span>;
+    <span class="tok-keyword">else</span> <span class="tok-keyword">if</span> (contains(RENDERER_GDI, x, y)) nextMode = <span class="tok-number">0</span>;
+    <span class="tok-keyword">else</span> <span class="tok-keyword">if</span> (contains(RENDERER_D2D, x, y)) nextMode = <span class="tok-number">1</span>;
+    <span class="tok-keyword">else</span> <span class="tok-keyword">if</span> (contains(FFT_1024, x, y)) nextFft = <span class="tok-number">1024</span>;
+    <span class="tok-keyword">else</span> <span class="tok-keyword">if</span> (contains(FFT_2048, x, y)) nextFft = <span class="tok-number">2048</span>;
+    <span class="tok-keyword">else</span> <span class="tok-keyword">if</span> (contains(FFT_4096, x, y)) nextFft = <span class="tok-number">4096</span>;
+    <span class="tok-keyword">else</span> <span class="tok-keyword">if</span> (contains(RATE_60, x, y)) nextRate = <span class="tok-string">&#39;60&#39;</span>;
+    <span class="tok-keyword">else</span> <span class="tok-keyword">if</span> (contains(RATE_120, x, y)) nextRate = <span class="tok-string">&#39;120&#39;</span>;
+    <span class="tok-keyword">else</span> <span class="tok-keyword">if</span> (contains(RATE_MAX, x, y)) nextRate = <span class="tok-string">&#39;max&#39;</span>;
+    <span class="tok-keyword">else</span> <span class="tok-keyword">return</span>;
+
+    <span class="tok-keyword">if</span> (nextEngine === engineMode &amp;&amp; nextMode === drawMode &amp;&amp; nextFft === fftSize &amp;&amp; nextRate === rateMode) <span class="tok-keyword">return</span>;
+    engineMode = nextEngine;
+    drawMode = nextMode;
+    fftSize = nextFft;
+    rateMode = nextRate;
+    startEngine();
+}
+
+<span class="tok-keyword">function</span> drawSpectrumFrame(gr, spectrumFrame) {
+    <span class="tok-keyword">if</span> (!(spectrumFrame <span class="tok-keyword">instanceof</span> Float32Array) || spectrumFrame.length &lt; <span class="tok-number">2</span>) <span class="tok-keyword">return</span>;
+
+    <span class="tok-keyword">const</span> width = Math.max(<span class="tok-number">1</span>, window.Width);
+    <span class="tok-keyword">const</span> height = Math.max(<span class="tok-number">1</span>, window.Height);
+    <span class="tok-keyword">const</span> plotTop = Math.min(Math.max(<span class="tok-number">0</span>, SPECTRUM_TOP), Math.max(<span class="tok-number">0</span>, height - <span class="tok-number">1</span>));
+    <span class="tok-keyword">const</span> marginBottom = Math.max(<span class="tok-number">8</span>, Math.round(height * <span class="tok-number">0.04</span>));
+    <span class="tok-keyword">const</span> plotBottom = Math.max(plotTop + <span class="tok-number">1</span>, height - marginBottom);
+    <span class="tok-keyword">const</span> usableHeight = Math.max(<span class="tok-number">1</span>, plotBottom - plotTop);
+    <span class="tok-keyword">const</span> barWidth = Math.min(BAR_WIDTH, width);
+    <span class="tok-keyword">const</span> count = spectrumFrame.length &gt;&gt; <span class="tok-number">1</span>;
+    <span class="tok-keyword">const</span> totalWidth = count * barWidth + (count - <span class="tok-number">1</span>) * BAR_GAP;
+    <span class="tok-keyword">const</span> firstX = Math.floor((width - totalWidth) * <span class="tok-number">0.5</span>);
+
+    <span class="tok-keyword">for</span> (<span class="tok-keyword">let</span> i = <span class="tok-number">0</span>; i &lt; count; ++i) {
+        <span class="tok-keyword">const</span> x = firstX + i * (barWidth + BAR_GAP);
+        <span class="tok-keyword">const</span> level = spectrumFrame[i * <span class="tok-number">2</span>] || <span class="tok-number">0</span>;
+        <span class="tok-keyword">const</span> peak = spectrumFrame[i * <span class="tok-number">2</span> + <span class="tok-number">1</span>] || <span class="tok-number">0</span>;
+        <span class="tok-keyword">const</span> barHeight = level * usableHeight;
+
+        <span class="tok-keyword">if</span> (barHeight &gt; <span class="tok-number">0</span>) {
+            <span class="tok-keyword">const</span> y = plotBottom - barHeight;
+            gr.FillSolidRect(x, y, barWidth, barHeight, BAR_COLOUR);
+        }
+
+        <span class="tok-keyword">const</span> peakHeight = peak * usableHeight;
+        <span class="tok-keyword">if</span> (peakHeight &gt;= <span class="tok-number">1</span>) {
+            <span class="tok-keyword">const</span> peakY = plotBottom - peakHeight;
+            gr.DrawLine(x, peakY, x + barWidth - <span class="tok-number">1</span>, peakY, <span class="tok-number">1</span>, <span class="tok-number">0xFFE8EDF2</span>);
+        }
+    }
+}
+
+<span class="tok-keyword">function</span> on_paint(gr) {
+    gr.FillSolidRect(<span class="tok-number">0</span>, <span class="tok-number">0</span>, window.Width, window.Height, <span class="tok-number">0xFF101319</span>);
+    <span class="tok-keyword">if</span> (switchingRenderer) <span class="tok-keyword">return</span>;
+
+    <span class="tok-keyword">if</span> (frame) {
+        drawSpectrumFrame(gr, frame);
+
+        <span class="tok-keyword">if</span> (frameSequence !== lastPaintedSequence) {
+            lastPaintedSequence = frameSequence;
+            ++paintCount;
+            <span class="tok-keyword">const</span> now = performance.now();
+            <span class="tok-keyword">const</span> elapsed = now - paintWindowStart;
+            <span class="tok-keyword">if</span> (elapsed &gt;= <span class="tok-number">500</span>) {
+                paintFps = paintCount * <span class="tok-number">1000</span> / elapsed;
+                paintCount = <span class="tok-number">0</span>;
+                paintWindowStart = now;
+            }
+
+            <span class="tok-keyword">if</span> (engineMode === <span class="tok-string">&#39;worker&#39;</span> &amp;&amp; frameNeedsAck) {
+                <span class="tok-keyword">const</span> returnFrame = frameReturn;
+                frameReturn = <span class="tok-literal">null</span>;
+                frameNeedsAck = <span class="tok-literal">false</span>;
+                <span class="tok-keyword">if</span> (worker) {
+                    workerNextMessage.frame = returnFrame || <span class="tok-literal">null</span>;
+                    <span class="tok-keyword">try</span> {
+                        <span class="tok-keyword">if</span> (returnFrame &amp;&amp; returnFrame.buffer) {
+                            worker.postMessage(workerNextMessage, [returnFrame.buffer]);
+                        } <span class="tok-keyword">else</span> {
+                            worker.postMessage(workerNextMessage);
+                        }
+                    } <span class="tok-keyword">finally</span> {
+                        workerNextMessage.frame = <span class="tok-literal">null</span>;
+                    }
+                }
+            } <span class="tok-keyword">else</span> <span class="tok-keyword">if</span> (engineMode === <span class="tok-string">&#39;main&#39;</span> &amp;&amp; mainWaitingForPaint) {
+                mainWaitingForPaint = <span class="tok-literal">false</span>;
+                scheduleMain();
+            }
+        }
+    }
+
+    <span class="tok-keyword">const</span> engine = engineMode === <span class="tok-string">&#39;worker&#39;</span> ? <span class="tok-string">&#39;Worker&#39;</span> : <span class="tok-string">&#39;Main&#39;</span>;
+    <span class="tok-keyword">const</span> backend = drawMode === <span class="tok-number">1</span> ? <span class="tok-string">&#39;D2D&#39;</span> : <span class="tok-string">&#39;GDI&#39;</span>;
+    <span class="tok-keyword">const</span> overlay = <span class="tok-string">`${engine}/${backend}   frame ${frameFps.toFixed(1)} FPS   paint ${paintFps.toFixed(1)} FPS   interval ${timing.interval.toFixed(1)} ms   audio ${timing.audio.toFixed(2)}   FFT ${timing.analysis.toFixed(2)}   pack ${timing.pack.toFixed(2)}   total ${timing.total.toFixed(2)} ms`</span>;
+    gr.FillSolidRect(<span class="tok-number">8</span>, <span class="tok-number">8</span>, Math.max(<span class="tok-number">1</span>, Math.min(window.Width - <span class="tok-number">16</span>, <span class="tok-number">760</span>)), <span class="tok-number">28</span>, <span class="tok-number">0xC0101319</span>);
+    gr.DrawText(overlay, INFO_FONT, <span class="tok-number">0xFFE8EDF2</span>, <span class="tok-number">14</span>, <span class="tok-number">8</span>, Math.max(<span class="tok-number">1</span>, window.Width - <span class="tok-number">28</span>), <span class="tok-number">28</span>,
+        DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_NOPREFIX);
+
+    gr.DrawText(<span class="tok-string">&#39;Engine:&#39;</span>, INFO_FONT, <span class="tok-number">0xFFB7C1CB</span>, <span class="tok-number">14</span>, SETTINGS_Y, <span class="tok-number">50</span>, SETTINGS_H,
+        DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_NOPREFIX);
+    drawChoice(gr, ENGINE_MAIN, <span class="tok-string">&#39;Main&#39;</span>, engineMode === <span class="tok-string">&#39;main&#39;</span>);
+    drawChoice(gr, ENGINE_WORKER, <span class="tok-string">&#39;Worker&#39;</span>, engineMode === <span class="tok-string">&#39;worker&#39;</span>);
+
+    gr.DrawText(<span class="tok-string">&#39;Renderer:&#39;</span>, INFO_FONT, <span class="tok-number">0xFFB7C1CB</span>, <span class="tok-number">196</span>, SETTINGS_Y, <span class="tok-number">74</span>, SETTINGS_H,
+        DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_NOPREFIX);
+    drawChoice(gr, RENDERER_GDI, <span class="tok-string">&#39;GDI&#39;</span>, drawMode === <span class="tok-number">0</span>);
+    drawChoice(gr, RENDERER_D2D, <span class="tok-string">&#39;D2D&#39;</span>, drawMode === <span class="tok-number">1</span>);
+
+    gr.DrawText(<span class="tok-string">&#39;FFT:&#39;</span>, INFO_FONT, <span class="tok-number">0xFFB7C1CB</span>, <span class="tok-number">388</span>, SETTINGS_Y, <span class="tok-number">34</span>, SETTINGS_H,
+        DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_NOPREFIX);
+    drawChoice(gr, FFT_1024, <span class="tok-string">&#39;1024&#39;</span>, fftSize === <span class="tok-number">1024</span>);
+    drawChoice(gr, FFT_2048, <span class="tok-string">&#39;2048&#39;</span>, fftSize === <span class="tok-number">2048</span>);
+    drawChoice(gr, FFT_4096, <span class="tok-string">&#39;4096&#39;</span>, fftSize === <span class="tok-number">4096</span>);
+
+    gr.DrawText(<span class="tok-string">&#39;Rate:&#39;</span>, INFO_FONT, <span class="tok-number">0xFFB7C1CB</span>, <span class="tok-number">604</span>, SETTINGS_Y, <span class="tok-number">36</span>, SETTINGS_H,
+        DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_NOPREFIX);
+    drawChoice(gr, RATE_60, <span class="tok-string">&#39;60&#39;</span>, rateMode === <span class="tok-string">&#39;60&#39;</span>);
+    drawChoice(gr, RATE_120, <span class="tok-string">&#39;120&#39;</span>, rateMode === <span class="tok-string">&#39;120&#39;</span>);
+    drawChoice(gr, RATE_MAX, <span class="tok-string">&#39;Max&#39;</span>, rateMode === <span class="tok-string">&#39;max&#39;</span>);
+
+    gr.DrawText(<span class="tok-string">&#39;Tip: for finer timer granularity, enable &quot;Use high-resolution timers&quot; in Advanced &gt; Tools &gt; JSplitter &gt; Performance (restart required).&#39;</span>,
+        INFO_FONT, <span class="tok-number">0xFF7E8A96</span>, <span class="tok-number">14</span>, <span class="tok-number">68</span>, Math.max(<span class="tok-number">1</span>, window.Width - <span class="tok-number">28</span>), <span class="tok-number">18</span>,
+        DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS | DT_NOPREFIX);
+}
+
+startEngine();
+</code></pre></main>
+    <script src="assets/search-data.js"></script><script src="assets/app.js"></script>
+</body>
+</html>

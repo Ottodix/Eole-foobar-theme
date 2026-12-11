@@ -987,6 +987,15 @@ class Images {
 		if (force) this.getFbImg();
 	}
 
+	refreshArtistPhotos(artist, folder) {
+		if (!ppt.artistView || !ppt.cycPhoto || this.artist !== artist ||
+			(this.art.folder !== folder && this.art.folderSup !== folder) || panel.block()) return;
+		this.clearArtCache(true);
+		this.art.allFilesLength = 0;
+		this.art.ix = 0;
+		this.getArtImg(true, true);
+	}
+
 	images(v) {
 		if (!$.file(v)) return false;
 		if (this.art.cusPhotoLocation) return /(?:jpe?g|png|webp|gif|bmp)$/i.test(fso.GetExtensionName(v));

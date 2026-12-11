@@ -1,11 +1,8 @@
-# Eole Foobar theme
+# Eole Foobar theme - x64 HiDPI version
 
-This is a skin for the [foobar2000](https://www.foobar2000.org) audio player.
-This theme requires Foobar2000 32-bit, version 1.4 or newer.
+This is a community-maintained skin for the [foobar2000](https://www.foobar2000.org) audio player. 
+This theme requires Foobar2000 64-bit, version 2.26 or newer.
 Follow the [instructions below](https://github.com/Ottodix/Eole-foobar-theme#installation) to install it properly.
-
-> [!WARNING]
-> This version works with Foobar 32-bit. There is a [working x64 HiDPI version of this skin there](https://github.com/Ottodix/Eole-foobar-theme/tree/x64). Those enhancements have been mostly coded by [eepytofu](https://github.com/eepytofu/) and [NeroWolfe75](https://github.com/NeroWolfe75)
 
 ## Contribute to the theme
 
@@ -20,26 +17,20 @@ Just open an issue ticket, share the code, or create a pull request.
 
 0. Close foobar.
 
-1. Download this [github repository](https://github.com/Ottodix/Eole-foobar-theme/zipball/master/) and copy each folder into your foobar profile directory (`user-components`, `themes`, and `plugins`).
+1. Download this [github repository](https://github.com/Ottodix/Eole-foobar-theme/zipball/x64/) and copy each folder into your foobar profile directory (`user-components-x64`, `themes`, and `milkdrop2`).
    - STANDARD foobar2000 installation: your foobar profile directory is in here: `%AppData%\foobar2000` or `%AppData%\foobar2000-v2`
    - PORTABLE foobar2000 installation: your foobar profile directory is in a folder named "`profile`" inside your installation directory.
 
 2. Run foobar, choose `Columns UI` as user interface (from the prompt, or in `File` > `Preferences` > `Display`).
    - If `Columns UI` is not present Download and install [Columns UI](https://www.foobar2000.org/components/view/foo_ui_columns) component, restart foobar. Select `Columns UI` from the user interface prompt.
 
-4. From the Columns UI settings in `File` > `Preferences` > `Display` > `Columns UI`, click on `Import`, and select the following file: `[FOOBAR_PROFILE_DIRECTORY]\themes\eole\columnsUI_eole.fcl`.
-
-5. Configure the Winamp directory in Shpeck for the visualisations, it's at the bottom of the preferences window: Click the `Foobar` button in the top left and navigate to `File` > `Preferences` > `Visualisations` > `Shpeck`. Click on the `...` button in the top right to browse and select the directory `[FOOBAR_PROFILE_DIRECTORY]\plugins\winamp`. Validate, close the preferences, and go to the `Visualization` tab of the skin. Right click and select `Milkdrop` in the `Autostart Plugin` submenu.
+4. From the Columns UI settings in `File` > `Preferences` > `Display` > `Columns UI`, click on `Import`, and select the following file: `[FOOBAR_PROFILE_DIRECTORY]\themes\eole\columnsUI_eole_x64.fcl`.
 
 ## Optional
   
 If you want some extra polish you can change the systray icon: Click the `Foobar` button in the top left and navigate to `File` > `Preferences` > `Display` > `Columns UI`. Go to the `Notification area` tab and tick `Use custom icon`, then click `Select icon...` and select the file `[FOOBAR_PROFILE_DIRECTORY]\themes\eole\img\systray icons\white\uniEC4F.ico` (or any of the alternative icons in this folder).
 
 That's it! Enjoy your music!
-
-> [!WARNING]
-> The visualization tab is powered by Shpeck, which can be unstable. So if it doesn't work or it makes foobar crash on your computer, you'll have to figure what's wrong yourself. You can try to find the lastest informations at the end of the discussion topic of Shpeck here http://tinyurl.com/hr2ybp2, or completely remove the visualisations (you will need to edit the theme a little bit for that: right click the `Visualization` tab at the top and select `Settings`. Check `Hide visualization panel`. Remove the Shpeck component at the bottom of the panel list in `File` > `Preferences` > `Display` > `Columns UI` > `Layout`).
-
 
 ## Useful to know
 
@@ -50,7 +41,10 @@ That's it! Enjoy your music!
 - Most panels have a settings menu which can be accessed with a right click. You can also look for the hamburger (3 dots) menu icons. And if you want to get your hands dirty and edit a panel, press `SHIFT` when right clicking and click `Configure` to see which files contain the related scripts.
 
 ## Credits
-- [TheQwertiest](https://github.com/TheQwertiest): Spider Monkey Panel, which powers most of this theme [foo_spider_monkey_panel](https://github.com/TheQwertiest/foo_spider_monkey_panel)
+- [eepytofu](https://github.com/eepytofu/) - 64-bit port
+- [NeroWolfe75](https://github.com/NeroWolfe75) - HiDPI version
+- [dima-lur](https://github.com/dima-lur) — [JSplitter](https://github.com/dima-lur/jsplitter)
+- [TheQwertiest](https://github.com/TheQwertiest): original Spider Monkey Panel [foo_spider_monkey_panel](https://github.com/TheQwertiest/foo_spider_monkey_panel)
 - [marc2003](https://github.com/marc2k3): original [foo_jscript_panel](https://github.com/marc2k3/foo_jscript_panel)
 - [T.P. Wang](https://hydrogenaud.io/index.php?action=profile;u=44175): original [WSH Panel Mod](https://code.google.com/archive/p/foo-wsh-panel-mod).
 - [Br3tt aka Falstaff](https://www.deviantart.com/br3tt): original code for most of the panels

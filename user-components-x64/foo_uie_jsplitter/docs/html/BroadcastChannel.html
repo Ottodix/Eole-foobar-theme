@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>BroadcastChannel — JSplitter API</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <a class="brand" href="index.html">JSplitter API</a>
+        <div class="search-box">
+            <input id="doc-search" type="search" placeholder="Search API" autocomplete="off">
+            <div id="search-results" class="search-results" hidden></div>
+        </div>
+        <nav class="nav-groups">
+            <div class="nav-page-tree" data-nav-root="__globals__">
+        <a class="nav-link nav-page-link" href="globals.html">Globals</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div>
+            <div class="nav-group"><div class="nav-title">Namespaces</div><div class="nav-page-tree" data-nav-root="console">
+        <a class="nav-link nav-page-link" href="console.html">console</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="d2d">
+        <a class="nav-link nav-page-link" href="d2d.html">d2d</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="fb">
+        <a class="nav-link nav-page-link" href="fb.html">fb</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="gdi">
+        <a class="nav-link nav-page-link" href="gdi.html">gdi</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="performance">
+        <a class="nav-link nav-page-link" href="performance.html">performance</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="plman">
+        <a class="nav-link nav-page-link" href="plman.html">plman</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="utils">
+        <a class="nav-link nav-page-link" href="utils.html">utils</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="vis">
+        <a class="nav-link nav-page-link" href="vis.html">vis</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="window">
+        <a class="nav-link nav-page-link" href="window.html">window</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div></div><div class="nav-group"><div class="nav-title">Classes</div><div class="nav-page-tree" data-nav-root="ActiveXObject">
+        <a class="nav-link nav-page-link" href="ActiveXObject.html">ActiveXObject</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BinaryReader">
+        <a class="nav-link nav-page-link" href="BinaryReader.html">BinaryReader</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BinaryWriter">
+        <a class="nav-link nav-page-link" href="BinaryWriter.html">BinaryWriter</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BroadcastChannel">
+        <a class="nav-link nav-page-link active" href="BroadcastChannel.html">BroadcastChannel</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ButtonObject">
+        <a class="nav-link nav-page-link" href="ButtonObject.html">ButtonObject</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ContextMenuManager">
+        <a class="nav-link nav-page-link" href="ContextMenuManager.html">ContextMenuManager</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DBitmap">
+        <a class="nav-link nav-page-link" href="D2DBitmap.html">D2DBitmap</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DBrush">
+        <a class="nav-link nav-page-link" href="D2DBrush.html">D2DBrush</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DCompileInfo">
+        <a class="nav-link nav-page-link" href="D2DCompileInfo.html">D2DCompileInfo</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DEffect">
+        <a class="nav-link nav-page-link" href="D2DEffect.html">D2DEffect</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DFont">
+        <a class="nav-link nav-page-link" href="D2DFont.html">D2DFont</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DGraphics">
+        <a class="nav-link nav-page-link" href="D2DGraphics.html">D2DGraphics</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DStrokeStyle">
+        <a class="nav-link nav-page-link" href="D2DStrokeStyle.html">D2DStrokeStyle</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="DriveInfo">
+        <a class="nav-link nav-page-link" href="DriveInfo.html">DriveInfo</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="DropTargetAction">
+        <a class="nav-link nav-page-link" href="DropTargetAction.html">DropTargetAction</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Enumerator">
+        <a class="nav-link nav-page-link" href="Enumerator.html">Enumerator</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ErrorEvent">
+        <a class="nav-link nav-page-link" href="ErrorEvent.html">ErrorEvent</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Event">
+        <a class="nav-link nav-page-link" href="Event.html">Event</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="EventTarget">
+        <a class="nav-link nav-page-link" href="EventTarget.html">EventTarget</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbAudioChunk">
+        <a class="nav-link nav-page-link" href="FbAudioChunk.html">FbAudioChunk</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbFileInfo">
+        <a class="nav-link nav-page-link" href="FbFileInfo.html">FbFileInfo</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbMetadbHandle">
+        <a class="nav-link nav-page-link" href="FbMetadbHandle.html">FbMetadbHandle</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbMetadbHandleList">
+        <a class="nav-link nav-page-link" href="FbMetadbHandleList.html">FbMetadbHandleList</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlaybackQueueItem">
+        <a class="nav-link nav-page-link" href="FbPlaybackQueueItem.html">FbPlaybackQueueItem</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlayingItemLocation">
+        <a class="nav-link nav-page-link" href="FbPlayingItemLocation.html">FbPlayingItemLocation</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlaylistRecycler">
+        <a class="nav-link nav-page-link" href="FbPlaylistRecycler.html">FbPlaylistRecycler</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbProfiler">
+        <a class="nav-link nav-page-link" href="FbProfiler.html">FbProfiler</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbTitleFormat">
+        <a class="nav-link nav-page-link" href="FbTitleFormat.html">FbTitleFormat</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbTooltip">
+        <a class="nav-link nav-page-link" href="FbTooltip.html">FbTooltip</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbUiSelectionHolder">
+        <a class="nav-link nav-page-link" href="FbUiSelectionHolder.html">FbUiSelectionHolder</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbWindow">
+        <a class="nav-link nav-page-link" href="FbWindow.html">FbWindow</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiBitmap">
+        <a class="nav-link nav-page-link" href="GdiBitmap.html">GdiBitmap</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiBrush">
+        <a class="nav-link nav-page-link" href="GdiBrush.html">GdiBrush</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiFont">
+        <a class="nav-link nav-page-link" href="GdiFont.html">GdiFont</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiGraphics">
+        <a class="nav-link nav-page-link" href="GdiGraphics.html">GdiGraphics</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiRawBitmap">
+        <a class="nav-link nav-page-link" href="GdiRawBitmap.html">GdiRawBitmap</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HtmlDocument">
+        <a class="nav-link nav-page-link" href="HtmlDocument.html">HtmlDocument</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HtmlNode">
+        <a class="nav-link nav-page-link" href="HtmlNode.html">HtmlNode</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MainMenuManager">
+        <a class="nav-link nav-page-link" href="MainMenuManager.html">MainMenuManager</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MenuObject">
+        <a class="nav-link nav-page-link" href="MenuObject.html">MenuObject</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MessageEvent">
+        <a class="nav-link nav-page-link" href="MessageEvent.html">MessageEvent</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PanelObject">
+        <a class="nav-link nav-page-link" href="PanelObject.html">PanelObject</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PerformanceObserver">
+        <a class="nav-link nav-page-link" href="PerformanceObserver.html">PerformanceObserver</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PerformanceObserverEntryList">
+        <a class="nav-link nav-page-link" href="PerformanceObserverEntryList.html">PerformanceObserverEntryList</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PromiseRejectionEvent">
+        <a class="nav-link nav-page-link" href="PromiseRejectionEvent.html">PromiseRejectionEvent</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="RunResult">
+        <a class="nav-link nav-page-link" href="RunResult.html">RunResult</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="SQLiteDatabase">
+        <a class="nav-link nav-page-link" href="SQLiteDatabase.html">SQLiteDatabase</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="SQLiteStatement">
+        <a class="nav-link nav-page-link" href="SQLiteStatement.html">SQLiteStatement</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="TextReader">
+        <a class="nav-link nav-page-link" href="TextReader.html">TextReader</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="TextWriter">
+        <a class="nav-link nav-page-link" href="TextWriter.html">TextWriter</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ThemeManager">
+        <a class="nav-link nav-page-link" href="ThemeManager.html">ThemeManager</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Visualization">
+        <a class="nav-link nav-page-link" href="Visualization.html">Visualization</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Worker">
+        <a class="nav-link nav-page-link" href="Worker.html">Worker</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="WorkerGlobalScope">
+        <a class="nav-link nav-page-link" href="WorkerGlobalScope.html">WorkerGlobalScope</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div></div><div class="nav-group"><div class="nav-title">Modules</div><div class="nav-page-tree" data-nav-root="module:Callbacks">
+        <a class="nav-link nav-page-link" href="module-Callbacks.html">Callbacks</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Codepages">
+        <a class="nav-link nav-page-link" href="module-Codepages.html">Codepages</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Effects">
+        <a class="nav-link nav-page-link" href="module-Effects.html">Effects</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><a class="nav-link" href="module-ESModules.html">ESModules</a><div class="nav-page-tree" data-nav-root="module:Flags">
+        <a class="nav-link nav-page-link" href="module-Flags.html">Flags</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Helpers">
+        <a class="nav-link nav-page-link" href="module-Helpers.html">Helpers</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Matrix">
+        <a class="nav-link nav-page-link" href="module-Matrix.html">Matrix</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><a class="nav-link" href="module-TitleFormatting.html">TitleFormatting</a><a class="nav-link" href="module-Visualizations.html">Visualizations</a><a class="nav-link" href="module-WebAssembly.html">WebAssembly</a></div>
+            <div class="nav-group"><div class="nav-title">Tools</div><a class="nav-link " href="audit.html">Documentation audit</a></div>
+        </nav></aside>
+    <main class="content">
+        <div class="page-top"><a href="index.html">Documentation</a><span>/</span><b>BroadcastChannel</b></div>
+        
+    <article class="api-item" id="BroadcastChannel" data-kind="class" data-name="broadcastchannel">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-class">class</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#BroadcastChannel">BroadcastChannel</a></h2>
+            </div>
+            <div class="source-location">jsdoc/broadcast_channel.js:9</div>
+        </header>
+        <pre class="signature"><code>BroadcastChannel(name)</code></pre>
+        
+        <div class="description"><p>Named asynchronous messaging channel shared by JSplitter panel and Worker realms.<br></p>
+<p><a href="BroadcastChannel.html#BroadcastChannel">BroadcastChannel</a> is the recommended API for new many-to-many communication between independent JSplitter panels and Workers. Every open channel with the same name participates in the same process-wide JSplitter namespace. A sender publishes a value with <a href="BroadcastChannel.html#postMessage">postMessage</a>, and every other currently open channel with that name receives a <a href="MessageEvent.html#MessageEvent">MessageEvent</a>. The sending channel itself does not receive its own message.<br></p>
+<p>Unlike <a href="Worker.html#postMessage">Worker.postMessage</a>, which addresses one specific Worker owned by one panel, <a href="BroadcastChannel.html#BroadcastChannel">BroadcastChannel</a> is intentionally decoupled: the sender does not need to know which panels or Workers are listening.</p>
+<div class="doc-note warning">
+    <b>For new code, prefer <a href="BroadcastChannel.html#BroadcastChannel">BroadcastChannel</a> over <a href="window.html#NotifyOthers">window.NotifyOthers</a>.</b><br>
+    The legacy <a href="window.html#NotifyOthers">window.NotifyOthers</a> mechanism is synchronous and exposes the same live JavaScript value to other panels. This tightly couples the sender and receivers: changes made to a shared object can be visible across panels, and notification handling can directly affect the sender's execution.<br>
+    <a href="BroadcastChannel.html#BroadcastChannel">BroadcastChannel</a> avoids these limitations by delivering messages asynchronously and using structured clone, so each recipient receives its own independent copy of the transmitted data.<br>
+    <a href="window.html#NotifyOthers">window.NotifyOthers</a> remains available for compatibility with existing scripts.
+</div>
+<h2>Quick start</h2>
+<p>Create two JSplitter panels.</p>
+<p>In the first panel, create a channel and wait for messages:</p>
+<pre class="description-code language-js"><code><span class="tok-keyword">const</span> channel = <span class="tok-keyword">new</span> BroadcastChannel(<span class="tok-string">&#39;my-script-state&#39;</span>);
+
+channel.onmessage = <span class="tok-keyword">function</span> (event) {
+    console.log(<span class="tok-string">&#39;Panel A received:&#39;</span>, event.data);
+};</code></pre>
+<p>Then run this code in the second panel:</p>
+<pre class="description-code language-js"><code><span class="tok-keyword">const</span> channel = <span class="tok-keyword">new</span> BroadcastChannel(<span class="tok-string">&#39;my-script-state&#39;</span>);
+
+channel.postMessage({
+    type: <span class="tok-string">&#39;selection-changed&#39;</span>,
+    playlist: <span class="tok-number">3</span>,
+    index: <span class="tok-number">34</span>
+});</code></pre>
+<p>The other panel receives an independent structured-clone copy of the object. The sending <b>channel object</b> does not receive its own post. If the same realm (panel or worker) creates a second <a href="BroadcastChannel.html#BroadcastChannel">BroadcastChannel</a> with the same name, that second channel is a separate receiver and can receive the message.</p>
+<h2>Panel and Worker use the same API</h2>
+<p><a href="BroadcastChannel.html#BroadcastChannel">BroadcastChannel</a> is also available inside Workers. This makes it useful when a Worker should publish state to panels or to other Workers without routing every message through its parent Worker object.</p>
+<pre class="description-code language-js"><code><span class="tok-comment">// PANEL</span>
+<span class="tok-keyword">const</span> channel = <span class="tok-keyword">new</span> BroadcastChannel(<span class="tok-string">&#39;analysis-results&#39;</span>);
+channel.onmessage = event =&gt; {
+    console.log(<span class="tok-string">&#39;Result:&#39;</span>, event.data);
+};
+
+<span class="tok-keyword">const</span> worker = <span class="tok-keyword">new</span> Worker(<span class="tok-string">`
+    const channel = new BroadcastChannel(&#39;analysis-results&#39;);
+
+    channel.postMessage({
+        type: &#39;ready&#39;,
+        worker: self.name
+    });
+`</span>, <span class="tok-string">&#39;analyser&#39;</span>);</code></pre>
+<p>Use direct <a href="Worker.html#postMessage">Worker.postMessage</a> when the message belongs to one known parent/Worker pair. Use <a href="BroadcastChannel.html#BroadcastChannel">BroadcastChannel</a> when the relationship is naturally publish/subscribe or when several panels and/or Workers may participate.</p>
+<h2>Channel names and scope</h2>
+<p>The constructor name is converted to a string. Use a stable, sufficiently specific name such as <b>my.package.playback-state</b> to avoid accidental collisions with unrelated scripts. Symbols cannot be converted to a channel name and throw a TypeError.<br></p>
+<p>JSplitter does not have browser origins or storage partitions. All live JSplitter panel and Worker realms inside the same foobar2000 process share one <a href="BroadcastChannel.html#BroadcastChannel">BroadcastChannel</a> namespace. Channels do not cross process boundaries and are not persistent; closing foobar2000 destroys the namespace.</p>
+<h2>Messages and structured clone</h2>
+<p><a href="BroadcastChannel.html#postMessage">postMessage</a> uses the same structured-clone infrastructure as Worker messaging. Ordinary supported JavaScript values are copied, and supported JSplitter host wrappers can be reconstructed in the destination realm. See the <b>Host objects in messages</b> section of <a href="Worker.html#Worker">Worker</a> for the current cloneable host-object list.<br></p>
+<h2>No ownership transfer</h2>
+<p><a href="BroadcastChannel.html#BroadcastChannel">BroadcastChannel</a> has <b>no transfer-list argument</b>. Its <a href="BroadcastChannel.html#postMessage">postMessage</a> accepts the message value only. This is different from direct <a href="Worker.html#postMessage">Worker.postMessage</a> and Worker-global <a href="WorkerGlobalScope.html#postMessage">postMessage</a>, where a second transfer-list argument can move ownership of selected transferable objects to one specific destination.<br></p>
+<p>A broadcast may have zero, one, or many receivers. There is no single receiver that can take ownership of a transferred resource, so <a href="BroadcastChannel.html#BroadcastChannel">BroadcastChannel</a> always uses clone semantics. If a host object is cloneable, every receiver gets its own reconstructed representation and the sender's source object remains usable. No object is detached by <a href="BroadcastChannel.html#BroadcastChannel">BroadcastChannel</a>.<br></p>
+<pre class="description-code language-js"><code><span class="tok-comment">// BroadcastChannel: clone. The sender keeps a usable bitmap.</span>
+<span class="tok-keyword">const</span> channel = <span class="tok-keyword">new</span> BroadcastChannel(<span class="tok-string">&#39;artwork&#39;</span>);
+channel.postMessage({ bitmap: bitmap });
+<span class="tok-comment">// bitmap is still usable here</span>
+
+<span class="tok-comment">// Direct Worker messaging: transfer ownership to one Worker.</span>
+worker.postMessage({ bitmap: bitmap }, [bitmap]);
+<span class="tok-comment">// bitmap is detached here after a successful transfer</span></code></pre>
+<p>Use <a href="BroadcastChannel.html#BroadcastChannel">BroadcastChannel</a> when several independent panels and/or Workers should receive cloned data by channel name. Use direct Worker messaging when one known destination should take ownership of a transferable resource. See <b>Transferring ownership</b> in <a href="Worker.html#Worker">Worker</a> for the transfer model and the current transferable host-object list.<br></p>
+<p>Serialization is performed synchronously by <a href="BroadcastChannel.html#postMessage">postMessage</a>. Before delivering the message, JSplitter first serializes it for all current receivers. If serialization fails for any receiver, <a href="BroadcastChannel.html#postMessage">postMessage</a> throws and no message is delivered, preventing a partial broadcast.</p>
+<p>Serialization is also performed when there are no receivers. This matches the Web API behaviour, where posting a value that cannot be cloned can still throw even if nobody is listening.</p>
+<div class="doc-note warning"><b>JSplitter implementation note:</b><br>
+JSplitter currently performs an independent structured serialization for each receiver because some native host-object snapshots are destination-owned. Consequently, side-effectful getters or Proxy traps in the value being serialized can run once per receiver. Avoid side effects in values passed to <a href="BroadcastChannel.html#postMessage">postMessage</a>.</div>
+<h2>Receiving messages</h2>
+<p>Use <a href="BroadcastChannel.html#onmessage">onmessage</a> or the inherited <a href="EventTarget.html#addEventListener">addEventListener</a> API. Delivery is asynchronous. Messages posted sequentially by one sender are queued in the same order for a given receiver.</p>
+<p>Trusted <a href="BroadcastChannel.html#BroadcastChannel">BroadcastChannel</a> <b>message</b> events are <a href="MessageEvent.html#MessageEvent">MessageEvent</a> objects. In JSplitter they use:</p>
+<ul class="doc-article-list">
+<li><a href="MessageEvent.html#data">event.data</a> — the reconstructed payload.</li>
+<li><a href="MessageEvent.html#origin">event.origin</a> — empty string.</li>
+<li><a href="MessageEvent.html#source">event.source</a> — <b>null</b>.</li>
+<li><a href="MessageEvent.html#ports">event.ports</a> — empty frozen array.</li>
+<li><a href="MessageEvent.html#direction">event.direction</a> — <b>"broadcast"</b>.</li>
+</ul>
+<p>If a receiver cannot reconstruct a serialized value, its <a href="BroadcastChannel.html#onmessageerror">onmessageerror</a> handler receives a <a href="MessageEvent.html#MessageEvent">MessageEvent</a> whose <a href="MessageEvent.html#data">MessageEvent.data</a> is <b>null</b>, <a href="MessageEvent.html#direction">MessageEvent.direction</a> is <b>"broadcast"</b>, and <a href="MessageEvent.html#errorMessage">errorMessage</a> contains a JSplitter diagnostic string.</p>
+<h2>Lifetime and <a href="BroadcastChannel.html#close">close</a></h2>
+<p>Call <a href="BroadcastChannel.html#close">close</a> when a <a href="BroadcastChannel.html#BroadcastChannel">BroadcastChannel</a> instance is no longer needed. This disconnects only that instance from the named channel: it can no longer send or receive messages, while other instances with the same name continue to work normally. Closing is idempotent. A queued delivery is ignored if the destination instance is closed before it runs.</p>
+<p>JSplitter automatically cleans up channels when a panel script is reloaded/unloaded or when a Worker terminates. An open channel with a <b>message</b> or <b>messageerror</b> listener is kept alive while its realm lives, matching the useful lifetime behaviour of the Web API; closing the channel releases that listener root. An unreachable open channel with no message listeners may be garbage-collected and removed automatically.</p>
+<p>For the browser API model, see <a href="https://html.spec.whatwg.org/multipage/web-messaging.html#broadcasting-to-other-browsing-contexts" target="_blank" rel="noreferrer">HTML Living Standard: BroadcastChannel</a>.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>name</code></td><td><code>*</code></td><td><p>Required channel name. The value is converted to a string; Symbol values throw TypeError.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code>TypeError</code> — <p>If no name is supplied, if the constructor is called without <b>new</b>, or if the name cannot be converted to a string.</p></div>
+        </section>
+        
+        
+        
+        
+        <section class="member-section">
+            <h3>Example source</h3>
+            <div class="source-links"><a class="source-link" href="source-samples-basic-BroadcastChannel.js.html"><span>samples/basic/BroadcastChannel.js</span><small>open source</small></a></div>
+        </section>
+    </article>
+        
+    <article class="api-item" id="name" data-kind="property" data-name="name">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag">readonly</span></div>
+                <h2><a class="anchor" href="#name">name</a></h2>
+            </div>
+            <div class="source-location">jsdoc/broadcast_channel.js:130</div>
+        </header>
+        <pre class="signature"><code>name: string = &#39;&#39;</code></pre>
+        
+        <div class="description"><p>Channel name after string conversion.</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="onmessage" data-kind="property" data-name="onmessage">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#onmessage">onmessage</a></h2>
+            </div>
+            <div class="source-location">jsdoc/broadcast_channel.js:138</div>
+        </header>
+        <pre class="signature"><code>onmessage: ?<a class="type-link" href="globals.html#BroadcastChannelMessageCallback">BroadcastChannelMessageCallback</a> = null</code></pre>
+        
+        <div class="description"><p>Handler invoked asynchronously for successfully reconstructed broadcast messages. The callback receives a <a href="MessageEvent.html#MessageEvent">MessageEvent</a> whose <a href="MessageEvent.html#data">data</a> contains the cloned payload and whose <a href="MessageEvent.html#direction">direction</a> is <b>"broadcast"</b>.</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="onmessageerror" data-kind="property" data-name="onmessageerror">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#onmessageerror">onmessageerror</a></h2>
+            </div>
+            <div class="source-location">jsdoc/broadcast_channel.js:146</div>
+        </header>
+        <pre class="signature"><code>onmessageerror: ?<a class="type-link" href="globals.html#BroadcastChannelMessageCallback">BroadcastChannelMessageCallback</a> = null</code></pre>
+        
+        <div class="description"><p>Handler invoked when this receiver cannot reconstruct an incoming broadcast message. The callback receives a <a href="MessageEvent.html#MessageEvent">MessageEvent</a> with <b>data === null</b>, <b>direction === "broadcast"</b>, and a JSplitter diagnostic in <a href="MessageEvent.html#errorMessage">errorMessage</a>.</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="close" data-kind="method" data-name="close">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#close">close</a></h2>
+            </div>
+            <div class="source-location">jsdoc/broadcast_channel.js:166</div>
+        </header>
+        <pre class="signature"><code>close()</code></pre>
+        
+        <div class="description"><p>Closes this channel object and releases its native endpoint. Future incoming messages are ignored and <a href="BroadcastChannel.html#postMessage">postMessage</a> can no longer be used on it.<br> Calling <a href="BroadcastChannel.html#close">close</a> more than once is safe.</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="postMessage" data-kind="method" data-name="postmessage">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#postMessage">postMessage</a></h2>
+            </div>
+            <div class="source-location">jsdoc/broadcast_channel.js:154</div>
+        </header>
+        <pre class="signature"><code>postMessage(message)</code></pre>
+        
+        <div class="description"><p>Serializes and asynchronously broadcasts a value to every other currently open <a href="BroadcastChannel.html#BroadcastChannel">BroadcastChannel</a> with the same <a href="BroadcastChannel.html#name">name</a>. The sending channel itself is excluded.<br></p>
+<p>There is no transfer-list argument and <a href="BroadcastChannel.html#BroadcastChannel">BroadcastChannel</a> never transfers ownership. Cloneable values are reconstructed for receivers while the sender's source value remains usable. Use direct Worker messaging when transferable ownership semantics are required. Clone errors are reported synchronously and no destination receives the message if serialization fails for any current destination.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>message</code></td><td><code>*</code></td><td><p>Value to broadcast. An explicit <b>undefined</b> is valid; omitting the argument is not.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code>TypeError</code> — <p>If the message argument is omitted.</p></div><div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the channel is already closed or the value cannot be structured-cloned.</p></div>
+        </section>
+        
+        
+        
+        
+    </article></main>
+    <script src="assets/search-data.js"></script><script src="assets/app.js"></script>
+</body>
+</html>
