@@ -82,7 +82,7 @@ function on_size(w, h) {
     wh = h;
 }
 function on_paint(gr) {
-	if(Update_Required_function!="") {
+	/*if(Update_Required_function!="") {
 		eval(Update_Required_function);
 		Update_Required_function = "";
 	}
@@ -93,7 +93,7 @@ function on_paint(gr) {
 		positionButtons();
 	}
 	gr.GdiDrawText("Lyrics", font_title, colors.normal_txt, padding_left, 0, Math.max(0, ww - padding_left-padding_right), wh, DT_VCENTER | DT_SINGLELINE | DT_LEFT | DT_END_ELLIPSIS | DT_NOPREFIX);
-	drawAllButtons(gr);
+	drawAllButtons(gr);*/
 }
 function on_font_changed() {
 	lyricsText_Width = -1;
@@ -114,8 +114,8 @@ function get_colors() {
 		colors.btn_inactive_opacity = 255;
 		colors.inactive_txt = colors.normal_txt;
 	}
-	images.lyrics_off_icon = gdi.Image(theme_img_path + "\\icons\\"+colors.icons_folder+"\\nowplaying_on.png");
-	images.lyrics_off_hover_icon = gdi.Image(theme_img_path + "\\icons\\"+colors.icons_folder+"\\nowplaying_on_hover.png");
+	//images.lyrics_off_icon = gdi.Image(theme_img_path + "\\icons\\"+colors.icons_folder+"\\nowplaying_on.png");
+	//images.lyrics_off_hover_icon = gdi.Image(theme_img_path + "\\icons\\"+colors.icons_folder+"\\nowplaying_on_hover.png");
 	eslPanel = esl.GetAll();
 	eslPanel.SetTextColor(colors.normal_txt);
 	eslPanel.SetTextHighlightColor(colors.highlight_txt);
