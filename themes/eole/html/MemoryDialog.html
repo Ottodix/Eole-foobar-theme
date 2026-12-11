@@ -35,7 +35,6 @@
 			#size_container .label{margin:0 0 10px;padding:0;}			
 			#size_container .label span{font-size:90%; color:#555}
             #size_container input { float:left; display: inline; position: relative; width: 25px; padding: 2px 5px; margin:5px 0; } 
-			
             .radio_label { float:left; padding-top: 1px;  margin:5px 0;  margin-left:5px;} 			
             .button_ok { position: absolute; right: 100px; bottom: 8px; } 
             .button_cancel { width: 70px; position: absolute; right: 15px; bottom: 8px; } 
@@ -64,8 +63,10 @@
 			</div>				
 		</div>			
         <div id="bottom_msg" class="container"></div>		
-		<button id="btn_cancel" class="button_cancel">Cancel</button>		
-        <button class="button_ok" id="btn_ok">Validate</button>		
+		<div id="bottom_btns" >
+			<button id="btn_cancel" class="button_cancel">Cancel</button>		
+			<button class="button_ok" id="btn_ok">Validate</button>
+		</div>
         <script>   
             // helpers
             function close_window() {
@@ -104,7 +105,7 @@
 				window.coverCacheWidthMax.value = parsed_args[7];
             }
 			
-			var window_w = 558;
+			var window_w = 758;
 			var window_h = 425;
 			window_h = 83 + window.div_text.offsetHeight + window.radio_container.offsetHeight + window.btn_ok.offsetHeight + window.bottom_msg.offsetHeight + window.size_container.offsetHeight + window.inter_text.offsetHeight;
 			if (window_w < window_h + 50) {

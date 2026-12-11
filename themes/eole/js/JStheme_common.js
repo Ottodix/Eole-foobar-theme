@@ -24,8 +24,8 @@ var foo_playcount = utils.CheckComponent("foo_playcount", true);
 var foo_enhanced_playcount = utils.CheckComponent("foo_enhanced_playcount", true);
 var timers = []
 var globalProperties = {
-	theme_version: '1.2.3b24',
-	lastest_breaking_version: '1.2.3b20',
+	theme_version: '1.3a1',
+	lastest_breaking_version: '1.3a1',
     thumbnailWidthMax: window.GetProperty("GLOBAL thumbnail width max", 200),
     coverCacheWidthMax: window.GetProperty("GLOBAL cover cache width max", 400),
 	TextRendering: 4,
@@ -343,7 +343,7 @@ function chooseMemorySettings(title, top_msg, bottom_msg, dialog_name, inter_tex
 			}
 		}
 	}
-	utils.ShowHtmlDialog(window.ID, htmlCode(skin_global_path+"\\html",dialog_name+".html"), {
+	utils.ShowHtmlDialog(window.ID, htmlCode(skin_global_path+"\\html",dialog_name+".html"), {x :fb.Window.X+fb.Window.Width/2-750/2, y:fb.Window.Y+10,
 		data: [title, top_msg, 'Cancel', ok_callback,'0 - Minimum##1 - Keep loaded covers in memory##2 - Load all covers at startup##3 - Load all covers & artist thumbnails at startup',globalProperties.mem_solicitation,bottom_msg,globalProperties.coverCacheWidthMax,inter_text],
 	});
 }
