@@ -320,6 +320,7 @@ function on_paint(gr) {
   }
 
 	if (!fb.IsPlaying) {
+		console.log( showtrackinfo_big.isActive())
 		if (layout_state.isEqual(0) && mini_controlbar.isActive() && showtrackinfo_big.isActive()) {
 			g_cover.setArtwork(images.nothing_played_compact, false, true);
 		} else if (layout_state.isEqual(0) && mini_controlbar.isActive()) {
@@ -1269,10 +1270,10 @@ function get_colors(){
 function get_images(){
 	if(properties.darklayout) var theme_path = "controls_Dark"; else var theme_path = "controls_Light";
 
-	images.nothing_played = gdi.Image(theme_img_path + "\\"+theme_path+"\\nothing_played.png");
-	images.nothing_played_mini = gdi.Image(theme_img_path + "\\"+theme_path+"\\nothing_played_mini.png");
-	images.nothing_played_compact = gdi.Image(theme_img_path + "\\"+theme_path+"\\nothing_played_compact.png");
-	images.nothing_played_supercompact = gdi.Image(theme_img_path + "\\"+theme_path+"\\nothing_played_supercompact.png");
+	images.nothing_played = gdi.LoadSVG(theme_img_path + "\\"+theme_path+"\\nothing_played.svg",EoleScaling.scale(80));	
+	images.nothing_played_mini = gdi.LoadSVG(theme_img_path + "\\"+theme_path+"\\nothing_played_mini.svg",EoleScaling.scale(55));	
+	images.nothing_played_compact = gdi.LoadSVG(theme_img_path + "\\"+theme_path+"\\nothing_played_compact.svg",EoleScaling.scale(58));
+	images.nothing_played_supercompact = gdi.LoadSVG(theme_img_path + "\\"+theme_path+"\\nothing_played_supercompact.svg",EoleScaling.scale(49));	
 	images.pause_img = gdi.LoadSVG(theme_img_path + "\\controls_Dark\\pause_btn.svg",EoleScaling.scale(32));
 	images.mini_pause_img = gdi.LoadSVG(theme_img_path + "\\controls_Dark\\pause_btn.svg",EoleScaling.scale(32));	
 	images.mini_mini_pause_img = gdi.LoadSVG(theme_img_path + "\\controls_Dark\\pause_btn.svg",EoleScaling.scale(25));	

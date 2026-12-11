@@ -62,12 +62,13 @@ var globalProperties = {
 	whole_library : "Whole Library",
 	media_library : "Media Library",
 	default_wallpaper : theme_img_path+"\\nothing_played_full.png",
-    nocover_img: gdi.Image(theme_img_path+"\\no_cover.png"),
-    stream_img: gdi.Image(theme_img_path+"\\stream_icon.png"),
+    nocover_img: gdi.LoadSVG(theme_img_path+"\\no_cover.svg"),	
+    stream_img: gdi.LoadSVG(theme_img_path+"\\stream_icon.svg"),
 	ResizeQLY: 0,
 	use_ratings_file_tags: window.GetProperty("GLOBAL use ratings in file tags", false),
 	use_lastfm_play_count: window.GetProperty("GLOBAL use Last.fm play counts", false),
 }
+
 var tf_play_count = (globalProperties.use_lastfm_play_count && foo_enhanced_playcount) ? "%lastfm_play_count%" : "%play_count%";
 var PlaylistExclude = Array(globalProperties.whole_library,globalProperties.filter_playlist);
 globalProperties.tf_crc = fb.TitleFormat(globalProperties.crc);

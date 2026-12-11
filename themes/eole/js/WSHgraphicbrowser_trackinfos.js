@@ -359,9 +359,7 @@ var cover = {
     load_img: gdi.LoadSVG(theme_img_path + "\\icons\\loading.svg",EoleScaling.scale(24)),
     extend_img: gdi.LoadSVG(theme_img_path + "\\icons\\showlist_on.svg",EoleScaling.scale(24)),
     retract_img: gdi.LoadSVG(theme_img_path + "\\icons\\showlist_off.svg",EoleScaling.scale(24)),
-	btn_play: play_img,
-    nocover_img: gdi.Image(theme_img_path+"\\no_cover.png"),
-    stream_img: gdi.Image(theme_img_path+"\\stream_icon.png"),
+	btn_play: play_img,	
 	marginBottom:30,
     masks: window.GetProperty("COVER album art masks (for disk cache)","*front*.*;*cover*.*;*folder*.*;*.*"),
 };

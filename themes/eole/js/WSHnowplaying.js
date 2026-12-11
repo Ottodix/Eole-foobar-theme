@@ -2126,10 +2126,10 @@ function get_images(){
 	images.pause_img = gdi.LoadSVG(theme_img_path + "\\controls_Dark\\pause_btn.svg",EoleScaling.scale(32));
 	images.random_img = gdi.LoadSVG(theme_img_path + "\\controls_Dark\\play_random.svg",EoleScaling.scale(60));	
 	images.random_img_mini = gdi.LoadSVG(theme_img_path + "\\controls_Dark\\play_random.svg",EoleScaling.scale(48));		
-	images.nothing_played = gdi.Image(theme_img_path + "\\"+theme_path+"\\nothing_played.png");
-	images.nothing_played_mini = gdi.Image(theme_img_path + "\\"+theme_path+"\\nothing_played_mini.png");
-	images.nothing_played_compact = gdi.Image(theme_img_path + "\\"+theme_path+"\\nothing_played_compact.png");
-	images.nothing_played_supercompact = gdi.Image(theme_img_path + "\\"+theme_path+"\\nothing_played_supercompact.png");
+	images.nothing_played = gdi.LoadSVG(theme_img_path + "\\"+theme_path+"\\nothing_played.svg",EoleScaling.scale(80));	
+	images.nothing_played_mini = gdi.LoadSVG(theme_img_path + "\\"+theme_path+"\\nothing_played_mini.svg",EoleScaling.scale(55));	
+	images.nothing_played_compact = gdi.LoadSVG(theme_img_path + "\\"+theme_path+"\\nothing_played_compact.svg",EoleScaling.scale(58));
+	images.nothing_played_supercompact = gdi.LoadSVG(theme_img_path + "\\"+theme_path+"\\nothing_played_supercompact.svg",EoleScaling.scale(49));
 	
 	var img_width = 70;
 	var img_height = 70;

@@ -93,10 +93,6 @@ var properties = {
 	podcasts : "Podcasts",
 	external_files : "External Files",
 };
-var cover = {
-    nocover_img: gdi.Image(theme_img_path+"\\no_cover.png"),
-    stream_img: gdi.Image(theme_img_path+"\\stream_icon.png"),
-};
 
 var g_wallpaperImg = null;
 var update_wallpaper = false;

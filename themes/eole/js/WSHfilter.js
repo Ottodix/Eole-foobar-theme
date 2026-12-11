@@ -4867,7 +4867,7 @@ function get_images() {
 
 	images.loading = gdi.LoadSVG(theme_img_path + "\\icons\\"+theme_path+"loading.svg",EoleScaling.scale(24));
 	images.loading_draw = images.loading;
-    images.noartist = gdi.Image(theme_img_path+"\\no_artist.png");
+    images.noartist = gdi.LoadSVG(theme_img_path+"\\no_artist.svg");
 
 	images.filters_decrease_icon = gdi.LoadSVG(theme_img_path + "\\icons\\"+theme_path+"filter_decrease.svg",EoleScaling.scale(34)); 
 	images.filters_decrease_hover_icon = gdi.LoadSVG(theme_img_path + "\\icons\\"+theme_path+"filter_decrease_hover.svg",EoleScaling.scale(34)); 
