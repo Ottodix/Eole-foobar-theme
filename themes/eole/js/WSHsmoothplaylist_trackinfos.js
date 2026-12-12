@@ -3282,7 +3282,7 @@ oBrowser = function(name) {
 
                 };
 				if(!(getTrackInfosState()==2 && window.Name!='BottomPlaylist')) {
-					var fadeViewportHeight = window.Name=='NowPlayingPlaylist' ? window.Height : wh;
+					var fadeViewportHeight = window.Height;
 					var fadeHeight = Math.min(fadeViewportHeight, colors.fading_bottom_height);
 					if(ww > 0 && fadeHeight > 0) gr.FillGradRect(0, fadeViewportHeight-fadeHeight, ww, fadeHeight, 90, colors.grad_bottom_2, colors.grad_bottom_1, 1);
 				}
@@ -3328,6 +3328,11 @@ oBrowser = function(name) {
                 gr.GdiDrawText(text1, smoothFonts.plus5, colors.normal_txt, this.x, titleBottom - titleHeight, this.w, titleHeight, DT_CENTER | DT_BOTTOM | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
                 gr.FillSolidRect(this.x + this.w / 2 - 75, py, 150, 1, colors.border);
                 gr.GdiDrawText(text2, smoothFonts.italicplus1, colors.faded_txt, this.x, py + 6, this.w, Math.max(20, smoothEmptyText.subtitleHeight), DT_CENTER | DT_TOP | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+				if(!(getTrackInfosState()==2 && window.Name!='BottomPlaylist')) {
+					var fadeViewportHeight = window.Height;
+					var fadeHeight = Math.min(fadeViewportHeight, colors.fading_bottom_height);
+					if(ww > 0 && fadeHeight > 0) gr.FillGradRect(0, fadeViewportHeight-fadeHeight, ww, fadeHeight, 90, colors.grad_bottom_2, colors.grad_bottom_1, 1);
+				}
             };
 
 			this.drawLeftLine = layout_state.isEqual(0) && !(main_panel_state.isEqual(1) && window.Name=='BottomPlaylist');
@@ -5483,11 +5488,7 @@ function get_colors() {
 
 		colors.grad_bottom_1 = GetGrey(0,70);
 		colors.grad_bottom_2 = GetGrey(0,0);
-		colors.fading_bottom_height = 39;
-		if(window.Name=='NowPlayingPlaylist' && layout_state.isEqual(0) && getTrackInfosState()!=2) {
-			colors.grad_bottom_1 = GetGrey(22);
-			colors.fading_bottom_height = 65;
-		}
+		colors.fading_bottom_height = 50;
 
 		colors.progressbar = GetGrey(255,45);
 		colors.progressbar_bg_off = GetGrey(0,0);
@@ -5520,11 +5521,7 @@ function get_colors() {
 
 		colors.grad_bottom_1 = GetGrey(0,10);
 		colors.grad_bottom_2 = GetGrey(0,0);
-		colors.fading_bottom_height = 39;
-		if(window.Name=='NowPlayingPlaylist' && layout_state.isEqual(0) && getTrackInfosState()!=2) {
-			colors.grad_bottom_1 = GetGrey(246);
-			colors.grad_bottom_2 = GetGrey(230,0);
-		}
+		colors.fading_bottom_height = 30;
 
 		colors.progressbar = GetGrey(0,70);
 		colors.progressbar_bg_off = GetGrey(255,0);
