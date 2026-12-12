@@ -186,7 +186,9 @@ if (typeof window !== 'undefined' && typeof eoleContainer !== 'undefined') {
         if (name === 'playlist_filters_toggle') {
             if (playlistSplitter) {
                 on_mouse_lbtn_up(-1, -1);
-                if (filters_panel_state.isActive()) {
+                if (filters_panel_state.isActive() && filters_panel_state.isMaximumValue()) {
+                    filters_panel_state.setValue(3, false);		
+                } else if (filters_panel_state.isActive()) {
                     playlistSplitter.ratio = playlistSplitter.y / Math.max(1, window.Height);
                     playlistSplitter.preset = filters_panel_state.value;
                     window.SetProperty('PLAYLIST: Filter height ratio', playlistSplitter.ratio);

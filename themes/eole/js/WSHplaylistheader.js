@@ -119,13 +119,9 @@ buttons = {
 function positionButtons(){
     margin_left = EoleScaling.scale(25);
     rightpadding = EoleScaling.scale(6);
-    buttons.Settings.y = EoleScaling.scale(8);
-    buttons.Settings.w = buttons.Settings.h = EoleScaling.scale(21);
-    buttons.filtersToggle.w = EoleScaling.scale(50);
-	buttons.Settings.x=ww-EoleScaling.scale(properties.displayToggleBtns ? 40 : 65);
+
 
 	if(properties.darklayout){
-
 		buttons.filtersToggle.N_img = filters_panel_state.isActive() ? white_images.filters_reduce_icon : white_images.playlist_decrease_icon;
 		buttons.filtersToggle.H_img = filters_panel_state.isActive() ? white_images.filters_reduce_hover_icon : white_images.playlist_decrease_hover_icon;
 
@@ -139,6 +135,12 @@ function positionButtons(){
 		buttons.Settings.N_img = settings_off
 		buttons.Settings.H_img = settings_hover
 	}
+	
+    buttons.Settings.y = EoleScaling.scale(10);
+    buttons.Settings.w = buttons.Settings.h = EoleScaling.scale(21);
+	buttons.Settings.x = ww - EoleScaling.scale(properties.displayToggleBtns ? 40 : 65);	
+	
+    buttons.filtersToggle.w = EoleScaling.scale(50);	
     buttons.filtersToggle.x = ww - EoleScaling.scale(26) - Math.round(buttons.filtersToggle.N_img.Width / 2);
     buttons.filtersToggle.y = Math.max(0, Math.round((wh - buttons.filtersToggle.N_img.Height) / 2));
     buttons.filtersToggle.h = buttons.filtersToggle.N_img.Height;
@@ -266,107 +268,6 @@ function SimpleButton(x, y, w, h, text, tooltip_text, fonClick, fonDbleClick, N_
 		}
     }
 }
-function draw_settings_menu(x, y) {
-    var basemenu = window.CreatePopupMenu();
-	if (typeof x == "undefined") x=EoleScaling.scale(20);
-	if (typeof y == "undefined") y=EoleScaling.scale(29);
-
-    if(!nowplayingplaylist_state.isActive()) basemenu.AppendMenuItem(MF_STRING, 4999, "Show right playlist");
-	else basemenu.AppendMenuItem(MF_STRING, 4999, "Hide right playlist");
-    if(!filters_panel_state.isMaximumValue()) basemenu.AppendMenuItem(MF_STRING, 4996, "Hide bottom playlist");
-	else {basemenu.AppendMenuItem(MF_STRING, 4996, "Show bottom playlist");}
-
-	var FiltersMenu = window.CreatePopupMenu();
-	FiltersMenu.AppendTo(basemenu, MF_STRING, "Filters");
-
-	if(filters_panel_state.isActive())
-		FiltersMenu.AppendMenuItem(MF_STRING, 4990, "Hide");
-	else
-		FiltersMenu.AppendMenuItem(MF_STRING, 4988, "Show");
-
-	FiltersMenu.AppendMenuItem((filters_panel_state.isActive())? MF_STRING : MF_GRAYED, 4991, "Decrease height");
-	FiltersMenu.AppendMenuItem(MF_STRING, 4992, "Increase height");
-
-	FiltersMenu.AppendMenuSeparator();
-	FiltersMenu.AppendMenuItem((filters_panel_state.isActive() ? MF_STRING : MF_GRAYED | MF_DISABLED), 4993, "Enable 1st filter");
-	FiltersMenu.CheckMenuItem(4993, (filter1_state.isActive()));
-	FiltersMenu.AppendMenuItem((filters_panel_state.isActive() ? MF_STRING : MF_GRAYED | MF_DISABLED), 4994, "Enable 2nd filter");
-	FiltersMenu.CheckMenuItem(4994, (filter2_state.isActive()));
-	FiltersMenu.AppendMenuItem((filters_panel_state.isActive() ? MF_STRING : MF_GRAYED | MF_DISABLED), 4995, "Enable 3rd filter");
-	FiltersMenu.CheckMenuItem(4995, (filter3_state.isActive()));
-
-	basemenu.AppendMenuSeparator();
-	basemenu.AppendMenuItem(MF_STRING, 4989, "Show toggle buttons");
-	basemenu.CheckMenuItem(4989, properties.displayToggleBtns);
-
-    idx = 0;
-    idx = basemenu.TrackPopupMenu(x, y, 0x0008);
-
-    switch (true) {
-    case (idx == 4989):
-		properties.displayToggleBtns=!properties.displayToggleBtns;
-        window.NotifyOthers("display_toggle_buttons",properties.displayToggleBtns);
-		window.SetProperty("_DISPLAY: Toggle buttons", properties.displayToggleBtns);
-		positionButtons();
-        window.Repaint();
-        break;
-    case (idx == 4988):
-		if(properties.savedFilterState>=0 && !properties.displayToggleBtns) filters_panel_state.setValue(properties.savedFilterState);
-		else filters_panel_state.setValue(1);
-		positionButtons();
-		window.Repaint();
-        break;
-    case (idx == 4990):
-		saveFilterState();
-		filters_panel_state.setValue(0);
-		positionButtons();
-		window.Repaint();
-        break;
-    case (idx == 4991):
-		filters_panel_state.decrement(1);
-		positionButtons();
-		window.Repaint();
-        break;
-    case (idx == 4992):
-		filters_panel_state.increment(1);
-		positionButtons();
-		window.Repaint();
-        break;
-    case (idx == 4993):
-		if(!filter2_state.isActive() && !filter3_state.isActive()) filters_panel_state.setValue(0);
-		else filter1_state.toggleValue();
-		positionButtons();
-		window.Repaint();
-        break;
-    case (idx == 4994):
-		if(!filter1_state.isActive() && !filter3_state.isActive()) filters_panel_state.setValue(0);
-		else filter2_state.toggleValue();
-		positionButtons();
-		window.Repaint();
-        break;
-    case (idx == 4995):
-		if(!filter1_state.isActive() && !filter2_state.isActive()) filters_panel_state.setValue(0);
-		else filter3_state.toggleValue();
-		positionButtons();
-		window.Repaint();
-        break;
-    case (idx == 4996):
-		saveFilterState();
-		filters_panel_state.setValue(filters_panel_state.max_value);
-		positionButtons();
-		window.Repaint();
-        break;
-    case (idx == 4999):
-		nowplayingplaylist_state.toggleValue();
-		positionButtons();
-		window.Repaint();
-        break;
-    }
-    basemenu = undefined;
-    if(typeof genrePopupMenu != "undefined") genrePopupMenu = undefined;
-    if (typeof SortMenu != "undefined") SortMenu = undefined;
-	FiltersMenu = undefined;
-}
 function draw_menu(x, y) {
     var basemenu = window.CreatePopupMenu();
 	if (typeof x == "undefined") x=EoleScaling.scale(20);
@@ -397,8 +298,8 @@ function draw_menu(x, y) {
 	FiltersMenu.AppendTo(panelsMenu, MF_STRING, "Filters");
 
 	panelsMenu.AppendMenuSeparator();
-	panelsMenu.AppendMenuItem(MF_STRING, 4989, "Show toggle buttons");
-	panelsMenu.CheckMenuItem(4989, properties.displayToggleBtns);
+	panelsMenu.AppendMenuItem(MF_STRING, 4989, "Show Settings button");
+	panelsMenu.CheckMenuItem(4989, !properties.displayToggleBtns);
 	panelsMenu.AppendTo(basemenu, MF_STRING, "Panels position");
 
 	if(!plman.IsAutoPlaylist(plman.ActivePlaylist)){
@@ -450,9 +351,6 @@ function draw_menu(x, y) {
 	case(idx > 1 && idx < 800) :
 		Context.ExecuteByID(idx - 2);
 		 break;
-	case (idx == 1999):
-		draw_settings_menu(x,y);
-		break;
 	case (idx == 2000):
 		fb.RunContextCommandWithMetadb("Properties", plman.GetPlaylistItems(plman.ActivePlaylist), 0);
 		break;
@@ -877,10 +775,10 @@ function on_paint(gr) {
 
 	if (properties.displayToggleBtns) {
 		main_txt_space = ww-EoleScaling.scale(70)-margin_left-rightpadding-buttons.filtersToggle.w-g_pinfo.items_width;
-		time_txt_right_margin = rightpadding+buttons.filtersToggle.w+EoleScaling.scale(59);
+		time_txt_right_margin = rightpadding+buttons.filtersToggle.w;
 	} else {
 		main_txt_space = ww-EoleScaling.scale(70)-margin_left-rightpadding-buttons.Settings.w-g_pinfo.items_width;
-		time_txt_right_margin = EoleScaling.scale(115);
+		time_txt_right_margin = EoleScaling.scale(79);
 	}
 
     var textBounds = playlistHeaderTextBounds(ww,margin_left,main_txt_space,time_txt_right_margin,g_pinfo.items_width);

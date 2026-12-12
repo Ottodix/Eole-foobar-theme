@@ -5790,6 +5790,7 @@ function SimpleButton(x, y, w, h, text, tooltip_text, fonClick, fonDbleClick, N_
         this.state = state;
 		if(old_state!=ButtonStates.hover && this.state==ButtonStates.hover) g_cursor.setCursor(IDC_HAND, this.text);
 		else g_cursor.setCursor(IDC_ARROW,21);
+		if(cur_btn && cur_btn.text==this.text && state==ButtonStates.hide) cur_btn=null;		
         return old_state;
     }
     this.draw = function (gr) {
