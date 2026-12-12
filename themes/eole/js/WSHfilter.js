@@ -1798,13 +1798,15 @@ oBrowser = function(name) {
                 break;
         };
 	}
-    this.update = function() {
-
+    this.update = function(keepAllCover) {
+		var previousCoverWidth = cover.max_w;
 		this.get_metrics();
 
-		this.cover_img_all_finished = false;
-		this.cover_img_all_mask = false;
-		this.cover_img_all = false;
+		if (!keepAllCover || previousCoverWidth !== cover.max_w) {
+			this.cover_img_all_finished = false;
+			this.cover_img_all_mask = false;
+			this.cover_img_all = false;
+		}
         this.totalRows = Math.ceil(this.h / this.rowHeight);
         this.totalRowsVis = Math.floor(this.h / this.rowHeight);
         properties.rowHeight = this.rowHeight;
@@ -1822,6 +1824,7 @@ oBrowser = function(name) {
     };
 
     this.setSize = function(x, y, w, h) {
+        var heightOnly = this.w === w && this.h !== h;
         this.x = x;
         this.y = y;
         this.w = w;
@@ -1839,7 +1842,7 @@ oBrowser = function(name) {
         // scrollbar update
         this.scrollbar.updateScrollbar();
 
-        this.update();
+        this.update(heightOnly);
 
         if(properties.DropInplaylist) pman.setSize(ww, y + filterPx(45), ww, Math.max(0, h - filterPx(90)));
     };
