@@ -45,7 +45,17 @@ var EoleLayout = {
         } else if (kind === 'playlist_panel') {
             var state = s.filters_panel_state;
             var heights = [0, Math.floor(h / 10) * 2, Math.floor(h / 10) * 3, Math.floor(h / 5) * 2, Math.floor(h / 5) * 3, h];
+            var headerHeight = typeof playlistHeaderHeight === 'number' ? playlistHeaderHeight : 40;
+            var resizable = state > 0 && state < 5 && full && view === 1;
+            var available = h;
             var filtersHeight = heights[state];
+            if (resizable) {
+                var minimum = Math.min(headerHeight * 2, Math.floor(available * 0.4));
+                var maximum = available - Math.min(headerHeight * 3, Math.ceil(available * 0.6));
+                if (typeof s.filters_panel_ratio === 'number' && isFinite(s.filters_panel_ratio) && s.filters_panel_ratio >= 0 && s.filters_panel_ratio <= 1)
+                    filtersHeight = Math.round(available * s.filters_panel_ratio);
+                filtersHeight = Math.max(minimum, Math.min(maximum, filtersHeight));
+            }
             place('filters', state > 0, 0, 0, w, filtersHeight);
             place('playlist', state < 5, 0, filtersHeight, w, h - filtersHeight);
         } else if (kind === 'filters') {
@@ -77,15 +87,30 @@ if (typeof module !== 'undefined') module.exports = EoleLayout;
 
 if (typeof window !== 'undefined' && typeof eoleContainer !== 'undefined') {
     include(fb.ProfilePath + 'themes\\eole\\js\\JSdpi_diagnostics.js');
+    // Only this container owns the horizontal Filters/Playlist boundary.
+    var playlistSplitter = eoleContainer === 'playlist_panel' ? {
+        ratio: window.GetProperty('PLAYLIST: Filter height ratio', -1),
+        preset: window.GetProperty('PLAYLIST: Filter height preset', -1),
+        y: 0, size: 0, drag: null
+    } : null;
     function layoutState() {
         var s = {};
         eoleStates.forEach(function (state) { s[state.name] = state.value; });
+        if (playlistSplitter && playlistSplitter.preset === s.filters_panel_state)
+            s.filters_panel_ratio = playlistSplitter.ratio;
         return s;
     }
-    function updateLayout() {
+    function updateLayout(dragging) {
         var state = layoutState();
         var top = !state.compacttitlebar || state.layout_state !== 0 ? 64 : state.compacttitlebar === 1 ? 36 : 50;
         var plan = EoleLayout.calculate(eoleContainer, window.Width, window.Height, state, EoleScaling.scale(40), EoleScaling.scale(top), EoleScaling.scale(EoleLayout.controlsHeight(state)));
+        var previousSplitY = playlistSplitter ? playlistSplitter.y : 0;
+        if (playlistSplitter) {
+            if (dragging && plan.filters.rect[3] === playlistSplitter.y) return;
+            playlistSplitter.y = plan.filters.rect[3];
+            playlistSplitter.size = state.layout_state === 0 && state.main_panel_state === 1 && state.filters_panel_state > 0 && state.filters_panel_state < 5 ? Math.min(window.Height, EoleScaling.scale(7)) : 0;
+            if (!playlistSplitter.size) playlistSplitter.drag = null;
+        }
         Object.keys(plan).forEach(function (name) {
             var child, p = plan[name];
             // columnsUI_eole_x64.fcl has no visualization child, only the _visualization layout does.
@@ -95,15 +120,88 @@ if (typeof window !== 'undefined' && typeof eoleContainer !== 'undefined') {
             child.Move(p.rect[0], p.rect[1], p.rect[2], p.rect[3]);
             child.Show(p.visible);
         });
-        window.Repaint();
+        if (dragging && playlistSplitter) {
+            var repaintTop = Math.min(previousSplitY, playlistSplitter.y);
+            var repaintHeight = Math.min(window.Height - repaintTop, Math.abs(playlistSplitter.y - previousSplitY) + EoleScaling.scale(40));
+            if (repaintHeight > 0 && window.Width > 0) window.RepaintRect(0, repaintTop, window.Width, repaintHeight);
+            window.NotifyOthers('playlist_filters_resized', null);
+        } else window.Repaint();
+    }
+    function overPlaylistSplitter(x, y) {
+        return playlistSplitter && playlistSplitter.size > 0 && x >= 0 && x < window.Width &&
+            y >= playlistSplitter.y && y < playlistSplitter.y + playlistSplitter.size;
+    }
+    function on_mouse_lbtn_down(x, y) {
+        if (overPlaylistSplitter(x, y) && globalProperties.enableResizableBorders)
+            playlistSplitter.drag = { offset: y - playlistSplitter.y, moved: false };
+    }
+    function on_mouse_move(x, y, mask) {
+        if (!playlistSplitter) return;
+        if (playlistSplitter.drag) {
+            if (!(mask & 1)) { on_mouse_lbtn_up(x, y); return; }
+            playlistSplitter.preset = filters_panel_state.value;
+            playlistSplitter.ratio = Math.max(0, Math.min(1, (y - playlistSplitter.drag.offset) / Math.max(1, window.Height)));
+            var previous = playlistSplitter.y;
+            updateLayout(true);
+            if (playlistSplitter.y !== previous) playlistSplitter.drag.moved = true;
+        }
+        window.SetCursor(globalProperties.enableResizableBorders && (playlistSplitter.drag || overPlaylistSplitter(x, y)) ? IDC_SIZENS : IDC_ARROW);
+    }
+    function on_mouse_lbtn_up(x, y) {
+        if (!playlistSplitter || !playlistSplitter.drag) return;
+        var moved = playlistSplitter.drag.moved;
+        playlistSplitter.drag = null;
+        if (moved) {
+            playlistSplitter.ratio = playlistSplitter.y / Math.max(1, window.Height);
+            var presets = [0, 0.2, 0.3, 0.4, 0.6], nearest = 1;
+            for (var i = 2; i < presets.length; i++)
+                if (Math.abs(presets[i] - playlistSplitter.ratio) < Math.abs(presets[nearest] - playlistSplitter.ratio)) nearest = i;
+            playlistSplitter.preset = nearest;
+            window.SetProperty('PLAYLIST: Filter height ratio', playlistSplitter.ratio);
+            window.SetProperty('PLAYLIST: Filter height preset', nearest);
+            filters_panel_state.setValue(nearest, false);
+        }
+        window.SetCursor(globalProperties.enableResizableBorders && overPlaylistSplitter(x, y) ? IDC_SIZENS : IDC_ARROW);
+    }
+    function on_mouse_leave() {
+        if (playlistSplitter && !playlistSplitter.drag) window.SetCursor(IDC_ARROW);
+    }
+    function on_focus(focused) {
+        if (!focused) on_mouse_lbtn_up(-1, -1);
     }
     function on_size() {
         updateLayout();
         EoleDpiDiagnostics.sized();
     }
     function on_notify_data(name, info) {
+        if (name === 'playlist_filters_splitter') {
+            if (playlistSplitter && Array.isArray(info) && info.length === 4) {
+                var x = info[1], y = playlistSplitter.y + info[2];
+                if (info[0] === 'down') on_mouse_lbtn_down(x, y);
+                else if (info[0] === 'move') on_mouse_move(x, y, info[3]);
+                else if (info[0] === 'up') on_mouse_lbtn_up(x, y);
+            }
+            return;
+        }
+        if (name === 'playlist_filters_toggle') {
+            if (playlistSplitter) {
+                on_mouse_lbtn_up(-1, -1);
+                if (filters_panel_state.isActive()) {
+                    playlistSplitter.ratio = playlistSplitter.y / Math.max(1, window.Height);
+                    playlistSplitter.preset = filters_panel_state.value;
+                    window.SetProperty('PLAYLIST: Filter height ratio', playlistSplitter.ratio);
+                    window.SetProperty('PLAYLIST: Filter height preset', playlistSplitter.preset);
+                    filters_panel_state.setValue(0, false);
+                } else {
+                    var restore = playlistSplitter.preset > 0 && playlistSplitter.preset <= filters_panel_state.max_value ? playlistSplitter.preset : 1;
+                    filters_panel_state.setValue(restore, false);
+                }
+                updateLayout();
+            }
+            return;
+        }
         if (EoleScaling.onNotify(name, info)) {
-            if (eoleContainer === 'playlist' || eoleContainer === 'root') updateLayout();
+            if (eoleContainer === 'playlist' || eoleContainer === 'root' || playlistSplitter) updateLayout();
             return;
         }
         if (name === 'eole_dpi_diagnostics_request') {
@@ -111,6 +209,7 @@ if (typeof window !== 'undefined' && typeof eoleContainer !== 'undefined') {
             return;
         }
         var state = eoleStates.find(function (s) { return s.name === name; });
+        if (playlistSplitter && (name === 'main_panel_state' || name === 'layout_state')) on_mouse_lbtn_up(-1, -1);
         if (state) state.value = info;
         if (state || name === 'eole_layout_changed') updateLayout();
     }

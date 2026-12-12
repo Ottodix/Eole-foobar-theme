@@ -5887,7 +5887,8 @@ function toggleFilterState(new_filters_state, save_previous_state){
 function setButtons(){
 	buttons = {
 		filtersToggle: new SimpleButton(filterPx(18), filterPx(7), filterPx(35), filterPx(40), "filtersToggle", "Reduce Filters", function () {
-			if(properties.savedFilterState>0 && properties.savedFilterState < filters_panel_state.max_value && !properties.displayToggleBtns) toggleFilterState(properties.savedFilterState);
+			if (main_panel_state.isEqual(1)) window.NotifyOthers("playlist_filters_toggle", null);
+			else if(properties.savedFilterState>0 && properties.savedFilterState < filters_panel_state.max_value && !properties.displayToggleBtns) toggleFilterState(properties.savedFilterState);
 			else toggleFilterState((!filters_panel_state.isActive())?1:filters_panel_state.value-1);
 		},false,images.filters_decrease_icon,images.filters_decrease_hover_icon,ButtonStates.normal,255),
 	}
@@ -5895,7 +5896,7 @@ function setButtons(){
 function positionButtons(){
 	buttons.filtersToggle.x=ww-filterPx(42);
 	buttons.filtersToggle.y=wh+PanelToggleButtons_height-filterPx(34);
-	if(properties.displayToggleBtns || filters_panel_state.isMaximumValue()){
+	if ((!main_panel_state.isEqual(1) || filters_panel_state.isMaximumValue()) && (properties.displayToggleBtns || filters_panel_state.isMaximumValue())){
 		buttons.filtersToggle.changeState(ButtonStates.normal);
 	} else {
 		buttons.filtersToggle.changeState(ButtonStates.hide);

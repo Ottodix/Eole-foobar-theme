@@ -48,13 +48,22 @@ var main_txt_space = 0;
 
 var black_images, white_images;
 function get_images() {
+    // Header has a solid background; keep the shared cover-overlay SVG untouched.
+    function reduceIcon(filename) {
+        var svg = utils.ReadTextFile(filename).replace(/<ellipse\b[^>]*fill="url\(#SVGID_1_\)"[^>]*\/>/, '');
+        return gdi.LoadSVG(svg, EoleScaling.scale(32));
+    }
     black_images = {
         playlist_decrease_icon : gdi.LoadSVG(theme_img_path + "\\icons\\filter_increase.svg",EoleScaling.scale(24)),
         playlist_decrease_hover_icon : gdi.LoadSVG(theme_img_path + "\\icons\\filter_increase_hover.svg",EoleScaling.scale(24)),
+        filters_reduce_icon : reduceIcon(theme_img_path + "\\icons\\filter_decrease.svg"),
+        filters_reduce_hover_icon : reduceIcon(theme_img_path + "\\icons\\filter_decrease_hover.svg"),
     }
     white_images = {
         playlist_decrease_icon : gdi.LoadSVG(theme_img_path + "\\icons\\white\\filter_increase.svg",EoleScaling.scale(24)),
         playlist_decrease_hover_icon : gdi.LoadSVG(theme_img_path + "\\icons\\white\\filter_increase_hover.svg",EoleScaling.scale(24)),
+        filters_reduce_icon : reduceIcon(theme_img_path + "\\icons\\white\\filter_decrease.svg"),
+        filters_reduce_hover_icon : reduceIcon(theme_img_path + "\\icons\\white\\filter_decrease_hover.svg"),
     }
 }
 get_images();
@@ -102,44 +111,40 @@ buttons = {
     Settings: new SimpleButton(0, 8, 21, 21, "Settings", "Settings...", function () {
         if(plman.PlaylistItemCount(plman.ActivePlaylist)>0) draw_menu(buttons.Settings.x+EoleScaling.scale(25),buttons.Settings.y+EoleScaling.scale(25));
     },false,settings_off,settings_hover,ButtonStates.normal),
-    filtersToggle: new SimpleButton(18, 8, 50, 21, "filtersToggle", "Extend filters", function () {
-		if(filters_panel_state.isMaximumValue()) filters_panel_state.decrement(1);
-		else filters_panel_state.increment(1);
-		positionButtons();
-		window.Repaint();
-    },function () {
-		filters_panel_state.setValue(filters_panel_state.max_value);
-		positionButtons();
-		window.Repaint();
-    },black_images.playlist_decrease_icon,black_images.playlist_decrease_hover_icon,ButtonStates.normal,224),
+    filtersToggle: new SimpleButton(18, 1, 50, 24, "filtersToggle", "Extend filters", function () {
+        window.NotifyOthers("playlist_filters_toggle", null);
+    },false,black_images.playlist_decrease_icon,black_images.playlist_decrease_hover_icon,ButtonStates.normal,255),
 }
 
 function positionButtons(){
     margin_left = EoleScaling.scale(25);
     rightpadding = EoleScaling.scale(6);
-    buttons.Settings.y = buttons.filtersToggle.y = EoleScaling.scale(8);
-    buttons.Settings.w = buttons.Settings.h = buttons.filtersToggle.h = EoleScaling.scale(21);
+    buttons.Settings.y = EoleScaling.scale(8);
+    buttons.Settings.w = buttons.Settings.h = EoleScaling.scale(21);
     buttons.filtersToggle.w = EoleScaling.scale(50);
-	buttons.filtersToggle.x=ww-EoleScaling.scale(38);
-	buttons.Settings.x=ww-EoleScaling.scale(40);
+	buttons.Settings.x=ww-EoleScaling.scale(properties.displayToggleBtns ? 40 : 65);
 
 	if(properties.darklayout){
 
-		buttons.filtersToggle.N_img = white_images.playlist_decrease_icon;
-		buttons.filtersToggle.H_img = white_images.playlist_decrease_hover_icon;
+		buttons.filtersToggle.N_img = filters_panel_state.isActive() ? white_images.filters_reduce_icon : white_images.playlist_decrease_icon;
+		buttons.filtersToggle.H_img = filters_panel_state.isActive() ? white_images.filters_reduce_hover_icon : white_images.playlist_decrease_hover_icon;
 
 		buttons.Settings.N_img = settings_off
 		buttons.Settings.H_img = settings_hover
 	} else {
 
-		buttons.filtersToggle.N_img = black_images.playlist_decrease_icon;
-		buttons.filtersToggle.H_img = black_images.playlist_decrease_hover_icon;
+		buttons.filtersToggle.N_img = filters_panel_state.isActive() ? black_images.filters_reduce_icon : black_images.playlist_decrease_icon;
+		buttons.filtersToggle.H_img = filters_panel_state.isActive() ? black_images.filters_reduce_hover_icon : black_images.playlist_decrease_hover_icon;
 
 		buttons.Settings.N_img = settings_off
 		buttons.Settings.H_img = settings_hover
 	}
+    buttons.filtersToggle.x = ww - EoleScaling.scale(26) - Math.round(buttons.filtersToggle.N_img.Width / 2);
+    buttons.filtersToggle.y = Math.max(0, Math.round((wh - buttons.filtersToggle.N_img.Height) / 2));
+    buttons.filtersToggle.h = buttons.filtersToggle.N_img.Height;
+	buttons.filtersToggle.tooltip_text = filters_panel_state.isActive() ? "Reduce filters" : "Extend filters";
+	buttons.filtersToggle.changeState(ButtonStates.normal);
 	if(!properties.displayToggleBtns){
-		buttons.filtersToggle.changeState(ButtonStates.hide);
 		buttons.Settings.changeState(ButtonStates.normal);
 	} else {
 		buttons.filtersToggle.changeState(ButtonStates.normal);
@@ -953,7 +958,20 @@ function on_key_down(vkey) {
 		};
 	}
 };
+var filterSplitDrag = false;
 function on_mouse_move(x, y, m) {
+    if (filterSplitDrag) {
+        if (!(m & 1)) { on_mouse_lbtn_up(x, y); return; }
+        window.NotifyOthers('playlist_filters_splitter', ['move', x, y, m]);
+        return;
+    }
+    if (filters_panel_state.isActive() && !filters_panel_state.isMaximumValue() && globalProperties.enableResizableBorders && y >= 0 && y < EoleScaling.scale(7) && !chooseButton(x, y)) {
+        if (cur_btn) { cur_btn.changeState(ButtonStates.normal); cur_btn = null; g_tooltip.Deactivate(); window.Repaint(); }
+        g_cursor.onMouse('move', x, y, m);
+        g_cursor.setCursor(IDC_SIZENS, 'playlistFilters');
+        return;
+    }
+    if (g_cursor.getActiveZone() === 'playlistFilters') g_cursor.setCursor(IDC_ARROW, '');
 	if(g_cursor.x==x && g_cursor.y==y && (!cur_btn || cur_btn.state != ButtonStates.normal)) return;
 	g_cursor.onMouse("move", x, y, m);
 
@@ -1005,6 +1023,12 @@ function on_mouse_leave() {
     }
 }
 function on_mouse_lbtn_down(x, y) {
+    if (filters_panel_state.isActive() && !filters_panel_state.isMaximumValue() && globalProperties.enableResizableBorders && y >= 0 && y < EoleScaling.scale(7) && !chooseButton(x, y)) {
+        filterSplitDrag = true;
+        cur_btn_down = null;
+        window.NotifyOthers('playlist_filters_splitter', ['down', x, y, 1]);
+        return;
+    }
     cur_btn_down = chooseButton(x, y);
     if (cur_btn_down && (cur_btn_down === buttons.filtersToggle || plman.PlaylistItemCount(plman.ActivePlaylist)>0)) {
 		g_down = true;
@@ -1013,10 +1037,17 @@ function on_mouse_lbtn_down(x, y) {
     }
 }
 function on_mouse_lbtn_up(x, y) {
+    if (filterSplitDrag) {
+        filterSplitDrag = false;
+        window.NotifyOthers('playlist_filters_splitter', ['up', x, y, 0]);
+        g_cursor.setCursor(IDC_ARROW, 'playlistFilters');
+        return;
+    }
     g_down = false;
     cur_btn = chooseButton(x, y);
     if (typeof cur_btn_down === 'object' && cur_btn_down != null) {
-        cur_btn_down.onClick();
+        if (cur_btn_down !== buttons.filtersToggle || cur_btn_down === cur_btn) cur_btn_down.onClick();
+        cur_btn_down = null;
     }
 	if (typeof cur_btn === 'object' && cur_btn != null && (cur_btn === buttons.filtersToggle || plman.PlaylistItemCount(plman.ActivePlaylist)>0)) {
         cur_btn.changeState(ButtonStates.hover);
@@ -1027,10 +1058,12 @@ function on_mouse_mbtn_down(x, y, mask) {
     fb.RunContextCommandWithMetadb("Properties",plman.GetPlaylistItems(plman.ActivePlaylist));
 }
 function on_mouse_lbtn_dblclk(x,y){
+    if (chooseButton(x, y) === buttons.filtersToggle) return;
     plman.ExecutePlaylistDefaultAction(plman.ActivePlaylist,0);
 }
 var returnGenre_Timer=false;
 function on_notify_data(name, info) {
+    if (name === 'playlist_filters_resized') { window.Repaint(); return; }
     if (EoleScaling.onNotify(name, info)) {
         if (black_images.playlist_decrease_icon.Width !== EoleScaling.scale(24)) get_images();
         on_font_changed();
