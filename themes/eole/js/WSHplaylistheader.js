@@ -751,6 +751,7 @@ playlistInfo = function(){
 }
 
 function on_size(w, h) {
+    rememberSideResize();
     ww = typeof w === 'number' ? w : window.Width;
     wh = typeof h === 'number' ? h : window.Height;
 	main_txt_space = 0;
@@ -961,6 +962,7 @@ function on_mouse_lbtn_dblclk(x,y){
 }
 var returnGenre_Timer=false;
 function on_notify_data(name, info) {
+    if (name === "side_panels_resized") { repaintSideResize(); return; }
     if (name === 'playlist_filters_resized') { window.Repaint(); return; }
     if (EoleScaling.onNotify(name, info)) {
         if (black_images.playlist_decrease_icon.Width !== EoleScaling.scale(24)) get_images();

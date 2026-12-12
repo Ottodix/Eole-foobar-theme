@@ -1824,7 +1824,6 @@ oBrowser = function(name) {
     };
 
     this.setSize = function(x, y, w, h) {
-        var heightOnly = this.w === w && this.h !== h;
         this.x = x;
         this.y = y;
         this.w = w;
@@ -1842,7 +1841,7 @@ oBrowser = function(name) {
         // scrollbar update
         this.scrollbar.updateScrollbar();
 
-        this.update(heightOnly);
+        this.update(true);
 
         if(properties.DropInplaylist) pman.setSize(ww, y + filterPx(45), ww, Math.max(0, h - filterPx(90)));
     };
@@ -4357,6 +4356,7 @@ var g_rightClickedIndex = -1;
 var PanelToggleButtons_height=0;
 // START
 function on_size(w, h) {
+    rememberSideResize();
     window.DlgCode = 0x0004;
 
     w = typeof w === "number" ? w : window.Width;
@@ -4597,18 +4597,10 @@ function on_mouse_rbtn_up(x, y){
 };
 
 function on_mouse_move(x, y, m) {
-    if(g_cursor.x == x && g_cursor.y == y) return;
+    if(g_cursor.x == x && g_cursor.y == y && !g_resizing.isResizing()) return;
 	g_cursor.onMouse("move", x, y, m);
 	var isResizing = g_resizing.on_mouse("move", x, y, m, main_panel_state.isEqual(0) && !brw.scrollbar.cursorHover && !brw.scrollbar.cursorDrag);
-	if(isResizing){
-		if(g_resizing.resizing_x>x+5){
-			g_resizing.resizing_x = x;
-			libraryfilter_width.decrement(5);
-		} else if(g_resizing.resizing_x<x-5){
-			g_resizing.resizing_x = x;
-			libraryfilter_width.increment(5);
-		}
-	} else {
+	if(!isResizing){
 		if(properties.showPanelToggleButtons && filters_panel_state.isActive()){
 			var old = cur_btn;
 			cur_btn = chooseButton(x, y);
@@ -4762,7 +4754,7 @@ function on_drag_drop(action, x, y, mask) {
 }
 
 function on_drag_over(action, x, y, mask) {
-    if(x == g_cursor.x && y == g_cursor.y) return true;
+    if(x == g_cursor.x && y == g_cursor.y && !g_resizing.isResizing()) return true;
 	if(!brw.drag_moving){
 		action.Effect = 0;
 		return;
@@ -5452,6 +5444,7 @@ function on_playlist_items_selection_change() {
 };
 
 function on_focus(is_focused) {
+	if (!is_focused && g_resizing.isResizing()) g_resizing.on_mouse("lbtn_up", -1, -1);
     g_focus = is_focused;
     if(!is_focused && g_filterbox.inputbox.edit) {
 		g_filterbox.inputbox.on_focus(is_focused)
@@ -5489,6 +5482,7 @@ function g_sendResponse() {
 };
 
 function on_notify_data(name, info) {
+    if (name === "side_panels_resized") { repaintSideResize(); return; }
     if (EoleScaling.onNotify(name, info)) { refreshFiltersScale(); return; }
     switch(name) {
 		case "setGlobalParameter":
