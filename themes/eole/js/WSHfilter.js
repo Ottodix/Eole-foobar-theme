@@ -4880,6 +4880,7 @@ function get_images() {
 function get_colors() {
 	get_colors_global();
 	if(properties.darklayout){
+		colors.lightgrey_bg = properties.ParentName == "Library" ? GetGrey(27) : colors.normal_bg;
 		colors.normal_txt = GetGrey(180);
 		colors.grid_txt = GetGrey(255)
 		colors.grid_bg = GetGrey(0,190)

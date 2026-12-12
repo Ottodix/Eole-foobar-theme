@@ -2598,6 +2598,7 @@ function get_images() {
 function get_colors() {
 	get_colors_global();
 	if(properties.darklayout){
+		colors.lightgrey_bg = GetGrey(27);
 		colors.icon_opacity = 200;
 		colors.normal_txt = GetGrey(180);	
 		colors.full_txt = GetGrey(255);		
