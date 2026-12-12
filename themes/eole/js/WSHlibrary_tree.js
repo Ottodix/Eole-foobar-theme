@@ -4849,6 +4849,7 @@ function on_focus(is_focused) {
 function get_colors() {
 	get_colors_global();
     if (properties.darklayout) {
+		colors.lightgrey_bg = GetGrey(27);
 		colors.normal_txt = GetGrey(180);				
 		colors.btn_inactive_opacity = 140;
 		colors.inactive_txt = GetGrey(140);
