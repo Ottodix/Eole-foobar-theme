@@ -3235,8 +3235,7 @@ oBrowser = function(name) {
 				pman.draw(gr);
 			};
 
-			if(g_resizing.isResizing()) gr.FillSolidRect(ww-1, 0, 1, wh, colors.dragdrop_marker_line);
-			else if(this.draw_right_line) gr.FillSolidRect(ww-1, 0, 1, wh, colors.sidesline);
+			if(this.draw_right_line) gr.FillSolidRect(ww-1, 0, 1, wh, colors.sidesline);
 
             // draw scrollbar
             if(filterScroll.enabled && pman.state !=1) {

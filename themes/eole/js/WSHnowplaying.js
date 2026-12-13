@@ -453,8 +453,7 @@ function on_paint(gr) {
 		gr.FillGradRect(side_padding, 0, ww - side_padding*2, 1, 0, RGBA(0, 0, 0, 0), colors.border, 0.5);		
 	}
 
-	if(g_resizing.showResizeBorder()) gr.FillSolidRect(0, 0, 1, wh, colors.dragdrop_marker_line);
-	else gr.FillSolidRect(0, 0, 1, wh, colors.sidesline);
+	gr.FillSolidRect(0, 0, 1, wh, colors.sidesline);
 }
 function on_size(w, h) {
     rememberSideResize();

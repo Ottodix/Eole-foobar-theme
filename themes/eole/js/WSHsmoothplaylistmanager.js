@@ -1306,8 +1306,7 @@ oBrowser = function(name) {
 			if(managerScroll.enabled)  {
 				brw.scrollbar && brw.scrollbar.draw(gr);
 			};
-			if(g_resizing.isResizing()) gr.FillSolidRect(ww-1, 0, 1, wh, colors.dragdrop_marker_line);
-			else gr.FillSolidRect(ww-1, 0, 1, wh, colors.sidesline);
+			gr.FillSolidRect(ww-1, 0, 1, wh, colors.sidesline);
 
         };
     };

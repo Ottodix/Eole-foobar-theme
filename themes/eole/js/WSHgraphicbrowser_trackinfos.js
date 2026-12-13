@@ -5272,11 +5272,6 @@ oBrowser = function(name) {
                 if(g_plmanager.isOpened) g_plmanager.draw(gr);
             }
 
-			if(g_resizing.isResizing()) {
-				if(g_resizing.resizing_right_active) gr.FillSolidRect(ww-1, 0, 1, wh, colors.dragdrop_marker_line);
-				else gr.FillSolidRect(0, 0, 1, wh, colors.dragdrop_marker_line);
-			}
-
             if(this.groups_draw.length == 0) { // library empty
                 var px = 0;
                 var py = this.y + Math.floor(this.h / 2);
