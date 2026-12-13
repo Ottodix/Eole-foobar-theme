@@ -3416,7 +3416,9 @@ function FormatWallpaper(image, iw, ih, interpolation_mode, display_mode, angle,
     };
 };
 function openCoverFullscreen(metadb){
+	if (!metadb) return;
 	var img = utils.GetAlbumArtV2(metadb, 0, false);
+	if (!img) return;
 	var filepath = cover_img_cache+"\\original_size."+globalProperties.ImageCacheExt;
 	img.SaveAs(filepath, globalProperties.ImageCacheFileType);
 	var WshShell = new ActiveXObject("WScript.Shell");		
