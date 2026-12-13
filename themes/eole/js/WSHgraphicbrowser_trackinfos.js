@@ -7146,7 +7146,7 @@ function get_colors() {
 				colors.showlist_border_color = GetGrey(255,30);
 				break;
 		}
-		colors.grad_bottom_1 = GetGrey(22);
+		colors.grad_bottom_1 = GetGrey(0,70);
 		colors.grad_bottom_2 = GetGrey(0,0);
 		colors.fading_bottom_height = 65;
 
@@ -7229,9 +7229,9 @@ function get_colors() {
 				colors.showlist_border_color = GetGrey(210);
 				break;
 		}
-		colors.grad_bottom_1 = GetGrey(246);
-		colors.grad_bottom_2 = GetGrey(230,0);
-		colors.fading_bottom_height = 39;
+		colors.grad_bottom_1 = GetGrey(0,10);
+		colors.grad_bottom_2 = GetGrey(0,0);
+		colors.fading_bottom_height = 30;
 
 		colors.grad_bottom_12 = GetGrey(0,15);
 		colors.grad_bottom_22 = GetGrey(0,0);
