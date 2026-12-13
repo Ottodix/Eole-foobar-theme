@@ -2965,6 +2965,7 @@ function populate() {
 
 
 function on_size(w, h) {
+    rememberSideResize();
 	ui.w = typeof w === "number" ? w : window.Width;
 	ui.h = typeof h === "number" ? h : window.Height;
 	ww = ui.w;
@@ -4774,19 +4775,11 @@ function on_mouse_mbtn_down(x, y) {
 }
 
 function on_mouse_move(x, y, m) {
-    if (p.m_x == x && p.m_y == y) return;
+    if (p.m_x == x && p.m_y == y && !g_resizing.isResizing()) return;
 	g_cursor.onMouse("move", x, y, m);
 
 	var isResizing = g_resizing.on_mouse("move", x, y, m, !sbar.hover && !sbar.b_is_dragging);
-	if(isResizing){
-		if(g_resizing.resizing_x>x+5){
-			g_resizing.resizing_x = x;
-			libraryfilter_width.decrement(5);
-		} else if(g_resizing.resizing_x<x-5){
-			g_resizing.resizing_x = x;
-			libraryfilter_width.increment(5);
-		}
-	} else {
+	if(!isResizing){
 		if (p.s_show) sL.move(x, y);
 		if (p.s_show || ui.scrollbar_show) but.move(x, y);
 
@@ -4839,6 +4832,7 @@ function on_mouse_wheel(step, stepstrait, delta) {
 }
 
 function on_focus(is_focused) {
+	if (!is_focused && g_resizing.isResizing()) g_resizing.on_mouse("lbtn_up", -1, -1);
     g_focus = is_focused;
     if(!is_focused && p.s_search) {
 		sL.on_focus(is_focused)
@@ -4963,6 +4957,7 @@ function get_images() {
 	reset_bt = new button(images.resetIcon_off, images.resetIcon_ov, images.resetIcon_dn,"reset_bt", "Reset filter");
 };
 function on_notify_data(name, info) {
+    if (name === "side_panels_resized") { repaintSideResize(); return; }
     if (EoleScaling.onNotify(name, info)) { refreshLibraryTreeScale(); return; }
     switch(name) {
         case "use_ratings_file_tags":

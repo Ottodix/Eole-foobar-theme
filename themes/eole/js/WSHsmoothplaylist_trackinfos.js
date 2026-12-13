@@ -3361,8 +3361,7 @@ oBrowser = function(name) {
 					} catch(e) {console.log(e)};
 				}
             };
-			if(g_resizing.showResizeBorder()) gr.FillSolidRect(0, 0, 1, wh, colors.dragdrop_marker_line);
-			else if(this.drawLeftLine) gr.FillSolidRect(0, 0, 1, wh, colors.sidesline);
+			if(this.drawLeftLine) gr.FillSolidRect(0, 0, 1, wh, colors.sidesline);
 
 			if(cScrollBar.enabled && pman.state !=1)  {
 				brw.scrollbar && brw.scrollbar.draw(gr);
@@ -4950,6 +4949,7 @@ var g_image_cache = false;
 
 // START
 function on_size() {
+    rememberSideResize();
     window.DlgCode = 0x0004;
 
     ww = Math.max(window.Width,globalProperties.miniMode_minwidth);
@@ -5261,7 +5261,7 @@ function on_mouse_rbtn_up(x, y){
 }
 
 function on_mouse_move(x, y, m) {
-	if(g_cursor.x==x && g_cursor.y==y) return;
+	if(g_cursor.x==x && g_cursor.y==y && !g_resizing.isResizing()) return;
 	g_cursor.onMouse("move", x, y, m);
 
     // inputBox
@@ -5270,15 +5270,7 @@ function on_mouse_move(x, y, m) {
     };
 
 	var isResizing = g_resizing.on_mouse("move", x, y, m, layout_state.isEqual(0));
-	if(isResizing){
-		if(g_resizing.resizing_x>x+5){
-			g_resizing.resizing_x = x;
-			rightplaylist_width.increment(5);
-		} else if(g_resizing.resizing_x<x-5){
-			g_resizing.resizing_x = x;
-			rightplaylist_width.decrement(5);
-		}
-	} else {
+	if(!isResizing){
 		if(properties.DropInplaylist && pman.state == 1) {
 			pman.on_mouse("move", x, y);
 		} else if(brw.drag_tracks){
@@ -6547,6 +6539,7 @@ function on_playlist_items_selection_change() {
 };
 
 function on_focus(is_focused) {
+	if (!is_focused && g_resizing.isResizing()) g_resizing.on_mouse("lbtn_up", -1, -1);
     g_focus = is_focused;
     if(!is_focused && g_filterbox.inputbox.edit) {
 		g_filterbox.inputbox.on_focus(is_focused)
@@ -6619,6 +6612,7 @@ function stopFlashNowPlaying() {
 	cNowPlaying.flash = false;
 }
 function on_notify_data(name, info) {
+    if (name === "side_panels_resized") { repaintSideResize(); return; }
     if (EoleScaling.onNotify(name, info)) { refreshSmoothGeometry(); return; }
     switch(name) {
 		case "setGlobalParameter":

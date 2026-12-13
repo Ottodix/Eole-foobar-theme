@@ -5272,11 +5272,6 @@ oBrowser = function(name) {
                 if(g_plmanager.isOpened) g_plmanager.draw(gr);
             }
 
-			if(g_resizing.isResizing()) {
-				if(g_resizing.resizing_right_active) gr.FillSolidRect(ww-1, 0, 1, wh, colors.dragdrop_marker_line);
-				else gr.FillSolidRect(0, 0, 1, wh, colors.dragdrop_marker_line);
-			}
-
             if(this.groups_draw.length == 0) { // library empty
                 var px = 0;
                 var py = this.y + Math.floor(this.h / 2);
@@ -6258,6 +6253,7 @@ function toggleBlurWallpaper(wallpaper_blur_state){
 
 // ============================================= JScript Callbacks ===========================================================
 function on_size(w, h) {
+    rememberSideResize();
     cFilterBox.h = EoleScaling.scale(40); cFilterBox.paddingInboxCursor = EoleScaling.scale(7);
     w = typeof w === "number" ? w : window.Width;
     h = typeof h === "number" ? h : window.Height;
@@ -6892,29 +6888,11 @@ function on_mouse_rbtn_down(x, y){
 }
 function on_mouse_move(x, y, m) {
 
-    if(x == g_cursor.x && y == g_cursor.y) return;
+    if(x == g_cursor.x && y == g_cursor.y && !g_resizing.isResizing()) return;
 	g_cursor.onMouse("move", x, y, m);
 
 	var isResizing = g_resizing.on_mouse("move", x, y, m, layout_state.isEqual(0));
-	if(isResizing){
-		if(g_resizing.resizing_right_active){
-			if(g_resizing.resizing_x>x+5){
-				g_resizing.resizing_x = x;
-				rightplaylist_width.increment(5);
-			} else if(g_resizing.resizing_x<x-5){
-				g_resizing.resizing_x = x;
-				rightplaylist_width.decrement(5);
-			}
-		} else {
-			if(g_resizing.resizing_x>x+5){
-				g_resizing.resizing_x = x;
-				libraryfilter_width.decrement(5);
-			} else if(g_resizing.resizing_x<x-5){
-				g_resizing.resizing_x = x;
-				libraryfilter_width.increment(5);
-			}
-		}
-	} else {
+	if(!isResizing){
 		g_ishover = (x > 0 && x < ww && y > 0 && y < wh);
 		g_ishover && brw.on_mouse("move", x, y);
 
@@ -7641,6 +7619,7 @@ function on_drag_over(action, x, y, mask) {
     g_cursor.y = y;
 }
 function on_notify_data(name, info) {
+    if (name === "side_panels_resized") { repaintSideResize(); return; }
     if (EoleScaling.onNotify(name, info)) { refreshBrowserScale(); return; }
     switch(name) {
 		case "setGlobalParameter":
@@ -8081,6 +8060,7 @@ function on_key_down(vkey) {
 	};
 };
 function on_focus(is_focused) {
+	if (!is_focused && g_resizing.isResizing()) g_resizing.on_mouse("lbtn_up", -1, -1);
 	g_filterbox.on_focus(is_focused)
 }
 /*function on_item_focus_change(){

@@ -990,6 +990,24 @@ oUIHacks = function () {
     };
 };
 var g_uihacks = new oUIHacks();
+var sideResizeWidth = window.Width, sideResizeDamage = 0;
+function rememberSideResize() {
+    sideResizeDamage += Math.abs(window.Width - sideResizeWidth);
+    sideResizeWidth = window.Width;
+}
+function repaintSideResize() {
+    var width = window.Width, height = window.Height;
+    if (!sideResizeDamage || !window.IsVisible || width <= 0 || height <= 0) return;
+    var damage = Math.min(width, sideResizeDamage + 1);
+    sideResizeDamage = 0;
+    if (typeof repaint_main !== "undefined") repaint_main = true;
+    if (typeof repaintforced !== "undefined") repaintforced = false;
+    if (damage * 2 >= width) window.RepaintRect(0, 0, width, height, true);
+    else {
+        window.RepaintRect(0, 0, damage, height);
+        window.RepaintRect(width - damage, 0, damage, height, true);
+    }
+}
 function Resizing(panelName, resizing_left,resizing_right, y_min, y_max) {
 	this.resizing_left = typeof resizing_left !== 'undefined' ? resizing_left : false;
 	this.resizing_right = typeof resizing_right !== 'undefined' ? resizing_right : false;
@@ -1000,8 +1018,6 @@ function Resizing(panelName, resizing_left,resizing_right, y_min, y_max) {
 	this.over_resizing_right = false;
 	this.resizing_left_active = false;
 	this.resizing_right_active = false;
-	this.resizing_x = 0;
-	this.resizing_activate_x = -1;
 	this.show_resize_border = false;
 	this.enableWindowSizing = function(m){
 		g_uihacks.EnableSizing(m);
@@ -1018,80 +1034,58 @@ function Resizing(panelName, resizing_left,resizing_right, y_min, y_max) {
 		g_uihacks.DisableSizing(m);
 	}
 	this.deactivatePanelSizing = function(){
-		if(globalProperties.enableResizableBorders){
+		{
 			if(this.resizing_left_active) window.NotifyOthers("resizingleft_"+this.panelName,false);
 			if(this.resizing_right_active) window.NotifyOthers("resizingright_"+this.panelName,false);
 			this.resizing_left_active = false;
 			this.resizing_right_active = false;
 			this.over_resizing_left = false;
 			this.over_resizing_right = false;
-			this.resizing_x = 0;
 			window.Repaint();
 			if(g_cursor.getActiveZone()==this.panelName) g_cursor.setCursor(IDC_ARROW,2);
 		}
 	}
-	this.on_mouse = function(event, x, y, m, resizing){
-		var resizing = typeof resizing !== 'undefined' ? resizing : true;
-		switch(event){
-			case "move":
-				if(globalProperties.enableResizableBorders){
-					this.over_resizing_right = this.over_resizing_left = false;
-					if(resizing){
-						if(this.resizing_right && x>ww-10 && y>this.y_min && y<wh-this.y_max){
-							this.over_resizing_right = true;
-							this.resizing_activate_x = x;
-							this.over_resizing_left = false;
-							if(g_cursor.getCursor()!=IDC_SIZEWE) g_cursor.setCursor(IDC_SIZEWE,this.panelName,5);
-						} else if(this.resizing_left && x<10 && y>this.y_min && y<wh-this.y_max){
-							this.over_resizing_left = true;
-							this.resizing_activate_x = x;
-							this.over_resizing_right = false;
-							if(g_cursor.getCursor()!=IDC_SIZEWE) g_cursor.setCursor(IDC_SIZEWE,this.panelName,5);
-						} else if(g_cursor.getActiveZone()==this.panelName && !this.resizing_left_active){
-							g_cursor.setCursor(IDC_ARROW,'1');
-							this.over_resizing_left = false;
-							this.resizing_activate_x = -1;
-							this.over_resizing_right = false;
-						} else {
-							this.over_resizing_left = false;
-							this.resizing_activate_x = -1;
-							this.over_resizing_right = false;
-						}
-					}
-				}
-				return (this.resizing_left_active || this.resizing_right_active);
-				//this.enableWindowSizing(m);
-			break;
-			case "lbtn_down":
-				if(globalProperties.enableResizableBorders && resizing && this.resizing_activate_x==x){
-					if(this.over_resizing_left){
-						this.resizing_left_active = true;
-						window.NotifyOthers("resizingleft_"+this.panelName,true);
-						this.resizing_x = x;
-						window.Repaint();
-					}
-					else if(this.over_resizing_right){
-						this.resizing_right_active = true;
-						window.NotifyOthers("resizingright_"+this.panelName,true);
-						this.resizing_x = x;
-						window.Repaint();
-					}
-					if(typeof g_tooltip == 'object') g_tooltip.Deactivate();
-				}
-				this.disableWindowSizing(m);
-				return (this.resizing_left_active || this.resizing_right_active);
-			break;
-			case "lbtn_up":
-				var return_var = (this.resizing_left_active || this.resizing_right_active);
-				this.deactivatePanelSizing();
-				this.enableWindowSizing(m);
-				return return_var;
-			break;
-			case "leave":
-				g_cursor.setCursor(IDC_ARROW,3);
-			break;
-		}
-	}
+	this.notifyResize = function(event, x, m) {
+        var edge = this.resizing_right_active ? "right" : "left";
+        var name = this.panelName === "rightsidebar" || (this.panelName === "graphicbrowser" && edge === "right") ? "rightplaylist_width" : this.panelName === "playlistmanager" ? "playlistpanel_width" : "libraryfilter_width";
+        window.NotifyOthers("side_panel_splitter", [event, name, edge, x, ww, m]);
+    };
+    this.on_mouse = function(event, x, y, m, resizing) {
+        resizing = typeof resizing !== 'undefined' ? resizing : true;
+        if (event === "lbtn_up" || (this.isResizing() && (!globalProperties.enableResizableBorders || (event === "move" && !(m & 1))))) {
+            var active = this.isResizing();
+            if (active) this.notifyResize("up", x, m);
+            this.deactivatePanelSizing();
+            this.enableWindowSizing(m);
+            return active;
+        }
+        if (event === "leave") {
+            if (!this.isResizing()) g_cursor.setCursor(IDC_ARROW, 3);
+            return this.isResizing();
+        }
+        if (event === "move" && this.isResizing()) {
+            this.notifyResize("move", x, m);
+            g_cursor.setCursor(IDC_SIZEWE, this.panelName);
+            return true;
+        }
+        var hit = EoleScaling.scale(7);
+        var inside = globalProperties.enableResizableBorders && resizing && y > this.y_min && y < wh - this.y_max;
+        this.over_resizing_right = !!(inside && this.resizing_right && x >= ww - hit && x < ww);
+        this.over_resizing_left = !!(inside && this.resizing_left && x >= 0 && x < hit);
+        if (this.over_resizing_right || this.over_resizing_left) g_cursor.setCursor(IDC_SIZEWE, this.panelName);
+        else if (g_cursor.getActiveZone() === this.panelName) g_cursor.setCursor(IDC_ARROW, 2);
+        if (event === "lbtn_down") {
+            this.resizing_right_active = this.over_resizing_right;
+            this.resizing_left_active = this.over_resizing_left;
+            if (this.isResizing()) {
+                this.notifyResize("down", x, m);
+                window.NotifyOthers((this.resizing_right_active ? "resizingright_" : "resizingleft_") + this.panelName, true);
+                if (typeof g_tooltip === "object") g_tooltip.Deactivate();
+            }
+            this.disableWindowSizing(m);
+        }
+        return this.isResizing();
+    };
 	this.on_drag = function(event, x, y, m){
 		switch(event){
 			case "move":
