@@ -1283,7 +1283,8 @@ oBrowser = function(name) {
 				}
 			}
 			// draw bottom gradient
-			gr.FillGradRect(0, wh-colors.fading_bottom_height+2, ww, colors.fading_bottom_height, 90, colors.grad_bottom_2,  colors.grad_bottom_1,1);
+			var fadeHeight = Math.min(wh, colors.fading_bottom_height);
+			if(ww > 0 && fadeHeight > 0) gr.FillGradRect(0, wh-fadeHeight, ww, fadeHeight, 90, colors.grad_bottom_2, colors.grad_bottom_1,1);
 
             // draw header
             if(properties.showHeaderBar) {
@@ -2617,7 +2618,7 @@ function get_colors() {
 
 		colors.grad_bottom_1 = GetGrey(0,10);
 		colors.grad_bottom_2 = GetGrey(0,0);
-		colors.fading_bottom_height = 39;
+		colors.fading_bottom_height = 30;
 
 		if(properties.showwallpaper) {
 			colors.headerbar_line = GetGrey(0,40);

@@ -3193,6 +3193,10 @@ oBrowser = function(name) {
 					} else {
 						gr.GdiDrawText(text2, filterFonts.italicplus1, colors.faded_txt, this.x, py - 50, this.w, 100, DT_CENTER | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
 					}
+				if(main_panel_state.isEqual(0))
+					gr.FillGradRect(0, wh-colors.fading_bottom_height, ww, colors.fading_bottom_height, 90, colors.grad_bottom_color2,  colors.grad_bottom_color_library_panel,1);
+				else
+					gr.FillGradRect(0, wh-colors.fading_bottom_height, ww, colors.fading_bottom_height, 90, colors.grad_bottom_color2,  colors.grad_bottom_color1,1);
 			} else { // no track, playlist is empty
 					var px = 0;
 					var line_width = Math.min(130,Math.round(this.w-40));
