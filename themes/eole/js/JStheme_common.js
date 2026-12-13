@@ -985,8 +985,8 @@ oUIHacks = function () {
     this.setAero = function () {};
     this.setAeroEffect = function () {};
     this.setFrameStyle = function (style) {
-        // UIHacks NoBorder was 3; JSplitter's documented FrameStyle.NoBorder is 2.
-        fb.Window.FrameStyle = style === 3 ? 2 : style;
+        // UIHacks NoBorder(3) -> JSplitter NoCaption(1), keeping the native frame.
+        fb.Window.FrameStyle = style === 3 ? 1 : style;
     };
 };
 var g_uihacks = new oUIHacks();
