@@ -1993,80 +1993,68 @@ function process_string(str){
     }
     return str_;
 }
+function quickSearchFieldQuery(field, value) {
+	var v = trim1(value);
+	if (!v) return '';
+	if (v.indexOf('"') >= 0) {
+		return '"$replace(' + field + ',$char(34),)" IS "' + v.replace(/"/g, '') + '"';
+	}
+	return field + ' IS "' + v + '"';
+}
+function quickSearchMultiFieldQuery(metadb, metaField, queryField, fallbackTf) {
+	var count = parseInt(fb.TitleFormat('$meta_num(' + metaField + ')').EvalWithMetadb(metadb), 10) || 0;
+	var parts = [];
+	for (var i = 0; i < count; i++) {
+		var val = trim1(fb.TitleFormat('$meta(' + metaField + ',' + i + ')').EvalWithMetadb(metadb));
+		if (!val) continue;
+		if (val.indexOf('"') >= 0) {
+			parts.push('"$replace(*$meta_sep(' + metaField + ',*)*,$char(34),)" HAS "*' + val.replace(/"/g, '') + '*"');
+		} else {
+			parts.push(queryField + ' IS "' + val + '"');
+		}
+	}
+	if (!parts.length && fallbackTf) {
+		var fallback = trim1(fallbackTf.EvalWithMetadb(metadb));
+		if (fallback) parts.push(quickSearchFieldQuery(queryField, fallback));
+	}
+	return parts.join(' OR ');
+}
 function quickSearch(start,search_function){
+	if (!start) return false;
+	var query = '';
+	switch(search_function) {
+		case 'artist':
+			query = quickSearchMultiFieldQuery(start, 'artist', '%artist%', globalProperties.tf_albumartist);
+			break;
+		case 'album':
+			query = quickSearchFieldQuery('%album%', globalProperties.tf_album.EvalWithMetadb(start));
+			break;
+		case 'genre':
+			query = quickSearchMultiFieldQuery(start, 'genre', '%genre%', globalProperties.tf_genre);
+			break;
+		case 'date':
+			query = quickSearchFieldQuery('%date%', globalProperties.tf_date.EvalWithMetadb(start));
+			break;
+		case 'title':
+			query = quickSearchFieldQuery('%title%', globalProperties.tf_title.EvalWithMetadb(start));
+			break;
+		default:
+			return false;
+	}
+	if (!query) return false;
 	if(layout_state.isEqual(0) && (main_panel_state.isEqual(2) || main_panel_state.isEqual(3) || main_panel_state.isEqual(4))){
 		main_panel_state.setValue(0);
 		on_notify_data("main_panel_state_force",main_panel_state.value);
 	}
-	switch(search_function) {
-		case 'artist':
-			var arr = globalProperties.tf_albumartist.EvalWithMetadb(start);
-			try{
-				//artist_items = fb.GetQueryItems(fb.GetLibraryItems(), "%artist% IS "+trim1(arr)+" OR %album artist% IS "+trim1(arr));
-				artist_items = fb.GetQueryItems(fb.GetLibraryItems(), '"*$meta_sep(artist,*)*" HAS *'+trim1(arr)+'*');
-				//artist_items = fb.GetQueryItems(fb.GetLibraryItems(), '"$meta(artist,0)" IS '+trim1(arr)+' OR "$meta(artist,1)" IS '+trim1(arr)+' OR "$meta(artist,2)" IS '+trim1(arr)+' OR "$meta(artist,3)" IS '+trim1(arr)+' OR "$meta(artist,4)" IS '+trim1(arr)+' OR "$meta(artist,5)" IS '+trim1(arr)+' OR "$meta(artist,6)" IS '+trim1(arr));				
-				if(artist_items.Count>0){
-					artist_items.OrderByFormat(globalProperties.tf_order, 1);
-					apply_playlist(artist_items,false,false);
-				} else {
-					return false;
-				}
-				artist_items = undefined;
-			} catch(e) {return false;}
-			break;
-		case 'album':
-			var arr = globalProperties.tf_album.EvalWithMetadb(start);
-			try{
-				album_items = fb.GetQueryItems(fb.GetLibraryItems(), "%album% IS "+trim1(arr));
-				if(album_items.Count>0){
-					album_items.OrderByFormat(globalProperties.tf_order, 1);
-					apply_playlist(album_items,false,false);
-				} else {
-					return false;
-				}
-				album_items = undefined;
-			} catch(e) {return false;}
-			break;
-		case 'genre':
-			var arr = globalProperties.tf_genre.EvalWithMetadb(start);
-			try{
-				genre_items = fb.GetQueryItems(fb.GetLibraryItems(), "%genre% IS "+trim1(arr));
-				if(genre_items.Count>0){
-					genre_items.OrderByFormat(globalProperties.tf_order, 1);
-					apply_playlist(genre_items,false,false);
-				} else {
-					return false;
-				}
-				genre_items = undefined;
-			} catch(e) {return false;}
-			break;
-		case 'date':
-			var arr = globalProperties.tf_date.EvalWithMetadb(start);
-			try{
-				date_items = fb.GetQueryItems(fb.GetLibraryItems(), "%date% IS "+trim1(arr));
-				if(date_items.Count>0){
-					date_items.OrderByFormat(globalProperties.tf_order, 1);
-					apply_playlist(date_items,false,false);
-				} else {
-					return false;
-				}
-				date_items = undefined;
-			} catch(e) {return false;}
-			break;
-		case 'title':
-			var arr = globalProperties.tf_title.EvalWithMetadb(start);
-			try{
-				title_items = fb.GetQueryItems(fb.GetLibraryItems(), "%title% IS "+trim1(arr));
-				if(title_items.Count>0){
-					title_items.OrderByFormat(globalProperties.tf_order, 1);
-					apply_playlist(title_items,false,false);
-				} else {
-					return false;
-				}
-				title_items = undefined;
-			} catch(e) {return false;}
-			break;
-	}
+	try{
+		var items = fb.GetQueryItems(fb.GetLibraryItems(), query);
+		if(items.Count>0){
+			items.OrderByFormat(globalProperties.tf_order, 1);
+			apply_playlist(items,false,false);
+		} else {
+			return false;
+		}
+	} catch(e) {return false;}
 	return true;
 }
 function shuffleList(metadb_list) {
