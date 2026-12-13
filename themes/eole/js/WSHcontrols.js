@@ -350,7 +350,7 @@ function build_images(){
 	rating5_img_hover = gdi.LoadSVG(theme_img_path + "\\" + theme_path + "\\rating_5_hover.svg",EoleScaling.scale(32));
 	rating5_img = gdi.LoadSVG(theme_img_path + "\\" + theme_path + "\\rating_5.svg",EoleScaling.scale(32));
 
-    volume_popup_img = EoleScaling.getFactor() === 1 ? volume3_img : volume3_img.Resize(controlsPx(volume3_img.Width), controlsPx(volume3_img.Height), 2);
+    volume_popup_img = volume3_img;
 	slider_cursor = gdi.CreateImage(volume_vars.ellipse_diameter_start+controlsPx(3), volume_vars.ellipse_diameter_start+controlsPx(3));
 	gb = slider_cursor.GetGraphics();
 		gb.SetSmoothingMode(2);
