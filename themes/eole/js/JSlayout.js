@@ -24,6 +24,12 @@ var EoleLayout = {
             ['library', 'playlists', 'artist_info', 'visualization', 'lyrics'].forEach(function (name, i) {
                 place(name, full && view === i, 0, top, side[i] ? w - width : w, body);
             });
+            if (full && infos[view] > 0 && s.trackinfostext_state && s.sidebar_cover_metrics) {
+                var metrics = s.sidebar_cover_metrics;
+                var coverSize = Math.floor(width * 0.825);
+                var reserve = Math.min(playlistHeaderHeight * 2,Math.floor(Math.max(0,body) * 0.25));
+                infoHeight = Math.max(0,Math.min(Math.ceil(coverSize * metrics[2]) + metrics[1] + metrics[0],body - reserve));
+            }
             place('now_playing', !full || side[view], full ? w - width : 0,
                 full && infos[view] === 1 ? top + infoHeight : top, width, full ? body - infoHeight : body);
             place('track_infos', full && side[view] && infos[view] > 0, w - width,
@@ -88,6 +94,7 @@ if (typeof module !== 'undefined') module.exports = EoleLayout;
 if (typeof window !== 'undefined' && typeof eoleContainer !== 'undefined') {
     include(fb.ProfilePath + 'themes\\eole\\js\\JSdpi_diagnostics.js');
     // Only this container owns the horizontal Filters/Playlist boundary.
+    var sidebarCoverMetrics = null, firstRootPaint = eoleContainer === 'root';
     var playlistSplitter = eoleContainer === 'playlist_panel' ? {
         ratio: window.GetProperty('PLAYLIST: Filter height ratio', -1),
         preset: window.GetProperty('PLAYLIST: Filter height preset', -1),
@@ -137,6 +144,7 @@ if (typeof window !== 'undefined' && typeof eoleContainer !== 'undefined') {
         eoleStates.forEach(function (state) { s[state.name] = state.value; });
         if (playlistSplitter && playlistSplitter.preset === s.filters_panel_state)
             s.filters_panel_ratio = playlistSplitter.ratio;
+        if (sidebarCoverMetrics) s.sidebar_cover_metrics = sidebarCoverMetrics;
         return s;
     }
     function updateLayout(dragging) {
@@ -250,6 +258,16 @@ if (typeof window !== 'undefined' && typeof eoleContainer !== 'undefined') {
             }
             return;
         }
+        if (name === 'sidebar_cover_metrics') {
+            if (eoleContainer !== 'root' || typeof info !== 'string') return;
+            var metrics = info.split(":").map(Number);
+            if (metrics.length !== 3 || !metrics.every(function(n) { return isFinite(n) && n >= 0; })) return;
+            if (!sidebarCoverMetrics || metrics.some(function(n,i) { return n !== sidebarCoverMetrics[i]; })) {
+                sidebarCoverMetrics = metrics;
+                updateLayout();
+            }
+            return;
+        }
         if (EoleScaling.onNotify(name, info)) {
             finishSideResize();
             if (eoleContainer === 'playlist' || eoleContainer === 'root' || playlistSplitter) updateLayout();
@@ -265,5 +283,12 @@ if (typeof window !== 'undefined' && typeof eoleContainer !== 'undefined') {
         if (state) state.value = info;
         if (state || name === 'eole_layout_changed') updateLayout();
     }
+    function on_paint(gr) {
+        if (firstRootPaint) {
+            firstRootPaint = false;
+            if (!sidebarCoverMetrics) window.NotifyOthers("sidebar_cover_metrics_request", null);
+        }
+    }
     updateLayout();
+    if (eoleContainer === 'root') window.NotifyOthers("sidebar_cover_metrics_request", null);
 }
