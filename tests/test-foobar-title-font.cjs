@@ -40,7 +40,7 @@ vm.runInContext(matchSource(titleBar, /^var titleFonts = \{\};\r?\nfunction upda
 vm.runInContext(read('JSbutton.js'), host);
 
 for (const [name, scaleMode, expectedSize] of [
-    ['Auto', 0, 24], ['100%', 1, 12], ['150%', 3, 18], ['200%', 5, 24]
+    ['Auto', 0, 24], ['100%', 1, 12], ['133%', 3, 12 * 1.33], ['150%', 4, 18], ['166%', 5, 12 * 1.66], ['200%', 7, 24]
 ]) {
     mode = scaleMode;
     host.updateTitleFonts();
@@ -62,4 +62,4 @@ for (const [name, scaleMode, expectedSize] of [
     assert.equal(measured[0].font, button.font, name + ' measurement uses the button font');
     assert.equal(drawn[0].font, button.font, name + ' drawing uses the button font');
 }
-console.log('PASS: Foobar font measurement and drawing at DPI 192 (Auto, 100%, 150%, 200%)');
+console.log('PASS: Foobar font measurement and drawing at DPI 192 (Auto, 100%, 133%, 150%, 166%, 200%)');

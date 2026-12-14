@@ -105,11 +105,11 @@ var main_panel_state = new oPanelSetting("main_panel_state", "MAINPANEL_", 0, 0,
 var layout_state = new oPanelSetting("layout_state", "LAYOUT_", 0, 0, 1);
 
 // Shared scaling policy; consumers opt in explicitly.
-// 0 = Auto, 1..5 = 100%, 125%, 150%, 175%, 200%.
-var interface_scaling_mode = new oPanelSetting("interface_scaling_mode", "INTERFACESCALING_", 0, 0, 5, true, false);
+// 0 = Auto, 1..7 = 100%, 125%, 133%, 150%, 166%, 175%, 200%.
+var interface_scaling_mode = new oPanelSetting("interface_scaling_mode", "INTERFACESCALING_", 0, 0, 7, true, false);
 var EoleScaling = {
     isValidMode: function (mode) {
-        return typeof mode === 'number' && isFinite(mode) && Math.floor(mode) === mode && mode >= 0 && mode <= 5;
+        return typeof mode === 'number' && isFinite(mode) && Math.floor(mode) === mode && mode >= 0 && mode <= 7;
     },
     getMode: function () {
         var mode = interface_scaling_mode.getValue();
@@ -117,7 +117,7 @@ var EoleScaling = {
     },
     getFactor: function () {
         var mode = this.getMode();
-        if (mode !== 0) return [1, 1, 1.25, 1.5, 1.75, 2][mode];
+        if (mode !== 0) return [1, 1, 1.25, 1.33, 1.5, 1.66, 1.75, 2][mode];
         try {
             var dpi = window.DPI;
             if (typeof dpi === 'number' && isFinite(dpi) && dpi > 0) return dpi / 96;
