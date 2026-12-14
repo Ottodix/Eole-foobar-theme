@@ -707,6 +707,8 @@ function toggleSearch(new_search_state){
 	if(!g_searchbox.hide) g_searchbox.inputbox.activate(0,0);
 }
 var layout_transition = false;
+var needs_top_border = false;
+try { needs_top_border = utils.SystemInfo.Build < 22000; } catch (e) {}
 function toggleLayoutMode(new_layout_state, main_window_state){
 	layout_transition = true;
 	new_layout_state = typeof new_layout_state !== 'undefined' ? new_layout_state : 1-layout_state.value;
@@ -1048,6 +1050,8 @@ function on_paint(gr) {
 		g_searchbox.draw(gr, cSearchBox.marginLeft, cSearchBox.marginTop);
 	}
 
+	// NoCaption keeps the native side/bottom frame but drops the caption/top border.
+	if(needs_top_border) gr.FillSolidRect(0, 0, ww, 1, RGB(80,80,80));
 }
 function on_playback_new_track(metadb){
 	//setPlaybackPlaylist();
