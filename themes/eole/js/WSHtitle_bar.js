@@ -668,15 +668,7 @@ function build_buttons(){
 				fb.Exit();
 			},false,images.close_icon,images.close_icon_hover,-1,false,RGB(232,17,35),true),
 			Max: new JSButton(-titlePx(90), 0, titlePx(45), titlePx(29), "", "max", "Maximize / Main player", false, function () {
-				if(layout_state.isEqual(1)){
-					toggleLayoutMode();get_colors();g_searchbox.adapt_look_to_layout();
-					this.changeState(ButtonStates.normal);
-				} else {
-					if(g_uihacks.getMainWindowState()==WindowState.Normal)
-						g_uihacks.setMainWindowState(WindowState.Maximized);
-					else
-						g_uihacks.setMainWindowState(WindowState.Normal);
-				}
+				if(maximizeMainWindow()) this.changeState(ButtonStates.normal);
 			},false,images.max_icon,images.max_icon,-1,false,colors.titlebar_btn_hover_bg,true),
 			Mini: new JSButton(-titlePx(135), 0, titlePx(45), titlePx(29), "", "mini", "Mini player", false, function () {
 				toggleLayoutMode();get_colors();g_searchbox.adapt_look_to_layout();
@@ -709,6 +701,17 @@ function build_buttons(){
 		compact_btns.addButtons([buttons.Library], [0,0,0,btn.margin+titlePx(5)]);
 		compact_btns.addButtons([buttons.Playlists,buttons.Artist_Bio,buttons.Lyrics,buttons.Visualization], [0,0,0,btn.margin]);
 	}
+}
+function maximizeMainWindow(){
+	if(layout_state.isEqual(1)){
+		toggleLayoutMode();get_colors();g_searchbox.adapt_look_to_layout();
+		return true;
+	}
+	if(g_uihacks.getMainWindowState()==WindowState.Normal)
+		g_uihacks.setMainWindowState(WindowState.Maximized);
+	else
+		g_uihacks.setMainWindowState(WindowState.Normal);
+	return false;
 }
 function toggleSearch(new_search_state){
 	g_searchbox.toggleVisibility();
@@ -1200,7 +1203,8 @@ function on_mouse_lbtn_up(x,y){
 	all_btns.on_mouse("lbtn_up",x, y);
 }
 function on_mouse_lbtn_dblclk(x, y) {
-	all_btns.on_mouse("dble_click",x, y);
+	if(all_btns.on_mouse("dble_click", x, y)) return;
+	maximizeMainWindow();
 }
 function on_mouse_rbtn_down(x, y, mask) {
 	g_searchbox.on_mouse("rbtn_down", x, y);

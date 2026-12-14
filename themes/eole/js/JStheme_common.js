@@ -962,7 +962,7 @@ oUIHacks = function () {
     this.DisableSizing = function () {};
     this.SetPseudoCaption = function (x, y, w, h) {
         if (w <= 0 || h <= 0) fb.Window.ClearPseudoCaption();
-        else fb.Window.SetPseudoCaption(x, y, w, h, true);
+        else fb.Window.SetPseudoCaption(x, y, w, h, false);
     };
     this.getFullscreenState = function () { return fb.Window.Fullscreen; };
     this.setFullscreenState = function (value) { fb.Window.Fullscreen = value; };
