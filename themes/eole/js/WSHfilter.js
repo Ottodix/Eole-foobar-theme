@@ -141,7 +141,7 @@ var properties = {
     genresTFsortingdefault: "%album artist% | %date% | %album% | %discnumber% | %tracknumber% | %title%",	
 	tf_sort_genre_default: "%album artist% | %date% | %album% | %discnumber% | %tracknumber% | %title%",
 	tf_sort_artist_default: "%date% | %album% | %discnumber% | %tracknumber% | %title%",	
-	tf_sort_album_default: "%date% | %album% | %discnumber% | %tracknumber% | %title%",		
+	tf_sort_album_default: "%album artist% | %date% | %album% | %discnumber% | %tracknumber% | %title%",		
     tf_sort_genre: window.GetProperty("Sort Order - Genre TitleFormat", ""),	
     tf_sort_artist: window.GetProperty("Sort Order - Artist TitleFormat", ""),	
     tf_sort_album: window.GetProperty("Sort Order - Album TitleFormat", ""),
