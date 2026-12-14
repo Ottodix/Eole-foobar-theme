@@ -183,6 +183,9 @@
     </div><div class="nav-page-tree" data-nav-root="RunResult">
         <a class="nav-link nav-page-link" href="RunResult.html">RunResult</a>
         <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ScriptDialog">
+        <a class="nav-link nav-page-link" href="ScriptDialog.html">ScriptDialog</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="SQLiteDatabase">
         <a class="nav-link nav-page-link" href="SQLiteDatabase.html">SQLiteDatabase</a>
         <div class="nav-page-members" data-nav-members hidden></div>
@@ -389,7 +392,7 @@ fb.Window.FrameStyle = FrameStyle.Default;
                 <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag">readonly</span></div>
                 <h2><a class="anchor" href="#IsMaximized">IsMaximized</a></h2>
             </div>
-            <div class="source-location">jsdoc/fb_window.js:269</div>
+            <div class="source-location">jsdoc/fb_window.js:267</div>
         </header>
         <pre class="signature"><code>IsMaximized: boolean = false</code></pre>
         
@@ -417,7 +420,7 @@ fb.Window.FrameStyle = FrameStyle.Default;
                 <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag">readonly</span></div>
                 <h2><a class="anchor" href="#IsMinimized">IsMinimized</a></h2>
             </div>
-            <div class="source-location">jsdoc/fb_window.js:255</div>
+            <div class="source-location">jsdoc/fb_window.js:253</div>
         </header>
         <pre class="signature"><code>IsMinimized: boolean = false</code></pre>
         
@@ -449,17 +452,13 @@ fb.Window.FrameStyle = FrameStyle.Default;
         </header>
         <pre class="signature"><code>MainMenuHidden: boolean = false</code></pre>
         
-        <div class="description"><p>Hides the foobar2000 main menu bar. <br><br> Available only with Default User Interface (DUI). Reading or writing this property with Columns UI throws an error.</p>
+        <div class="description"><p>Hides the foobar2000 main menu bar. <br><br> Supported only with Default User Interface (DUI). With Columns UI (CUI), reading this property returns false and writing it has no effect.</p>
 <p>Sample button: <b>Hide menu</b> / <b>Show menu</b>.</p></div>
         
         
         
         
         
-        <section class="member-section compact-section">
-            <h3>Throws</h3>
-            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>When Columns UI is active.</p></div>
-        </section>
         
         
         
@@ -476,7 +475,7 @@ fb.Window.FrameStyle = FrameStyle.Default;
                 <div class="eyebrow"><span class="kind kind-property">property</span></div>
                 <h2><a class="anchor" href="#MaxHeight">MaxHeight</a></h2>
             </div>
-            <div class="source-location">jsdoc/fb_window.js:228</div>
+            <div class="source-location">jsdoc/fb_window.js:226</div>
         </header>
         <pre class="signature"><code>MaxHeight: number = 0</code></pre>
         
@@ -503,7 +502,7 @@ fb.Window.FrameStyle = FrameStyle.Default;
                 <div class="eyebrow"><span class="kind kind-property">property</span></div>
                 <h2><a class="anchor" href="#MaxSize">MaxSize</a></h2>
             </div>
-            <div class="source-location">jsdoc/fb_window.js:203</div>
+            <div class="source-location">jsdoc/fb_window.js:201</div>
         </header>
         <pre class="signature"><code>MaxSize: boolean = false</code></pre>
         
@@ -530,7 +529,7 @@ fb.Window.FrameStyle = FrameStyle.Default;
                 <div class="eyebrow"><span class="kind kind-property">property</span></div>
                 <h2><a class="anchor" href="#MaxWidth">MaxWidth</a></h2>
             </div>
-            <div class="source-location">jsdoc/fb_window.js:216</div>
+            <div class="source-location">jsdoc/fb_window.js:214</div>
         </header>
         <pre class="signature"><code>MaxWidth: number = 0</code></pre>
         
@@ -557,7 +556,7 @@ fb.Window.FrameStyle = FrameStyle.Default;
                 <div class="eyebrow"><span class="kind kind-property">property</span></div>
                 <h2><a class="anchor" href="#MinHeight">MinHeight</a></h2>
             </div>
-            <div class="source-location">jsdoc/fb_window.js:191</div>
+            <div class="source-location">jsdoc/fb_window.js:189</div>
         </header>
         <pre class="signature"><code>MinHeight: number = 0</code></pre>
         
@@ -584,7 +583,7 @@ fb.Window.FrameStyle = FrameStyle.Default;
                 <div class="eyebrow"><span class="kind kind-property">property</span></div>
                 <h2><a class="anchor" href="#MinSize">MinSize</a></h2>
             </div>
-            <div class="source-location">jsdoc/fb_window.js:166</div>
+            <div class="source-location">jsdoc/fb_window.js:164</div>
         </header>
         <pre class="signature"><code>MinSize: boolean = false</code></pre>
         
@@ -611,7 +610,7 @@ fb.Window.FrameStyle = FrameStyle.Default;
                 <div class="eyebrow"><span class="kind kind-property">property</span></div>
                 <h2><a class="anchor" href="#MinWidth">MinWidth</a></h2>
             </div>
-            <div class="source-location">jsdoc/fb_window.js:179</div>
+            <div class="source-location">jsdoc/fb_window.js:177</div>
         </header>
         <pre class="signature"><code>MinWidth: number = 0</code></pre>
         
@@ -638,21 +637,17 @@ fb.Window.FrameStyle = FrameStyle.Default;
                 <div class="eyebrow"><span class="kind kind-property">property</span></div>
                 <h2><a class="anchor" href="#StatusBarHidden">StatusBarHidden</a></h2>
             </div>
-            <div class="source-location">jsdoc/fb_window.js:152</div>
+            <div class="source-location">jsdoc/fb_window.js:151</div>
         </header>
         <pre class="signature"><code>StatusBarHidden: boolean = false</code></pre>
         
-        <div class="description"><p>Hides the foobar2000 status bar. <br><br> Available only with Default User Interface (DUI). Reading or writing this property with Columns UI throws an error.</p>
+        <div class="description"><p>Hides the foobar2000 status bar. <br><br> Supported only with Default User Interface (DUI). With Columns UI (CUI), reading this property returns false and writing it has no effect.</p>
 <p>Sample button: <b>Hide status bar</b> / <b>Show status bar</b>.</p></div>
         
         
         
         
         
-        <section class="member-section compact-section">
-            <h3>Throws</h3>
-            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>When Columns UI is active.</p></div>
-        </section>
         
         
         
@@ -750,7 +745,7 @@ fb.Window.FrameStyle = FrameStyle.Default;
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#ClearMaximizeButtonArea">ClearMaximizeButtonArea</a></h2>
             </div>
-            <div class="source-location">jsdoc/fb_window.js:425</div>
+            <div class="source-location">jsdoc/fb_window.js:423</div>
         </header>
         <pre class="signature"><code>ClearMaximizeButtonArea()</code></pre>
         
@@ -778,7 +773,7 @@ fb.Window.FrameStyle = FrameStyle.Default;
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#ClearPseudoCaption">ClearPseudoCaption</a></h2>
             </div>
-            <div class="source-location">jsdoc/fb_window.js:388</div>
+            <div class="source-location">jsdoc/fb_window.js:386</div>
         </header>
         <pre class="signature"><code>ClearPseudoCaption()</code></pre>
         
@@ -805,7 +800,7 @@ fb.Window.FrameStyle = FrameStyle.Default;
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#Close">Close</a></h2>
             </div>
-            <div class="source-location">jsdoc/fb_window.js:329</div>
+            <div class="source-location">jsdoc/fb_window.js:327</div>
         </header>
         <pre class="signature"><code>Close()</code></pre>
         
@@ -833,7 +828,7 @@ fb.Window.FrameStyle = FrameStyle.Default;
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#Maximize">Maximize</a></h2>
             </div>
-            <div class="source-location">jsdoc/fb_window.js:297</div>
+            <div class="source-location">jsdoc/fb_window.js:295</div>
         </header>
         <pre class="signature"><code>Maximize()</code></pre>
         
@@ -867,7 +862,7 @@ fb.Window.FrameStyle = FrameStyle.Default;
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#Minimize">Minimize</a></h2>
             </div>
-            <div class="source-location">jsdoc/fb_window.js:283</div>
+            <div class="source-location">jsdoc/fb_window.js:281</div>
         </header>
         <pre class="signature"><code>Minimize()</code></pre>
         
@@ -899,7 +894,7 @@ fb.Window.FrameStyle = FrameStyle.Default;
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#Move">Move</a></h2>
             </div>
-            <div class="source-location">jsdoc/fb_window.js:240</div>
+            <div class="source-location">jsdoc/fb_window.js:238</div>
         </header>
         <pre class="signature"><code>Move(x, y, width, height)</code></pre>
         
@@ -933,7 +928,7 @@ fb.Window.FrameStyle = FrameStyle.Default;
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#MoveStart">MoveStart</a></h2>
             </div>
-            <div class="source-location">jsdoc/fb_window.js:341</div>
+            <div class="source-location">jsdoc/fb_window.js:339</div>
         </header>
         <pre class="signature"><code>MoveStart()</code></pre>
         
@@ -968,7 +963,7 @@ fb.Window.FrameStyle = FrameStyle.Default;
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#Restore">Restore</a></h2>
             </div>
-            <div class="source-location">jsdoc/fb_window.js:313</div>
+            <div class="source-location">jsdoc/fb_window.js:311</div>
         </header>
         <pre class="signature"><code>Restore()</code></pre>
         
@@ -1002,7 +997,7 @@ fb.Window.FrameStyle = FrameStyle.Default;
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#SetMaximizeButtonArea">SetMaximizeButtonArea</a></h2>
             </div>
-            <div class="source-location">jsdoc/fb_window.js:398</div>
+            <div class="source-location">jsdoc/fb_window.js:396</div>
         </header>
         <pre class="signature"><code>SetMaximizeButtonArea(x, y, width, height)</code></pre>
         
@@ -1049,7 +1044,7 @@ fb.Window.SetMaximizeButtonArea(<span class="tok-number">100</span>, <span class
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#SetPseudoCaption">SetPseudoCaption</a></h2>
             </div>
-            <div class="source-location">jsdoc/fb_window.js:359</div>
+            <div class="source-location">jsdoc/fb_window.js:357</div>
         </header>
         <pre class="signature"><code>SetPseudoCaption(x, y, width, height, maximize_on_dblclk)</code></pre>
         

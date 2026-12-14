@@ -112,10 +112,15 @@
  */
 let vis = {
     /**
-     * Native audio analysis update interval, in milliseconds.<br>
+     * Shared native audio engine update interval, in milliseconds.<br>
      * Default: <b>16</b>. Accepts unsigned integer milliseconds from 1 to 4,294,967,295.
-     * This changes the cadence of the shared audio engine, not the panel repaint
-     * interval or shader feedback cadence.
+     * This controls the requested cadence of PCM acquisition and source updates during playback,
+     * not the panel repaint interval or shader feedback cadence.
+     * Spectrum can request FFT analysis less often using its fftRateDivisor setting
+     * (runtime property FftRateDivisor), while level smoothing and peak dynamics continue
+     * on every engine tick. Spectrogram requests FFT analysis at its columnIntervalMs cadence
+     * (runtime property ColumnIntervalMs), limited by the engine update cadence.
+     * Neither setting changes the shared engine interval.
      * @type {number}
      */
     UpdateIntervalMs: 16,

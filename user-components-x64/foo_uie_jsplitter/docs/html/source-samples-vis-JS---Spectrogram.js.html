@@ -183,6 +183,9 @@
     </div><div class="nav-page-tree" data-nav-root="RunResult">
         <a class="nav-link nav-page-link" href="RunResult.html">RunResult</a>
         <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ScriptDialog">
+        <a class="nav-link nav-page-link" href="ScriptDialog.html">ScriptDialog</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="SQLiteDatabase">
         <a class="nav-link nav-page-link" href="SQLiteDatabase.html">SQLiteDatabase</a>
         <div class="nav-page-members" data-nav-members hidden></div>
@@ -252,6 +255,8 @@ vis.UpdateIntervalMs = <span class="tok-number">16</span>; <span class="tok-comm
 <span class="tok-keyword">const</span> source = {
     channel: <span class="tok-string">&quot;mix&quot;</span>, <span class="tok-comment">// Default: &quot;mix&quot;; also accepts a vis.AudioFormat channel name or unsigned PCM index.</span>
     fftSize: <span class="tok-number">4096</span>, <span class="tok-comment">// Default: 4096; allowed: power of two, 256..16384.</span>
+    fftWindow: <span class="tok-string">&quot;nuttall4b&quot;</span>, <span class="tok-comment">// Default: &quot;nuttall4b&quot;; allowed: &quot;nuttall4b&quot; or &quot;hann&quot;. FFT window function.</span>
+    fftWindowDurationMs: <span class="tok-number">0</span>, <span class="tok-comment">// Default: 0; allowed: integer 0..2000 ms (0 = automatic). Shorter PCM windows are zero-padded to fftSize.</span>
     columnIntervalMs: <span class="tok-number">16</span>, <span class="tok-comment">// Default: 16 ms; allowed: integer 8..250 ms.</span>
     minFrequency: <span class="tok-number">50</span>, <span class="tok-comment">// Default: 50 Hz; allowed: 0 &lt; value &lt; maxFrequency.</span>
     maxFrequency: <span class="tok-number">20000</span>, <span class="tok-comment">// Default: 20000 Hz; allowed: value &gt; minFrequency; clamped to Nyquist.</span>

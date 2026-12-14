@@ -183,6 +183,9 @@
     </div><div class="nav-page-tree" data-nav-root="RunResult">
         <a class="nav-link nav-page-link" href="RunResult.html">RunResult</a>
         <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ScriptDialog">
+        <a class="nav-link nav-page-link" href="ScriptDialog.html">ScriptDialog</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="SQLiteDatabase">
         <a class="nav-link nav-page-link" href="SQLiteDatabase.html">SQLiteDatabase</a>
         <div class="nav-page-members" data-nav-members hidden></div>
@@ -248,7 +251,7 @@
 <span class="tok-comment">// The dB magnitude scale is relative to the FFT output; it is not a calibrated</span>
 <span class="tok-comment">// dBFS meter.</span>
 
-vis.UpdateIntervalMs = <span class="tok-number">16</span>; <span class="tok-comment">// Default: 16 ms; allowed: unsigned integer 1..4294967295 ms.</span>
+vis.UpdateIntervalMs = <span class="tok-number">16</span>; <span class="tok-comment">// Engine update interval. Default: 16 ms; allowed: unsigned integer 1..4294967295 ms.</span>
 
 <span class="tok-comment">// Default colors are resolved from the current DUI/CUI text color.</span>
 <span class="tok-keyword">const</span> textColor = window.InstanceType === UIInstanceType.DefaultUI ?
@@ -263,6 +266,9 @@ vis.UpdateIntervalMs = <span class="tok-number">16</span>; <span class="tok-comm
         channel: <span class="tok-string">&quot;mix&quot;</span>, <span class="tok-comment">// Default: &quot;mix&quot;; also accepts a vis.AudioFormat channel name or unsigned PCM index.</span>
 
         fftSize: <span class="tok-number">4096</span>, <span class="tok-comment">// Default: 4096; allowed: power of two, 256..16384.</span>
+        fftWindow: <span class="tok-string">&quot;nuttall4b&quot;</span>, <span class="tok-comment">// Default: &quot;nuttall4b&quot;; allowed: &quot;nuttall4b&quot; or &quot;hann&quot;. FFT window function.</span>
+        fftWindowDurationMs: <span class="tok-number">0</span>, <span class="tok-comment">// Default: 0; allowed: integer 0..2000 ms (0 = automatic). Shorter PCM windows are zero-padded to fftSize.</span>
+        fftRateDivisor: <span class="tok-number">1</span>, <span class="tok-comment">// Default: 1; allowed: integer 1..64. FFT every N engine ticks; dynamics update every tick.</span>
         bands: <span class="tok-number">64</span>, <span class="tok-comment">// Default: 64; allowed: integer 4..4096.</span>
 
         minFrequency: <span class="tok-number">40</span>, <span class="tok-comment">// Default: 40 Hz; allowed: 0 &lt; value &lt; maxFrequency.</span>

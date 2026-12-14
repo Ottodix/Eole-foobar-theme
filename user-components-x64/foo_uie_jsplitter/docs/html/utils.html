@@ -183,6 +183,9 @@
     </div><div class="nav-page-tree" data-nav-root="RunResult">
         <a class="nav-link nav-page-link" href="RunResult.html">RunResult</a>
         <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ScriptDialog">
+        <a class="nav-link nav-page-link" href="ScriptDialog.html">ScriptDialog</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="SQLiteDatabase">
         <a class="nav-link nav-page-link" href="SQLiteDatabase.html">SQLiteDatabase</a>
         <div class="nav-page-members" data-nav-members hidden></div>
@@ -3181,6 +3184,51 @@ console.log(result.Win32Error); <span class="tok-comment">// 0: process was star
         <section class="member-section">
             <h3>Example source</h3>
             <div class="source-links"><a class="source-link" href="source-samples-basic-HtmlDialogWithCheckBox.js.html"><span>samples/basic/HtmlDialogWithCheckBox.js</span><small>open source</small></a></div>
+        </section>
+    </article>
+
+    <article class="api-item" id="ShowScriptDialog" data-kind="function" data-name="showscriptdialog">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#ShowScriptDialog">ShowScriptDialog</a></h2>
+            </div>
+            <div class="source-location">jsdoc/script_dialog.js:199</div>
+        </header>
+        <pre class="signature"><code>ShowScriptDialog(source, title, width, height, data, resizable, x, y)</code></pre>
+        
+        <div class="description"><p>Create a native modal window containing a JSplitter script panel. Returns a handle immediately; the window is opened asynchronously. See <a href="ScriptDialog.html#ScriptDialog">ScriptDialog</a> for messaging, lifetime and usage examples.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>source</code></td><td><code>(string|Object)</code></td><td><p>JavaScript source text or a file descriptor such as { file: 'dialogs/settings.js' }. Uses Worker source-file resolution rules.</p></td></tr><tr><td><code>title</code></td><td><code>string</code></td><td><p>Native window title.</p></td></tr><tr><td><code>width</code></td><td><code>number</code></td><td><p>Client width in pixels (integer from 1 to 32767).</p></td></tr><tr><td><code>height</code></td><td><code>number</code></td><td><p>Client height in pixels (integer from 1 to 32767).</p></td></tr><tr><td><code>data</code><span class="mini-flag">optional</span></td><td><code>*</code></td><td><p>Initial structured-clone value, available through window.Dialog.data inside the <b>source</b> script.</p></td></tr><tr><td><code>resizable = false</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>Allow resizing the native window.</p></td></tr><tr><td><code>x</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Screen x coordinate of the outer window. If omitted, null or undefined, the dialog is centered horizontally over the main foobar2000 window (or the calling panel's top-level window if different).</p></td></tr><tr><td><code>y</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Screen y coordinate of the outer window. If omitted, null or undefined, the dialog is centered vertically over the main foobar2000 window (or the calling panel's top-level window if different).</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="ScriptDialog.html#ScriptDialog">ScriptDialog</a></code> — <p>Dialog object for the calling panel.</p></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If a script dialog is already open or pending, the input is invalid, the source file cannot be resolved, or initial data cannot be cloned.</p></div>
+        </section>
+        
+        
+        
+        <section class="member-section">
+            <h3>See also</h3>
+            <ul class="see-also-list"><li><p><a href="ScriptDialog.html#ScriptDialog">ScriptDialog</a></p></li></ul>
+        </section>
+        
+        <section class="member-section">
+            <h3>Example source</h3>
+            <div class="source-links"><a class="source-link" href="source-samples-basic-Script-Dialog.js.html"><span>samples/basic/Script Dialog.js</span><small>open source</small></a></div>
         </section>
     </article>
 

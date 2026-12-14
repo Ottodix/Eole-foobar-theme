@@ -112,13 +112,19 @@ let plman = {
     ClearPlaylistSelection: function (playlistIndex) { }, // (void)
 
     /**
+     * Creates a standard foobar2000 autoplaylist using the built-in query-based client. To create one from selected library tree branches, see {@link plman.CreateTreeAutoPlaylist}. Open its properties with {@link plman.ShowAutoPlaylistUI}.
+     *
      * @param {number} playlistIndex
      * @param {string} name Name for the new autoplaylist.
-     * @param {string} query Title formatting pattern for forming the playlist content.
+     * @param {string} query Standard foobar2000 search query for selecting tracks from the Media Library.
      * @param {string=} [sort=''] Title formatting pattern for sorting.
      * @param {number=} [flags=0] 1 - when set, will keep the autoplaylist sorted and prevent user from reordering it.
      * @return {number} Index of the created playlist.
-     * @throws {Error} If foobar2000 rejects the autoplaylist query or sort expression.
+     * @throws {Error} If the autoplaylist client cannot be registered, for example if foobar2000 rejects the query or sort expression.
+     *
+     * @example
+     * plman.CreateAutoPlaylist(plman.PlaylistCount, 'All tagged artists',
+     *     'ARTIST PRESENT', '%artist%|%album%|%tracknumber%', 1);
      * @worker
      * @mainthread
      */
@@ -127,7 +133,7 @@ let plman = {
     /**
      * @param {number} playlistIndex
      * @param {string} name
-     * @return {number} Index of the created playlist.
+     * @return {number} Index of the created playlist, or -1 if playlist creation fails.
      *
      * @example
      * // Creates a new playlist named "New playlist", which is put at the beginning of the current playlists.
@@ -140,6 +146,69 @@ let plman = {
      * @mainthread
      */
     CreatePlaylist: function (playlistIndex, name) { }, // (uint)
+
+    /**
+     * Creates an autoplaylist from selected branches of the Media Library. A track is included if its path, evaluated using the view pattern, starts with any selected path (complete labels, case-insensitive comparison).
+     *
+     * The view and paths are saved with the autoplaylist. Its contents update automatically as the Media Library changes, independently of the creating script or panel. JSplitter must remain installed.
+     *
+     * <b>Multivalue branching (View pattern only)</b><br>Supports the branching syntax of <a href="https://wiki.hydrogenaudio.org/index.php?title=Foobar2000%3ATitleformat_Album_List">Album List</a> and <a href="https://wiki.hydrogenaudio.org/index.php?title=Foobar2000%3AComponents%2FFacets_%28foo_facets%29#Multivalue_fields">Facets</a>, based on Columns UI Album List Panel. These extensions are not available in <b>fb.TitleFormat()</b>, the query or the sort pattern. The script must use equivalent branching rules and preprocess its own extensions.
+     *
+     * <div class="table-wrap">
+     * <table>
+     * <thead><tr><th>Syntax</th><th>Description</th></tr></thead>
+     * <tbody>
+     * <tr><td><b>%&lt;FIELD&gt;%</b></td><td>Branches over individual values using foobar2000 field remapping.</td></tr>
+     * <tr><td><b>$meta_branch(FIELD)</b></td><td>Branches over individual values of the exact tag.</td></tr>
+     * <tr><td><b>$meta_branch_remap(FIELD)</b></td><td>Equivalent to <b>%&lt;FIELD&gt;%</b>.</td></tr>
+     * <tr><td><b>$meta_branch_swapprefix(FIELD[,prefix,...])</b></td><td>Branches by exact tag, moving a matching leading prefix to the end (e.g. Beatles, The).</td></tr>
+     * <tr><td><b>$meta_branch_stripprefix(FIELD[,prefix,...])</b></td><td>Branches by exact tag, removing a matching leading prefix.</td></tr>
+     * <tr><td><b>$meta_branch_remap_swapprefix(FIELD[,prefix,...])</b></td><td>Same as the swap variant, with field remapping.</td></tr>
+     * <tr><td><b>$meta_branch_remap_stripprefix(FIELD[,prefix,...])</b></td><td>Same as the strip variant, with field remapping.</td></tr>
+     * </tbody></table>
+     * </div>
+     *
+     * Prefix variants default to <b>The</b> and <b>A</b>. Matching is case-insensitive and requires a following space; the first matching prefix is used. Custom prefixes can be supplied, e.g. <b>$meta_branch_swapprefix(artist,The,A,An,Les)</b>.
+     *
+     * For ARTIST values The Beatles and The Rolling Stones, <b>%&lt;artist&gt;%</b> matches either artist; the swap variant matches Beatles, The or Rolling Stones, The. Pass the resulting labels in <b>paths</b>. Tracks matching multiple paths are included only once.
+     *
+     * Multiple branching fields match combinations of their values. String functions such as $strcmp, $left and $cut may not work as expected with branching expressions (see Facets limitations). Missing <b>%&lt;FIELD&gt;%</b> produces the usual missing-field placeholder; branch functions report a missing field as not found.
+     *
+     * <b>Hierarchy separator</b><br>The separator must match the view pattern and the script’s hierarchy. With the default <b>|</b>, pipes in metadata are protected (U+EFA0 is reserved). Custom separators must not occur in generated labels.
+     *
+     * The created playlist is not activated. Its query and sorting options can be edited via {@link plman.ShowAutoPlaylistUI}; the view and paths are read-only. For a query-only autoplaylist, see {@link plman.CreateAutoPlaylist}.
+     *
+     * @param {number} playlistIndex Insertion index; use plman.PlaylistCount to append.
+     * @param {string} name Name of the new autoplaylist. An empty string requests an automatic name.
+     * @param {string} view Original title formatting expression for the hierarchy. An empty string uses library-relative folder paths.
+     * @param {Array<Array<string>>} paths Array of selected paths, each an array of complete node labels from the root (excluding the synthetic root label). An empty outer array selects all music; empty inner arrays are invalid. Empty labels are allowed.
+     * @param {string=} [query=''] Additional standard foobar2000 query, combined with the path conditions using AND.
+     * @param {string=} [sort=''] Title formatting sort pattern. Empty delegates sorting to the core. Reverse sort requires a nonempty explicit sort pattern.
+     * @param {number=} [flags=0] 0 or 1; 1 keeps the autoplaylist sorted and prevents manual reordering.
+     * @param {string=} [separator='|'] Single ASCII hierarchy delimiter other than NUL, U+0004 or U+0005. In folder mode the delimiter is ignored (after validation); relative paths are split on backslash, slash or pipe, skipping empty levels.
+     * @return {number} Index of the created playlist, or -1 if playlist creation fails.
+     * @throws {Error} If the path definition, separator, flags, query or sort pattern is invalid, or the native client cannot be registered.
+     *
+     * @example
+     * // Select two artists and one album.
+     * plman.CreateTreeAutoPlaylist(plman.PlaylistCount, 'Selected artists and album',
+     *     '%<ARTIST>%|%ALBUM%|%TRACKNUMBER% - %TITLE%',
+     *     [['The Beatles'], ['The Rolling Stones'], ['Depeche Mode', 'Violator']]);
+     *
+     * @example
+     * // Select a branch in the library-relative folder hierarchy.
+     * plman.CreateTreeAutoPlaylist(plman.PlaylistCount, 'Selected folder',
+     *     '', [['Artist', 'Album']], '', '%path_sort%');
+     *
+     * @example
+     * // Use a custom hierarchy separator and an additional query.
+     * plman.CreateTreeAutoPlaylist(plman.PlaylistCount, 'Selected FLAC album',
+     *     '%artist%\u001f%album%\u001f%title%', [['Artist', 'Album']],
+     *     '%codec% IS FLAC', '%tracknumber%', 1, '\u001f');
+     * @worker
+     * @mainthread
+     */
+    CreateTreeAutoPlaylist: function (playlistIndex, name, view, paths, query, sort, flags, separator) { }, // (uint) [, query][, sort][, flags][, separator]
 
     /**
      * Note: the duplicated playlist gets inserted directly after the source playlistIndex.<br>
@@ -351,8 +420,10 @@ let plman = {
     InvertSelection: function (playlistIndex) { },
     
     /**
+     * Checks whether a registered autoplaylist client is associated with the playlist, regardless of which component implements it. See {@link plman.ShowAutoPlaylistUI}.
+     *
      * @param {number} playlistIndex
-     * @return {boolean}
+     * @return {boolean} True if the playlist has an autoplaylist client.
      * @throws {Error} If <b>playlistIndex</b> is out of bounds.
      * @worker
      * @mainthread
@@ -650,15 +721,17 @@ let plman = {
     SetPlaylistSelectionSingle: function (playlistIndex, playlistItemIndex, state) { }, // (void)
 
     /**
-     * Shows popup window letting you edit certain autoplaylist properties.<br>
-     * Before using, check if your playlist is an autoplaylist by using {@link plman.IsAutoPlaylist IsAutoPlaylist};
+     * Opens the properties UI supplied by the registered autoplaylist client. This is a generic SDK mechanism, not restricted to built-in or JSplitter autoplaylists: any component-provided autoplaylist with its own UI is supported. The appearance and editable properties depend on the client. The playlist need not be active. Use {@link plman.IsAutoPlaylist} to check whether a client is registered; that does not guarantee that the client provides a settings dialog.
      *
      * @param {number} playlistIndex
-     * @return {boolean}
-     *
+     * @return {boolean} True if a registered client was found and its UI method was called; false if the playlist is not an autoplaylist. True does not guarantee a visible dialog.
      * @throws {Error} If <b>playlistIndex</b> is out of bounds.
+     *
      * @example
-     * fb.ShowAutoPlaylistUI(plman.ActivePlaylist);
+     * const index = plman.ActivePlaylist;
+     * if (index >= 0 && plman.IsAutoPlaylist(index)) {
+     *     plman.ShowAutoPlaylistUI(index);
+     * }
      */
     ShowAutoPlaylistUI: function (playlistIndex) { }, // (boolean)
 

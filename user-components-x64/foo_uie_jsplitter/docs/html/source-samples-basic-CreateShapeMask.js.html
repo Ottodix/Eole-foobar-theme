@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>CreateShapeMask.js — JSplitter source example</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <a class="brand" href="index.html">JSplitter API</a>
+        <div class="search-box">
+            <input id="doc-search" type="search" placeholder="Search API" autocomplete="off">
+            <div id="search-results" class="search-results" hidden></div>
+        </div>
+        <nav class="nav-groups">
+            <div class="nav-page-tree" data-nav-root="__globals__">
+        <a class="nav-link nav-page-link" href="globals.html">Globals</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div>
+            <div class="nav-group"><div class="nav-title">Namespaces</div><div class="nav-page-tree" data-nav-root="console">
+        <a class="nav-link nav-page-link" href="console.html">console</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="d2d">
+        <a class="nav-link nav-page-link" href="d2d.html">d2d</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="fb">
+        <a class="nav-link nav-page-link" href="fb.html">fb</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="gdi">
+        <a class="nav-link nav-page-link" href="gdi.html">gdi</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="performance">
+        <a class="nav-link nav-page-link" href="performance.html">performance</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="plman">
+        <a class="nav-link nav-page-link" href="plman.html">plman</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="utils">
+        <a class="nav-link nav-page-link" href="utils.html">utils</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="vis">
+        <a class="nav-link nav-page-link" href="vis.html">vis</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="window">
+        <a class="nav-link nav-page-link" href="window.html">window</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div></div><div class="nav-group"><div class="nav-title">Classes</div><div class="nav-page-tree" data-nav-root="ActiveXObject">
+        <a class="nav-link nav-page-link" href="ActiveXObject.html">ActiveXObject</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BinaryReader">
+        <a class="nav-link nav-page-link" href="BinaryReader.html">BinaryReader</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BinaryWriter">
+        <a class="nav-link nav-page-link" href="BinaryWriter.html">BinaryWriter</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BroadcastChannel">
+        <a class="nav-link nav-page-link" href="BroadcastChannel.html">BroadcastChannel</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ButtonObject">
+        <a class="nav-link nav-page-link" href="ButtonObject.html">ButtonObject</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ContextMenuManager">
+        <a class="nav-link nav-page-link" href="ContextMenuManager.html">ContextMenuManager</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DBitmap">
+        <a class="nav-link nav-page-link" href="D2DBitmap.html">D2DBitmap</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DBrush">
+        <a class="nav-link nav-page-link" href="D2DBrush.html">D2DBrush</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DCompileInfo">
+        <a class="nav-link nav-page-link" href="D2DCompileInfo.html">D2DCompileInfo</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DEffect">
+        <a class="nav-link nav-page-link" href="D2DEffect.html">D2DEffect</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DFont">
+        <a class="nav-link nav-page-link" href="D2DFont.html">D2DFont</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DGraphics">
+        <a class="nav-link nav-page-link" href="D2DGraphics.html">D2DGraphics</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DStrokeStyle">
+        <a class="nav-link nav-page-link" href="D2DStrokeStyle.html">D2DStrokeStyle</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="DriveInfo">
+        <a class="nav-link nav-page-link" href="DriveInfo.html">DriveInfo</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="DropTargetAction">
+        <a class="nav-link nav-page-link" href="DropTargetAction.html">DropTargetAction</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Enumerator">
+        <a class="nav-link nav-page-link" href="Enumerator.html">Enumerator</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ErrorEvent">
+        <a class="nav-link nav-page-link" href="ErrorEvent.html">ErrorEvent</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Event">
+        <a class="nav-link nav-page-link" href="Event.html">Event</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="EventTarget">
+        <a class="nav-link nav-page-link" href="EventTarget.html">EventTarget</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbAudioChunk">
+        <a class="nav-link nav-page-link" href="FbAudioChunk.html">FbAudioChunk</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbFileInfo">
+        <a class="nav-link nav-page-link" href="FbFileInfo.html">FbFileInfo</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbMetadbHandle">
+        <a class="nav-link nav-page-link" href="FbMetadbHandle.html">FbMetadbHandle</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbMetadbHandleList">
+        <a class="nav-link nav-page-link" href="FbMetadbHandleList.html">FbMetadbHandleList</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlaybackQueueItem">
+        <a class="nav-link nav-page-link" href="FbPlaybackQueueItem.html">FbPlaybackQueueItem</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlayingItemLocation">
+        <a class="nav-link nav-page-link" href="FbPlayingItemLocation.html">FbPlayingItemLocation</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlaylistRecycler">
+        <a class="nav-link nav-page-link" href="FbPlaylistRecycler.html">FbPlaylistRecycler</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbProfiler">
+        <a class="nav-link nav-page-link" href="FbProfiler.html">FbProfiler</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbTitleFormat">
+        <a class="nav-link nav-page-link" href="FbTitleFormat.html">FbTitleFormat</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbTooltip">
+        <a class="nav-link nav-page-link" href="FbTooltip.html">FbTooltip</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbUiSelectionHolder">
+        <a class="nav-link nav-page-link" href="FbUiSelectionHolder.html">FbUiSelectionHolder</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbWindow">
+        <a class="nav-link nav-page-link" href="FbWindow.html">FbWindow</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiBitmap">
+        <a class="nav-link nav-page-link" href="GdiBitmap.html">GdiBitmap</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiBrush">
+        <a class="nav-link nav-page-link" href="GdiBrush.html">GdiBrush</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiFont">
+        <a class="nav-link nav-page-link" href="GdiFont.html">GdiFont</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiGraphics">
+        <a class="nav-link nav-page-link" href="GdiGraphics.html">GdiGraphics</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiRawBitmap">
+        <a class="nav-link nav-page-link" href="GdiRawBitmap.html">GdiRawBitmap</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HtmlDocument">
+        <a class="nav-link nav-page-link" href="HtmlDocument.html">HtmlDocument</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HtmlNode">
+        <a class="nav-link nav-page-link" href="HtmlNode.html">HtmlNode</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MainMenuManager">
+        <a class="nav-link nav-page-link" href="MainMenuManager.html">MainMenuManager</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MenuObject">
+        <a class="nav-link nav-page-link" href="MenuObject.html">MenuObject</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MessageEvent">
+        <a class="nav-link nav-page-link" href="MessageEvent.html">MessageEvent</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PanelObject">
+        <a class="nav-link nav-page-link" href="PanelObject.html">PanelObject</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PerformanceObserver">
+        <a class="nav-link nav-page-link" href="PerformanceObserver.html">PerformanceObserver</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PerformanceObserverEntryList">
+        <a class="nav-link nav-page-link" href="PerformanceObserverEntryList.html">PerformanceObserverEntryList</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PromiseRejectionEvent">
+        <a class="nav-link nav-page-link" href="PromiseRejectionEvent.html">PromiseRejectionEvent</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="RunResult">
+        <a class="nav-link nav-page-link" href="RunResult.html">RunResult</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ScriptDialog">
+        <a class="nav-link nav-page-link" href="ScriptDialog.html">ScriptDialog</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="SQLiteDatabase">
+        <a class="nav-link nav-page-link" href="SQLiteDatabase.html">SQLiteDatabase</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="SQLiteStatement">
+        <a class="nav-link nav-page-link" href="SQLiteStatement.html">SQLiteStatement</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="TextReader">
+        <a class="nav-link nav-page-link" href="TextReader.html">TextReader</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="TextWriter">
+        <a class="nav-link nav-page-link" href="TextWriter.html">TextWriter</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ThemeManager">
+        <a class="nav-link nav-page-link" href="ThemeManager.html">ThemeManager</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Visualization">
+        <a class="nav-link nav-page-link" href="Visualization.html">Visualization</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Worker">
+        <a class="nav-link nav-page-link" href="Worker.html">Worker</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="WorkerGlobalScope">
+        <a class="nav-link nav-page-link" href="WorkerGlobalScope.html">WorkerGlobalScope</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div></div><div class="nav-group"><div class="nav-title">Modules</div><div class="nav-page-tree" data-nav-root="module:Callbacks">
+        <a class="nav-link nav-page-link" href="module-Callbacks.html">Callbacks</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Codepages">
+        <a class="nav-link nav-page-link" href="module-Codepages.html">Codepages</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Effects">
+        <a class="nav-link nav-page-link" href="module-Effects.html">Effects</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><a class="nav-link" href="module-ESModules.html">ESModules</a><div class="nav-page-tree" data-nav-root="module:Flags">
+        <a class="nav-link nav-page-link" href="module-Flags.html">Flags</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Helpers">
+        <a class="nav-link nav-page-link" href="module-Helpers.html">Helpers</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Matrix">
+        <a class="nav-link nav-page-link" href="module-Matrix.html">Matrix</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><a class="nav-link" href="module-TitleFormatting.html">TitleFormatting</a><a class="nav-link" href="module-Visualizations.html">Visualizations</a><a class="nav-link" href="module-WebAssembly.html">WebAssembly</a></div>
+            <div class="nav-group"><div class="nav-title">Tools</div><a class="nav-link " href="audit.html">Documentation audit</a></div>
+        </nav></aside>
+    <main class="content">
+        <div class="page-top"><a href="index.html">Documentation</a><span>/</span><b>Source example</b></div>
+        <header class="source-header">
+            <div class="eyebrow">Example source</div>
+            <h1>samples/basic/CreateShapeMask.js</h1>
+            <div class="source-references"><b>Referenced by:</b><a href="D2DBitmap.html#CreateShapeMask">D2DBitmap#CreateShapeMask</a><a href="GdiBitmap.html#CreateShapeMask">GdiBitmap#CreateShapeMask</a></div>
+        </header>
+        <pre class="source-code"><code><span class="tok-comment">// JSplitter — CreateShapeMask</span>
+<span class="tok-comment">// Standalone visual sample. Run in either GDI or Direct2D drawing mode.</span>
+<span class="tok-comment">// Switch the drawing backend or click a colour swatch or the opacity bar.</span>
+<span class="tok-string">&#39;use strict&#39;</span>;
+
+<span class="tok-keyword">const</span> SIZE = <span class="tok-number">192</span>;
+<span class="tok-keyword">const</span> colours = [<span class="tok-number">0xFF087FCE</span>, <span class="tok-number">0xFFEF6458</span>, <span class="tok-number">0xFF24A27B</span>, <span class="tok-number">0xFF8455CC</span>];
+<span class="tok-keyword">let</span> colourIndex = <span class="tok-number">0</span>;
+<span class="tok-keyword">let</span> opacity = <span class="tok-number">128</span>;
+<span class="tok-keyword">const</span> theme = {
+    bg: <span class="tok-number">0xFFF0F3F7</span>, card: <span class="tok-number">0xFFFFFFFF</span>, text: <span class="tok-number">0xFF182333</span>,
+    muted: <span class="tok-number">0xFF546477</span>, border: <span class="tok-number">0xFFD5DDE7</span>, checkerA: <span class="tok-number">0xFFE7ECF2</span>,
+    checkerB: <span class="tok-number">0xFFCBD5E1</span>, shadowBG: <span class="tok-number">0xFFFAFBFD</span>
+};
+<span class="tok-keyword">let</span> titleFont, labelFont, smallFont;
+<span class="tok-keyword">const</span> left = <span class="tok-number">0x01301000</span>; <span class="tok-comment">// vertically centred, no wrap, ellipsis character</span>
+<span class="tok-keyword">const</span> centre = <span class="tok-number">0x11301000</span>;
+
+<span class="tok-keyword">const</span> clamp = (v, min, max) =&gt; Math.max(min, Math.min(max, v));
+<span class="tok-keyword">const</span> coverage = distance =&gt; clamp(<span class="tok-number">0.5</span> - distance, <span class="tok-number">0</span>, <span class="tok-number">1</span>);
+<span class="tok-keyword">const</span> capsule = (x, y, cx, halfHeight, radius) =&gt;
+    Math.hypot(x - cx, y - clamp(y, -halfHeight, halfHeight)) - radius;
+
+<span class="tok-comment">// Generate a colourful icon with holes, antialiased edges and semi-transparent bars.</span>
+<span class="tok-comment">// This setup code is only for the sample. CreateShapeMask itself is fully native.</span>
+<span class="tok-keyword">function</span> createSource() {
+    <span class="tok-keyword">const</span> data = <span class="tok-keyword">new</span> Uint8Array(SIZE * SIZE * <span class="tok-number">4</span>);
+    <span class="tok-keyword">for</span> (<span class="tok-keyword">let</span> y = <span class="tok-number">0</span>; y &lt; SIZE; ++y) {
+        <span class="tok-keyword">for</span> (<span class="tok-keyword">let</span> x = <span class="tok-number">0</span>; x &lt; SIZE; ++x) {
+            <span class="tok-keyword">const</span> px = x + <span class="tok-number">0.5</span> - SIZE / <span class="tok-number">2</span>;
+            <span class="tok-keyword">const</span> py = y + <span class="tok-number">0.5</span> - SIZE / <span class="tok-number">2</span>;
+            <span class="tok-keyword">const</span> ring = coverage(Math.abs(Math.hypot(px, py) - <span class="tok-number">60</span>) - <span class="tok-number">8</span>);
+            <span class="tok-keyword">const</span> bar1 = coverage(capsule(px, py, -<span class="tok-number">25</span>, <span class="tok-number">14</span>, <span class="tok-number">7</span>));
+            <span class="tok-keyword">const</span> bar2 = coverage(capsule(px, py, <span class="tok-number">0</span>, <span class="tok-number">31</span>, <span class="tok-number">7</span>)) * <span class="tok-number">0.62</span>;
+            <span class="tok-keyword">const</span> bar3 = coverage(capsule(px, py, <span class="tok-number">25</span>, <span class="tok-number">20</span>, <span class="tok-number">7</span>)) * <span class="tok-number">0.34</span>;
+            <span class="tok-keyword">const</span> alpha = Math.max(ring, bar1, bar2, bar3);
+            <span class="tok-keyword">const</span> t = clamp((px + py + <span class="tok-number">100</span>) / <span class="tok-number">200</span>, <span class="tok-number">0</span>, <span class="tok-number">1</span>);
+            <span class="tok-keyword">const</span> i = (y * SIZE + x) * <span class="tok-number">4</span>;
+            <span class="tok-comment">// BGRA, straight alpha. The image factory handles backend conversion.</span>
+            data[i] = Math.round(<span class="tok-number">215</span> + <span class="tok-number">13</span> * t);
+            data[i + <span class="tok-number">1</span>] = Math.round(<span class="tok-number">170</span> - <span class="tok-number">102</span> * t);
+            data[i + <span class="tok-number">2</span>] = Math.round(<span class="tok-number">21</span> + <span class="tok-number">150</span> * t);
+            data[i + <span class="tok-number">3</span>] = Math.round(<span class="tok-number">255</span> * alpha);
+        }
+    }
+    <span class="tok-keyword">return</span> gdi.CreateImageFromPixelData(data, SIZE, SIZE, <span class="tok-string">&#39;bgra32&#39;</span>);
+}
+
+<span class="tok-keyword">let</span> drawMode = window.DrawMode === <span class="tok-number">1</span> ? <span class="tok-number">1</span> : <span class="tok-number">0</span>;
+<span class="tok-keyword">let</span> switchingBackend = <span class="tok-literal">false</span>;
+<span class="tok-keyword">let</span> backendNotice = <span class="tok-string">&#39;&#39;</span>;
+<span class="tok-keyword">let</span> source, black, white, shadow, tint, faded;
+<span class="tok-keyword">let</span> supported = <span class="tok-literal">false</span>;
+
+<span class="tok-keyword">function</span> releaseDrawingResources() {
+    titleFont = labelFont = smallFont = <span class="tok-literal">null</span>;
+    source = black = white = shadow = tint = faded = <span class="tok-literal">null</span>;
+    supported = <span class="tok-literal">false</span>;
+}
+
+<span class="tok-keyword">function</span> createDrawingResources() {
+    <span class="tok-comment">// Both the fonts and bitmaps must belong to the active backend.</span>
+    titleFont = gdi.Font(<span class="tok-string">&#39;Segoe UI&#39;</span>, <span class="tok-number">22</span>, <span class="tok-number">1</span>);
+    labelFont = gdi.Font(<span class="tok-string">&#39;Segoe UI&#39;</span>, <span class="tok-number">14</span>, <span class="tok-number">1</span>);
+    smallFont = gdi.Font(<span class="tok-string">&#39;Segoe UI&#39;</span>, <span class="tok-number">12</span>);
+    source = createSource();
+    supported = !!source &amp;&amp; <span class="tok-keyword">typeof</span> source.CreateShapeMask === <span class="tok-string">&#39;function&#39;</span>;
+    <span class="tok-keyword">if</span> (!supported) <span class="tok-keyword">return</span>;
+    black = source.CreateShapeMask();
+    white = source.CreateShapeMask(<span class="tok-number">0xFFFFFFFF</span>);
+    shadow = source.CreateShapeMask(<span class="tok-number">0xA0000000</span>);
+    shadow.StackBlur(<span class="tok-number">14</span>);
+    updateMasks(<span class="tok-literal">true</span>);
+}
+
+<span class="tok-keyword">function</span> setDrawMode(mode) {
+    <span class="tok-keyword">if</span> (switchingBackend || mode === drawMode) <span class="tok-keyword">return</span>;
+    <span class="tok-comment">// DrawMode can synchronously invoke on_paint. Never draw old resources</span>
+    <span class="tok-comment">// with a new graphics context, or draw before replacements are ready.</span>
+    switchingBackend = <span class="tok-literal">true</span>;
+    <span class="tok-keyword">try</span> {
+        releaseDrawingResources();
+        window.DrawMode = mode;
+        drawMode = window.DrawMode === <span class="tok-number">1</span> ? <span class="tok-number">1</span> : <span class="tok-number">0</span>;
+        backendNotice = drawMode !== mode ? <span class="tok-string">&#39;Direct2D unavailable; using GDI+&#39;</span> : <span class="tok-string">&#39;&#39;</span>;
+        createDrawingResources();
+    } <span class="tok-keyword">finally</span> {
+        switchingBackend = <span class="tok-literal">false</span>;
+    }
+    window.Repaint();
+}
+
+<span class="tok-keyword">function</span> withAlpha(colour, a) {
+    <span class="tok-keyword">return</span> ((a &lt;&lt; <span class="tok-number">24</span>) | (colour &amp; <span class="tok-number">0xFFFFFF</span>)) &gt;&gt;&gt; <span class="tok-number">0</span>;
+}
+<span class="tok-keyword">function</span> updateMasks(updateTint) {
+    <span class="tok-keyword">const</span> colour = colours[colourIndex];
+    <span class="tok-keyword">if</span> (updateTint) tint = source.CreateShapeMask(colour);
+    faded = source.CreateShapeMask(withAlpha(colour, opacity));
+}
+createDrawingResources();
+
+<span class="tok-keyword">function</span> rect(gr, x, y, w, h, colour) {
+    <span class="tok-keyword">if</span> (w &gt; <span class="tok-number">0</span> &amp;&amp; h &gt; <span class="tok-number">0</span>) gr.FillSolidRect(x, y, w, h, colour);
+}
+<span class="tok-keyword">function</span> text(gr, value, font, colour, x, y, w, h, flags = left) {
+    <span class="tok-keyword">if</span> (w &gt; <span class="tok-number">0</span> &amp;&amp; h &gt; <span class="tok-number">0</span>) gr.DrawString(value, font, colour, x, y, w, h, flags);
+}
+<span class="tok-keyword">function</span> checker(gr, x, y, w, h) {
+    <span class="tok-keyword">const</span> step = <span class="tok-number">12</span>;
+    rect(gr, x, y, w, h, theme.checkerA);
+    <span class="tok-keyword">for</span> (<span class="tok-keyword">let</span> row = <span class="tok-number">0</span>; row * step &lt; h; ++row) {
+        <span class="tok-keyword">for</span> (<span class="tok-keyword">let</span> col = (row + <span class="tok-number">1</span>) % <span class="tok-number">2</span>; col * step &lt; w; col += <span class="tok-number">2</span>) {
+            rect(gr, x + col * step, y + row * step,
+                Math.min(step, w - col * step), Math.min(step, h - row * step), theme.checkerB);
+        }
+    }
+}
+<span class="tok-keyword">function</span> image(gr, bitmap, x, y, size) {
+    gr.DrawImage(bitmap, x, y, size, size, <span class="tok-number">0</span>, <span class="tok-number">0</span>, bitmap.Width, bitmap.Height);
+}
+<span class="tok-keyword">function</span> hex(colour) {
+    <span class="tok-keyword">return</span> <span class="tok-string">&#39;0x&#39;</span> + colour.toString(<span class="tok-number">16</span>).toUpperCase().padStart(<span class="tok-number">8</span>, <span class="tok-string">&#39;0&#39;</span>);
+}
+<span class="tok-keyword">function</span> layout() {
+    <span class="tok-keyword">const</span> w = window.Width, h = window.Height;
+    <span class="tok-keyword">const</span> pad = <span class="tok-number">14</span>, gap = <span class="tok-number">10</span>;
+    <span class="tok-keyword">const</span> cols = w &gt;= <span class="tok-number">600</span> ? <span class="tok-number">3</span> : <span class="tok-number">2</span>;
+    <span class="tok-keyword">const</span> rows = <span class="tok-number">6</span> / cols;
+    <span class="tok-keyword">const</span> top = <span class="tok-number">138</span>, bottom = <span class="tok-number">26</span>;
+    <span class="tok-keyword">const</span> cw = Math.floor((w - <span class="tok-number">2</span> * pad - (cols - <span class="tok-number">1</span>) * gap) / cols);
+    <span class="tok-keyword">const</span> ch = Math.floor((h - top - bottom - (rows - <span class="tok-number">1</span>) * gap) / rows);
+    <span class="tok-keyword">const</span> swatches = colours.map((_, i) =&gt; ({x: pad + i * <span class="tok-number">31</span>, y: <span class="tok-number">104</span>, w: <span class="tok-number">25</span>, h: <span class="tok-number">25</span>}));
+    <span class="tok-keyword">const</span> slider = {x: pad + <span class="tok-number">144</span>, y: <span class="tok-number">109</span>, w: w - <span class="tok-number">2</span> * pad - <span class="tok-number">144</span>, h: <span class="tok-number">14</span>};
+    <span class="tok-keyword">const</span> backends = [
+        {mode: <span class="tok-number">0</span>, label: <span class="tok-string">&#39;GDI+&#39;</span>, x: pad + <span class="tok-number">71</span>, y: <span class="tok-number">42</span>, w: <span class="tok-number">62</span>, h: <span class="tok-number">25</span>},
+        {mode: <span class="tok-number">1</span>, label: <span class="tok-string">&#39;Direct2D&#39;</span>, x: pad + <span class="tok-number">139</span>, y: <span class="tok-number">42</span>, w: <span class="tok-number">83</span>, h: <span class="tok-number">25</span>}
+    ];
+    <span class="tok-keyword">return</span> {w, h, pad, gap, cols, top, cw, ch, swatches, slider, backends,
+        valid: w &gt;= <span class="tok-number">330</span> &amp;&amp; ch &gt;= <span class="tok-number">84</span>};
+}
+<span class="tok-keyword">function</span> drawCard(gr, x, y, w, h, heading, description, bitmap, showShadow = <span class="tok-literal">false</span>) {
+    rect(gr, x, y, w, h, theme.border);
+    rect(gr, x + <span class="tok-number">1</span>, y + <span class="tok-number">1</span>, w - <span class="tok-number">2</span>, h - <span class="tok-number">2</span>, theme.card);
+    text(gr, heading, labelFont, theme.text, x + <span class="tok-number">9</span>, y + <span class="tok-number">4</span>, w - <span class="tok-number">18</span>, <span class="tok-number">22</span>);
+    text(gr, description, smallFont, theme.muted, x + <span class="tok-number">9</span>, y + <span class="tok-number">25</span>, w - <span class="tok-number">18</span>, <span class="tok-number">16</span>);
+    <span class="tok-keyword">const</span> ax = x + <span class="tok-number">7</span>, ay = y + <span class="tok-number">44</span>, aw = w - <span class="tok-number">14</span>, ah = h - <span class="tok-number">51</span>;
+    <span class="tok-keyword">if</span> (showShadow) rect(gr, ax, ay, aw, ah, theme.shadowBG);
+    <span class="tok-keyword">else</span> checker(gr, ax, ay, aw, ah);
+    <span class="tok-keyword">const</span> size = Math.min(aw, ah, SIZE);
+    <span class="tok-keyword">const</span> ix = ax + Math.floor((aw - size) / <span class="tok-number">2</span>);
+    <span class="tok-keyword">const</span> iy = ay + Math.floor((ah - size) / <span class="tok-number">2</span>);
+    <span class="tok-keyword">if</span> (showShadow) image(gr, shadow, ix + Math.round(size * <span class="tok-number">0.035</span>), iy + Math.round(size * <span class="tok-number">0.05</span>), size);
+    image(gr, bitmap, ix, iy, size);
+}
+
+<span class="tok-keyword">function</span> on_paint(gr) {
+    <span class="tok-keyword">if</span> (switchingBackend || !titleFont) <span class="tok-keyword">return</span>;
+    <span class="tok-keyword">const</span> l = layout();
+    <span class="tok-keyword">if</span> (!l.w || !l.h) <span class="tok-keyword">return</span>;
+    rect(gr, <span class="tok-number">0</span>, <span class="tok-number">0</span>, l.w, l.h, theme.bg);
+    <span class="tok-keyword">if</span> (!supported) {
+        text(gr, <span class="tok-string">&#39;CreateShapeMask is not available in this build.&#39;</span>, labelFont, theme.text, <span class="tok-number">8</span>, <span class="tok-number">8</span>, l.w - <span class="tok-number">16</span>, l.h - <span class="tok-number">16</span>, centre);
+        <span class="tok-keyword">return</span>;
+    }
+    <span class="tok-keyword">if</span> (!l.valid) {
+        text(gr, <span class="tok-string">&#39;Enlarge the panel to view the sample.&#39;</span>, labelFont, theme.text, <span class="tok-number">8</span>, <span class="tok-number">8</span>, l.w - <span class="tok-number">16</span>, l.h - <span class="tok-number">16</span>, centre);
+        <span class="tok-keyword">return</span>;
+    }
+    text(gr, <span class="tok-string">&#39;CreateShapeMask&#39;</span>, titleFont, theme.text, l.pad, <span class="tok-number">9</span>, l.w - <span class="tok-number">2</span> * l.pad, <span class="tok-number">28</span>);
+    text(gr, <span class="tok-string">&#39;Backend&#39;</span>, smallFont, theme.muted, l.pad, <span class="tok-number">42</span>, <span class="tok-number">65</span>, <span class="tok-number">25</span>);
+    <span class="tok-keyword">for</span> (<span class="tok-keyword">const</span> button <span class="tok-keyword">of</span> l.backends) {
+        <span class="tok-keyword">const</span> active = button.mode === drawMode;
+        rect(gr, button.x, button.y, button.w, button.h, active ? theme.text : theme.border);
+        <span class="tok-keyword">if</span> (!active) rect(gr, button.x + <span class="tok-number">1</span>, button.y + <span class="tok-number">1</span>, button.w - <span class="tok-number">2</span>, button.h - <span class="tok-number">2</span>, theme.card);
+        text(gr, button.label, smallFont, active ? theme.card : theme.text,
+            button.x, button.y, button.w, button.h, centre);
+    }
+    <span class="tok-keyword">if</span> (l.w &gt;= <span class="tok-number">520</span>) {
+        text(gr, <span class="tok-string">&#39;One colour, original alpha channel&#39;</span>, smallFont, theme.muted,
+            l.pad + <span class="tok-number">232</span>, <span class="tok-number">42</span>, l.w - <span class="tok-number">2</span> * l.pad - <span class="tok-number">232</span>, <span class="tok-number">25</span>);
+    }
+    text(gr, <span class="tok-string">&#39;Mask colour&#39;</span>, smallFont, theme.muted, l.pad, <span class="tok-number">87</span>, <span class="tok-number">135</span>, <span class="tok-number">16</span>);
+    <span class="tok-keyword">for</span> (<span class="tok-keyword">let</span> i = <span class="tok-number">0</span>; i &lt; l.swatches.length; ++i) {
+        <span class="tok-keyword">const</span> s = l.swatches[i];
+        rect(gr, s.x, s.y, s.w, s.h, i === colourIndex ? theme.text : theme.border);
+        rect(gr, s.x + <span class="tok-number">3</span>, s.y + <span class="tok-number">3</span>, s.w - <span class="tok-number">6</span>, s.h - <span class="tok-number">6</span>, colours[i]);
+    }
+    <span class="tok-keyword">const</span> slider = l.slider;
+    text(gr, <span class="tok-string">&#39;Opacity: &#39;</span> + Math.round(opacity * <span class="tok-number">100</span> / <span class="tok-number">255</span>) + <span class="tok-string">&#39;%&#39;</span>, smallFont, theme.muted, slider.x, <span class="tok-number">87</span>, slider.w, <span class="tok-number">18</span>);
+    rect(gr, slider.x, slider.y, slider.w, slider.h, theme.checkerB);
+    rect(gr, slider.x, slider.y, slider.w * opacity / <span class="tok-number">255</span>, slider.h, colours[colourIndex]);
+    <span class="tok-keyword">const</span> thumb = slider.x + (slider.w - <span class="tok-number">4</span>) * opacity / <span class="tok-number">255</span>;
+    rect(gr, thumb, slider.y - <span class="tok-number">3</span>, <span class="tok-number">4</span>, slider.h + <span class="tok-number">6</span>, theme.text);
+
+    <span class="tok-keyword">const</span> cards = [
+        [<span class="tok-string">&#39;Original&#39;</span>, <span class="tok-string">&#39;Gradient and partial alpha&#39;</span>, source],
+        [<span class="tok-string">&#39;Black mask&#39;</span>, <span class="tok-string">&#39;CreateShapeMask()&#39;</span>, black],
+        [<span class="tok-string">&#39;White mask&#39;</span>, <span class="tok-string">&#39;0xFFFFFFFF&#39;</span>, white],
+        [<span class="tok-string">&#39;Colour mask&#39;</span>, hex(colours[colourIndex]), tint],
+        [<span class="tok-string">&#39;Opacity mask&#39;</span>, hex(withAlpha(colours[colourIndex], opacity)), faded],
+        [<span class="tok-string">&#39;Shaped shadow&#39;</span>, <span class="tok-string">&#39;Mask + StackBlur(14)&#39;</span>, source, <span class="tok-literal">true</span>]
+    ];
+    <span class="tok-keyword">for</span> (<span class="tok-keyword">let</span> i = <span class="tok-number">0</span>; i &lt; cards.length; ++i) {
+        <span class="tok-keyword">const</span> x = l.pad + (i % l.cols) * (l.cw + l.gap);
+        <span class="tok-keyword">const</span> y = l.top + Math.floor(i / l.cols) * (l.ch + l.gap);
+        drawCard(gr, x, y, l.cw, l.ch, ...cards[i]);
+    }
+    text(gr, backendNotice || <span class="tok-string">&#39;Switch backend, colour or opacity. All masks are cached.&#39;</span>, smallFont, theme.muted,
+        l.pad, l.h - <span class="tok-number">23</span>, l.w - <span class="tok-number">2</span> * l.pad, <span class="tok-number">19</span>);
+}
+
+<span class="tok-keyword">function</span> on_mouse_lbtn_up(x, y) {
+    <span class="tok-keyword">if</span> (switchingBackend || !supported) <span class="tok-keyword">return</span>;
+    <span class="tok-keyword">const</span> l = layout();
+    <span class="tok-keyword">if</span> (!l.valid) <span class="tok-keyword">return</span>;
+    <span class="tok-keyword">for</span> (<span class="tok-keyword">const</span> button <span class="tok-keyword">of</span> l.backends) {
+        <span class="tok-keyword">if</span> (x &gt;= button.x &amp;&amp; x &lt; button.x + button.w &amp;&amp; y &gt;= button.y &amp;&amp; y &lt; button.y + button.h) {
+            setDrawMode(button.mode);
+            <span class="tok-keyword">return</span>;
+        }
+    }
+    <span class="tok-keyword">for</span> (<span class="tok-keyword">let</span> i = <span class="tok-number">0</span>; i &lt; l.swatches.length; ++i) {
+        <span class="tok-keyword">const</span> s = l.swatches[i];
+        <span class="tok-keyword">if</span> (x &gt;= s.x &amp;&amp; x &lt; s.x + s.w &amp;&amp; y &gt;= s.y &amp;&amp; y &lt; s.y + s.h) {
+            <span class="tok-keyword">if</span> (colourIndex !== i) {
+                colourIndex = i;
+                updateMasks(<span class="tok-literal">true</span>);
+                window.Repaint();
+            }
+            <span class="tok-keyword">return</span>;
+        }
+    }
+    <span class="tok-keyword">const</span> s = l.slider;
+    <span class="tok-keyword">if</span> (x &gt;= s.x &amp;&amp; x &lt;= s.x + s.w &amp;&amp; y &gt;= s.y - <span class="tok-number">5</span> &amp;&amp; y &lt;= s.y + s.h + <span class="tok-number">5</span>) {
+        <span class="tok-keyword">const</span> next = Math.round(clamp((x - s.x) / s.w, <span class="tok-number">0</span>, <span class="tok-number">1</span>) * <span class="tok-number">255</span>);
+        <span class="tok-keyword">if</span> (next !== opacity) {
+            opacity = next;
+            updateMasks(<span class="tok-literal">false</span>);
+            window.Repaint();
+        }
+    }
+}
+</code></pre></main>
+    <script src="assets/search-data.js"></script><script src="assets/app.js"></script>
+</body>
+</html>

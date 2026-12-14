@@ -8,7 +8,7 @@ window.DrawMode = 1;
 // The shader reproduces the built-in renderer defaults: automatic integer-pixel
 // bar widths, 1 px gaps, UI text color and 1 px peak markers.
 
-vis.UpdateIntervalMs = 16; // Default: 16 ms; allowed: unsigned integer 1..4294967295 ms.
+vis.UpdateIntervalMs = 16; // Engine update interval. Default: 16 ms; allowed: unsigned integer 1..4294967295 ms.
 
 // Default colors are resolved from the current DUI/CUI text color.
 const textColor = window.InstanceType === UIInstanceType.DefaultUI ?
@@ -160,6 +160,9 @@ float4 main(VS_OUTPUT input) : SV_Target
 const source = {
     channel: "mix", // Default: "mix"; also accepts a vis.AudioFormat channel name or unsigned PCM index.
     fftSize: 4096, // Default: 4096; allowed: power of two, 256..16384.
+    fftWindow: "nuttall4b", // Default: "nuttall4b"; allowed: "nuttall4b" or "hann". FFT window function.
+    fftWindowDurationMs: 0, // Default: 0; allowed: integer 0..2000 ms (0 = automatic). Shorter PCM windows are zero-padded to fftSize.
+    fftRateDivisor: 1, // Default: 1; allowed: integer 1..64. FFT every N engine ticks; dynamics update every tick.
     bands: 64, // Default: 64; allowed: integer 4..4096.
     minFrequency: 40, // Default: 40 Hz; allowed: 0 < value < maxFrequency.
     maxFrequency: 23000, // Default: 23000 Hz (clamped to Nyquist); allowed: value > minFrequency.

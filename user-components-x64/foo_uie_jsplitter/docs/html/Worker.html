@@ -183,6 +183,9 @@
     </div><div class="nav-page-tree" data-nav-root="RunResult">
         <a class="nav-link nav-page-link" href="RunResult.html">RunResult</a>
         <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ScriptDialog">
+        <a class="nav-link nav-page-link" href="ScriptDialog.html">ScriptDialog</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="SQLiteDatabase">
         <a class="nav-link nav-page-link" href="SQLiteDatabase.html">SQLiteDatabase</a>
         <div class="nav-page-members" data-nav-members hidden></div>
@@ -243,7 +246,8 @@
         
         <div class="description"><p>Runs JavaScript in a separate JSplitter Worker realm and Worker thread.<br> JSplitter Workers use a Web-Worker-inspired programming model, but this page describes the actual JSplitter behaviour and should be treated as the primary guide. A Worker has its own global scope and event loop, communicates with its parent panel through structured-clone messages, and has no direct access to the panel UI.</p>
 <p>Workers can also run computationally intensive <a href="module-WebAssembly.html#WebAssembly">WebAssembly</a> modules; see the <a href="module-WebAssembly.html#WebAssembly">WebAssembly guide</a> for a complete example.</p>
-<h2>Why use a Worker?</h2>
+<nav class="article-contents" aria-label="Article contents"><b>Contents</b><ul><li class="contents-level-0"><a href="#why-use-a-worker">Why use a Worker?</a></li><li class="contents-level-0"><a href="#creating-a-worker">Creating a Worker</a></li><li class="contents-level-0"><a href="#worker-lifetime-and-the-event-loop">Worker lifetime and the event loop</a></li><li class="contents-level-0"><a href="#handling-worker-errors">Handling Worker errors</a></li><li class="contents-level-0"><a href="#sending-structured-data">Sending structured data</a></li><li class="contents-level-0"><a href="#broadcasting-between-panels-and-workers">Broadcasting between panels and Workers</a></li><li class="contents-level-0"><a href="#transferring-ownership">Transferring ownership</a></li><li class="contents-level-0"><a href="#host-objects-in-messages">Host objects in messages</a></li><li class="contents-level-0"><a href="#panel-realm-versus-worker-realm">Panel realm versus Worker realm</a></li><li class="contents-level-0"><a href="#worker-api-coverage">Worker API coverage</a></li><li class="contents-level-0"><a href="#apis-intentionally-unavailable-in-workers">APIs intentionally unavailable in Workers</a></li><li class="contents-level-0"><a href="#main-thread-host-operations">Main-thread host operations</a></li><li class="contents-level-2"><a href="#functions">Functions</a></li><li class="contents-level-2"><a href="#properties">Properties</a></li><li class="contents-level-2"><a href="#utils">utils</a></li><li class="contents-level-2"><a href="#console">console</a></li><li class="contents-level-0"><a href="#capability-badges-and-terms">Capability badges and terms</a></li><li class="contents-level-0"><a href="#one-shot-work-with-runasync">One-shot work with RunAsync</a></li><li class="contents-level-0"><a href="#samples">Samples</a></li></ul></nav>
+<h2 id="why-use-a-worker">Why use a Worker? <a class="section-permalink" href="#why-use-a-worker" title="Copy section link" aria-label="Copy link to Why use a Worker?"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>A panel script shares its thread with panel/UI work. Expensive JavaScript, large metadata aggregation, image processing, or repeated frame preparation performed there can make the interface less responsive. A Worker moves suitable work to another thread and lets the panel remain focused on interaction and presentation.</p>
 <div class="doc-article-diagram">Panel realm                         Worker realm
 UI / callbacks                       own JS realm + event loop
@@ -259,7 +263,7 @@ UI / callbacks                       own JS realm + event loop
     | repaint / present result             |
     |                                      |
     | terminate                close ----|</div>
-<h2>Creating a Worker</h2>
+<h2 id="creating-a-worker">Creating a Worker <a class="section-permalink" href="#creating-a-worker" title="Copy section link" aria-label="Copy link to Creating a Worker"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>The <a href="Worker.html#Worker">Worker</a> constructor has two explicit startup forms:</p>
 <ul class="doc-article-list">
 <li><a href="Worker.html#Worker">Worker</a> with <b>source</b> and optional <b>name</b> arguments — evaluates JavaScript <b>source</b> text supplied by the panel script.</li>
@@ -285,7 +289,7 @@ UI / callbacks                       own JS realm + event loop
 `</span>, <span class="tok-string">&#39;example-worker&#39;</span>);</code></pre>
 <p>The code inside the string runs in the Worker, not in the panel. It can use the APIs available to Worker code just as ordinary panel JavaScript can use panel APIs.</p>
 <p>This example is intentionally not very useful: it performs one calculation and does not communicate with the panel. The next section explains an important consequence of this execution model: the Worker remains alive even after that startup code reaches its end. Later sections show how messaging turns it into a useful long-lived Worker.</p>
-<h2>Worker lifetime and the event loop</h2>
+<h2 id="worker-lifetime-and-the-event-loop">Worker lifetime and the event loop <a class="section-permalink" href="#worker-lifetime-and-the-event-loop" title="Copy section link" aria-label="Copy link to Worker lifetime and the event loop"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>Reaching the end of the Worker's initial source does <b>not</b> mean that the Worker has finished. In the example above, execution reaches the end immediately after <a href="console.html#log">console.log</a>, but the Worker itself remains alive. JSplitter keeps it running in its event loop. In this documentation, <b>event loop</b> simply means the Worker waits for the next unit of work and dispatches it when it arrives: a message from the panel, a timer, a Worker-capable asynchronous host completion, observer delivery, or Promise work associated with a task. When there is nothing to do, the Worker waits; it does not repeatedly execute the initial source and it does not need a user-written loop.</p>
 <p>This also means that processing one message does not end the Worker. The same Worker can receive many later messages through the same <a href="WorkerGlobalScope.html#onmessage">onmessage</a> handler with one <a href="MessageEvent.html#MessageEvent">MessageEvent</a> parameter. If the panel stays loaded and keeps the Worker alive, and neither side closes it, the Worker remains alive waiting for more work. It is therefore important to end Workers that are no longer needed rather than assuming that returning from the startup script or from a message handler stops them.</p>
 <p>There are two normal ways to end a Worker:</p>
@@ -328,7 +332,7 @@ worker.postMessage(<span class="tok-string">&#39;stop&#39;</span>);
 <p>JSplitter automatically terminates all Workers still owned by a panel when that panel is unloaded, so explicit cleanup is not required merely for panel teardown. Explicit <a href="Worker.html#terminate">terminate</a> is for ending a Worker <b>earlier</b>, while the panel continues to live. Conversely, while the panel remains loaded, a Worker that is still kept alive and is never closed or terminated will remain waiting in its event loop and will continue to hold its Worker realm and associated resources.</p>
 <div class="doc-note warning"><b>Do not treat a Worker created with <b>new Worker(...)</b> as a one-shot function call.</b><br>
 If the panel keeps an ordinary Worker alive after its useful work is finished, returning from the Worker source or from its last message handler does not dispose it. Call <a href="Worker.html#terminate">terminate</a> when the panel is done with it, design the Worker protocol so Worker-global <a href="WorkerGlobalScope.html#close">close</a> is called when the Worker knows it is finished, or use <a href="Worker.html#RunAsync">RunAsync</a> when the task is naturally one-shot.</div>
-<h2>Handling Worker errors</h2>
+<h2 id="handling-worker-errors">Handling Worker errors <a class="section-permalink" href="#handling-worker-errors" title="Copy section link" aria-label="Copy link to Handling Worker errors"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>An exception that is <strong>not caught by Worker code</strong> and escapes Worker startup code, a Worker message handler, a timer callback, or another Worker task is reported as an <a href="ErrorEvent.html#ErrorEvent">ErrorEvent</a>. A normal <b>try...catch</b> handles the exception locally and prevents this error-reporting path from being used.</p>
 <p>For uncaught exceptions, Worker-local handling comes first: if Worker-global <a href="WorkerGlobalScope.html#onerror">onerror</a> or an <strong><b>error</b></strong> listener is installed, the error is handled there and is not forwarded to the parent. Otherwise it is forwarded to the parent side, where <a href="Worker.html#onerror">Worker.onerror</a> or an <strong><b>error</b></strong> listener can handle it.</p>
 <pre class="description-code language-js"><code>worker.onerror = <span class="tok-keyword">function</span> (event) {
@@ -361,7 +365,7 @@ Stack trace:
 
     <span class="tok-keyword">throw</span> <span class="tok-keyword">new</span> Error(<span class="tok-string">&#39;Worker failed: &#39;</span> + event.message);
 };</code></pre>
-<h2>Sending structured data</h2>
+<h2 id="sending-structured-data">Sending structured data <a class="section-permalink" href="#sending-structured-data" title="Copy section link" aria-label="Copy link to Sending structured data"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>Messages are not limited to strings. <a href="Worker.html#postMessage">Worker.postMessage</a> and Worker-global <a href="WorkerGlobalScope.html#postMessage">postMessage</a> use structured-clone semantics: the sender serializes the value and the receiver reconstructs its own independent value. The two realms do not share the same JavaScript object.</p>
 <pre class="description-code language-js"><code><span class="tok-keyword">const</span> worker = <span class="tok-keyword">new</span> Worker(<span class="tok-string">`
 onmessage = function (event) {
@@ -394,7 +398,7 @@ worker.postMessage({
     values: [<span class="tok-number">1</span>, <span class="tok-number">2</span>, <span class="tok-number">3</span>, <span class="tok-number">4</span>]
 });</code></pre>
 <p>Ordinary JavaScript objects, arrays, maps, sets, typed arrays, ArrayBuffers and other supported structured-clone values can be sent this way. Selected JSplitter host wrappers can also cross the message boundary; the exact types and their ownership rules are listed later under <b>Host objects in messages</b>.</p>
-<h2>Broadcasting between panels and Workers</h2>
+<h2 id="broadcasting-between-panels-and-workers">Broadcasting between panels and Workers <a class="section-permalink" href="#broadcasting-between-panels-and-workers" title="Copy section link" aria-label="Copy link to Broadcasting between panels and Workers"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p><a href="Worker.html#postMessage">Worker.postMessage</a> is a direct channel between one panel and one specific Worker. When several independent panels and/or Workers should publish and receive messages by a shared name, use <a href="BroadcastChannel.html#BroadcastChannel">BroadcastChannel</a> instead. <a href="BroadcastChannel.html#BroadcastChannel">BroadcastChannel</a> uses asynchronous structured-clone delivery and does not require the sender to keep references to every receiver.</p>
 <pre class="description-code language-js"><code><span class="tok-keyword">const</span> channel = <span class="tok-keyword">new</span> BroadcastChannel(<span class="tok-string">&#39;playback-state&#39;</span>);
 channel.onmessage = event =&gt; console.log(event.data);
@@ -407,7 +411,7 @@ channel.postMessage({ bitmap: bitmap });
 worker.postMessage({ bitmap: bitmap }, [bitmap]);
 <span class="tok-comment">// bitmap is detached after a successful transfer.</span></code></pre>
 <p>If you need publish/subscribe delivery, use <a href="BroadcastChannel.html#BroadcastChannel">BroadcastChannel</a>. If you need to move a large transferable resource to one known Worker without retaining a usable source object, use the transfer-list form described below. See <a href="BroadcastChannel.html#BroadcastChannel">BroadcastChannel</a> and its linked sample for the complete broadcast usage guide.</p>
-<h2>Transferring ownership</h2>
+<h2 id="transferring-ownership">Transferring ownership <a class="section-permalink" href="#transferring-ownership" title="Copy section link" aria-label="Copy link to Transferring ownership"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>A transferable value uses the same message channel but a different ownership model. Normal structured clone leaves the source usable and creates a representation for the receiver. Transfer instead <b>moves ownership</b> of the underlying resource without cloning. After a successful transfer, the source wrapper is detached and <b>must not be used</b> again by the sender.</p>
 <p>The syntax difference is the <b>transfer list</b> passed as the second argument. The transfer list is separate from the message payload. It identifies transferable objects contained anywhere in the payload that should have their ownership moved instead of being cloned.</p>
 <pre class="description-code language-js"><code><span class="tok-comment">// Clone: both objects remain usable in the panel.</span>
@@ -441,7 +445,7 @@ worker.postMessage(
     console.log(<span class="tok-string">&#39;Reason: &#39;</span> + event.errorMessage);
 };</code></pre>
 <p>Inside a Worker, Worker-global <a href="WorkerGlobalScope.html#onmessageerror">onmessageerror</a> exposes the same fields; its direction is <b>panel-to-worker</b>. This is a delivery/structured-clone failure, not an uncaught Worker exception, so it is separate from <a href="Worker.html#onerror">onerror</a>.</p>
-<h2>Host objects in messages</h2>
+<h2 id="host-objects-in-messages">Host objects in messages <a class="section-permalink" href="#host-objects-in-messages" title="Copy section link" aria-label="Copy link to Host objects in messages"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>The examples above cover normal structured data and transfer syntax. JSplitter also defines explicit messaging rules for its native host wrappers. The lists below are the reference for which wrappers may cross between the panel and Worker realms.</p>
 <p><b>Cloneable host objects.</b> Sending one of these without a transfer list leaves the source object usable in the sender and creates an independent representation for the receiving realm.</p>
 <details class="doc-capability-list"><summary><b>Cloneable host objects</b></summary>
@@ -492,10 +496,10 @@ worker.postMessage(
 </ul>
 <p><a href="MainMenuManager.html#MainMenuManager">MainMenuManager</a> and <a href="ContextMenuManager.html#ContextMenuManager">ContextMenuManager</a> are additionally panel-only because their factories are not exposed in Workers.</p>
 </details>
-<h2>Panel realm versus Worker realm</h2>
+<h2 id="panel-realm-versus-worker-realm">Panel realm versus Worker realm <a class="section-permalink" href="#panel-realm-versus-worker-realm" title="Copy section link" aria-label="Copy link to Panel realm versus Worker realm"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>A Worker is not another panel. It has no panel HWND, no <a href="window.html#window">window</a> object, no panel graphics render target, and no panel UI/input callbacks such as <a href="module-Callbacks.html#on_paint">on_paint</a>, <a href="module-Callbacks.html#on_key_down">on_key_down</a> or <a href="module-Callbacks.html#on_mouse_move">on_mouse_move</a>. This does not mean Worker code has no callbacks at all: message/event handlers and completion callbacks belonging to Worker-capable asynchronous host APIs remain available where documented. A Worker has its own <a href="fb.html#fb">fb</a>, <a href="plman.html#plman">plman</a>, <a href="utils.html#utils">utils</a>, <a href="gdi.html#gdi">gdi</a>, <a href="console.html#console">console</a> and <a href="performance.html#performance">performance</a> namespace objects. When Direct2D is initialized before the Worker is created, <a href="d2d.html#d2d">d2d</a> is available as well. These APIs are exposed in the Worker realm, but this does not mean that every operation runs on the Worker thread: methods marked <strong>MAIN THREAD</strong> cross to the main thread internally but, for example, GDI and Direct2D resources can be created and used by the Worker for offscreen rendering in its own thread.</p>
 <p>The Worker environment implements the JSplitter subset of familiar Worker primitives: <a href="EventTarget.html#EventTarget">EventTarget</a>, <a href="Event.html#Event">Event</a>, <a href="MessageEvent.html#MessageEvent">MessageEvent</a>, <a href="ErrorEvent.html#ErrorEvent">ErrorEvent</a>, <a href="PromiseRejectionEvent.html#PromiseRejectionEvent">PromiseRejectionEvent</a>, <a href="WorkerGlobalScope.html#WorkerGlobalScope">WorkerGlobalScope</a>, timers and promises. The local JSplitter interface pages describe the supported surface and behaviour.</p>
-<h2>Worker API coverage</h2>
+<h2 id="worker-api-coverage">Worker API coverage <a class="section-permalink" href="#worker-api-coverage" title="Copy section link" aria-label="Copy link to Worker API coverage"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>Most useful non-UI JSplitter API is available inside a Worker. Namespaces marked <b>mostly available</b> below expose the large majority of their normal surface; the relatively small set of exclusions is listed separately in <b>APIs intentionally unavailable in Workers</b>.</p>
 <ul class="doc-article-list">
 <li><b>Core Worker environment</b> — messaging, events, timers, promises, <a href="globals.html#include">include</a> are available.</li>
@@ -507,7 +511,7 @@ worker.postMessage(
 <li><a href="console.html#console">console</a> — <b>fully available</b> inside a Worker.</li>
 <li><a href="performance.html#performance">performance</a> — <b>fully available</b> inside a Worker.</li>
 </ul>
-<h2>APIs intentionally unavailable in Workers</h2>
+<h2 id="apis-intentionally-unavailable-in-workers">APIs intentionally unavailable in Workers <a class="section-permalink" href="#apis-intentionally-unavailable-in-workers" title="Copy section link" aria-label="Copy link to APIs intentionally unavailable in Workers"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p><b>Panel and browser globals.</b> The panel <a href="window.html#window">window</a> namespace, panel UI/input callbacks such as <a href="module-Callbacks.html#on_paint">on_paint</a>, <a href="module-Callbacks.html#on_key_down">on_key_down</a> and <a href="module-Callbacks.html#on_mouse_move">on_mouse_move</a>, tooltips, theme/HWND services and the panel graphics render target are not Worker concepts. In particular, the panel-provided <a href="GdiGraphics.html#GdiGraphics">GdiGraphics</a> or <a href="D2DGraphics.html#D2DGraphics">D2DGraphics</a> graphics context passed to UI painting callbacks is not available to Worker code. Also panel-only compatibility globals such as <a href="ActiveXObject.html#ActiveXObject">ActiveXObject</a> and <a href="Enumerator.html#Enumerator">Enumerator</a>, and nested <a href="Worker.html#Worker">Worker</a> creation are also unavailable.</p>
 <p>The mostly available namespaces listed above also omit a small number of operations that are modal, interactive, tied to live panel UI state, or otherwise unsuitable for a Worker:</p>
 <details class="doc-capability-list"><summary><a href="fb.html#fb">fb</a></summary>
@@ -542,7 +546,7 @@ worker.postMessage(
 <li><a href="utils.html#ShowHtmlDialog">utils.ShowHtmlDialog</a></li>
 </ul>
 </details>
-<h2>Main-thread host operations</h2>
+<h2 id="main-thread-host-operations">Main-thread host operations <a class="section-permalink" href="#main-thread-host-operations" title="Copy section link" aria-label="Copy link to Main-thread host operations"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>Many APIs are callable from Worker code but ultimately use foobar2000 services that can only execute on the main thread (this is a foobar2000 SDK requirement). When the Worker calls one of these APIs, it waits synchronously until that host operation finishes. Occasional calls are fine; a tight loop of them defeats much of the reason for moving work to a Worker.</p>
 <div class="doc-article-diagram">GOOD
 panel:  send one useful batch
@@ -569,7 +573,7 @@ If most of a Worker consists of frequent synchronous host calls, moving that cod
 <p>Reading <a href="plman.html#PlaylistRecycler">plman.PlaylistRecycler</a> itself only obtains the Worker-local <a href="FbPlaylistRecycler.html#FbPlaylistRecycler">FbPlaylistRecycler</a> wrapper; its operations are main-thread bridged.</p>
 </details>
 <details class="doc-capability-list"><summary><a href="fb.html#fb">fb</a></summary>
-<h4>Functions</h4>
+<h4 id="functions">Functions <a class="section-permalink" href="#functions" title="Copy section link" aria-label="Copy link to Functions"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h4>
 <ul class="doc-api-link-list">
 <li><a href="fb.html#AcquireUiSelectionHolder">fb.AcquireUiSelectionHolder</a></li>
 <li><a href="fb.html#AddLocationsAsync">fb.AddLocationsAsync</a></li>
@@ -613,7 +617,7 @@ If most of a Worker consists of frequent synchronous host calls, moving that cod
 <li><a href="fb.html#VolumeMute">fb.VolumeMute</a></li>
 <li><a href="fb.html#VolumeUp">fb.VolumeUp</a></li>
 </ul>
-<h4>Properties</h4>
+<h4 id="properties">Properties <a class="section-permalink" href="#properties" title="Copy section link" aria-label="Copy link to Properties"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h4>
 <ul class="doc-api-link-list">
 <li><a href="fb.html#AlwaysOnTop">fb.AlwaysOnTop</a></li>
 <li><a href="fb.html#CursorFollowPlayback">fb.CursorFollowPlayback</a></li>
@@ -629,7 +633,7 @@ If most of a Worker consists of frequent synchronous host calls, moving that cod
 </ul>
 </details>
 <details class="doc-capability-list"><summary><b>utils / console</b></summary>
-<h4>utils</h4>
+<h4 id="utils">utils <a class="section-permalink" href="#utils" title="Copy section link" aria-label="Copy link to utils"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h4>
 <ul class="doc-api-link-list">
 <li><a href="utils.html#CheckComponent">utils.CheckComponent</a></li>
 <li><a href="utils.html#GetClipboardText">utils.GetClipboardText</a></li>
@@ -639,7 +643,7 @@ If most of a Worker consists of frequent synchronous host calls, moving that cod
 <li><a href="utils.html#Run">utils.Run</a></li>
 <li><a href="utils.html#SetClipboardText">utils.SetClipboardText</a></li>
 </ul>
-<h4>console</h4>
+<h4 id="console">console <a class="section-permalink" href="#console" title="Copy section link" aria-label="Copy link to console"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h4>
 <ul class="doc-api-link-list">
 <li><a href="console.html#GetLines">console.GetLines</a></li>
 <li><a href="console.html#ClearBacklog">console.ClearBacklog</a></li>
@@ -671,7 +675,7 @@ If most of a Worker consists of frequent synchronous host calls, moving that cod
 </details>
 <p>A small note on <a href="fb.html#GetAudioChunk">fb.GetAudioChunk</a>: it's normally accesses the visualisation stream directly from the Worker but its first use may briefly synchronize with the main thread while that stream is initialized.</p>
 <p>A Worker waiting for a bridge call can normally be terminated cleanly. Once a main-thread callback has already begun executing, however, it cannot be interrupted halfway through; that in-progress host operation must return before it can be fully unwound. Blocking or modal host APIs are therefore deliberately excluded from the Worker surface.</p>
-<h2>Capability badges and terms</h2>
+<h2 id="capability-badges-and-terms">Capability badges and terms <a class="section-permalink" href="#capability-badges-and-terms" title="Copy section link" aria-label="Copy link to Capability badges and terms"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>The detailed API pages use four local badges for the concepts introduced above:</p>
 <ul class="doc-article-list">
 <li><span class="flag capability worker">WORKER</span> — this API item is available from Worker code. Absence of this badge means the item is not part of the documented Worker surface.</li>
@@ -679,7 +683,7 @@ If most of a Worker consists of frequent synchronous host calls, moving that cod
 <li><span class="flag capability cloneable">CLONEABLE</span> — instances of this host type can be sent through <a href="Worker.html#postMessage">postMessage</a> using structured clone while the source remains usable.</li>
 <li><span class="flag capability transferable">TRANSFERABLE</span> — instances can additionally be placed in the transfer list so ownership moves to the receiver; after a successful transfer the source wrapper is detached and no longer usable on the sender side.</li>
 </ul>
-<h2>One-shot work with <a href="Worker.html#RunAsync">RunAsync</a></h2>
+<h2 id="one-shot-work-with-runasync">One-shot work with <a href="Worker.html#RunAsync">RunAsync</a> <a class="section-permalink" href="#one-shot-work-with-runasync" title="Copy section link" aria-label="Copy link to One-shot work with RunAsync"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>When work naturally has one input and one result, <a href="Worker.html#RunAsync">RunAsync</a> avoids building a message protocol around a short-lived Worker. Each call creates a normal temporary Worker realm and Worker thread with the same Worker-side API surface as <a href="Worker.html#Worker">Worker</a> code. The callback arguments are structured-cloned into that realm, and the callback's return value (or the resolved value of its Promise) is structured-cloned back to the panel. The temporary Worker is terminated automatically after success or failure.</p>
 <p>Both synchronous and asynchronous callbacks are supported:</p>
 <pre class="description-code language-js"><code><span class="tok-keyword">const</span> result = <span class="tok-keyword">await</span> Worker.RunAsync(
@@ -738,7 +742,7 @@ console.log(result); <span class="tok-comment">// 22</span></code></pre>
 
     <span class="tok-keyword">return</span> { lines };
 }, inputPath, outputPath);</code></pre>
-<h2>Samples</h2>
+<h2 id="samples">Samples <a class="section-permalink" href="#samples" title="Copy section link" aria-label="Copy link to Samples"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>The samples are intentionally ordered. Start with lifecycle/messaging, then move through batch data processing, CPU-bound work, asynchronous image processing and finally a real-time audio/render pipeline.</p>
 <p><b>1. Basic Messaging.</b> The smallest complete lifecycle example: create a named inline Worker, send a structured object, receive a result, install parent/Worker <b>messageerror</b> diagnostics and a parent error handler, then let the Worker finish with Worker-global <a href="WorkerGlobalScope.html#close">close</a>. The unload handler also shows that parent <a href="Worker.html#terminate">terminate</a> is safe during panel teardown.</p>
 <pre class="description-code language-js"><code><span class="tok-comment">// PANEL: create and immediately start a named Worker from prepared source text.</span>

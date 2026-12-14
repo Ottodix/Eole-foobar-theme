@@ -183,6 +183,9 @@
     </div><div class="nav-page-tree" data-nav-root="RunResult">
         <a class="nav-link nav-page-link" href="RunResult.html">RunResult</a>
         <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ScriptDialog">
+        <a class="nav-link nav-page-link" href="ScriptDialog.html">ScriptDialog</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="SQLiteDatabase">
         <a class="nav-link nav-page-link" href="SQLiteDatabase.html">SQLiteDatabase</a>
         <div class="nav-page-members" data-nav-members hidden></div>
@@ -242,7 +245,8 @@
         
         
         <div class="description"><p>JSplitter exposes the standard <a href="module-WebAssembly.html#WebAssembly">WebAssembly</a> global in both panels and <a href="Worker.html#Worker">Workers</a>. <a href="module-WebAssembly.html#WebAssembly">WebAssembly</a> modules built from C, C++, Rust or other supported languages can run directly in SpiderMonkey without additional native support from JSplitter.</p>
-<h2>Loading a module</h2>
+<nav class="article-contents" aria-label="Article contents"><b>Contents</b><ul><li class="contents-level-0"><a href="#loading-a-module">Loading a module</a></li><li class="contents-level-0"><a href="#ready-to-run-example-album-art-filters">Ready-to-run example: album-art filters</a></li><li class="contents-level-0"><a href="#how-the-example-works">How the example works</a></li><li class="contents-level-0"><a href="#memory-and-data-exchange">Memory and data exchange</a></li><li class="contents-level-0"><a href="#included-files">Included files</a></li><li class="contents-level-0"><a href="#limitations">Limitations</a></li><li class="contents-level-0"><a href="#building-the-wasm-module-optional">Building the WASM module (optional)</a></li></ul></nav>
+<h2 id="loading-a-module">Loading a module <a class="section-permalink" href="#loading-a-module" title="Copy section link" aria-label="Copy link to Loading a module"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>The simplest approach is to read a local <b>.wasm</b> file as bytes with <a href="utils.html#ReadBinaryFile">utils.ReadBinaryFile</a>, then create a module and an instance:</p>
 <pre class="description-code language-js"><code><span class="tok-keyword">const</span> bytes = utils.ReadBinaryFile(<span class="tok-string">&#39;algorithm.wasm&#39;</span>);
 <span class="tok-keyword">if</span> (!bytes) <span class="tok-keyword">throw</span> <span class="tok-keyword">new</span> Error(<span class="tok-string">&#39;Cannot read WASM module&#39;</span>);
@@ -251,7 +255,7 @@
 <span class="tok-keyword">const</span> instance = <span class="tok-keyword">new</span> WebAssembly.Instance(module);
 <span class="tok-comment">// Call instance.exports.someFunction(...)</span></code></pre>
 <p>For CPU-intensive tasks, consider running <a href="module-WebAssembly.html#WebAssembly">WebAssembly</a> in a <a href="Worker.html#Worker">Worker</a> to keep the panel responsive.</p>
-<h2>Ready-to-run example: album-art filters</h2>
+<h2 id="ready-to-run-example-album-art-filters">Ready-to-run example: album-art filters <a class="section-permalink" href="#ready-to-run-example-album-art-filters" title="Copy section link" aria-label="Copy link to Ready-to-run example: album-art filters"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>The <b>samples/wasm</b> folder contains a practical example of Sobel edge detection, implemented in C and compiled to a standalone WASM module. It loads the playing or focused track's cover using <a href="utils.html#GetAlbumArtV2">utils.GetAlbumArtV2</a>. When no artwork is available, it displays a generated test image instead. GDI shows the original and filtered artwork side by side.</p>
 <p><b>To run:</b> select <b>Script → File</b> in a JSplitter panel and choose <b>samples/wasm/WebAssembly Image Filters.js</b>. Do not move this file separately from its Worker or WASM dependencies. The script is ready to run from the distributed samples directory; no build step or additional runtime is necessary. A panel of roughly <b>650 × 350</b> pixels works well.</p>
 <ul>
@@ -259,7 +263,7 @@
 <li><b>Mouse wheel:</b> adjust edge-detection threshold.</li>
 <li><b>Right click:</b> refresh the selected or playing track's cover.</li>
 </ul>
-<h2>How the example works</h2>
+<h2 id="how-the-example-works">How the example works <a class="section-permalink" href="#how-the-example-works" title="Copy section link" aria-label="Copy link to How the example works"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <ol>
 <li>The panel obtains an image and extracts RGBA pixels using
 <a href="GdiBitmap.html#GetPixelData">GdiBitmap.GetPixelData</a>, then transfers their buffer to a
@@ -275,9 +279,9 @@ which creates an image via <a href="gdi.html#CreateImageFromPixelData">gdi.Creat
 <li>Changing the mode or threshold reuses the existing instance and source
 pixels in the Worker. Only small parameters need to be sent again.</li>
 </ol>
-<h2>Memory and data exchange</h2>
+<h2 id="memory-and-data-exchange">Memory and data exchange <a class="section-permalink" href="#memory-and-data-exchange" title="Copy section link" aria-label="Copy link to Memory and data exchange"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>Compiled code uses offsets into linear <b>WebAssembly.Memory</b>, not direct pointers to arbitrary JavaScript objects. This example obtains the beginning of usable memory from the exported <b>__heap_base</b> global and reserves two aligned RGBA buffers. It grows the memory when required and recreates typed-array views after growth. To transfer the result back, it first copies the output into a separate JavaScript <b>Uint8Array</b>, leaving WASM memory owned by the Worker.</p>
-<h2>Included files</h2>
+<h2 id="included-files">Included files <a class="section-permalink" href="#included-files" title="Copy section link" aria-label="Copy link to Included files"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <ul>
 <li><b>WebAssembly Image Filters.js</b> — GDI panel and controls.</li>
 <li><b>WebAssembly Image Filters.worker.js</b> — Worker and WASM integration.</li>
@@ -285,10 +289,10 @@ pixels in the Worker. Only small parameters need to be sent again.</li>
 <li><b>source/album_art_filters.c</b> — original C implementation.</li>
 <li><b>README.md</b> — optional Clang build command.</li>
 </ul>
-<h2>Limitations</h2>
+<h2 id="limitations">Limitations <a class="section-permalink" href="#limitations" title="Copy section link" aria-label="Copy link to Limitations"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p><a href="module-WebAssembly.html#WebAssembly">WebAssembly</a> is not automatically a browser or operating-system runtime. Modules built for WASI, Emscripten, Node.js, the DOM, network access, or multi-threading may require additional imports, JavaScript support, or APIs that JSplitter does not provide. <a href="module-WebAssembly.html#WebAssembly">WebAssembly</a> also does not guarantee a performance improvement over JavaScript or native code. The timer displayed by this example includes the WASM function call and copying of its output buffer, not full end-to-end rendering or image loading.</p>
 <p>The example limits image dimensions to 384 pixels per side to bound memory and CPU cost, including on 32-bit foobar2000. Only use WASM modules whose behavior and resource requirements you trust.</p>
-<h2>Building the WASM module (optional)</h2>
+<h2 id="building-the-wasm-module-optional">Building the WASM module (optional) <a class="section-permalink" href="#building-the-wasm-module-optional" title="Copy section link" aria-label="Copy link to Building the WASM module (optional)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>The prebuilt <b>album_art_filters.wasm</b> is included and runs without a build step. To rebuild it after editing <b>source/album_art_filters.c</b>, install Clang with <a href="module-WebAssembly.html#WebAssembly">WebAssembly</a> (wasm32) support and <b>wasm-ld</b>. Run the following from <b>component/samples/wasm</b>:</p>
 <pre class="description-code language-text"><code>clang --target=wasm32-unknown-unknown -O3 -nostdlib \
   -Wl,--no-entry -Wl,--export=filter -Wl,--export-memory \

@@ -183,6 +183,9 @@
     </div><div class="nav-page-tree" data-nav-root="RunResult">
         <a class="nav-link nav-page-link" href="RunResult.html">RunResult</a>
         <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ScriptDialog">
+        <a class="nav-link nav-page-link" href="ScriptDialog.html">ScriptDialog</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="SQLiteDatabase">
         <a class="nav-link nav-page-link" href="SQLiteDatabase.html">SQLiteDatabase</a>
         <div class="nav-page-members" data-nav-members hidden></div>
@@ -389,7 +392,7 @@
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#AddItemToPlaybackQueue">AddItemToPlaybackQueue</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:735</div>
+            <div class="source-location">jsdoc/plman.js:808</div>
         </header>
         <pre class="signature"><code>AddItemToPlaybackQueue(handle)</code></pre>
         
@@ -462,7 +465,7 @@
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#AddPlaylistItemToPlaybackQueue">AddPlaylistItemToPlaybackQueue</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:743</div>
+            <div class="source-location">jsdoc/plman.js:816</div>
         </header>
         <pre class="signature"><code>AddPlaylistItemToPlaybackQueue(playlistIndex, playlistItemIndex)</code></pre>
         
@@ -561,13 +564,13 @@
         </header>
         <pre class="signature"><code>CreateAutoPlaylist(playlistIndex, name, query, sort, flags)</code></pre>
         
-        <div class="description"></div>
+        <div class="description"><p>Creates a standard foobar2000 autoplaylist using the built-in query-based client. To create one from selected library tree branches, see <a href="plman.html#CreateTreeAutoPlaylist">plman.CreateTreeAutoPlaylist</a>. Open its properties with <a href="plman.html#ShowAutoPlaylistUI">plman.ShowAutoPlaylistUI</a>.</p></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
             <div class="table-wrap"><table class="params-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr><td><code>playlistIndex</code></td><td><code>number</code></td><td></td></tr><tr><td><code>name</code></td><td><code>string</code></td><td><p>Name for the new autoplaylist.</p></td></tr><tr><td><code>query</code></td><td><code>string</code></td><td><p>Title formatting pattern for forming the playlist content.</p></td></tr><tr><td><code>sort = &#39;&#39;</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td><p>Title formatting pattern for sorting.</p></td></tr><tr><td><code>flags = 0</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>1 - when set, will keep the autoplaylist sorted and prevent user from reordering it.</p></td></tr></tbody>
+                <tbody><tr><td><code>playlistIndex</code></td><td><code>number</code></td><td></td></tr><tr><td><code>name</code></td><td><code>string</code></td><td><p>Name for the new autoplaylist.</p></td></tr><tr><td><code>query</code></td><td><code>string</code></td><td><p>Standard foobar2000 search query for selecting tracks from the Media Library.</p></td></tr><tr><td><code>sort = &#39;&#39;</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td><p>Title formatting pattern for sorting.</p></td></tr><tr><td><code>flags = 0</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>1 - when set, will keep the autoplaylist sorted and prevent user from reordering it.</p></td></tr></tbody>
             </table></div>
         </section>
         
@@ -580,10 +583,15 @@
         
         <section class="member-section compact-section">
             <h3>Throws</h3>
-            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If foobar2000 rejects the autoplaylist query or sort expression.</p></div>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the autoplaylist client cannot be registered, for example if foobar2000 rejects the query or sort expression.</p></div>
         </section>
         
         
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code>plman.CreateAutoPlaylist(plman.PlaylistCount, <span class="tok-string">&#39;All tagged artists&#39;</span>,
+    <span class="tok-string">&#39;ARTIST PRESENT&#39;</span>, <span class="tok-string">&#39;%artist%|%album%|%tracknumber%&#39;</span>, <span class="tok-number">1</span>);</code></pre>
+        </section>
         
         
     </article>
@@ -594,7 +602,7 @@
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#CreatePlaylist">CreatePlaylist</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:127</div>
+            <div class="source-location">jsdoc/plman.js:133</div>
         </header>
         <pre class="signature"><code>CreatePlaylist(playlistIndex, name)</code></pre>
         
@@ -612,7 +620,7 @@
         
         <section class="member-section compact-section">
             <h3>Returns</h3>
-            <div><code>number</code> — <p>Index of the created playlist.</p></div>
+            <div><code>number</code> — <p>Index of the created playlist, or -1 if playlist creation fails.</p></div>
         </section>
         
         
@@ -627,13 +635,82 @@ plman.CreatePlaylist(plman.PlaylistCount, <span class="tok-string">&#39;my favou
         
     </article>
 
+    <article class="api-item" id="CreateTreeAutoPlaylist" data-kind="method" data-name="createtreeautoplaylist">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
+                <h2><a class="anchor" href="#CreateTreeAutoPlaylist">CreateTreeAutoPlaylist</a></h2>
+            </div>
+            <div class="source-location">jsdoc/plman.js:150</div>
+        </header>
+        <pre class="signature"><code>CreateTreeAutoPlaylist(playlistIndex, name, view, paths, query, sort, flags, separator)</code></pre>
+        
+        <div class="description"><p>Creates an autoplaylist from selected branches of the Media Library. A track is included if its path, evaluated using the view pattern, starts with any selected path (complete labels, case-insensitive comparison).</p>
+<p>The view and paths are saved with the autoplaylist. Its contents update automatically as the Media Library changes, independently of the creating script or panel. JSplitter must remain installed.</p>
+<p><b>Multivalue branching (View pattern only)</b><br>Supports the branching syntax of <a href="https://wiki.hydrogenaudio.org/index.php?title=Foobar2000%3ATitleformat_Album_List">Album List</a> and <a href="https://wiki.hydrogenaudio.org/index.php?title=Foobar2000%3AComponents%2FFacets_%28foo_facets%29#Multivalue_fields">Facets</a>, based on Columns UI Album List Panel. These extensions are not available in <b>fb.TitleFormat()</b>, the query or the sort pattern. The script must use equivalent branching rules and preprocess its own extensions.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Syntax</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><b>%&lt;FIELD&gt;%</b></td><td>Branches over individual values using foobar2000 field remapping.</td></tr>
+<tr><td><b>$meta_branch(FIELD)</b></td><td>Branches over individual values of the exact tag.</td></tr>
+<tr><td><b>$meta_branch_remap(FIELD)</b></td><td>Equivalent to <b>%&lt;FIELD&gt;%</b>.</td></tr>
+<tr><td><b>$meta_branch_swapprefix(FIELD[,prefix,...])</b></td><td>Branches by exact tag, moving a matching leading prefix to the end (e.g. Beatles, The).</td></tr>
+<tr><td><b>$meta_branch_stripprefix(FIELD[,prefix,...])</b></td><td>Branches by exact tag, removing a matching leading prefix.</td></tr>
+<tr><td><b>$meta_branch_remap_swapprefix(FIELD[,prefix,...])</b></td><td>Same as the swap variant, with field remapping.</td></tr>
+<tr><td><b>$meta_branch_remap_stripprefix(FIELD[,prefix,...])</b></td><td>Same as the strip variant, with field remapping.</td></tr>
+</tbody></table>
+</div>
+<p>Prefix variants default to <b>The</b> and <b>A</b>. Matching is case-insensitive and requires a following space; the first matching prefix is used. Custom prefixes can be supplied, e.g. <b>$meta_branch_swapprefix(artist,The,A,An,Les)</b>.</p>
+<p>For ARTIST values The Beatles and The Rolling Stones, <b>%&lt;artist&gt;%</b> matches either artist; the swap variant matches Beatles, The or Rolling Stones, The. Pass the resulting labels in <b>paths</b>. Tracks matching multiple paths are included only once.</p>
+<p>Multiple branching fields match combinations of their values. String functions such as $strcmp, $left and $cut may not work as expected with branching expressions (see Facets limitations). Missing <b>%&lt;FIELD&gt;%</b> produces the usual missing-field placeholder; branch functions report a missing field as not found.</p>
+<p><b>Hierarchy separator</b><br>The separator must match the view pattern and the script’s hierarchy. With the default <b>|</b>, pipes in metadata are protected (U+EFA0 is reserved). Custom separators must not occur in generated labels.</p>
+<p>The created playlist is not activated. Its query and sorting options can be edited via <a href="plman.html#ShowAutoPlaylistUI">plman.ShowAutoPlaylistUI</a>; the view and paths are read-only. For a query-only autoplaylist, see <a href="plman.html#CreateAutoPlaylist">plman.CreateAutoPlaylist</a>.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>playlistIndex</code></td><td><code>number</code></td><td><p>Insertion index; use plman.PlaylistCount to append.</p></td></tr><tr><td><code>name</code></td><td><code>string</code></td><td><p>Name of the new autoplaylist. An empty string requests an automatic name.</p></td></tr><tr><td><code>view</code></td><td><code>string</code></td><td><p>Original title formatting expression for the hierarchy. An empty string uses library-relative folder paths.</p></td></tr><tr><td><code>paths</code></td><td><code>Array&lt;Array&lt;string&gt;&gt;</code></td><td><p>Array of selected paths, each an array of complete node labels from the root (excluding the synthetic root label). An empty outer array selects all music; empty inner arrays are invalid. Empty labels are allowed.</p></td></tr><tr><td><code>query = &#39;&#39;</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td><p>Additional standard foobar2000 query, combined with the path conditions using AND.</p></td></tr><tr><td><code>sort = &#39;&#39;</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td><p>Title formatting sort pattern. Empty delegates sorting to the core. Reverse sort requires a nonempty explicit sort pattern.</p></td></tr><tr><td><code>flags = 0</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>0 or 1; 1 keeps the autoplaylist sorted and prevents manual reordering.</p></td></tr><tr><td><code>separator = &#39;|&#39;</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td><p>Single ASCII hierarchy delimiter other than NUL, U+0004 or U+0005. In folder mode the delimiter is ignored (after validation); relative paths are split on backslash, slash or pipe, skipping empty levels.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>number</code> — <p>Index of the created playlist, or -1 if playlist creation fails.</p></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the path definition, separator, flags, query or sort pattern is invalid, or the native client cannot be registered.</p></div>
+        </section>
+        
+        
+        <section class="member-section">
+            <h3>Examples</h3>
+            <pre class="example"><code><span class="tok-comment">// Select two artists and one album.</span>
+plman.CreateTreeAutoPlaylist(plman.PlaylistCount, <span class="tok-string">&#39;Selected artists and album&#39;</span>,
+    <span class="tok-string">&#39;%&lt;ARTIST&gt;%|%ALBUM%|%TRACKNUMBER% - %TITLE%&#39;</span>,
+    [[<span class="tok-string">&#39;The Beatles&#39;</span>], [<span class="tok-string">&#39;The Rolling Stones&#39;</span>], [<span class="tok-string">&#39;Depeche Mode&#39;</span>, <span class="tok-string">&#39;Violator&#39;</span>]]);</code></pre><pre class="example"><code><span class="tok-comment">// Select a branch in the library-relative folder hierarchy.</span>
+plman.CreateTreeAutoPlaylist(plman.PlaylistCount, <span class="tok-string">&#39;Selected folder&#39;</span>,
+    <span class="tok-string">&#39;&#39;</span>, [[<span class="tok-string">&#39;Artist&#39;</span>, <span class="tok-string">&#39;Album&#39;</span>]], <span class="tok-string">&#39;&#39;</span>, <span class="tok-string">&#39;%path_sort%&#39;</span>);</code></pre><pre class="example"><code><span class="tok-comment">// Use a custom hierarchy separator and an additional query.</span>
+plman.CreateTreeAutoPlaylist(plman.PlaylistCount, <span class="tok-string">&#39;Selected FLAC album&#39;</span>,
+    <span class="tok-string">&#39;%artist%\u001f%album%\u001f%title%&#39;</span>, [[<span class="tok-string">&#39;Artist&#39;</span>, <span class="tok-string">&#39;Album&#39;</span>]],
+    <span class="tok-string">&#39;%codec% IS FLAC&#39;</span>, <span class="tok-string">&#39;%tracknumber%&#39;</span>, <span class="tok-number">1</span>, <span class="tok-string">&#39;\u001f&#39;</span>);</code></pre>
+        </section>
+        
+        
+    </article>
+
     <article class="api-item" id="DuplicatePlaylist" data-kind="method" data-name="duplicateplaylist">
         <header class="api-item-header">
             <div>
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#DuplicatePlaylist">DuplicatePlaylist</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:144</div>
+            <div class="source-location">jsdoc/plman.js:213</div>
         </header>
         <pre class="signature"><code>DuplicatePlaylist(playlistIndex, name)</code></pre>
         
@@ -670,7 +747,7 @@ plman.CreatePlaylist(plman.PlaylistCount, <span class="tok-string">&#39;my favou
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#EnsurePlaylistItemVisible">EnsurePlaylistItemVisible</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:157</div>
+            <div class="source-location">jsdoc/plman.js:226</div>
         </header>
         <pre class="signature"><code>EnsurePlaylistItemVisible(playlistIndex, playlistItemIndex)</code></pre>
         
@@ -699,7 +776,7 @@ plman.CreatePlaylist(plman.PlaylistCount, <span class="tok-string">&#39;my favou
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#ExecutePlaylistDefaultAction">ExecutePlaylistDefaultAction</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:167</div>
+            <div class="source-location">jsdoc/plman.js:236</div>
         </header>
         <pre class="signature"><code>ExecutePlaylistDefaultAction(playlistIndex, playlistItemIndex)</code></pre>
         
@@ -732,7 +809,7 @@ plman.CreatePlaylist(plman.PlaylistCount, <span class="tok-string">&#39;my favou
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#FindByGUID">FindByGUID</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:211</div>
+            <div class="source-location">jsdoc/plman.js:280</div>
         </header>
         <pre class="signature"><code>FindByGUID(guid)</code></pre>
         
@@ -769,7 +846,7 @@ plman.CreatePlaylist(plman.PlaylistCount, <span class="tok-string">&#39;my favou
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#FindOrCreatePlaylist">FindOrCreatePlaylist</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:178</div>
+            <div class="source-location">jsdoc/plman.js:247</div>
         </header>
         <pre class="signature"><code>FindOrCreatePlaylist(name, unlocked)</code></pre>
         
@@ -802,7 +879,7 @@ plman.CreatePlaylist(plman.PlaylistCount, <span class="tok-string">&#39;my favou
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#FindPlaybackQueueItemIndex">FindPlaybackQueueItemIndex</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:751</div>
+            <div class="source-location">jsdoc/plman.js:824</div>
         </header>
         <pre class="signature"><code>FindPlaybackQueueItemIndex(handle, playlistIndex, playlistItemIndex)</code></pre>
         
@@ -839,7 +916,7 @@ plman.CreatePlaylist(plman.PlaylistCount, <span class="tok-string">&#39;my favou
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#FindPlaylist">FindPlaylist</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:191</div>
+            <div class="source-location">jsdoc/plman.js:260</div>
         </header>
         <pre class="signature"><code>FindPlaylist(name)</code></pre>
         
@@ -872,7 +949,7 @@ plman.CreatePlaylist(plman.PlaylistCount, <span class="tok-string">&#39;my favou
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#FlushPlaybackQueue">FlushPlaybackQueue</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:762</div>
+            <div class="source-location">jsdoc/plman.js:835</div>
         </header>
         <pre class="signature"><code>FlushPlaybackQueue()</code></pre>
         
@@ -894,7 +971,7 @@ plman.CreatePlaylist(plman.PlaylistCount, <span class="tok-string">&#39;my favou
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#GetGUID">GetGUID</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:199</div>
+            <div class="source-location">jsdoc/plman.js:268</div>
         </header>
         <pre class="signature"><code>GetGUID(playlistIndex)</code></pre>
         
@@ -935,7 +1012,7 @@ plman.CreatePlaylist(plman.PlaylistCount, <span class="tok-string">&#39;my favou
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#GetPlaybackQueueContents">GetPlaybackQueueContents</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:769</div>
+            <div class="source-location">jsdoc/plman.js:842</div>
         </header>
         <pre class="signature"><code>GetPlaybackQueueContents()</code></pre>
         
@@ -969,7 +1046,7 @@ plman.CreatePlaylist(plman.PlaylistCount, <span class="tok-string">&#39;my favou
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#GetPlaybackQueueHandles">GetPlaybackQueueHandles</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:783</div>
+            <div class="source-location">jsdoc/plman.js:856</div>
         </header>
         <pre class="signature"><code>GetPlaybackQueueHandles()</code></pre>
         
@@ -1002,7 +1079,7 @@ plman.CreatePlaylist(plman.PlaylistCount, <span class="tok-string">&#39;my favou
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#GetPlayingItemLocation">GetPlayingItemLocation</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:220</div>
+            <div class="source-location">jsdoc/plman.js:289</div>
         </header>
         <pre class="signature"><code>GetPlayingItemLocation()</code></pre>
         
@@ -1028,7 +1105,7 @@ plman.CreatePlaylist(plman.PlaylistCount, <span class="tok-string">&#39;my favou
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#GetPlaylistFocusItemIndex">GetPlaylistFocusItemIndex</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:230</div>
+            <div class="source-location">jsdoc/plman.js:299</div>
         </header>
         <pre class="signature"><code>GetPlaylistFocusItemIndex(playlistIndex)</code></pre>
         
@@ -1065,7 +1142,7 @@ plman.CreatePlaylist(plman.PlaylistCount, <span class="tok-string">&#39;my favou
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#GetPlaylistItems">GetPlaylistItems</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:241</div>
+            <div class="source-location">jsdoc/plman.js:310</div>
         </header>
         <pre class="signature"><code>GetPlaylistItems(playlistIndex)</code></pre>
         
@@ -1102,7 +1179,7 @@ plman.CreatePlaylist(plman.PlaylistCount, <span class="tok-string">&#39;my favou
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#GetPlaylistLockedActions">GetPlaylistLockedActions</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:252</div>
+            <div class="source-location">jsdoc/plman.js:321</div>
         </header>
         <pre class="signature"><code>GetPlaylistLockedActions(playlistIndex)</code></pre>
         
@@ -1139,7 +1216,7 @@ plman.CreatePlaylist(plman.PlaylistCount, <span class="tok-string">&#39;my favou
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#GetPlaylistLockName">GetPlaylistLockName</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:270</div>
+            <div class="source-location">jsdoc/plman.js:339</div>
         </header>
         <pre class="signature"><code>GetPlaylistLockName(playlistIndex)</code></pre>
         
@@ -1176,7 +1253,7 @@ plman.CreatePlaylist(plman.PlaylistCount, <span class="tok-string">&#39;my favou
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#GetPlaylistName">GetPlaylistName</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:279</div>
+            <div class="source-location">jsdoc/plman.js:348</div>
         </header>
         <pre class="signature"><code>GetPlaylistName(playlistIndex)</code></pre>
         
@@ -1213,7 +1290,7 @@ plman.CreatePlaylist(plman.PlaylistCount, <span class="tok-string">&#39;my favou
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#GetPlaylistSelectedIndexes">GetPlaylistSelectedIndexes</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:290</div>
+            <div class="source-location">jsdoc/plman.js:359</div>
         </header>
         <pre class="signature"><code>GetPlaylistSelectedIndexes(playlistIndex)</code></pre>
         
@@ -1254,7 +1331,7 @@ plman.CreatePlaylist(plman.PlaylistCount, <span class="tok-string">&#39;my favou
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#GetPlaylistSelectedItems">GetPlaylistSelectedItems</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:302</div>
+            <div class="source-location">jsdoc/plman.js:371</div>
         </header>
         <pre class="signature"><code>GetPlaylistSelectedItems(playlistIndex)</code></pre>
         
@@ -1291,7 +1368,7 @@ plman.CreatePlaylist(plman.PlaylistCount, <span class="tok-string">&#39;my favou
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#InsertPlaylistItems">InsertPlaylistItems</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:313</div>
+            <div class="source-location">jsdoc/plman.js:382</div>
         </header>
         <pre class="signature"><code>InsertPlaylistItems(playlistIndex, base, handle_list, select)</code></pre>
         
@@ -1330,7 +1407,7 @@ plman.InsertPlaylistItems(ap, plman.PlaylistItemCount(ap), fb.GetLibraryItems())
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#InsertPlaylistItemsFilter">InsertPlaylistItemsFilter</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:332</div>
+            <div class="source-location">jsdoc/plman.js:401</div>
         </header>
         <pre class="signature"><code>InsertPlaylistItemsFilter(playlistIndex, base, handle_list, select)</code></pre>
         
@@ -1363,7 +1440,7 @@ plman.InsertPlaylistItems(ap, plman.PlaylistItemCount(ap), fb.GetLibraryItems())
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#InvertSelection">InvertSelection</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:345</div>
+            <div class="source-location">jsdoc/plman.js:414</div>
         </header>
         <pre class="signature"><code>InvertSelection(playlistIndex)</code></pre>
         
@@ -1396,11 +1473,11 @@ plman.InsertPlaylistItems(ap, plman.PlaylistItemCount(ap), fb.GetLibraryItems())
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#IsAutoPlaylist">IsAutoPlaylist</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:353</div>
+            <div class="source-location">jsdoc/plman.js:422</div>
         </header>
         <pre class="signature"><code>IsAutoPlaylist(playlistIndex)</code></pre>
         
-        <div class="description"></div>
+        <div class="description"><p>Checks whether a registered autoplaylist client is associated with the playlist, regardless of which component implements it. See <a href="plman.html#ShowAutoPlaylistUI">plman.ShowAutoPlaylistUI</a>.</p></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
@@ -1414,7 +1491,7 @@ plman.InsertPlaylistItems(ap, plman.PlaylistItemCount(ap), fb.GetLibraryItems())
         
         <section class="member-section compact-section">
             <h3>Returns</h3>
-            <div><code>boolean</code></div>
+            <div><code>boolean</code> — <p>True if the playlist has an autoplaylist client.</p></div>
         </section>
         
         <section class="member-section compact-section">
@@ -1433,7 +1510,7 @@ plman.InsertPlaylistItems(ap, plman.PlaylistItemCount(ap), fb.GetLibraryItems())
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#IsPlaylistItemSelected">IsPlaylistItemSelected</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:362</div>
+            <div class="source-location">jsdoc/plman.js:433</div>
         </header>
         <pre class="signature"><code>IsPlaylistItemSelected(playlistIndex, playlistItemIndex)</code></pre>
         
@@ -1466,7 +1543,7 @@ plman.InsertPlaylistItems(ap, plman.PlaylistItemCount(ap), fb.GetLibraryItems())
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span><span class="flag deprecated">deprecated</span></div>
                 <h2><a class="anchor" href="#IsPlaylistLocked">IsPlaylistLocked</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:371</div>
+            <div class="source-location">jsdoc/plman.js:442</div>
         </header>
         <pre class="signature"><code>IsPlaylistLocked(playlistIndex)</code></pre>
         <div class="notice notice-deprecated"><b>Deprecated.</b></div>
@@ -1503,7 +1580,7 @@ plman.InsertPlaylistItems(ap, plman.PlaylistItemCount(ap), fb.GetLibraryItems())
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#IsRedoAvailable">IsRedoAvailable</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:387</div>
+            <div class="source-location">jsdoc/plman.js:458</div>
         </header>
         <pre class="signature"><code>IsRedoAvailable(playlistIndex)</code></pre>
         
@@ -1540,7 +1617,7 @@ plman.InsertPlaylistItems(ap, plman.PlaylistItemCount(ap), fb.GetLibraryItems())
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#IsUndoAvailable">IsUndoAvailable</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:400</div>
+            <div class="source-location">jsdoc/plman.js:471</div>
         </header>
         <pre class="signature"><code>IsUndoAvailable(playlistIndex)</code></pre>
         
@@ -1577,7 +1654,7 @@ plman.InsertPlaylistItems(ap, plman.PlaylistItemCount(ap), fb.GetLibraryItems())
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#MovePlaylist">MovePlaylist</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:413</div>
+            <div class="source-location">jsdoc/plman.js:484</div>
         </header>
         <pre class="signature"><code>MovePlaylist(from, to)</code></pre>
         
@@ -1610,7 +1687,7 @@ plman.InsertPlaylistItems(ap, plman.PlaylistItemCount(ap), fb.GetLibraryItems())
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#MovePlaylistSelection">MovePlaylistSelection</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:422</div>
+            <div class="source-location">jsdoc/plman.js:493</div>
         </header>
         <pre class="signature"><code>MovePlaylistSelection(playlistIndex, delta)</code></pre>
         
@@ -1648,7 +1725,7 @@ plman.MovePlaylistSelection(plman.ActivePlaylist, plman.PlaylistItemCount(plman.
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#MovePlaylistSelectionV2">MovePlaylistSelectionV2</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:435</div>
+            <div class="source-location">jsdoc/plman.js:506</div>
         </header>
         <pre class="signature"><code>MovePlaylistSelectionV2(playlistIndex, new_pos)</code></pre>
         
@@ -1681,7 +1758,7 @@ plman.MovePlaylistSelection(plman.ActivePlaylist, plman.PlaylistItemCount(plman.
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#PlaylistItemCount">PlaylistItemCount</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:446</div>
+            <div class="source-location">jsdoc/plman.js:517</div>
         </header>
         <pre class="signature"><code>PlaylistItemCount(playlistIndex)</code></pre>
         
@@ -1718,7 +1795,7 @@ plman.MovePlaylistSelection(plman.ActivePlaylist, plman.PlaylistItemCount(plman.
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#Redo">Redo</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:457</div>
+            <div class="source-location">jsdoc/plman.js:528</div>
         </header>
         <pre class="signature"><code>Redo(playlistIndex)</code></pre>
         
@@ -1751,7 +1828,7 @@ plman.MovePlaylistSelection(plman.ActivePlaylist, plman.PlaylistItemCount(plman.
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#RemoveItemFromPlaybackQueue">RemoveItemFromPlaybackQueue</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:796</div>
+            <div class="source-location">jsdoc/plman.js:869</div>
         </header>
         <pre class="signature"><code>RemoveItemFromPlaybackQueue(index)</code></pre>
         
@@ -1780,7 +1857,7 @@ plman.MovePlaylistSelection(plman.ActivePlaylist, plman.PlaylistItemCount(plman.
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#RemoveItemsFromPlaybackQueue">RemoveItemsFromPlaybackQueue</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:803</div>
+            <div class="source-location">jsdoc/plman.js:876</div>
         </header>
         <pre class="signature"><code>RemoveItemsFromPlaybackQueue(affectedItems)</code></pre>
         
@@ -1809,7 +1886,7 @@ plman.MovePlaylistSelection(plman.ActivePlaylist, plman.PlaylistItemCount(plman.
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#RemovePlaylist">RemovePlaylist</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:471</div>
+            <div class="source-location">jsdoc/plman.js:542</div>
         </header>
         <pre class="signature"><code>RemovePlaylist(playlistIndex)</code></pre>
         
@@ -1842,7 +1919,7 @@ plman.MovePlaylistSelection(plman.ActivePlaylist, plman.PlaylistItemCount(plman.
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#RemovePlaylistSelection">RemovePlaylistSelection</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:483</div>
+            <div class="source-location">jsdoc/plman.js:554</div>
         </header>
         <pre class="signature"><code>RemovePlaylistSelection(playlistIndex, crop)</code></pre>
         
@@ -1875,7 +1952,7 @@ plman.MovePlaylistSelection(plman.ActivePlaylist, plman.PlaylistItemCount(plman.
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#RemovePlaylistSwitch">RemovePlaylistSwitch</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:497</div>
+            <div class="source-location">jsdoc/plman.js:568</div>
         </header>
         <pre class="signature"><code>RemovePlaylistSwitch(playlistIndex)</code></pre>
         
@@ -1908,7 +1985,7 @@ plman.MovePlaylistSelection(plman.ActivePlaylist, plman.PlaylistItemCount(plman.
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#RenamePlaylist">RenamePlaylist</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:508</div>
+            <div class="source-location">jsdoc/plman.js:579</div>
         </header>
         <pre class="signature"><code>RenamePlaylist(playlistIndex, name)</code></pre>
         
@@ -1941,7 +2018,7 @@ plman.MovePlaylistSelection(plman.ActivePlaylist, plman.PlaylistItemCount(plman.
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#ReorderPlaylistItems">ReorderPlaylistItems</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:517</div>
+            <div class="source-location">jsdoc/plman.js:588</div>
         </header>
         <pre class="signature"><code>ReorderPlaylistItems(playlistIndex, order)</code></pre>
         
@@ -1983,7 +2060,7 @@ plman.MovePlaylistSelection(plman.ActivePlaylist, plman.PlaylistItemCount(plman.
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#ReplacePlaylistItem">ReplacePlaylistItem</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:537</div>
+            <div class="source-location">jsdoc/plman.js:608</div>
         </header>
         <pre class="signature"><code>ReplacePlaylistItem(playlistIndex, playlistItemIndex, handle_or_handles)</code></pre>
         
@@ -2016,7 +2093,7 @@ plman.MovePlaylistSelection(plman.ActivePlaylist, plman.PlaylistItemCount(plman.
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#SelectQueryItems">SelectQueryItems</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:547</div>
+            <div class="source-location">jsdoc/plman.js:618</div>
         </header>
         <pre class="signature"><code>SelectQueryItems(playlistIndex, query)</code></pre>
         
@@ -2053,7 +2130,7 @@ plman.MovePlaylistSelection(plman.ActivePlaylist, plman.PlaylistItemCount(plman.
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#SetActivePlaylistContext">SetActivePlaylistContext</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:559</div>
+            <div class="source-location">jsdoc/plman.js:630</div>
         </header>
         <pre class="signature"><code>SetActivePlaylistContext()</code></pre>
         
@@ -2085,7 +2162,7 @@ plman.MovePlaylistSelection(plman.ActivePlaylist, plman.PlaylistItemCount(plman.
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#SetPlaylistFocusItem">SetPlaylistFocusItem</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:576</div>
+            <div class="source-location">jsdoc/plman.js:647</div>
         </header>
         <pre class="signature"><code>SetPlaylistFocusItem(playlistIndex, playlistItemIndex)</code></pre>
         
@@ -2118,7 +2195,7 @@ plman.MovePlaylistSelection(plman.ActivePlaylist, plman.PlaylistItemCount(plman.
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#SetPlaylistFocusItemByHandle">SetPlaylistFocusItemByHandle</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:587</div>
+            <div class="source-location">jsdoc/plman.js:658</div>
         </header>
         <pre class="signature"><code>SetPlaylistFocusItemByHandle(playlistIndex, handle)</code></pre>
         
@@ -2157,7 +2234,7 @@ plman.SetPlaylistFocusItemByHandle(ap, handle);</code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#SetPlaylistLockedActions">SetPlaylistLockedActions</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:601</div>
+            <div class="source-location">jsdoc/plman.js:672</div>
         </header>
         <pre class="signature"><code>SetPlaylistLockedActions(playlistIndex, lockedActions)</code></pre>
         
@@ -2190,7 +2267,7 @@ plman.SetPlaylistFocusItemByHandle(ap, handle);</code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#SetPlaylistSelection">SetPlaylistSelection</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:621</div>
+            <div class="source-location">jsdoc/plman.js:692</div>
         </header>
         <pre class="signature"><code>SetPlaylistSelection(playlistIndex, affectedItems, state)</code></pre>
         
@@ -2224,7 +2301,7 @@ plman.SetPlaylistSelection(plman.ActivePlaylist, [<span class="tok-number">0</sp
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#SetPlaylistSelectionSingle">SetPlaylistSelectionSingle</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:634</div>
+            <div class="source-location">jsdoc/plman.js:705</div>
         </header>
         <pre class="signature"><code>SetPlaylistSelectionSingle(playlistIndex, playlistItemIndex, state)</code></pre>
         
@@ -2260,11 +2337,11 @@ plman.SetPlaylistSelectionSingle(ap, plman.PlaylistItemCount(ap) - <span class="
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#ShowAutoPlaylistUI">ShowAutoPlaylistUI</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:652</div>
+            <div class="source-location">jsdoc/plman.js:723</div>
         </header>
         <pre class="signature"><code>ShowAutoPlaylistUI(playlistIndex)</code></pre>
         
-        <div class="description"><p>Shows popup window letting you edit certain autoplaylist properties.<br> Before using, check if your playlist is an autoplaylist by using <a href="plman.html#IsAutoPlaylist">IsAutoPlaylist</a>;</p></div>
+        <div class="description"><p>Opens the properties UI supplied by the registered autoplaylist client. This is a generic SDK mechanism, not restricted to built-in or JSplitter autoplaylists: any component-provided autoplaylist with its own UI is supported. The appearance and editable properties depend on the client. The playlist need not be active. Use <a href="plman.html#IsAutoPlaylist">plman.IsAutoPlaylist</a> to check whether a client is registered; that does not guarantee that the client provides a settings dialog.</p></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
@@ -2278,7 +2355,7 @@ plman.SetPlaylistSelectionSingle(ap, plman.PlaylistItemCount(ap) - <span class="
         
         <section class="member-section compact-section">
             <h3>Returns</h3>
-            <div><code>boolean</code></div>
+            <div><code>boolean</code> — <p>True if a registered client was found and its UI method was called; false if the playlist is not an autoplaylist. True does not guarantee a visible dialog.</p></div>
         </section>
         
         <section class="member-section compact-section">
@@ -2289,7 +2366,10 @@ plman.SetPlaylistSelectionSingle(ap, plman.PlaylistItemCount(ap) - <span class="
         
         <section class="member-section">
             <h3>Example</h3>
-            <pre class="example"><code>fb.ShowAutoPlaylistUI(plman.ActivePlaylist);</code></pre>
+            <pre class="example"><code><span class="tok-keyword">const</span> index = plman.ActivePlaylist;
+<span class="tok-keyword">if</span> (index &gt;= <span class="tok-number">0</span> &amp;&amp; plman.IsAutoPlaylist(index)) {
+    plman.ShowAutoPlaylistUI(index);
+}</code></pre>
         </section>
         
         
@@ -2301,7 +2381,7 @@ plman.SetPlaylistSelectionSingle(ap, plman.PlaylistItemCount(ap) - <span class="
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#ShowPlaylistLockUI">ShowPlaylistLockUI</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:665</div>
+            <div class="source-location">jsdoc/plman.js:738</div>
         </header>
         <pre class="signature"><code>ShowPlaylistLockUI(playlistIndex, window_id)</code></pre>
         
@@ -2338,7 +2418,7 @@ plman.SetPlaylistSelectionSingle(ap, plman.PlaylistItemCount(ap) - <span class="
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#SortByFormat">SortByFormat</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:677</div>
+            <div class="source-location">jsdoc/plman.js:750</div>
         </header>
         <pre class="signature"><code>SortByFormat(playlistIndex, pattern, selected_items_only)</code></pre>
         
@@ -2371,7 +2451,7 @@ plman.SetPlaylistSelectionSingle(ap, plman.PlaylistItemCount(ap) - <span class="
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#SortByFormatV2">SortByFormatV2</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:687</div>
+            <div class="source-location">jsdoc/plman.js:760</div>
         </header>
         <pre class="signature"><code>SortByFormatV2(playlistIndex, pattern, direction)</code></pre>
         
@@ -2404,7 +2484,7 @@ plman.SetPlaylistSelectionSingle(ap, plman.PlaylistItemCount(ap) - <span class="
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#SortPlaylistsByName">SortPlaylistsByName</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:699</div>
+            <div class="source-location">jsdoc/plman.js:772</div>
         </header>
         <pre class="signature"><code>SortPlaylistsByName(direction)</code></pre>
         
@@ -2433,7 +2513,7 @@ plman.SetPlaylistSelectionSingle(ap, plman.PlaylistItemCount(ap) - <span class="
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#Undo">Undo</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:708</div>
+            <div class="source-location">jsdoc/plman.js:781</div>
         </header>
         <pre class="signature"><code>Undo(playlistIndex)</code></pre>
         
@@ -2466,7 +2546,7 @@ plman.SetPlaylistSelectionSingle(ap, plman.PlaylistItemCount(ap) - <span class="
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#UndoBackup">UndoBackup</a></h2>
             </div>
-            <div class="source-location">jsdoc/plman.js:722</div>
+            <div class="source-location">jsdoc/plman.js:795</div>
         </header>
         <pre class="signature"><code>UndoBackup(playlistIndex)</code></pre>
         

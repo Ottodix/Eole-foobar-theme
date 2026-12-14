@@ -183,6 +183,9 @@
     </div><div class="nav-page-tree" data-nav-root="RunResult">
         <a class="nav-link nav-page-link" href="RunResult.html">RunResult</a>
         <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ScriptDialog">
+        <a class="nav-link nav-page-link" href="ScriptDialog.html">ScriptDialog</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="SQLiteDatabase">
         <a class="nav-link nav-page-link" href="SQLiteDatabase.html">SQLiteDatabase</a>
         <div class="nav-page-members" data-nav-members hidden></div>
@@ -473,7 +476,7 @@
                 <div class="eyebrow"><span class="kind kind-typedef">typedef</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#D2DStrokeStyleOptions">D2DStrokeStyleOptions</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:656</div>
+            <div class="source-location">jsdoc/objects/d2d.js:709</div>
         </header>
         
         
@@ -837,6 +840,35 @@
                 <tbody><tr id="entryTypes"><td><code>entryTypes</code><span class="mini-flag">optional</span></td><td><code>Array&lt;string&gt;</code></td><td><p>Entry types to observe. Unsupported types are ignored. Use either <a href="globals.html#entryTypes">entryTypes</a> or <a href="globals.html#type">type</a> for an observer, not both.</p></td></tr><tr id="type"><td><code>type</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td><p>A single entry type to observe. Unsupported types are ignored. Use either <a href="globals.html#type">type</a> or <a href="globals.html#entryTypes">entryTypes</a> for an observer, not both.</p></td></tr></tbody>
             </table></div>
         </section>
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="ScriptDialogMessageCallback" data-kind="callback" data-name="scriptdialogmessagecallback">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-callback">callback</span></div>
+                <h2><a class="anchor" href="#ScriptDialogMessageCallback">ScriptDialogMessageCallback</a></h2>
+            </div>
+            <div class="source-location">jsdoc/script_dialog.js:1</div>
+        </header>
+        <pre class="signature"><code>ScriptDialogMessageCallback(event)</code></pre>
+        
+        <div class="description"><p>Callback invoked when a <a href="ScriptDialog.html#ScriptDialog">ScriptDialog</a> receives a message.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>event</code></td><td><code><a class="type-link" href="MessageEvent.html#MessageEvent">MessageEvent</a></code></td><td><p>The received message event.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
         
         
         

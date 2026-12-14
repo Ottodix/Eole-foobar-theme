@@ -183,6 +183,9 @@
     </div><div class="nav-page-tree" data-nav-root="RunResult">
         <a class="nav-link nav-page-link" href="RunResult.html">RunResult</a>
         <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ScriptDialog">
+        <a class="nav-link nav-page-link" href="ScriptDialog.html">ScriptDialog</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="SQLiteDatabase">
         <a class="nav-link nav-page-link" href="SQLiteDatabase.html">SQLiteDatabase</a>
         <div class="nav-page-members" data-nav-members hidden></div>
@@ -238,7 +241,7 @@
         <pre class="source-code"><code>include(<span class="tok-string">&#39;docs/Flags.js&#39;</span>);
 
 <span class="tok-comment">// JSplitter vis: interactive built-in visualization showcase.</span>
-<span class="tok-comment">// Click the controls to change the analysis cadence, paint rate and GDI/D2D backend.</span>
+<span class="tok-comment">// Click the controls to change the engine update interval, paint rate and GDI/D2D backend.</span>
 <span class="tok-comment">// Click any visualization tile to cycle a compact preset of its most visible</span>
 <span class="tok-comment">// source and renderer properties. Playback is never started or changed here.</span>
 
@@ -354,7 +357,11 @@
 
 <span class="tok-keyword">function</span> spectrum(overrides) {
     <span class="tok-keyword">return</span> Object.assign({
-        Channel:<span class="tok-string">&#39;mix&#39;</span>, FftSize:<span class="tok-number">4096</span>, Bands:<span class="tok-number">96</span>, BarWidth:<span class="tok-number">0</span>, Gap:<span class="tok-number">1</span>,
+        Channel:<span class="tok-string">&#39;mix&#39;</span>, FftSize:<span class="tok-number">4096</span>,
+        FftWindow:<span class="tok-string">&#39;nuttall4b&#39;</span>, <span class="tok-comment">// Default: &#39;nuttall4b&#39;; allowed: &#39;nuttall4b&#39; or &#39;hann&#39;. FFT window function.</span>
+        FftWindowDurationMs:<span class="tok-number">0</span>, <span class="tok-comment">// Default: 0; allowed: integer 0..2000 ms (0 = automatic). Shorter PCM windows are zero-padded to FftSize.</span>
+        FftRateDivisor:<span class="tok-number">1</span>, <span class="tok-comment">// Default: 1; allowed: integer 1..64. FFT every N engine ticks; dynamics update every tick.</span>
+        Bands:<span class="tok-number">96</span>, BarWidth:<span class="tok-number">0</span>, Gap:<span class="tok-number">1</span>,
         SegmentSize:<span class="tok-number">6</span>, SegmentGap:<span class="tok-number">0</span>, ColorMode:<span class="tok-string">&#39;gradient&#39;</span>,
         MinFrequency:<span class="tok-number">40</span>, MaxFrequency:<span class="tok-number">20000</span>, MinDb:-<span class="tok-number">78</span>, MaxDb:<span class="tok-number">0</span>,
         AttackMs:<span class="tok-number">18</span>, ReleaseMs:<span class="tok-number">120</span>, PeakHoldMs:<span class="tok-number">180</span>, PeakGravity:<span class="tok-number">3</span>,
@@ -394,6 +401,8 @@
 <span class="tok-keyword">function</span> spectrogram(overrides) {
     <span class="tok-keyword">return</span> Object.assign({
         Channel:<span class="tok-string">&#39;mix&#39;</span>, Style:<span class="tok-string">&#39;scrolling&#39;</span>, FftSize:<span class="tok-number">4096</span>,
+        FftWindow:<span class="tok-string">&#39;nuttall4b&#39;</span>, <span class="tok-comment">// Default: &#39;nuttall4b&#39;; allowed: &#39;nuttall4b&#39; or &#39;hann&#39;.</span>
+        FftWindowDurationMs:<span class="tok-number">0</span>, <span class="tok-comment">// Default: 0; allowed: integer 0..2000 ms (0 = automatic).</span>
         ColumnIntervalMs:<span class="tok-number">16</span>, MinFrequency:<span class="tok-number">40</span>, MaxFrequency:<span class="tok-number">20000</span>,
         MinDb:-<span class="tok-number">84</span>, MaxDb:<span class="tok-number">0</span>, Gain:<span class="tok-number">1</span>, Scale:<span class="tok-string">&#39;log&#39;</span>, Palette:<span class="tok-string">&#39;inferno&#39;</span>,
         Color:COLOR.white, BackgroundColor:COLOR.black

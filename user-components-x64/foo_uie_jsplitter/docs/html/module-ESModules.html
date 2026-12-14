@@ -183,6 +183,9 @@
     </div><div class="nav-page-tree" data-nav-root="RunResult">
         <a class="nav-link nav-page-link" href="RunResult.html">RunResult</a>
         <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ScriptDialog">
+        <a class="nav-link nav-page-link" href="ScriptDialog.html">ScriptDialog</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="SQLiteDatabase">
         <a class="nav-link nav-page-link" href="SQLiteDatabase.html">SQLiteDatabase</a>
         <div class="nav-page-members" data-nav-members hidden></div>
@@ -242,7 +245,8 @@
         
         
         <div class="description"><p>ECMAScript modules can be used as panel scripts by selecting an <b>.mjs</b> file in <b>Script → File</b>.<br> A top-level <b>.mjs</b> file is compiled and evaluated as an ES module. Top-level <b>.js</b> files remain regular scripts, so existing scripts are not affected.</p>
-<h2>Imports</h2>
+<nav class="article-contents" aria-label="Article contents"><b>Contents</b><ul><li class="contents-level-0"><a href="#imports">Imports</a></li><li class="contents-level-0"><a href="#module-scope-and-jsplitter-callbacks">Module scope and JSplitter callbacks</a></li><li class="contents-level-0"><a href="#import-meta">import.meta</a></li><li class="contents-level-0"><a href="#include">include()</a></li><li class="contents-level-0"><a href="#error-handling">Error handling</a></li><li class="contents-level-0"><a href="#current-documented-scope">Current documented scope</a></li></ul></nav>
+<h2 id="imports">Imports <a class="section-permalink" href="#imports" title="Copy section link" aria-label="Copy link to Imports"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>Module scripts use standard static <b>import</b> / <b>export</b> syntax. In simple terms, <b>export</b> makes a value available to other modules and <b>import</b> brings that value into the current module.</p>
 <p>There are two common forms. A <b>default export</b> is imported without braces:</p>
 <pre class="description-code language-js"><code><span class="tok-comment">// message.js</span>
@@ -275,7 +279,7 @@
 <p>resolves to <b>scripts/es_modules/math.mjs</b>. Relative imports are always resolved relative to the file containing that particular <b>import</b>, including imports inside imported modules.</p>
 <p>Relative module dependencies may use either <b>.js</b> or <b>.mjs</b>. An imported file is compiled as a module regardless of which of these two extensions it uses.</p>
 <p>Nested and cyclic dependencies are supported. A resolved module file has one module instance within the panel realm, so importing the same resolved file through different relative paths does not evaluate it as separate modules.</p>
-<h2>Module scope and JSplitter callbacks</h2>
+<h2 id="module-scope-and-jsplitter-callbacks">Module scope and JSplitter callbacks <a class="section-permalink" href="#module-scope-and-jsplitter-callbacks" title="Copy section link" aria-label="Copy link to Module scope and JSplitter callbacks"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>ES modules have module scope. Top-level declarations do <b>not</b> become properties of the global object.<br> JSplitter panel callbacks therefore need to be explicitly published on <b>globalThis</b>:</p>
 <pre class="description-code language-js"><code><span class="tok-comment">// This is module-local and is not a JSplitter callback:</span>
 <span class="tok-keyword">function</span> on_paint(gr) {
@@ -286,14 +290,14 @@ globalThis.on_paint = <span class="tok-keyword">function</span> (gr) {
     gr.WriteText(<span class="tok-string">&#39;Hello from an ES module&#39;</span>, font, <span class="tok-number">0xffeeeeee</span>, <span class="tok-number">10</span>, <span class="tok-number">10</span>, <span class="tok-number">400</span>, <span class="tok-number">30</span>);
 };</code></pre>
 <p>Ordinary module-local variables and functions should stay module-local. Only callback entry points that JSplitter needs to discover have to be assigned to <b>globalThis</b>.</p>
-<h2>import.meta</h2>
+<h2 id="import-meta">import.meta <a class="section-permalink" href="#import-meta" title="Copy section link" aria-label="Copy link to import.meta"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p><b>import.meta.url</b> is available and contains the module's <b>file://</b> URL:</p>
 <pre class="description-code language-js"><code>console.log(<span class="tok-keyword">import</span>.meta.url);</code></pre>
-<h2>include()</h2>
+<h2 id="include">include() <a class="section-permalink" href="#include" title="Copy section link" aria-label="Copy link to include()"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p><a href="globals.html#include">include</a> is not available while executing an ES module. Use static <b>import</b> statements instead.</p>
-<h2>Error handling</h2>
+<h2 id="error-handling">Error handling <a class="section-permalink" href="#error-handling" title="Copy section link" aria-label="Copy link to Error handling"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>Module loading, parsing and evaluation errors are reported through the normal JSplitter script error path. This includes a missing imported file, a syntax error in a dependency, or an exception thrown while a dependency is being evaluated.</p>
-<h2>Current documented scope</h2>
+<h2 id="current-documented-scope">Current documented scope <a class="section-permalink" href="#current-documented-scope" title="Copy section link" aria-label="Copy link to Current documented scope"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>The documented ES-module feature covers <b>.mjs</b> panel File scripts and local static imports. Dynamic <b>import()</b>, import maps, network modules and bare/package module specifiers are not part of the documented public contract.</p></div>
         
         

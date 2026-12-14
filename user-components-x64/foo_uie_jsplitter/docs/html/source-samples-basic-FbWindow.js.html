@@ -183,6 +183,9 @@
     </div><div class="nav-page-tree" data-nav-root="RunResult">
         <a class="nav-link nav-page-link" href="RunResult.html">RunResult</a>
         <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ScriptDialog">
+        <a class="nav-link nav-page-link" href="ScriptDialog.html">ScriptDialog</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="SQLiteDatabase">
         <a class="nav-link nav-page-link" href="SQLiteDatabase.html">SQLiteDatabase</a>
         <div class="nav-page-members" data-nav-members hidden></div>
@@ -269,13 +272,7 @@ include(<span class="tok-string">&#39;docs/Flags.js&#39;</span>);
 <span class="tok-keyword">let</span> contentBottom = <span class="tok-number">0</span>;
 
 <span class="tok-keyword">function</span> isDUI() {
-    <span class="tok-comment">// MainMenuHidden/StatusBarHidden are not available in Columns UI.</span>
-    <span class="tok-keyword">try</span> {
-        <span class="tok-keyword">void</span> host.MainMenuHidden;
-        <span class="tok-keyword">return</span> <span class="tok-literal">true</span>;
-    } <span class="tok-keyword">catch</span> (_) {
-        <span class="tok-keyword">return</span> <span class="tok-literal">false</span>;
-    }
+    <span class="tok-keyword">return</span> window.InstanceType === UIInstanceType.DefaultUI;
 }
 
 <span class="tok-keyword">function</span> addButton(id, text, x, y, w, h = <span class="tok-number">36</span>) {

@@ -32,13 +32,7 @@ let message = 'Select NoCaption or NoBorder to try Snap Layouts (Windows 11).';
 let contentBottom = 0;
 
 function isDUI() {
-    // MainMenuHidden/StatusBarHidden are not available in Columns UI.
-    try {
-        void host.MainMenuHidden;
-        return true;
-    } catch (_) {
-        return false;
-    }
+    return window.InstanceType === UIInstanceType.DefaultUI;
 }
 
 function addButton(id, text, x, y, w, h = 36) {

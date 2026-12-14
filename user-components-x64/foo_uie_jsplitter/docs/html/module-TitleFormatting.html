@@ -183,6 +183,9 @@
     </div><div class="nav-page-tree" data-nav-root="RunResult">
         <a class="nav-link nav-page-link" href="RunResult.html">RunResult</a>
         <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ScriptDialog">
+        <a class="nav-link nav-page-link" href="ScriptDialog.html">ScriptDialog</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="SQLiteDatabase">
         <a class="nav-link nav-page-link" href="SQLiteDatabase.html">SQLiteDatabase</a>
         <div class="nav-page-members" data-nav-members hidden></div>
@@ -242,7 +245,8 @@
         
         
         <div class="description"><p>JSplitter provides global Title Formatting fields for its statistics database and foobar2000 directories. These fields are available wherever foobar2000 evaluates global display fields, including formatting through <a href="fb.html#TitleFormat">fb.TitleFormat</a> and <a href="FbTitleFormat.html#EvalWithMetadb">EvalWithMetadb</a>.</p>
-<h2>Statistics fields</h2>
+<nav class="article-contents" aria-label="Article contents"><b>Contents</b><ul><li class="contents-level-0"><a href="#statistics-fields">Statistics fields</a></li><li class="contents-level-0"><a href="#directory-fields">Directory fields</a></li><li class="contents-level-0"><a href="#using-fields-in-javascript">Using fields in JavaScript</a></li><li class="contents-level-0"><a href="#process-environment-variables">Process environment variables</a></li><li class="contents-level-0"><a href="#relative-paths-inside-scripts">Relative paths inside scripts</a></li></ul></nav>
+<h2 id="statistics-fields">Statistics fields <a class="section-permalink" href="#statistics-fields" title="Copy section link" aria-label="Copy link to Statistics fields"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>These values belong to the JSplitter statistics database, not to audio-file tags. Scripts manage them through the linked <a href="FbMetadbHandle.html#FbMetadbHandle">FbMetadbHandle</a> methods.</p>
 <table>
 <thead><tr><th>Field</th><th>Value</th><th>Setter</th></tr></thead>
@@ -255,7 +259,7 @@
 </tbody>
 </table>
 <p>Numeric fields are absent when their stored value is <b>0</b>; string fields are absent when empty. <a href="FbMetadbHandle.html#ClearStats">ClearStats</a> clears all five values. No fixed rating scale or date-string format is imposed by these fields.</p>
-<h2>Directory fields</h2>
+<h2 id="directory-fields">Directory fields <a class="section-permalink" href="#directory-fields" title="Copy section link" aria-label="Copy link to Directory fields"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <table>
 <thead><tr><th>Field</th><th>Value</th><th>JavaScript equivalent</th></tr></thead>
 <tbody>
@@ -264,7 +268,7 @@
 </tbody>
 </table>
 <p>Both values are native filesystem paths and support Unicode. They are initialized at startup and remain fixed for the session. The fields use the <b>jsplitter_</b> prefix so they do not register the unprefixed names used by other components.</p>
-<h2>Using fields in JavaScript</h2>
+<h2 id="using-fields-in-javascript">Using fields in JavaScript <a class="section-permalink" href="#using-fields-in-javascript" title="Copy section link" aria-label="Copy link to Using fields in JavaScript"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>Evaluate Title Formatting through <a href="fb.html#TitleFormat">fb.TitleFormat</a>; the field names are not JavaScript variables. <a href="FbTitleFormat.html#Eval">Eval</a> with <b>true</b> also evaluates the expression when playback is stopped:</p>
 <pre class="description-code language-js"><code><span class="tok-keyword">const</span> profile = fb.TitleFormat(<span class="tok-string">&#39;%jsplitter_fb2k_profile%&#39;</span>).Eval(<span class="tok-literal">true</span>);
 <span class="tok-keyword">const</span> imagePath = profile + <span class="tok-string">&#39;\\images\\cover.png&#39;</span>;</code></pre>
@@ -274,10 +278,10 @@
     <span class="tok-keyword">const</span> rating = fb.TitleFormat(<span class="tok-string">&#39;$if2(%jsplitter_rating%,0)&#39;</span>).EvalWithMetadb(track);
     console.log(rating);
 }</code></pre>
-<h2>Process environment variables</h2>
+<h2 id="process-environment-variables">Process environment variables <a class="section-permalink" href="#process-environment-variables" title="Copy section link" aria-label="Copy link to Process environment variables"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>The directory names <b>jsplitter_fb2k</b> and <b>jsplitter_fb2k_profile</b> are also set as Windows environment variables in the foobar2000 process. Their values are the same paths as the Title Formatting fields. Child processes inherit them when they inherit foobar2000's environment. The system-wide and user environment are not modified.</p>
 <p>A path input field can expand <b>%jsplitter_fb2k%</b> or <b>%jsplitter_fb2k_profile%</b> if its component supports the corresponding Title Formatting or environment-variable expansion. Registration does not make every text field perform expansion automatically.</p>
-<h2>Relative paths inside scripts</h2>
+<h2 id="relative-paths-inside-scripts">Relative paths inside scripts <a class="section-permalink" href="#relative-paths-inside-scripts" title="Copy section link" aria-label="Copy link to Relative paths inside scripts"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>Supported file and image methods resolve relative paths as described in <a href="utils.html#ReadTextFile">utils.ReadTextFile</a>. To obtain the main script's own full path for custom path handling or external tools, use the <a href="globals.html#Path">Path</a> property of <a href="window.html#ScriptInfo">window.ScriptInfo</a>. Directory fields identify foobar2000 directories, not the main script's directory.</p></div>
         
         

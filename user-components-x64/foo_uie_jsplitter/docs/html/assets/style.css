@@ -471,3 +471,31 @@ td p { margin: 0; }
  .description .vis-settings { font-size: 12px; }
  .description .vis-settings th, .description .vis-settings td { padding-right: 7px; }
 }
+
+/* Article sections: native fragment navigation and optional copyable permalinks. */
+.description :is(h2, h3, h4)[id] { scroll-margin-top: 18px; }
+.description .section-permalink {
+    display: inline-flex;
+    vertical-align: middle;
+    margin-inline-start: 4px;
+    color: var(--muted);
+    opacity: 0;
+    text-decoration: none;
+}
+.description :is(h2, h3, h4):hover .section-permalink,
+.description :is(h2, h3, h4):focus-within .section-permalink,
+.description .section-permalink[data-copied] { opacity: 1; }
+.description .section-permalink:hover,
+.description .section-permalink:focus-visible { color: var(--accent); }
+.description .section-permalink[data-copied] { color: var(--ok); }
+@media (hover: none) { .description .section-permalink { opacity: 1; } }
+.article-contents {
+    margin: 20px 0 24px;
+    padding: 10px 15px;
+    border-inline-start: 2px solid var(--border);
+    font-size: 14px;
+}
+.article-contents ul { margin: 5px 0 0; padding: 0; list-style: none; }
+.article-contents li { margin: 2px 0; }
+.article-contents .contents-level-1 { padding-inline-start: 16px; }
+.article-contents .contents-level-2 { padding-inline-start: 32px; }

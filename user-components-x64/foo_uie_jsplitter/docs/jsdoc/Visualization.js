@@ -3,7 +3,7 @@
  * <p>This article covers both approaches: it starts with the built-in visualizations and their settings, then explains how the same sources can be used with custom renderers.</p>
  * <h2>How the analysis engine works</h2>
  * <p>Each panel has one native analysis engine shared by its visualizations. It starts with the first visualization, stops after the last one is released, and performs audio analysis on a dedicated thread.</p>
- * <p>Active sources request only the measurements they need, and compatible analysis work is reused automatically. {@link vis.UpdateIntervalMs} controls the requested analysis cadence; the default is <b>16 ms</b>. Panel repainting is independent: scripts request repaints and {@link Visualization#Draw Draw} renders the latest available snapshot.</p>
+ * <p>Active sources request only the measurements they need, and compatible analysis work is reused automatically. {@link vis.UpdateIntervalMs} controls the requested shared engine update cadence; the default is <b>16 ms</b>. Individual sources may perform analysis less often while continuing to update their presentation dynamics on each engine tick. Panel repainting is independent: scripts request repaints and {@link Visualization#Draw Draw} renders the latest available snapshot.</p>
  * <h2>Creating your first visualization</h2>
  * <p>Start playback and run this complete script in a panel. It creates one waveform, draws it in the paint callback and requests regular repaints:</p>
  * ```js
@@ -266,7 +266,7 @@
  * <td><b>FftSize</b></td>
  * <td>4096</td>
  * <td>Power of two: 256–16384</td>
- * <td>Number of PCM samples in each Fourier-transform window. Larger windows distinguish nearby frequencies more precisely but respond less quickly to changes.</td>
+ * <td>Fourier-transform length, in samples. By default the source uses up to this many real PCM samples; fftWindowDurationMs can select fewer samples and zero-pad the remaining FFT input. Increasing the transform length alone with a fixed shorter PCM window does not increase the actual frequency resolution.</td>
  * </tr>
  * <tr>
  * <td><b>bands</b></td>
@@ -274,6 +274,27 @@
  * <td>64</td>
  * <td>Integer 4–4096</td>
  * <td>Number of frequency-band values produced by the source. With automatic bar width, the built-in renderer draws up to this many bars, limited by the available width. With a fixed bar width, the source data may be resampled to match the renderer geometry.</td>
+ * </tr>
+ * <tr>
+ * <td><b>fftWindow</b></td>
+ * <td><b>FftWindow</b></td>
+ * <td>"nuttall4b"</td>
+ * <td>"nuttall4b" or "hann"</td>
+ * <td>Symmetric FFT window function applied before the transform. Nuttall4b suppresses spectral leakage more strongly; Hann has a narrower main lobe. Both use coherent-gain amplitude normalization. Changing the window forces new target levels on the next audio tick without resetting level or peak dynamics. Compatible FFT results are shared only when the channel, transform size, window function and requested window duration match.</td>
+ * </tr>
+ * <tr>
+ * <td><b>fftWindowDurationMs</b></td>
+ * <td><b>FftWindowDurationMs</b></td>
+ * <td>0</td>
+ * <td>Integer 0–2000 ms (0 = automatic)</td>
+ * <td>Maximum duration of the real PCM window used for the Spectrum FFT. Zero preserves the automatic window of up to fftSize samples. A positive value selects up to the corresponding number of samples (rounded to the nearest sample), limited by fftSize and available PCM. The window remains centered on the playback-time anchor. The chosen window function and coherent-gain normalization are applied to the real samples before the remaining FFT input is zero-padded. The FFT length, frequency-bin spacing, shared PCM acquisition and update cadence do not change. Shorter windows can respond to transients more quickly at the expense of true frequency resolution. A runtime change forces new target levels on the next audio tick without resetting level or peak dynamics.</td>
+ * </tr>
+ * <tr>
+ * <td><b>fftRateDivisor</b></td>
+ * <td><b>FftRateDivisor</b></td>
+ * <td>1</td>
+ * <td>Integer 1–64</td>
+ * <td>Divides the Spectrum FFT analysis rate relative to {@link vis.UpdateIntervalMs}. During steady playback, a value of N requests FFT analysis and recalculation of target band levels once every N engine ticks. Attack/release smoothing and peak dynamics continue on every tick using the latest targets. A value of 1 analyzes on every audio tick. Configuration or audio format changes and resuming playback force a fresh analysis. This setting does not change shared PCM acquisition, other sources, or panel repainting.</td>
  * </tr>
  * <tr>
  * <td><b>minFrequency</b></td>
@@ -340,6 +361,18 @@
  * </tr>
  * </tbody>
  * </table>
+ * <p>For example, an 8 ms engine interval and <b>fftRateDivisor: 2</b> request FFT-derived target updates every 16 ms (about 62.5 Hz), while level and peak dynamics are updated every 8 ms (about 125 Hz). These are nominal rates, not guaranteed frame rates.</p>
+ * ```js
+ * vis.UpdateIntervalMs = 8;
+ * const spectrum = vis.Create(VisSourceType.Spectrum, {
+ *     fftSize: 4096,
+ *     fftRateDivisor: 2,
+ *     fftWindow: "hann",
+ *     fftWindowDurationMs: 60
+ * });
+ * ```
+ * <p>At 44.1 kHz, this configuration analyzes 2646 real samples and zero-pads to 4096. At 96 kHz it uses at most 4096 real samples, so the effective duration is about 42.7 ms. The duration is a cap, not a request to increase fftSize.</p>
+ * <p>The divisor reduces the work requested by this Spectrum source; it does not reduce the shared engine's PCM acquisition cadence. Other active sources can still request fresh audio measurements on every tick. Compatible FFT results may be shared by sources, so the total number of FFT computations performed by the engine depends on all active sources. Repaint scheduling remains the script's responsibility.</p>
  * <h4>Built-in renderer</h4>
  * <p>The built-in renderer turns analyzed bands into bars, colors them according to the chosen dB zones, and optionally draws peak markers. Bar spacing and segment geometry do not change the underlying analysis.</p>
  * <table class="vis-settings vis-settings-four" style="table-layout:fixed;width:100%"><colgroup><col style="width:22%"><col style="width:22%"><col style="width:12%"><col style="width:20%"><col style="width:24%"></colgroup>
@@ -758,14 +791,28 @@
  * <td><b>FftSize</b></td>
  * <td>4096</td>
  * <td>Power of two: 256–16384</td>
- * <td>Number of samples used in each frequency transform. Higher values improve frequency resolution but spread short events over a longer window.</td>
+ * <td>Fourier-transform length in samples. With automatic window duration, larger transforms can improve frequency resolution at the expense of temporal resolution. With a shorter explicit PCM window, increasing the transform length alone does not improve true frequency resolution.</td>
+ * </tr>
+ * <tr>
+ * <td><b>fftWindow</b></td>
+ * <td><b>FftWindow</b></td>
+ * <td>"nuttall4b"</td>
+ * <td>"nuttall4b" or "hann"</td>
+ * <td>Symmetric FFT window function. Nuttall4b suppresses sidelobes more strongly; Hann has a narrower main lobe. Both use coherent-gain amplitude normalization. Changing this setting starts a new spectral history.</td>
+ * </tr>
+ * <tr>
+ * <td><b>fftWindowDurationMs</b></td>
+ * <td><b>FftWindowDurationMs</b></td>
+ * <td>0</td>
+ * <td>Integer 0–2000 ms (0 = automatic)</td>
+ * <td>Maximum duration of the real PCM window. Zero retains the automatic window of up to fftSize samples. Positive values select up to the requested number of samples, limited by fftSize and available PCM. The centered real samples are windowed and normalized, then zero-padded if necessary. Shorter windows improve temporal localization at the expense of frequency resolution. Changing this setting starts a new spectral history. Matching Spectrum and Spectrogram FFT requests share the same cached result within an engine tick.</td>
  * </tr>
  * <tr>
  * <td><b>columnIntervalMs</b></td>
  * <td><b>ColumnIntervalMs</b></td>
  * <td>16</td>
  * <td>Integer 8–250 ms</td>
- * <td>How frequently the source obtains a new spectral-history column. Smaller intervals describe changing sound with finer temporal detail.</td>
+ * <td>Requested interval between spectral-history columns (and FFT requests). Actual analysis is limited by the engine update cadence; missed intervals can repeat the previous column. This controls column spacing, not the PCM window duration. Smaller intervals sample changes more frequently but do not improve the intrinsic temporal resolution of the FFT window.</td>
  * </tr>
  * <tr>
  * <td><b>minFrequency</b></td>

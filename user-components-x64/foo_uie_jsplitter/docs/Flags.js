@@ -1510,30 +1510,17 @@ const RunVerb = {
 };
 
 /**
- * SupportColourFlagCUI = {
- *     text: 0x0,
- *     selection_text: 0x2,
- *     inactive_selection_text: 0x4,
- *     background: 0x8,
- *     selection_background: 0x10;
- *     inactive_selection_background: 0x20,
- *     active_item_frame: 0x40,
- *     group_foreground: 0x80,
- *     group_background: 0x100,
- *     colour_flag_all: 0x1ff
- * };
- * 
  * === Colours ===
  * Used in {@link window.GetColourCUI GetColourCUI} as client_guid
- * NG Playlist: "{C882D3AC-C014-44DF-9C7E-2DADF37645A0}" Support Bits: 0x000001ff
- * Columns Playlist: "{0CF29D60-1262-4F55-A6E1-BC4AE6579D19}" Support Bits: 0x000001ff
- * Item Details: "{4E20CEED-42F6-4743-8EB3-610454457E19}" Support Bits: 0x00000009
- * Album List: "{DA66E8F3-D210-4AD2-89D4-9B2CC58D0235}" Support Bits: 0x00000049
- * Filter Panel: "{4D6774AF-C292-44AC-8A8F-3B0855DCBDF4}" Support Bits: 0x000001ff
- * Biography View: "{1CE33A5C-1D79-48F7-82EF-089EC49A9CA3}" Support Bits: 0x00000059
- * Artwork View: "{E32DCBA9-A2BF-4901-AB43-228628071410}" Support Bits: 0x00000008
- * Playlist Switcher: "{EB38A997-3B5F-4126-8746-262AA9C1F94B}" Support Bits: 0x000001ff
- * Item Properties: "{862F8A37-16E0-4A74-B27E-2B73DB567D0F}" Support Bits: 0x000001ff
+ * NG Playlist: "{C882D3AC-C014-44DF-9C7E-2DADF37645A0}"
+ * Columns Playlist: "{0CF29D60-1262-4F55-A6E1-BC4AE6579D19}"
+ * Item Details: "{4E20CEED-42F6-4743-8EB3-610454457E19}"
+ * Album List: "{DA66E8F3-D210-4AD2-89D4-9B2CC58D0235}"
+ * Filter Panel: "{4D6774AF-C292-44AC-8A8F-3B0855DCBDF4}"
+ * Biography View: "{1CE33A5C-1D79-48F7-82EF-089EC49A9CA3}"
+ * Artwork View: "{E32DCBA9-A2BF-4901-AB43-228628071410}"
+ * Playlist Switcher: "{EB38A997-3B5F-4126-8746-262AA9C1F94B}"
+ * Item Properties: "{862F8A37-16E0-4A74-B27E-2B73DB567D0F}"
  * JSplitter: "{E1F81EB4-63D0-4ADE-99C2-E653A8C9858F}"
  * 
  * === Fonts ===

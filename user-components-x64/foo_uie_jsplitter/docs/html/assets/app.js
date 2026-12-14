@@ -393,3 +393,46 @@
         else scrollActiveRootNearTop();
     });
 })();
+
+
+// Keep ordinary fragment navigation and modified clicks intact. Clipboard access
+// is optional; the link still works in a local/offline copy of the documentation.
+(() => {
+    function legacyCopy(value) {
+        const field = document.createElement('textarea');
+        const previous = document.activeElement;
+        field.value = value;
+        field.setAttribute('readonly', '');
+        field.style.cssText = 'position:fixed;left:-9999px;top:0;';
+        document.body.appendChild(field);
+        field.select();
+        let copied = false;
+        try { copied = document.execCommand('copy'); }
+        catch { /* Native link navigation remains available. */ }
+        field.remove();
+        if (previous instanceof HTMLElement) previous.focus({ preventScroll: true });
+        return copied;
+    }
+
+    function showCopied(link) {
+        link.setAttribute('data-copied', '');
+        link.title = 'Link copied';
+        clearTimeout(link.copyFeedbackTimer);
+        link.copyFeedbackTimer = setTimeout(() => {
+            link.removeAttribute('data-copied');
+            link.title = 'Copy section link';
+        }, 1400);
+    }
+
+    document.addEventListener('click', event => {
+        const link = event.target.closest('.section-permalink');
+        if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        const url = link.href;
+        if (navigator.clipboard?.writeText) {
+            navigator.clipboard.writeText(url).then(() => showCopied(link), () => {
+                if (legacyCopy(url)) showCopied(link);
+            });
+        }
+        else if (legacyCopy(url)) showCopied(link);
+    });
+})();

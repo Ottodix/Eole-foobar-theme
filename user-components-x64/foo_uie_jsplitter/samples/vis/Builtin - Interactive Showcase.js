@@ -1,7 +1,7 @@
 ﻿include('docs/Flags.js');
 
 // JSplitter vis: interactive built-in visualization showcase.
-// Click the controls to change the analysis cadence, paint rate and GDI/D2D backend.
+// Click the controls to change the engine update interval, paint rate and GDI/D2D backend.
 // Click any visualization tile to cycle a compact preset of its most visible
 // source and renderer properties. Playback is never started or changed here.
 
@@ -117,7 +117,11 @@ function preset(name, values) {
 
 function spectrum(overrides) {
     return Object.assign({
-        Channel:'mix', FftSize:4096, Bands:96, BarWidth:0, Gap:1,
+        Channel:'mix', FftSize:4096,
+        FftWindow:'nuttall4b', // Default: 'nuttall4b'; allowed: 'nuttall4b' or 'hann'. FFT window function.
+        FftWindowDurationMs:0, // Default: 0; allowed: integer 0..2000 ms (0 = automatic). Shorter PCM windows are zero-padded to FftSize.
+        FftRateDivisor:1, // Default: 1; allowed: integer 1..64. FFT every N engine ticks; dynamics update every tick.
+        Bands:96, BarWidth:0, Gap:1,
         SegmentSize:6, SegmentGap:0, ColorMode:'gradient',
         MinFrequency:40, MaxFrequency:20000, MinDb:-78, MaxDb:0,
         AttackMs:18, ReleaseMs:120, PeakHoldMs:180, PeakGravity:3,
@@ -157,6 +161,8 @@ function vu(overrides) {
 function spectrogram(overrides) {
     return Object.assign({
         Channel:'mix', Style:'scrolling', FftSize:4096,
+        FftWindow:'nuttall4b', // Default: 'nuttall4b'; allowed: 'nuttall4b' or 'hann'.
+        FftWindowDurationMs:0, // Default: 0; allowed: integer 0..2000 ms (0 = automatic).
         ColumnIntervalMs:16, MinFrequency:40, MaxFrequency:20000,
         MinDb:-84, MaxDb:0, Gain:1, Scale:'log', Palette:'inferno',
         Color:COLOR.white, BackgroundColor:COLOR.black

@@ -183,6 +183,9 @@
     </div><div class="nav-page-tree" data-nav-root="RunResult">
         <a class="nav-link nav-page-link" href="RunResult.html">RunResult</a>
         <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ScriptDialog">
+        <a class="nav-link nav-page-link" href="ScriptDialog.html">ScriptDialog</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="SQLiteDatabase">
         <a class="nav-link nav-page-link" href="SQLiteDatabase.html">SQLiteDatabase</a>
         <div class="nav-page-members" data-nav-members hidden></div>
@@ -241,7 +244,7 @@
         </header>
         <pre class="signature"><code>D2DBitmap(arg)</code></pre>
         
-        <div class="description"></div>
+        <div class="description"><p>Represents a bitmap image. Native errors reported by bitmap operations are exposed as JavaScript Error exceptions. Accessing a bitmap after its ownership has been transferred to a Worker also throws Error. Some methods retain explicit failure return values (for example, null from GetPixelData or false from SaveAs); see their individual contracts.</p></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
@@ -254,6 +257,10 @@
         
         
         
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the source bitmap is invalid or detached, or the copy cannot be created.</p></div>
+        </section>
         
         
         
@@ -266,7 +273,7 @@
                 <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag">readonly</span></div>
                 <h2><a class="anchor" href="#Height">Height</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:10</div>
+            <div class="source-location">jsdoc/objects/d2d.js:15</div>
         </header>
         <pre class="signature"><code>Height: number</code></pre>
         
@@ -276,6 +283,10 @@
         
         
         
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the bitmap is detached.</p></div>
+        </section>
         
         
         
@@ -288,7 +299,7 @@
                 <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag">readonly</span></div>
                 <h2><a class="anchor" href="#SourceFormat">SourceFormat</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:24</div>
+            <div class="source-location">jsdoc/objects/d2d.js:31</div>
         </header>
         <pre class="signature"><code>SourceFormat: ?string</code></pre>
         
@@ -299,6 +310,10 @@
         
         
         
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the bitmap is detached.</p></div>
+        </section>
         
         
         <section class="member-section">
@@ -317,7 +332,7 @@ console.log(d2d.CreateImage(<span class="tok-number">100</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag">readonly</span></div>
                 <h2><a class="anchor" href="#Width">Width</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:17</div>
+            <div class="source-location">jsdoc/objects/d2d.js:23</div>
         </header>
         <pre class="signature"><code>Width: number</code></pre>
         
@@ -327,6 +342,10 @@ console.log(d2d.CreateImage(<span class="tok-number">100</span>, <span class="to
         
         
         
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the bitmap is detached.</p></div>
+        </section>
         
         
         
@@ -339,7 +358,7 @@ console.log(d2d.CreateImage(<span class="tok-number">100</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#ApplyAlpha">ApplyAlpha</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:44</div>
+            <div class="source-location">jsdoc/objects/d2d.js:52</div>
         </header>
         <pre class="signature"><code>ApplyAlpha(alpha)</code></pre>
         
@@ -360,6 +379,10 @@ console.log(d2d.CreateImage(<span class="tok-number">100</span>, <span class="to
             <div><code><a class="type-link" href="D2DBitmap.html#D2DBitmap">D2DBitmap</a></code></div>
         </section>
         
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the resulting bitmap cannot be created or the alpha operation fails.</p></div>
+        </section>
         
         
         
@@ -372,7 +395,7 @@ console.log(d2d.CreateImage(<span class="tok-number">100</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#ApplyAlphaIndirect">ApplyAlphaIndirect</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:51</div>
+            <div class="source-location">jsdoc/objects/d2d.js:60</div>
         </header>
         <pre class="signature"><code>ApplyAlphaIndirect(alpha)</code></pre>
         
@@ -389,6 +412,10 @@ console.log(d2d.CreateImage(<span class="tok-number">100</span>, <span class="to
         
         
         
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the alpha operation fails.</p></div>
+        </section>
         
         
         
@@ -401,7 +428,7 @@ console.log(d2d.CreateImage(<span class="tok-number">100</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#ApplyMask">ApplyMask</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:58</div>
+            <div class="source-location">jsdoc/objects/d2d.js:68</div>
         </header>
         <pre class="signature"><code>ApplyMask(img)</code></pre>
         
@@ -418,6 +445,10 @@ console.log(d2d.CreateImage(<span class="tok-number">100</span>, <span class="to
         
         
         
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the mask is null, its dimensions or pixel format do not match, or the mask operation fails.</p></div>
+        </section>
         
         
         
@@ -434,7 +465,7 @@ console.log(d2d.CreateImage(<span class="tok-number">100</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#ApplyMaskNew">ApplyMaskNew</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:68</div>
+            <div class="source-location">jsdoc/objects/d2d.js:79</div>
         </header>
         <pre class="signature"><code>ApplyMaskNew(mask)</code></pre>
         
@@ -455,6 +486,10 @@ console.log(d2d.CreateImage(<span class="tok-number">100</span>, <span class="to
             <div><code><a class="type-link" href="D2DBitmap.html#D2DBitmap">D2DBitmap</a></code></div>
         </section>
         
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the mask is null or its dimensions or pixel format do not match.</p></div>
+        </section>
         
         
         
@@ -467,7 +502,7 @@ console.log(d2d.CreateImage(<span class="tok-number">100</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#Clone">Clone</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:78</div>
+            <div class="source-location">jsdoc/objects/d2d.js:90</div>
         </header>
         <pre class="signature"><code>Clone(x, y, w, h)</code></pre>
         
@@ -488,6 +523,10 @@ console.log(d2d.CreateImage(<span class="tok-number">100</span>, <span class="to
             <div><code><a class="type-link" href="D2DBitmap.html#D2DBitmap">D2DBitmap</a></code></div>
         </section>
         
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the requested region cannot be copied.</p></div>
+        </section>
         
         
         
@@ -500,7 +539,7 @@ console.log(d2d.CreateImage(<span class="tok-number">100</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#CreateRawBitmap">CreateRawBitmap</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:90</div>
+            <div class="source-location">jsdoc/objects/d2d.js:103</div>
         </header>
         <pre class="signature"><code>CreateRawBitmap()</code></pre>
         
@@ -514,10 +553,66 @@ console.log(d2d.CreateImage(<span class="tok-number">100</span>, <span class="to
             <div><code><a class="type-link" href="D2DBitmap.html#D2DBitmap">D2DBitmap</a></code></div>
         </section>
         
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the raw bitmap cannot be created.</p></div>
+        </section>
         
         
         
         
+    </article>
+
+    <article class="api-item" id="CreateShapeMask" data-kind="method" data-name="createshapemask">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#CreateShapeMask">CreateShapeMask</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/d2d.js:112</div>
+        </header>
+        <pre class="signature"><code>CreateShapeMask(colour)</code></pre>
+        
+        <div class="description"><p>Creates a new bitmap containing a solid-colour silhouette of the current image. The source RGB channels are ignored; the alpha channel defines the shape, including antialiased edges. The resulting alpha is the source alpha multiplied by the alpha of the specified colour. With an opaque colour, the original transparency is preserved. Fully transparent pixels remain transparent. This is not a binary or luminance mask. The current bitmap is not modified. The new bitmap retains the original dimensions, DPI and <a href="D2DBitmap.html#SourceFormat">SourceFormat</a> metadata. The operation uses a native opacity mask without reading pixels back from the GPU. Premultiplied colour and alpha values may be subject to GPU rounding. Cache the result rather than creating a new bitmap on every <a href="module-Callbacks.html#on_paint">on_paint</a> call.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>colour = 0xFF000000</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>ARGB colour (0xAARRGGBB). Defaults to opaque black.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="D2DBitmap.html#D2DBitmap">D2DBitmap</a></code> — <p>A new bitmap containing the silhouette.</p></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the mask cannot be created.</p></div>
+        </section>
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code><span class="tok-keyword">const</span> mask = img.CreateShapeMask();
+<span class="tok-keyword">const</span> icon = img.CreateShapeMask(<span class="tok-number">0xFF4285F4</span>);
+<span class="tok-keyword">const</span> shadow = img.CreateShapeMask(<span class="tok-number">0x80000000</span>);
+shadow.StackBlur(<span class="tok-number">10</span>);</code></pre>
+        </section>
+        
+        <section class="member-section">
+            <h3>See also</h3>
+            <ul class="see-also-list"><li><p><a href="D2DBitmap.html#ApplyMask">D2DBitmap#ApplyMask</a></p></li></ul>
+        </section>
+        
+        <section class="member-section">
+            <h3>Example source</h3>
+            <div class="source-links"><a class="source-link" href="source-samples-basic-CreateShapeMask.js.html"><span>samples/basic/CreateShapeMask.js</span><small>open source</small></a></div>
+        </section>
     </article>
 
     <article class="api-item" id="GetColourScheme" data-kind="method" data-name="getcolourscheme">
@@ -526,7 +621,7 @@ console.log(d2d.CreateImage(<span class="tok-number">100</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#GetColourScheme">GetColourScheme</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:98</div>
+            <div class="source-location">jsdoc/objects/d2d.js:137</div>
         </header>
         <pre class="signature"><code>GetColourScheme(max_count)</code></pre>
         
@@ -544,9 +639,13 @@ console.log(d2d.CreateImage(<span class="tok-number">100</span>, <span class="to
         
         <section class="member-section compact-section">
             <h3>Returns</h3>
-            <div><code>Array&lt;number&gt;</code></div>
+            <div><code>Array&lt;number&gt;</code> — <p>May be empty if no colours can be extracted.</p></div>
         </section>
         
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the bitmap is detached or an exception is raised while extracting colours.</p></div>
+        </section>
         
         
         
@@ -559,7 +658,7 @@ console.log(d2d.CreateImage(<span class="tok-number">100</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#GetColourSchemeJSON">GetColourSchemeJSON</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:110</div>
+            <div class="source-location">jsdoc/objects/d2d.js:150</div>
         </header>
         <pre class="signature"><code>GetColourSchemeJSON(max_count)</code></pre>
         
@@ -577,9 +676,13 @@ console.log(d2d.CreateImage(<span class="tok-number">100</span>, <span class="to
         
         <section class="member-section compact-section">
             <h3>Returns</h3>
-            <div><code>string</code></div>
+            <div><code>string</code> — <p>JSON array string. May be "[]" if no colours can be extracted.</p></div>
         </section>
         
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the bitmap is detached or an exception is raised while extracting colours.</p></div>
+        </section>
         
         
         <section class="member-section">
@@ -601,7 +704,7 @@ console.log(toRGB(colours[<span class="tok-number">0</span>].col)); <span class=
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#GetColourSchemeJSONV2">GetColourSchemeJSONV2</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:132</div>
+            <div class="source-location">jsdoc/objects/d2d.js:173</div>
         </header>
         <pre class="signature"><code>GetColourSchemeJSONV2(max_count, min_chroma)</code></pre>
         
@@ -619,9 +722,13 @@ console.log(toRGB(colours[<span class="tok-number">0</span>].col)); <span class=
         
         <section class="member-section compact-section">
             <h3>Returns</h3>
-            <div><code>string</code></div>
+            <div><code>string</code> — <p>JSON array string. May be "[]" if no colours can be extracted.</p></div>
         </section>
         
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the bitmap is detached or an exception is raised while extracting colours.</p></div>
+        </section>
         
         
         <section class="member-section">
@@ -643,7 +750,7 @@ console.log(toRGB(colours[<span class="tok-number">0</span>].col)); <span class=
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#GetGraphics">GetGraphics</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:196</div>
+            <div class="source-location">jsdoc/objects/d2d.js:239</div>
         </header>
         <pre class="signature"><code>GetGraphics()</code></pre>
         
@@ -657,6 +764,10 @@ console.log(toRGB(colours[<span class="tok-number">0</span>].col)); <span class=
             <div><code><a class="type-link" href="D2DGraphics.html#D2DGraphics">D2DGraphics</a></code></div>
         </section>
         
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If a graphics object cannot be created.</p></div>
+        </section>
         
         
         
@@ -669,7 +780,7 @@ console.log(toRGB(colours[<span class="tok-number">0</span>].col)); <span class=
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#GetPixelData">GetPixelData</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:205</div>
+            <div class="source-location">jsdoc/objects/d2d.js:249</div>
         </header>
         <pre class="signature"><code>GetPixelData(format)</code></pre>
         
@@ -687,9 +798,13 @@ console.log(toRGB(colours[<span class="tok-number">0</span>].col)); <span class=
         
         <section class="member-section compact-section">
             <h3>Returns</h3>
-            <div><code>?Uint8Array</code> — <p>null if was an error (for example, bitmap in unsupported format or unsupported format specified)</p></div>
+            <div><code>?Uint8Array</code> — <p>null if the requested format is unsupported or pixel extraction fails.</p></div>
         </section>
         
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the bitmap is detached or a JavaScript exception occurs while preparing the result.</p></div>
+        </section>
         
         
         
@@ -706,7 +821,7 @@ console.log(toRGB(colours[<span class="tok-number">0</span>].col)); <span class=
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#GetThemeColourSchemeJSON">GetThemeColourSchemeJSON</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:156</div>
+            <div class="source-location">jsdoc/objects/d2d.js:198</div>
         </header>
         <pre class="signature"><code>GetThemeColourSchemeJSON(paletteSize)</code></pre>
         
@@ -727,6 +842,10 @@ console.log(toRGB(colours[<span class="tok-number">0</span>].col)); <span class=
             <div><code>string</code> — <p><b>JSON object string.</b> Contains <b>backgroundColor</b>, <b>textColor</b>, <b>playingBackgroundColor</b>, <b>focusFrameColor</b> and <b>selectionBackgroundColor</b>.<br></p></div>
         </section>
         
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the bitmap is detached or an exception is raised while generating the colour scheme.</p></div>
+        </section>
         
         
         <section class="member-section">
@@ -759,7 +878,7 @@ console.log(toRGB(colours[<span class="tok-number">0</span>].col)); <span class=
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#HasTransparency">HasTransparency</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:221</div>
+            <div class="source-location">jsdoc/objects/d2d.js:266</div>
         </header>
         <pre class="signature"><code>HasTransparency()</code></pre>
         
@@ -799,7 +918,7 @@ console.log(toRGB(colours[<span class="tok-number">0</span>].col)); <span class=
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#InvertColours">InvertColours</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:242</div>
+            <div class="source-location">jsdoc/objects/d2d.js:287</div>
         </header>
         <pre class="signature"><code>InvertColours()</code></pre>
         
@@ -813,6 +932,10 @@ console.log(toRGB(colours[<span class="tok-number">0</span>].col)); <span class=
             <div><code><a class="type-link" href="D2DBitmap.html#D2DBitmap">D2DBitmap</a></code></div>
         </section>
         
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the inverted bitmap cannot be created.</p></div>
+        </section>
         
         
         
@@ -825,7 +948,7 @@ console.log(toRGB(colours[<span class="tok-number">0</span>].col)); <span class=
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#ReleaseGraphics">ReleaseGraphics</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:250</div>
+            <div class="source-location">jsdoc/objects/d2d.js:296</div>
         </header>
         <pre class="signature"><code>ReleaseGraphics(gr)</code></pre>
         
@@ -843,9 +966,13 @@ console.log(toRGB(colours[<span class="tok-number">0</span>].col)); <span class=
         
         <section class="member-section compact-section">
             <h3>Returns</h3>
-            <div><code>number</code></div>
+            <div><code>number</code> — <p>HRESULT. S_OK (0) on success; E_POINTER or E_INVALIDARG for invalid graphics objects.</p></div>
         </section>
         
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If finalizing the Direct2D drawing operation fails, or another exception is raised.</p></div>
+        </section>
         
         
         
@@ -858,7 +985,7 @@ console.log(toRGB(colours[<span class="tok-number">0</span>].col)); <span class=
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#Resize">Resize</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:257</div>
+            <div class="source-location">jsdoc/objects/d2d.js:304</div>
         </header>
         <pre class="signature"><code>Resize(w, h, mode)</code></pre>
         
@@ -879,6 +1006,10 @@ console.log(toRGB(colours[<span class="tok-number">0</span>].col)); <span class=
             <div><code><a class="type-link" href="D2DBitmap.html#D2DBitmap">D2DBitmap</a></code></div>
         </section>
         
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the resized bitmap cannot be created.</p></div>
+        </section>
         
         
         
@@ -891,7 +1022,7 @@ console.log(toRGB(colours[<span class="tok-number">0</span>].col)); <span class=
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#ResizeIndirect">ResizeIndirect</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:266</div>
+            <div class="source-location">jsdoc/objects/d2d.js:314</div>
         </header>
         <pre class="signature"><code>ResizeIndirect(w, h, mode)</code></pre>
         
@@ -908,6 +1039,10 @@ console.log(toRGB(colours[<span class="tok-number">0</span>].col)); <span class=
         
         
         
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If resizing fails.</p></div>
+        </section>
         
         
         
@@ -920,7 +1055,7 @@ console.log(toRGB(colours[<span class="tok-number">0</span>].col)); <span class=
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#RotateFlip">RotateFlip</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:279</div>
+            <div class="source-location">jsdoc/objects/d2d.js:328</div>
         </header>
         <pre class="signature"><code>RotateFlip(mode)</code></pre>
         
@@ -937,6 +1072,10 @@ console.log(toRGB(colours[<span class="tok-number">0</span>].col)); <span class=
         
         
         
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the rotation or flip operation fails.</p></div>
+        </section>
         
         
         
@@ -949,7 +1088,7 @@ console.log(toRGB(colours[<span class="tok-number">0</span>].col)); <span class=
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#SaveAs">SaveAs</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:287</div>
+            <div class="source-location">jsdoc/objects/d2d.js:337</div>
         </header>
         <pre class="signature"><code>SaveAs(path, format)</code></pre>
         
@@ -968,9 +1107,13 @@ console.log(toRGB(colours[<span class="tok-number">0</span>].col)); <span class=
         
         <section class="member-section compact-section">
             <h3>Returns</h3>
-            <div><code>boolean</code></div>
+            <div><code>boolean</code> — <p>true on success; false on an ordinary encoding or file-saving failure.</p></div>
         </section>
         
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the bitmap is detached or another exception is raised. Ordinary encoding or file-saving failures are reported as false.</p></div>
+        </section>
         
         
         <section class="member-section">
@@ -990,11 +1133,11 @@ console.log(toRGB(colours[<span class="tok-number">0</span>].col)); <span class=
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#StackBlur">StackBlur</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:310</div>
+            <div class="source-location">jsdoc/objects/d2d.js:361</div>
         </header>
         <pre class="signature"><code>StackBlur(radius)</code></pre>
         
-        <div class="description"><p>Changes will be saved in the current bitmap.</p></div>
+        <div class="description"><p>Changes will be saved in the current bitmap. A native blur failure may leave the bitmap unchanged without throwing.</p></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
@@ -1007,6 +1150,10 @@ console.log(toRGB(colours[<span class="tok-number">0</span>].col)); <span class=
         
         
         
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the bitmap is detached or another exception is raised. Not every native blur failure is reported as an exception.</p></div>
+        </section>
         
         
         <section class="member-section">

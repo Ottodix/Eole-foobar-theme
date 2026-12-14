@@ -183,6 +183,9 @@
     </div><div class="nav-page-tree" data-nav-root="RunResult">
         <a class="nav-link nav-page-link" href="RunResult.html">RunResult</a>
         <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ScriptDialog">
+        <a class="nav-link nav-page-link" href="ScriptDialog.html">ScriptDialog</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="SQLiteDatabase">
         <a class="nav-link nav-page-link" href="SQLiteDatabase.html">SQLiteDatabase</a>
         <div class="nav-page-members" data-nav-members hidden></div>
@@ -253,6 +256,32 @@
         
     </article>
         
+    <article class="api-item" id="Dialog" data-kind="constant" data-name="dialog">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-constant">constant</span><span class="flag">readonly</span></div>
+                <h2><a class="anchor" href="#Dialog">Dialog</a></h2>
+            </div>
+            <div class="source-location">jsdoc/script_dialog.js:217</div>
+        </header>
+        <pre class="signature"><code>const Dialog: ?<a class="type-link" href="ScriptDialog.html#ScriptDialog">ScriptDialog</a> = null</code></pre>
+        
+        <div class="description"><p>The <a href="ScriptDialog.html#ScriptDialog">ScriptDialog</a> object available inside a script dialog; null in ordinary panels.</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        <section class="member-section">
+            <h3>See also</h3>
+            <ul class="see-also-list"><li><p><a href="ScriptDialog.html#ScriptDialog">ScriptDialog</a></p></li></ul>
+        </section>
+        
+    </article>
+
     <article class="api-item" id="DlgCode" data-kind="property" data-name="dlgcode">
         <header class="api-item-header">
             <div>
@@ -398,7 +427,7 @@ window.SetInterval(() =&gt; { window.Repaint(); }, <span class="tok-number">50</
                 <div class="eyebrow"><span class="kind kind-property">property</span></div>
                 <h2><a class="anchor" href="#HandOnButtons">HandOnButtons</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:700</div>
+            <div class="source-location">jsdoc/window.js:750</div>
         </header>
         <pre class="signature"><code>HandOnButtons: boolean = false</code></pre>
         
@@ -773,7 +802,7 @@ window.SetInterval(() =&gt; { window.Repaint(); }, <span class="tok-number">50</
                 <div class="eyebrow"><span class="kind kind-property">property</span></div>
                 <h2><a class="anchor" href="#TrackMouseEnterLeaveOnPanels">TrackMouseEnterLeaveOnPanels</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:709</div>
+            <div class="source-location">jsdoc/window.js:759</div>
         </header>
         <pre class="signature"><code>TrackMouseEnterLeaveOnPanels: boolean = false</code></pre>
         
@@ -795,7 +824,7 @@ window.SetInterval(() =&gt; { window.Repaint(); }, <span class="tok-number">50</
                 <div class="eyebrow"><span class="kind kind-property">property</span></div>
                 <h2><a class="anchor" href="#TrackMouseMoveOnPanels">TrackMouseMoveOnPanels</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:719</div>
+            <div class="source-location">jsdoc/window.js:769</div>
         </header>
         <pre class="signature"><code>TrackMouseMoveOnPanels: boolean = false</code></pre>
         
@@ -926,7 +955,7 @@ window.SetInterval(() =&gt; { window.Repaint(); }, <span class="tok-number">50</
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#CreateButton">CreateButton</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:646</div>
+            <div class="source-location">jsdoc/window.js:696</div>
         </header>
         <pre class="signature"><code>CreateButton(x, y, images, hover_images)</code></pre>
         
@@ -973,7 +1002,7 @@ window.SetInterval(() =&gt; { window.Repaint(); }, <span class="tok-number">50</
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#CreatePopupMenu">CreatePopupMenu</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:358</div>
+            <div class="source-location">jsdoc/window.js:359</div>
         </header>
         <pre class="signature"><code>CreatePopupMenu()</code></pre>
         
@@ -1003,7 +1032,7 @@ window.SetInterval(() =&gt; { window.Repaint(); }, <span class="tok-number">50</
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#CreateThemeManager">CreateThemeManager</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:365</div>
+            <div class="source-location">jsdoc/window.js:366</div>
         </header>
         <pre class="signature"><code>CreateThemeManager(class_id)</code></pre>
         
@@ -1040,7 +1069,7 @@ window.SetInterval(() =&gt; { window.Repaint(); }, <span class="tok-number">50</
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag deprecated">deprecated</span></div>
                 <h2><a class="anchor" href="#CreateTooltip">CreateTooltip</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:373</div>
+            <div class="source-location">jsdoc/window.js:374</div>
         </header>
         <pre class="signature"><code>CreateTooltip(font_name, font_size_px, font_style)</code></pre>
         <div class="notice notice-deprecated"><b>Deprecated.</b></div>
@@ -1143,7 +1172,7 @@ window.SetInterval(() =&gt; { window.Repaint(); }, <span class="tok-number">50</
         </header>
         <pre class="signature"><code>EditScript()</code></pre>
         
-        <div class="description"><p>Open the current panel script in the default text editor.<br> Default text editor can be changed via <b>Edit</b> button on the main tab of <a href="window.html#ShowConfigureV2">ShowConfigureV2</a>.</p></div>
+        <div class="description"><p>Open the current panel script in the default text editor.<br> Default text editor can be changed via <b>Edit</b> button on the main tab of <a href="window.html#ShowConfigureV2">ShowConfigureV2</a>.<br> For development and editing inside a <a href="ScriptDialog.html#ScriptDialog">ScriptDialog</a>, see its reduced panel menu (Shift+Win+right-click).</p></div>
         
         
         
@@ -1161,7 +1190,7 @@ window.SetInterval(() =&gt; { window.Repaint(); }, <span class="tok-number">50</
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#ExportProperties">ExportProperties</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:348</div>
+            <div class="source-location">jsdoc/window.js:349</div>
         </header>
         <pre class="signature"><code>ExportProperties(fileName)</code></pre>
         
@@ -1195,7 +1224,7 @@ window.SetInterval(() =&gt; { window.Repaint(); }, <span class="tok-number">50</
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#GetButton">GetButton</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:673</div>
+            <div class="source-location">jsdoc/window.js:723</div>
         </header>
         <pre class="signature"><code>GetButton(id)</code></pre>
         
@@ -1228,17 +1257,33 @@ window.SetInterval(() =&gt; { window.Repaint(); }, <span class="tok-number">50</
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#GetColourCUI">GetColourCUI</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:388</div>
+            <div class="source-location">jsdoc/window.js:389</div>
         </header>
         <pre class="signature"><code>GetColourCUI(type, client_guid)</code></pre>
         
-        <div class="description"></div>
+        <div class="description"><p>Returns the configured Columns UI colour. Without a client GUID, the global Columns UI settings are used.</p>
+<p><b>Known colour client GUIDs</b></p>
+<div class="table-wrap"><table>
+<thead><tr><th>Client</th><th>Client GUID</th></tr></thead>
+<tbody>
+<tr><td>NG Playlist</td><td><code>{C882D3AC-C014-44DF-9C7E-2DADF37645A0}</code></td></tr>
+<tr><td>Columns Playlist</td><td><code>{0CF29D60-1262-4F55-A6E1-BC4AE6579D19}</code></td></tr>
+<tr><td>Item Details</td><td><code>{4E20CEED-42F6-4743-8EB3-610454457E19}</code></td></tr>
+<tr><td>Album List</td><td><code>{DA66E8F3-D210-4AD2-89D4-9B2CC58D0235}</code></td></tr>
+<tr><td>Filter Panel</td><td><code>{4D6774AF-C292-44AC-8A8F-3B0855DCBDF4}</code></td></tr>
+<tr><td>Biography View</td><td><code>{1CE33A5C-1D79-48F7-82EF-089EC49A9CA3}</code></td></tr>
+<tr><td>Artwork View</td><td><code>{E32DCBA9-A2BF-4901-AB43-228628071410}</code></td></tr>
+<tr><td>Playlist Switcher</td><td><code>{EB38A997-3B5F-4126-8746-262AA9C1F94B}</code></td></tr>
+<tr><td>Item Properties</td><td><code>{862F8A37-16E0-4A74-B27E-2B73DB567D0F}</code></td></tr>
+<tr><td>JSplitter</td><td><code>{E1F81EB4-63D0-4ADE-99C2-E653A8C9858F}</code></td></tr>
+</tbody>
+</table></div></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
             <div class="table-wrap"><table class="params-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr><td><code>type</code></td><td><code>number</code></td><td><p>See <a href="module-Flags.html#ColourTypeCUI">ColourTypeCUI</a> enum</p></td></tr><tr><td><code>client_guid</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td><p>Client GUID</p></td></tr></tbody>
+                <tbody><tr><td><code>type</code></td><td><code>number</code></td><td><p>See <a href="module-Flags.html#ColourTypeCUI">ColourTypeCUI</a> enum</p></td></tr><tr><td><code>client_guid</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td><p>Optional client GUID from the table above. Omit it or pass an empty string to use the global Columns UI settings.</p></td></tr></tbody>
             </table></div>
         </section>
         
@@ -1265,7 +1310,7 @@ window.SetInterval(() =&gt; { window.Repaint(); }, <span class="tok-number">50</
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#GetColourDUI">GetColourDUI</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:396</div>
+            <div class="source-location">jsdoc/window.js:416</div>
         </header>
         <pre class="signature"><code>GetColourDUI(type)</code></pre>
         
@@ -1302,17 +1347,43 @@ window.SetInterval(() =&gt; { window.Repaint(); }, <span class="tok-number">50</
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#GetFontCUI">GetFontCUI</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:403</div>
+            <div class="source-location">jsdoc/window.js:423</div>
         </header>
         <pre class="signature"><code>GetFontCUI(type, client_guid)</code></pre>
         
-        <div class="description"><p>Note: see the example in <a href="window.html#GetFontDUI">GetFontDUI</a>.</p></div>
+        <div class="description"><p>Returns the configured Columns UI font. Without a client GUID, the global Columns UI settings are used.</p>
+<p><b>Known font client GUIDs</b></p>
+<div class="table-wrap"><table>
+<thead><tr><th>Client</th><th>Client GUID</th></tr></thead>
+<tbody>
+<tr><td>Album List</td><td><code>{06B856CC-86E7-4459-A75C-2DAB5B33B8BB}</code></td></tr>
+<tr><td>Item Properties: Group Titles</td><td><code>{AF5A96A6-96ED-468F-8BA1-C22533C53491}</code></td></tr>
+<tr><td>Columns Playlist: Items</td><td><code>{82196D79-69BC-4041-8E2A-E3B4406BB6FC}</code></td></tr>
+<tr><td>NG Playlist: Group Titles</td><td><code>{FB127FFA-1B35-4572-9C1A-4B96A5C5D537}</code></td></tr>
+<tr><td>NG Playlist: Column Titles</td><td><code>{30FBD64C-2031-4F0B-A937-F21671A2E195}</code></td></tr>
+<tr><td>Playlist Switcher</td><td><code>{70A5C273-67AB-4BB6-B61C-F7975A6871FD}</code></td></tr>
+<tr><td>Filter Panel: Column Titles</td><td><code>{FCA8752B-C064-41C4-9BE3-E125C7C7FC34}</code></td></tr>
+<tr><td>Columns Playlist: Column Titles</td><td><code>{C0D3B76C-324D-46D3-BB3C-E81C7D3BCB85}</code></td></tr>
+<tr><td>Tab Stack</td><td><code>{6F000FC4-3F86-4FC5-80EA-F7AA4D9551E6}</code></td></tr>
+<tr><td>Console</td><td><code>{26059FEB-488B-4CE1-824E-4DF113B4558E}</code></td></tr>
+<tr><td>Biography View</td><td><code>{F692FE36-D0CB-40A9-A53E-1492D6EFAC65}</code></td></tr>
+<tr><td>NG Playlist: Items</td><td><code>{19F8E0B3-E822-4F07-B200-D4A67E4872F9}</code></td></tr>
+<tr><td>Playlist Tabs</td><td><code>{942C36A4-4E28-4CEA-9644-F223C9A838EC}</code></td></tr>
+<tr><td>Status Bar</td><td><code>{B9D5EA18-5827-40BE-A896-302A71BCAA9C}</code></td></tr>
+<tr><td>Item Details</td><td><code>{77F3FA70-E39C-46F8-8E8A-6ECC64DDE234}</code></td></tr>
+<tr><td>Item Properties: Column Titles</td><td><code>{7B9DF268-4ECC-4E10-A308-E145DA9692A5}</code></td></tr>
+<tr><td>Item Properties: Items</td><td><code>{755FBB3D-A8D4-46F3-B0BA-005B0A10A01A}</code></td></tr>
+<tr><td>Filter Panel: Items</td><td><code>{D93F1EF3-4AEE-4632-B5BF-0220CEC76DED}</code></td></tr>
+<tr><td>JSplitter</td><td><code>{CB659888-6550-4CC8-8410-78177A9E5E73}</code></td></tr>
+</tbody>
+</table></div>
+<p>Note: see the example in <a href="window.html#GetFontDUI">GetFontDUI</a>.</p></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
             <div class="table-wrap"><table class="params-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr><td><code>type</code></td><td><code>number</code></td><td><p>See <a href="module-Flags.html#FontTypeCUI">FontTypeCUI</a> enum</p></td></tr><tr><td><code>client_guid</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td><p>Client GUID</p></td></tr></tbody>
+                <tbody><tr><td><code>type</code></td><td><code>number</code></td><td><p>See <a href="module-Flags.html#FontTypeCUI">FontTypeCUI</a> enum</p></td></tr><tr><td><code>client_guid</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td><p>Optional client GUID from the table above. Omit it or pass an empty string to use the global Columns UI settings.</p></td></tr></tbody>
             </table></div>
         </section>
         
@@ -1339,7 +1410,7 @@ window.SetInterval(() =&gt; { window.Repaint(); }, <span class="tok-number">50</
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#GetFontDUI">GetFontDUI</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:413</div>
+            <div class="source-location">jsdoc/window.js:461</div>
         </header>
         <pre class="signature"><code>GetFontDUI(type)</code></pre>
         
@@ -1386,7 +1457,7 @@ window.SetInterval(() =&gt; { window.Repaint(); }, <span class="tok-number">50</
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#GetPanel">GetPanel</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:624</div>
+            <div class="source-location">jsdoc/window.js:674</div>
         </header>
         <pre class="signature"><code>GetPanel(caption)</code></pre>
         
@@ -1423,7 +1494,7 @@ window.SetInterval(() =&gt; { window.Repaint(); }, <span class="tok-number">50</
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#GetPanelByIndex">GetPanelByIndex</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:638</div>
+            <div class="source-location">jsdoc/window.js:688</div>
         </header>
         <pre class="signature"><code>GetPanelByIndex(index)</code></pre>
         
@@ -1460,7 +1531,7 @@ window.SetInterval(() =&gt; { window.Repaint(); }, <span class="tok-number">50</
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#GetPanelCount">GetPanelCount</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:632</div>
+            <div class="source-location">jsdoc/window.js:682</div>
         </header>
         <pre class="signature"><code>GetPanelCount()</code></pre>
         
@@ -1486,7 +1557,7 @@ window.SetInterval(() =&gt; { window.Repaint(); }, <span class="tok-number">50</
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#GetProperties">GetProperties</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:429</div>
+            <div class="source-location">jsdoc/window.js:477</div>
         </header>
         <pre class="signature"><code>GetProperties()</code></pre>
         
@@ -1517,7 +1588,7 @@ window.SetInterval(() =&gt; { window.Repaint(); }, <span class="tok-number">50</
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#GetProperty">GetProperty</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:439</div>
+            <div class="source-location">jsdoc/window.js:487</div>
         </header>
         <pre class="signature"><code>GetProperty(name, default_val)</code></pre>
         
@@ -1550,7 +1621,7 @@ window.SetInterval(() =&gt; { window.Repaint(); }, <span class="tok-number">50</
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#ImportProperties">ImportProperties</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:452</div>
+            <div class="source-location">jsdoc/window.js:500</div>
         </header>
         <pre class="signature"><code>ImportProperties(fileName, reload_panel)</code></pre>
         
@@ -1584,7 +1655,7 @@ window.SetInterval(() =&gt; { window.Repaint(); }, <span class="tok-number">50</
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#NotifyOthers">NotifyOthers</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:464</div>
+            <div class="source-location">jsdoc/window.js:512</div>
         </header>
         <pre class="signature"><code>NotifyOthers(name, info)</code></pre>
         
@@ -1625,7 +1696,7 @@ data = <span class="tok-literal">null</span>; <span class="tok-comment">// stop 
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#RadioButtons">RadioButtons</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:680</div>
+            <div class="source-location">jsdoc/window.js:730</div>
         </header>
         <pre class="signature"><code>RadioButtons(buttons)</code></pre>
         
@@ -1666,11 +1737,11 @@ window.RadioButtons([a, b, c]);
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#Reload">Reload</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:484</div>
+            <div class="source-location">jsdoc/window.js:532</div>
         </header>
         <pre class="signature"><code>Reload(clear_properties)</code></pre>
         
-        <div class="description"><p>Reloads panel.</p></div>
+        <div class="description"><p>Reloads panel.<br> In a <a href="ScriptDialog.html#ScriptDialog">ScriptDialog</a>, a script-requested reload closes the dialog. To reload the child script without closing the dialog, use Reload or Apply in the development menu/editor (Shift+Win+right-click).</p></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
@@ -1695,7 +1766,7 @@ window.RadioButtons([a, b, c]);
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#RemoveButton">RemoveButton</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:694</div>
+            <div class="source-location">jsdoc/window.js:744</div>
         </header>
         <pre class="signature"><code>RemoveButton(button)</code></pre>
         
@@ -1724,7 +1795,7 @@ window.RadioButtons([a, b, c]);
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#Repaint">Repaint</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:490</div>
+            <div class="source-location">jsdoc/window.js:539</div>
         </header>
         <pre class="signature"><code>Repaint(force)</code></pre>
         
@@ -1753,7 +1824,7 @@ window.RadioButtons([a, b, c]);
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#RepaintRect">RepaintRect</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:499</div>
+            <div class="source-location">jsdoc/window.js:548</div>
         </header>
         <pre class="signature"><code>RepaintRect(x, y, w, h, force)</code></pre>
         
@@ -1782,7 +1853,7 @@ window.RadioButtons([a, b, c]);
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#SetCursor">SetCursor</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:514</div>
+            <div class="source-location">jsdoc/window.js:563</div>
         </header>
         <pre class="signature"><code>SetCursor(id)</code></pre>
         
@@ -1811,7 +1882,7 @@ window.RadioButtons([a, b, c]);
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#SetImePosition">SetImePosition</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:522</div>
+            <div class="source-location">jsdoc/window.js:571</div>
         </header>
         <pre class="signature"><code>SetImePosition(x, y)</code></pre>
         
@@ -1844,7 +1915,7 @@ window.RadioButtons([a, b, c]);
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#SetInterval">SetInterval</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:536</div>
+            <div class="source-location">jsdoc/window.js:585</div>
         </header>
         <pre class="signature"><code>SetInterval(func, delay)</code></pre>
         
@@ -1881,7 +1952,7 @@ window.RadioButtons([a, b, c]);
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#SetProperties">SetProperties</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:547</div>
+            <div class="source-location">jsdoc/window.js:596</div>
         </header>
         <pre class="signature"><code>SetProperties(values, reload_panel)</code></pre>
         
@@ -1915,11 +1986,11 @@ window.SetProperties(values);</code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#SetProperty">SetProperty</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:560</div>
+            <div class="source-location">jsdoc/window.js:609</div>
         </header>
         <pre class="signature"><code>SetProperty(name, val)</code></pre>
         
-        <div class="description"><p>Set property value.<br> Property will be removed, if val is undefined or null.<br> <br> Property values are saved per panel instance and are remembered between foobar2000 restarts.<br> <br> Note: leading and trailing whitespace are removed from property name.</p></div>
+        <div class="description"><p>Set property value.<br> Property will be removed, if val is undefined or null.<br> <br> Property values are saved per panel instance and are remembered between foobar2000 restarts.<br> Exception: properties in a <a href="ScriptDialog.html#ScriptDialog">ScriptDialog</a> belong to its temporary panel configuration. They survive development reloads but are discarded when the dialog closes and are not saved automatically between sessions.<br> <br> Note: leading and trailing whitespace are removed from property name.</p></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
@@ -1944,7 +2015,7 @@ window.SetProperties(values);</code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#SetShortcutFilter">SetShortcutFilter</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:573</div>
+            <div class="source-location">jsdoc/window.js:623</div>
         </header>
         <pre class="signature"><code>SetShortcutFilter(enabled, type_only, suppress_children)</code></pre>
         
@@ -1973,7 +2044,7 @@ window.SetProperties(values);</code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#SetTimeout">SetTimeout</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:582</div>
+            <div class="source-location">jsdoc/window.js:632</div>
         </header>
         <pre class="signature"><code>SetTimeout(func, delay)</code></pre>
         
@@ -2010,7 +2081,7 @@ window.SetProperties(values);</code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag deprecated">deprecated</span></div>
                 <h2><a class="anchor" href="#ShowConfigure">ShowConfigure</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:593</div>
+            <div class="source-location">jsdoc/window.js:643</div>
         </header>
         <pre class="signature"><code>ShowConfigure()</code></pre>
         <div class="notice notice-deprecated"><b>Deprecated.</b></div>
@@ -2032,7 +2103,7 @@ window.SetProperties(values);</code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#ShowConfigureV2">ShowConfigureV2</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:604</div>
+            <div class="source-location">jsdoc/window.js:654</div>
         </header>
         <pre class="signature"><code>ShowConfigureV2()</code></pre>
         
@@ -2054,7 +2125,7 @@ window.SetProperties(values);</code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#ShowPanelList">ShowPanelList</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:610</div>
+            <div class="source-location">jsdoc/window.js:660</div>
         </header>
         <pre class="signature"><code>ShowPanelList()</code></pre>
         
@@ -2076,7 +2147,7 @@ window.SetProperties(values);</code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#ShowProperties">ShowProperties</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:616</div>
+            <div class="source-location">jsdoc/window.js:666</div>
         </header>
         <pre class="signature"><code>ShowProperties()</code></pre>
         

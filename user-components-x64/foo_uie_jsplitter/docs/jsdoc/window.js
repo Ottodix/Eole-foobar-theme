@@ -341,7 +341,8 @@ let window = {
 
      /**
      * Open the current panel script in the default text editor.<br>
-     * Default text editor can be changed via <b>Edit</b> button on the main tab of {@link window.ShowConfigureV2 ShowConfigureV2}.
+     * Default text editor can be changed via <b>Edit</b> button on the main tab of {@link window.ShowConfigureV2 ShowConfigureV2}.<br>
+     * For development and editing inside a {@link ScriptDialog}, see its reduced panel menu (Shift+Win+right-click).
      */
     EditScript: function () { },
 
@@ -386,8 +387,27 @@ let window = {
     CreateTooltip: function (font_name, font_size_px, font_style) { }, // (FbTooltip) [font_name][, font_size_px][, font_style]
 
     /**
+     * Returns the configured Columns UI colour. Without a client GUID, the global Columns UI settings are used.
+     *
+     * <b>Known colour client GUIDs</b>
+     * <div class="table-wrap"><table>
+     * <thead><tr><th>Client</th><th>Client GUID</th></tr></thead>
+     * <tbody>
+     * <tr><td>NG Playlist</td><td><code>{C882D3AC-C014-44DF-9C7E-2DADF37645A0}</code></td></tr>
+     * <tr><td>Columns Playlist</td><td><code>{0CF29D60-1262-4F55-A6E1-BC4AE6579D19}</code></td></tr>
+     * <tr><td>Item Details</td><td><code>{4E20CEED-42F6-4743-8EB3-610454457E19}</code></td></tr>
+     * <tr><td>Album List</td><td><code>{DA66E8F3-D210-4AD2-89D4-9B2CC58D0235}</code></td></tr>
+     * <tr><td>Filter Panel</td><td><code>{4D6774AF-C292-44AC-8A8F-3B0855DCBDF4}</code></td></tr>
+     * <tr><td>Biography View</td><td><code>{1CE33A5C-1D79-48F7-82EF-089EC49A9CA3}</code></td></tr>
+     * <tr><td>Artwork View</td><td><code>{E32DCBA9-A2BF-4901-AB43-228628071410}</code></td></tr>
+     * <tr><td>Playlist Switcher</td><td><code>{EB38A997-3B5F-4126-8746-262AA9C1F94B}</code></td></tr>
+     * <tr><td>Item Properties</td><td><code>{862F8A37-16E0-4A74-B27E-2B73DB567D0F}</code></td></tr>
+     * <tr><td>JSplitter</td><td><code>{E1F81EB4-63D0-4ADE-99C2-E653A8C9858F}</code></td></tr>
+     * </tbody>
+     * </table></div>
+     *
      * @param {number} type See {@link module:Flags.ColourTypeCUI ColourTypeCUI} enum
-     * @param {string=} client_guid Client GUID
+     * @param {string=} client_guid Optional client GUID from the table above. Omit it or pass an empty string to use the global Columns UI settings.
      * @return {number} returns black colour if the requested one is not available.
      * @throws {Error} If the panel is not running under Columns UI.
      */
@@ -401,10 +421,38 @@ let window = {
     GetColourDUI: function (type) { }, // (uint)
 
     /**
+     * Returns the configured Columns UI font. Without a client GUID, the global Columns UI settings are used.
+     *
+     * <b>Known font client GUIDs</b>
+     * <div class="table-wrap"><table>
+     * <thead><tr><th>Client</th><th>Client GUID</th></tr></thead>
+     * <tbody>
+     * <tr><td>Album List</td><td><code>{06B856CC-86E7-4459-A75C-2DAB5B33B8BB}</code></td></tr>
+     * <tr><td>Item Properties: Group Titles</td><td><code>{AF5A96A6-96ED-468F-8BA1-C22533C53491}</code></td></tr>
+     * <tr><td>Columns Playlist: Items</td><td><code>{82196D79-69BC-4041-8E2A-E3B4406BB6FC}</code></td></tr>
+     * <tr><td>NG Playlist: Group Titles</td><td><code>{FB127FFA-1B35-4572-9C1A-4B96A5C5D537}</code></td></tr>
+     * <tr><td>NG Playlist: Column Titles</td><td><code>{30FBD64C-2031-4F0B-A937-F21671A2E195}</code></td></tr>
+     * <tr><td>Playlist Switcher</td><td><code>{70A5C273-67AB-4BB6-B61C-F7975A6871FD}</code></td></tr>
+     * <tr><td>Filter Panel: Column Titles</td><td><code>{FCA8752B-C064-41C4-9BE3-E125C7C7FC34}</code></td></tr>
+     * <tr><td>Columns Playlist: Column Titles</td><td><code>{C0D3B76C-324D-46D3-BB3C-E81C7D3BCB85}</code></td></tr>
+     * <tr><td>Tab Stack</td><td><code>{6F000FC4-3F86-4FC5-80EA-F7AA4D9551E6}</code></td></tr>
+     * <tr><td>Console</td><td><code>{26059FEB-488B-4CE1-824E-4DF113B4558E}</code></td></tr>
+     * <tr><td>Biography View</td><td><code>{F692FE36-D0CB-40A9-A53E-1492D6EFAC65}</code></td></tr>
+     * <tr><td>NG Playlist: Items</td><td><code>{19F8E0B3-E822-4F07-B200-D4A67E4872F9}</code></td></tr>
+     * <tr><td>Playlist Tabs</td><td><code>{942C36A4-4E28-4CEA-9644-F223C9A838EC}</code></td></tr>
+     * <tr><td>Status Bar</td><td><code>{B9D5EA18-5827-40BE-A896-302A71BCAA9C}</code></td></tr>
+     * <tr><td>Item Details</td><td><code>{77F3FA70-E39C-46F8-8E8A-6ECC64DDE234}</code></td></tr>
+     * <tr><td>Item Properties: Column Titles</td><td><code>{7B9DF268-4ECC-4E10-A308-E145DA9692A5}</code></td></tr>
+     * <tr><td>Item Properties: Items</td><td><code>{755FBB3D-A8D4-46F3-B0BA-005B0A10A01A}</code></td></tr>
+     * <tr><td>Filter Panel: Items</td><td><code>{D93F1EF3-4AEE-4632-B5BF-0220CEC76DED}</code></td></tr>
+     * <tr><td>JSplitter</td><td><code>{CB659888-6550-4CC8-8410-78177A9E5E73}</code></td></tr>
+     * </tbody>
+     * </table></div>
+     *
      * Note: see the example in {@link window.GetFontDUI GetFontDUI}.
      *
      * @param {number} type See {@link module:Flags.FontTypeCUI FontTypeCUI} enum
-     * @param {string=} client_guid Client GUID
+     * @param {string=} client_guid Optional client GUID from the table above. Omit it or pass an empty string to use the global Columns UI settings.
      * @return {?GdiFont} returns null if the requested font was not found.
      * @throws {Error} If the panel is not running under Columns UI.
      */
@@ -482,7 +530,8 @@ let window = {
     NotifyOthers: function (name, info) { }, // (void)
 
     /**
-     * Reloads panel.
+     * Reloads panel.<br>
+     * In a {@link ScriptDialog}, a script-requested reload closes the dialog. To reload the child script without closing the dialog, use Reload or Apply in the development menu/editor (Shift+Win+right-click).
      * @param {boolean=} [clear_properties=false] If true, all panel properties will be cleared before reload
      */
     Reload: function (clear_properties) { }, // (void)
@@ -562,6 +611,7 @@ let window = {
      * Property will be removed, if val is undefined or null.<br>
      * <br>
      * Property values are saved per panel instance and are remembered between foobar2000 restarts.<br>
+     * Exception: properties in a {@link ScriptDialog} belong to its temporary panel configuration. They survive development reloads but are discarded when the dialog closes and are not saved automatically between sessions.<br>
      * <br>
      * Note: leading and trailing whitespace are removed from property name.
      *
