@@ -16,17 +16,17 @@ var EoleLayout = {
             var top = !s.compacttitlebar || !full ? 64 : s.compacttitlebar === 1 ? 36 : 50;
             if (typeof titleBarHeight === 'number') top = titleBarHeight;
             var controls = typeof controlsHeight === 'number' ? controlsHeight : EoleLayout.controlsHeight(s);
-            var width = full ? Math.min(s.rightplaylist_width, Math.max(0, w - 2)) : w;
+            var width = full ? Math.min(s.rightplaylist_width, w) : w;
             var infoHeight = infos[view] === 0 ? 0 : Math.min(Math.floor(h / 2), s.trackinfostext_state ? width + 41 : width);
             var body = h - top - controls;
-            place('top_bar', true, 1, 1, w-2, top-1);
+            place('top_bar', true, 0, 0, w, top);
             place('controls', true, 0, h - controls, w, controls);
             ['library', 'playlists', 'artist_info', 'visualization', 'lyrics'].forEach(function (name, i) {
-                place(name, full && view === i, 1, top, side[i] ? w - width-2 : w-2, body);
+                place(name, full && view === i, 0, top, side[i] ? w - width : w, body);
             });
-            place('now_playing', !full || side[view], full ? w - width-1 : 0,
+            place('now_playing', !full || side[view], full ? w - width : 0,
                 full && infos[view] === 1 ? top + infoHeight : top, width, full ? body - infoHeight : body);
-            place('track_infos', full && side[view] && infos[view] > 0, w - width-1,
+            place('track_infos', full && side[view] && infos[view] > 0, w - width,
                 infos[view] === 1 ? top : h - controls - infoHeight, width, Math.min(infoHeight, body));
         } else if (kind === 'controls') {
             var cover = full ? s.coverpanel_state_big : s.coverpanel_state_mini;
@@ -264,13 +264,6 @@ if (typeof window !== 'undefined' && typeof eoleContainer !== 'undefined') {
         if (state) finishSideResize();
         if (state) state.value = info;
         if (state || name === 'eole_layout_changed') updateLayout();
-    }
-    function on_paint(gr) {
-        var s = layoutState();
-        var dark = s.layout_state ? s.darkmini_state : [s.darklib_state, s.darkplaylist_state,
-            s.darkbio_state || s.darkbiostick_state, s.darkvisu_state, s.darklyrics_state][s.main_panel_state];
-        var background = dark ? eoleContainer === 'filters' ? RGB(0, 0, 0) : RGB(30, 30, 30) : RGB(30, 30, 30);
-        gr.FillSolidRect(0, 0, window.Width, window.Height, background);
     }
     updateLayout();
 }
