@@ -302,16 +302,11 @@ function get_colors(){
 		colors.wallpaper_overlay_blurred = GetGrey(0,140);
 		colors.albumartbg_overlay = GetGrey(0,80);
 
-		colors.btn_inactive_opacity = 110;
 		colors.active_tab = GetGrey(255);
 		colors.active_tab_line_height = 1;
-
-		colors.inactive_txt = GetGrey(110);
-		if(properties.showwallpaper) {
-			colors.btn_inactive_opacity = 190;
-			colors.inactive_txt = GetGrey(190);
-		}
-		colors.faded_txt = GetGrey(240);
+		
+		colors.icon_inactive_opacity = colors.faded_txt;
+		colors.inactive_txt = colors.faded_txt;
 
 		colors.search_txt = GetGrey(240);
 		colors.search_reset_icon = GetGrey(255);
@@ -335,12 +330,10 @@ function get_colors(){
 		colors.wallpaper_overlay_blurred = GetGrey(255,232);
 		colors.albumartbg_overlay = GetGrey(0,80);
 
-		colors.btn_inactive_opacity = 255;
+		colors.icon_inactive_opacity = 255;
 		colors.inactive_txt = GetGrey(0);
 		colors.active_tab = GetGrey(0);
 		colors.active_tab_line_height = 2;
-
-		colors.faded_txt = GetGrey(0);
 
 		colors.search_txt = GetGrey(70);
 

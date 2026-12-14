@@ -106,12 +106,12 @@ function get_colors() {
 	if(properties.darklayout || properties.stick2darklayout){
 		colors.highlight_txt = RGB(255,193,0);
 		colors.icons_folder = "white";
-		colors.btn_inactive_opacity = 255;
+		colors.icon_inactive_opacity = 255;
 		colors.inactive_txt = colors.normal_txt;
 	} else {
 		colors.highlight_txt = RGB(215,155,0);
 		colors.icons_folder = "";
-		colors.btn_inactive_opacity = 255;
+		colors.icon_inactive_opacity = 255;
 		colors.inactive_txt = colors.normal_txt;
 	}
 	//images.lyrics_off_icon = gdi.Image(theme_img_path + "\\icons\\"+colors.icons_folder+"\\nowplaying_on.png");

@@ -4844,7 +4844,7 @@ function get_colors() {
 	get_colors_global();
     if (properties.darklayout) {
 		colors.normal_txt = GetGrey(180);				
-		colors.btn_inactive_opacity = 140;
+		colors.icon_inactive_opacity = 140;
 		colors.inactive_txt = GetGrey(140);
 
         colors.node_bg = GetGrey(0);
@@ -4865,7 +4865,7 @@ function get_colors() {
 		colors.settings_hover_bg = GetGrey(255,40);
     } else {
 		colors.normal_txt = GetGrey(0);		
-		colors.btn_inactive_opacity = 110;
+		colors.icon_inactive_opacity = 110;
 		colors.inactive_txt = colors.faded_txt;
 
         colors.node_bg = GetGrey(255,180);

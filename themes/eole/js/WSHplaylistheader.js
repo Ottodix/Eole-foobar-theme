@@ -97,16 +97,15 @@ function setSettingsBtn() {
 }
 function get_colors() {
 	get_colors_global();
-	if(properties.darklayout){
-		//colors.normal_txt = GetGrey(180);			
+	if(properties.darklayout){		
 		colors.settings_hover_bg = GetGrey(255,40);
 		colors.headerbar_line = GetGrey(51);
-	} else {
-		//colors.normal_txt = GetGrey(0);			
+	} else {		
 		colors.settings_hover_bg = GetGrey(230);
 	}
 	setSettingsBtn();
-} get_colors();
+}
+get_colors();
 buttons = {
     Settings: new SimpleButton(0, 8, 21, 21, "Settings", "Settings...", function () {
         if(plman.PlaylistItemCount(plman.ActivePlaylist)>0) draw_menu(buttons.Settings.x+EoleScaling.scale(25),buttons.Settings.y+EoleScaling.scale(25));

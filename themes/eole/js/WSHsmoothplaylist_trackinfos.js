@@ -2765,10 +2765,10 @@ oBrowser = function(name) {
 
                                         if(track_time_part == "ON AIR") {
                                             gr.GdiDrawText(g_radio_title, smoothFonts.normal, colors.normal_txt, tx+10, ay_1, tw-cColumns.track_time_part-15-(this.rows[i].rating_length+10), ah_1, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
-                                            gr.GdiDrawText(g_radio_artist,smoothFonts.min1, colors.fadedsmall_txt, tx+10, ay_2, artist_text_w, ah_2, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+                                            gr.GdiDrawText(g_radio_artist,smoothFonts.min1, colors.faded_txt, tx+10, ay_2, artist_text_w, ah_2, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
                                         } else {
                                             gr.GdiDrawText(track_title_part, smoothFonts.normal, colors.normal_txt, tx+10, ay_1, tw-cColumns.track_time_part-15-(this.rows[i].rating_length+10), ah_1, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
-                                            gr.GdiDrawText(track_artist_part, smoothFonts.italicmin1, colors.fadedsmall_txt, tx+10, ay_2, artist_text_w, ah_2, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+                                            gr.GdiDrawText(track_artist_part, smoothFonts.italicmin1, colors.faded_txt, tx+10, ay_2, artist_text_w, ah_2, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
                                         };
                                         gr.GdiDrawText(track_time_part, smoothFonts.normal, colors.normal_txt, (tx+tw-8)-gr.CalcTextWidth(track_time_part, smoothFonts.normal, true), ay_1, cColumns.track_time_part, ah_1, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
 
@@ -3003,7 +3003,7 @@ oBrowser = function(name) {
 										}
 
                                         if(!properties.doubleRowShowCover) gr.GdiDrawText(track_num_part, smoothFonts.light, colors.tracknumber_txt, ax+8, ay_1, cColumns.track_num_part, ah_1, DT_RIGHT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
-                                        gr.GdiDrawText(track_artist_part, smoothFonts.italicmin1, colors.fadedsmall_txt, tx+10, ay_2, artist_text_w, ah_2, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+                                        gr.GdiDrawText(track_artist_part, smoothFonts.italicmin1, colors.faded_txt, tx+10, ay_2, artist_text_w, ah_2, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
                                         gr.GdiDrawText(track_title_part, smoothFonts.normal, colors.normal_txt, tx+10, ay_1, tw-cColumns.track_time_part-15-(this.rows[i].rating_length+5), ah_1, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
                                         gr.GdiDrawText(track_time_part, smoothFonts.normal, colors.normal_txt, (tx+tw-8)-gr.CalcTextWidth(track_time_part, smoothFonts.normal, true), ay_1, cColumns.track_time_part, ah_1, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
                                         // rating Stars
@@ -3126,9 +3126,9 @@ oBrowser = function(name) {
                                         };
 
                                         if(track_time_part == "ON AIR") {
-                                            gr.GdiDrawText(g_radio_artist_final, smoothFonts.normal, colors.fadedsmall_txt, tx+this.rows[i].artist_part_w+10, ay, tw-this.rows[i].artist_part_w-cColumns.track_time_part-5-(this.rows[i].rating_length+5), ah, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+                                            gr.GdiDrawText(g_radio_artist_final, smoothFonts.normal, colors.faded_txt, tx+this.rows[i].artist_part_w+10, ay, tw-this.rows[i].artist_part_w-cColumns.track_time_part-5-(this.rows[i].rating_length+5), ah, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
                                         } else if(show_track_part2) {
-                                            gr.GdiDrawText(track_part2, smoothFonts.lightmin1, colors.fadedsmall_txt, tx+this.rows[i].track_part1+8, ay, tw-this.rows[i].track_part1-cColumns.track_time_part-5-(this.rows[i].rating_length+5), ah, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+                                            gr.GdiDrawText(track_part2, smoothFonts.lightmin1, colors.faded_txt, tx+this.rows[i].track_part1+8, ay, tw-this.rows[i].track_part1-cColumns.track_time_part-5-(this.rows[i].rating_length+5), ah, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
                                         };
                                         gr.GdiDrawText(track_time_part, smoothFonts.normal, colors.normal_txt, (tx+tw-8)-gr.CalcTextWidth(track_time_part, smoothFonts.normal, true), ay, cColumns.track_time_part, ah, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
 
@@ -3226,12 +3226,12 @@ oBrowser = function(name) {
 											 track_part1 = track_artist_part;
 											 if(!isDefined(this.rows[i].track_part1)) this.rows[i].track_part1 = track_part1.length > 0 ? gr.CalcTextWidth(track_part1 + " - ", smoothFonts.normal) + 5 : 5;
 											 track_part2 = "";
-											 track_part2_color = colors.fadedsmall_txt
+											 track_part2_color = colors.faded_txt
 										} else if(properties.showGroupHeaders){
 											 track_part1 = track_title_part;
 											 if(!isDefined(this.rows[i].track_part1)) this.rows[i].track_part1 = track_part1.length > 0 ? gr.CalcTextWidth(track_part1, smoothFonts.normal) + 5 : 5;
 											 track_part2 = track_artist_part;
-											 track_part2_color = colors.fadedsmall_txt;
+											 track_part2_color = colors.faded_txt;
 											 if(!isDefined(this.rows[i].track_part2)) this.rows[i].track_part2 = track_part2.length > 0 ? gr.CalcTextWidth(track_part2, smoothFonts.normal) : 0;
 											 if(properties.showToolTip) {
 												if((tw-cColumns.track_time_part-5-(this.rows[i].rating_length+5))<(this.rows[i].track_part1+this.rows[i].track_part2)){
@@ -3243,7 +3243,7 @@ oBrowser = function(name) {
 											track_part2 = track_artist_part;
 											if(!isDefined(this.rows[i].track_part1)) this.rows[i].track_part1 = track_part1.length > 0 ? gr.CalcTextWidth(track_part1, smoothFonts.normal) + 5 : 5;
 											if(!isDefined(this.rows[i].track_part2)) this.rows[i].track_part2 = track_part2.length > 0 ? gr.CalcTextWidth(track_part2, smoothFonts.normal) : 0;
-											if(track_part1.length>0) track_part2_color = colors.fadedsmall_txt
+											if(track_part1.length>0) track_part2_color = colors.faded_txt
 											else  track_part2_color = colors.normal_txt
 											if(properties.showToolTip) {
 												if((tw-this.rows[i].track_part1-cColumns.track_time_part-5-(this.rows[i].rating_length+5))<(this.rows[i].track_part2)){
@@ -5465,8 +5465,7 @@ function get_colors() {
 	get_colors_global();
 	if(properties.darklayout){
 		//if(window.Name!="BottomPlaylist") colors.normal_txt = GetGrey(180);
-		colors.fadedsmall_txt = GetGrey(200);
-		colors.tracknumber_txt = GetGrey(230);
+		colors.tracknumber_txt = GetGrey(190);
 		colors.flash_bg = GetGrey(255,30),
 		colors.flash_rectline = GetGrey(255,61),
 
@@ -5501,12 +5500,6 @@ function get_colors() {
 
 		colors.flash_bg = GetGrey(0,10);
 		colors.flash_rectline = GetGrey(0,41);
-
-		if(properties.showwallpaper) {
-			colors.fadedsmall_txt = GetGrey(125);
-		} else {
-			colors.fadedsmall_txt = GetGrey(125);
-		}
 
 		colors.grad_line = GetGrey(0,37);
 		colors.grad_line_bg = GetGrey(255,0);
@@ -5557,6 +5550,7 @@ function setDarkLayout(){
 
 function on_colours_changed(force) {
 	new_darklayout_state = setDarkLayout();
+	get_colors();
 	if(properties.darklayout!=new_darklayout_state || force){
 		setOneProperty("darklayout",new_darklayout_state);
 		get_colors();

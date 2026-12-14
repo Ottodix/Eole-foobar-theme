@@ -155,15 +155,15 @@ function JSButton(x, y, w, h, label, name, tooltip_text, fonDown, fonUp, fonDble
 			gr.FillSolidRect(this.x, wh-colors.active_tab_line_height, this.w, colors.active_tab_line_height, colors.active_tab);
 		
 		if(this.label=="" && !this.hover_color && (this.state==ButtonStates.hover || this.state==ButtonStates.down) && !((this.name == "search" || this.name == "fullscreen" || this.name == "lightswitch" || this.name == "nowplaying" || this.name == "rightsidebar") && compact_titlebar.isActive() && layout_state.isEqual(0))) {
-			btn_opacity = 255;
+			icon_opacity = 255;
 			text_color = colors.normal_txt;
 		} else if((main_panel_state.isEqual(this.btn_index) || this.state==ButtonStates.hover || this.state==ButtonStates.down) && !this.hover_color && !((this.name == "search" || this.name == "fullscreen" || this.name == "lightswitch" || this.name == "nowplaying" || this.name == "rightsidebar") && compact_titlebar.isActive() && layout_state.isEqual(0))) {
-			btn_opacity = 255;
+			icon_opacity = 255;
 			text_color = colors.normal_txt;
 		} else if(this.label=="") {
-			btn_opacity = 255;
+			icon_opacity = 255;
 		} else {
-			btn_opacity = (this.name == "Foobar")?255:colors.btn_inactive_opacity;
+			icon_opacity = (this.name == "Foobar")?255:colors.icon_inactive_opacity;
 			text_color = (this.name == "Foobar")?colors.normal_txt:colors.inactive_txt;			
 		}
 		
@@ -174,10 +174,10 @@ function JSButton(x, y, w, h, label, name, tooltip_text, fonDown, fonUp, fonDble
         switch (this.state)
         {    
         case ButtonStates.normal:            
-            gr.DrawImage(b_img, btn_x, this.y+Math.floor((this.h-b_img.Height)/2)+this.img_y_adjustement, b_img.Width, b_img.Height, 0, 0, b_img.Width, b_img.Height,0,btn_opacity);
+            gr.DrawImage(b_img, btn_x, this.y+Math.floor((this.h-b_img.Height)/2)+this.img_y_adjustement, b_img.Width, b_img.Height, 0, 0, b_img.Width, b_img.Height,0,icon_opacity);
             break;
         default:            
-            gr.DrawImage(b_img, btn_x, this.y+Math.floor((this.h-b_img.Height)/2)+this.img_y_adjustement, b_img.Width, b_img.Height, 0, 0, b_img.Width, b_img.Height,0,btn_opacity);
+            gr.DrawImage(b_img, btn_x, this.y+Math.floor((this.h-b_img.Height)/2)+this.img_y_adjustement, b_img.Width, b_img.Height, 0, 0, b_img.Width, b_img.Height,0,icon_opacity);
             break;            
         }   
 		gr.SetSmoothingMode(0);
