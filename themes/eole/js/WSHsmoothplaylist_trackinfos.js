@@ -6226,7 +6226,7 @@ function on_playback_dynamic_info_track() {
 function updateWallpaper(metadb){
 	old_cachekey = nowplaying_cachekey;
 	nowplaying_cachekey = process_cachekey(metadb);
-	if(old_cachekey!=nowplaying_cachekey || nowplaying_cachekey=="undefined") {
+	if(old_cachekey!=nowplaying_cachekey || nowplaying_cachekey=="undefined" || !g_wallpaperImg) {
 		g_wallpaperImg = setWallpaperImg(globalProperties.default_wallpaper, metadb);
 	}	
 }
