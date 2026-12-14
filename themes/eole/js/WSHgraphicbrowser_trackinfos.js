@@ -2728,22 +2728,22 @@ oHeaderBar = function(name) {
 			if(properties.CoverGridNoText)
 				this.GridModeButton = new button(this.grid_mode_on, this.grid_mode_on_hover, this.grid_mode_on,"gridmode","Display mode");
 			else if(properties.circleMode)
-				this.GridModeButton = new button(this.grid_mode_off, this.grid_mode_off_hover, this.grid_mode_off,"gridmode","Display mode");
-			else
 				this.GridModeButton = new button(this.grid_mode_off_circle, this.grid_mode_off_circle_hover, this.grid_mode_off_circle,"gridmode","Display mode");
+			else
+				this.GridModeButton = new button(this.grid_mode_off, this.grid_mode_off_hover, this.grid_mode_off,"gridmode","Display mode");
 		} else {
 			if(properties.CoverGridNoText){
 				this.GridModeButton.img[0] = this.grid_mode_on;
 				this.GridModeButton.img[1] = this.grid_mode_on_hover;
 				this.GridModeButton.img[2] = this.grid_mode_on;
 			} else if(!properties.circleMode){
-				this.GridModeButton.img[0] = this.grid_mode_off_circle;
-				this.GridModeButton.img[1] = this.grid_mode_off_circle_hover;
-				this.GridModeButton.img[2] = this.grid_mode_off_circle;
-			} else {
 				this.GridModeButton.img[0] = this.grid_mode_off;
 				this.GridModeButton.img[1] = this.grid_mode_off_hover;
 				this.GridModeButton.img[2] = this.grid_mode_off;
+			} else {
+				this.GridModeButton.img[0] = this.grid_mode_off_circle;
+				this.GridModeButton.img[1] = this.grid_mode_off_circle_hover;
+				this.GridModeButton.img[2] = this.grid_mode_off_circle;
 			}
 		}
 
