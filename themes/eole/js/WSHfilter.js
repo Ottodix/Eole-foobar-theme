@@ -4502,6 +4502,7 @@ function on_mouse_lbtn_down(x, y, m) {
 };
 
 function on_mouse_lbtn_up(x, y, m) {
+	if(!g_lbtn_click) return;
 	var isResizing = g_resizing.on_mouse("lbtn_up", x, y, m);
 	if(!isResizing){
 		g_lbtn_click = false;
