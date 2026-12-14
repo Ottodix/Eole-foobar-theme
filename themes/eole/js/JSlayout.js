@@ -30,7 +30,7 @@ var EoleLayout = {
                 var reserve = Math.min(playlistHeaderHeight * 2,Math.floor(Math.max(0,body) * 0.25));
                 infoHeight = Math.max(0,Math.min(Math.ceil(coverSize * metrics[2]) + metrics[1] + metrics[0],body - reserve));
             }
-            place('now_playing', !full || side[view], full ? w - width-1 : 0,
+            place('now_playing', !full || side[view], full ? w - width : 0,
                 full && infos[view] === 1 ? top + infoHeight : top, width, full ? body - infoHeight : body);
             place('track_infos', full && side[view] && infos[view] > 0, w - width-1,
                 infos[view] === 1 ? top : h - controls - infoHeight, width, Math.min(infoHeight, body));
@@ -238,11 +238,6 @@ if (typeof window !== 'undefined' && typeof eoleContainer !== 'undefined') {
             firstRootPaint = false;
             if (!sidebarCoverMetrics) window.NotifyOthers("sidebar_cover_metrics_request", null);
         }
-        var s = layoutState();
-        var dark = s.layout_state ? s.darkmini_state : [s.darklib_state, s.darkplaylist_state,
-            s.darkbio_state || s.darkbiostick_state, s.darkvisu_state, s.darklyrics_state][s.main_panel_state];
-        var background = dark ? eoleContainer === 'filters' ? RGB(0, 0, 0) : RGB(30, 30, 30) : RGB(30, 30, 30);
-        gr.FillSolidRect(0, 0, window.Width, window.Height, background);
     }
     updateLayout();
     if (eoleContainer === 'root') window.NotifyOthers("sidebar_cover_metrics_request", null);
