@@ -4882,7 +4882,7 @@ function get_colors() {
 		colors.gridselected_bg = GetGrey(255,155)
 		colors.gridselected_rect = GetGrey(255,245)
 
-		colors.btn_inactive_opacity = 130;
+		colors.icon_inactive_opacity = 130;
 		colors.btn_inactive_txt = GetGrey(140);
 
 		colors.grad_bottom_color1 = GetGrey(0,70);
@@ -4896,7 +4896,7 @@ function get_colors() {
 		colors.gridselected_bg = GetGrey(255,155)
 		colors.gridselected_rect = GetGrey(255,245)
 
-		colors.btn_inactive_opacity = 110;
+		colors.icon_inactive_opacity = 110;
 		colors.btn_inactive_txt = colors.faded_txt;
 
 		colors.grad_bottom_color1 = GetGrey(0,10);
