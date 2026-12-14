@@ -317,7 +317,8 @@ function get_colors(){
 		colors.search_reset_icon = GetGrey(255);
 		colors.bottom_line = GetGrey(255,35);
 		colors.icons_folder = "white";
-
+		colors.top_border =  GetGrey(40);
+		
 		colors.titlebar_btn_hover_bg = GetGrey(255,50);
 		colors.settings_btn_hover_bg = GetGrey(255,30);
 		if(compact_titlebar.isActive()) {
@@ -347,7 +348,8 @@ function get_colors(){
 		colors.search_reset_icon = GetGrey(0);
 		colors.bottom_line =  colors.sidesline;
 		colors.icons_folder = "";
-
+		colors.top_border =  GetGrey(112);
+		
 		colors.titlebar_btn_hover_bg = GetGrey(0,27);
 		colors.settings_btn_hover_bg = GetGrey(0,7);
 		if(compact_titlebar.isActive()) {
@@ -1138,6 +1140,8 @@ function on_paint(gr) {
 		g_searchbox.draw(gr, cSearchBox.marginLeft, cSearchBox.marginTop);
 	}
 
+	// NoCaption keeps the native side/bottom frame but drops the caption/top border.
+	if(needs_top_border) gr.FillSolidRect(0, 0, ww, 1, colors.top_border);
 }
 function on_playback_new_track(metadb){
 	//setPlaybackPlaylist();
@@ -3007,6 +3011,7 @@ oSearch = function() {
 
     this.on_char = function(code) {
 		if(this.hide) return;
+		if(!this.inputbox.isActive()) return;
 		if(code==13) {
 			if(this.inputbox.text.length < 3)
 				return;
