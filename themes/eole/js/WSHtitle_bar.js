@@ -758,6 +758,8 @@ function stopMiniPositionWatch(){
 	clearInterval(mini_position_timer);
 	mini_position_timer = false;
 }
+var needs_top_border = false;
+try { needs_top_border = utils.SystemInfo.Build < 22000; } catch (e) {}
 function toggleLayoutMode(new_layout_state, main_window_state, resuming_from_max){
 	layout_transition = true;
 	new_layout_state = typeof new_layout_state !== 'undefined' ? new_layout_state : 1-layout_state.value;
