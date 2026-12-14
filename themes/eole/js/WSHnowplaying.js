@@ -58,15 +58,25 @@ function calculateNowPlayingLayout(gr, w, h, infos, adaptive) {
     rows.forEach(function(row) { rects.push({x:pad,y:y,w:width,h:row.h,text:row.text,font:row.font,color:row.color}); y+=row.h+gap; });
     return {height:height,requiredHeight:requiredHeight,coverHeight:Math.max(1,h-height),rows:rects,stars:stars};
 }
-function updateNowPlayingLayout(gr) {
-    var adaptive = typeof layout_state !== "undefined" && layout_state.isEqual(0) && getTrackInfosState() === 1 && trackinfostext_state.isActive();
-    var signature = JSON.stringify([ww,wh,adaptive,EoleScaling.scale(100),properties.showRating,properties.doubleRowText,properties.coverNoPadding,trackinfostext_state.isActive(),!!g_infos.metadb,g_infos.txt_line1,g_infos.txt_line2,g_infos.txt_line3,g_infos.show_info,colors.normal_txt,colors.faded_txt,g_cover.artwork && g_cover.artwork.Width,g_cover.artwork && g_cover.artwork.Height].concat(['italicplus5','min1','min2'].map(function(k) { var f=nowPlayingFonts[k];return [f.Name,f.Size,f.Style]; })));
-    if (nowPlayingLayout && nowPlayingLayout.signature === signature && (!g_infos.metadb || g_infos.tooltipRows && g_infos.tooltipRows.length === nowPlayingLayout.rows.length)) return;
-    var previousPreferred = nowPlayingLayout && nowPlayingLayout.preferred;
-    nowPlayingLayout = calculateNowPlayingLayout(gr,ww,wh,g_infos,adaptive);
-    if (!trackinfostext_state.isActive()) nowPlayingLayout = {height:0,coverHeight:Math.max(1,wh),rows:[],stars:[]};
-    nowPlayingLayout.signature = signature;
+function updateNowPlayingLayout(gr, sizing) {
+    var text = trackinfostext_state.isActive(), keep = globalProperties.keepProportion;
+    var adaptive = text && layout_state.isEqual(0) && getTrackInfosState() > 0;
+    var old = nowPlayingLayout, artwork = g_cover.artwork;
+    // Metadata and cycling replace tooltipRows. Font changes invalidate the layout.
+    if (!sizing && old && (!adaptive || old.preferred) && old.adaptive === adaptive &&
+        old.text === text && old.hasTrack === !!g_infos.metadb && old.keep === keep && old.artwork === artwork && old.tooltipRows === g_infos.tooltipRows &&
+        old.rating === properties.showRating && old.doubleRow === properties.doubleRowText && old.showInfo === g_infos.show_info) return;
+
+    nowPlayingLayout = text ? calculateNowPlayingLayout(gr,ww,wh,g_infos,adaptive) :
+        {height:0,coverHeight:Math.max(1,wh),rows:[],stars:[]};
     nowPlayingLayout.adaptive = adaptive;
+    nowPlayingLayout.text = text;
+    nowPlayingLayout.hasTrack = !!g_infos.metadb;
+    nowPlayingLayout.keep = keep;
+    nowPlayingLayout.artwork = artwork;
+    nowPlayingLayout.rating = properties.showRating;
+    nowPlayingLayout.doubleRow = properties.doubleRowText;
+    nowPlayingLayout.showInfo = g_infos.show_info;
     rbutton.forEach(function(button,i) {
         var r=nowPlayingLayout.stars[i];button.visible=!!r;
         if(r){button.x=r.x;button.y=r.y;button.width=r.w;button.height=r.h;}
@@ -75,16 +85,14 @@ function updateNowPlayingLayout(gr) {
     measureNowPlayingTooltipRows(gr,g_infos,g_infos.metadb ? nowPlayingLayout.rows : []);
     if(typeof g_infos.tooltipX === 'number') updateNowPlayingTextTooltip(g_infos,g_infos.tooltipX,g_infos.tooltipY);
     TextBtn_info.setSize(0,wh-nowPlayingLayout.height,ww,nowPlayingLayout.height);
-    var coverKey = [ww,nowPlayingLayout.coverHeight,trackinfostext_state.isActive(),properties.showRating,properties.coverNoPadding,adaptive].join(':');
-    if(g_cover.layoutKey !== coverKey) {
-        g_cover.layoutKey=coverKey;
-        g_cover.setSize(ww,nowPlayingLayout.coverHeight);
-    }
-    if (adaptive) {
-        var artwork = g_cover.artwork, aspect = artwork && artwork.Width > 0 && artwork.Height > 0 ? Math.min(1,artwork.Height/artwork.Width) : 1;
-        var preferred = [g_infos.metadb ? nowPlayingLayout.requiredHeight : 0,g_cover.padding[0],aspect];
-        nowPlayingLayout.preferred = preferred.join(":");
-        if (previousPreferred !== nowPlayingLayout.preferred) window.NotifyOthers("sidebar_cover_metrics", nowPlayingLayout.preferred);
+    nowPlayingLayout.tooltipRows = g_infos.tooltipRows;
+    g_cover.setSize(ww,nowPlayingLayout.coverHeight);
+    // Early size events can precede the root listener. Publish first on paint.
+    if (adaptive && (!sizing || old && old.preferred)) {
+        var aspect = keep && artwork && artwork.Width > 0 && artwork.Height > 0 ? Math.min(1,artwork.Height/artwork.Width) : 1;
+        var preferred = (g_infos.metadb ? nowPlayingLayout.requiredHeight : 0) + ":" + g_cover.padding[0] + ":" + aspect;
+        nowPlayingLayout.preferred = preferred;
+        if (!old || old.preferred !== preferred) window.NotifyOthers("sidebar_cover_metrics", preferred);
     }
 }
 // Panel-local text fonts; rating, artwork and geometry retain their original metrics.
@@ -475,7 +483,7 @@ function on_size(w, h) {
     wh = h;
 	calculate_visu_margin_left();
     var image = gdi.CreateImage(1,1), gr = image.GetGraphics();
-    updateNowPlayingLayout(gr);
+    updateNowPlayingLayout(gr, true);
     image.ReleaseGraphics(gr);
     if(properties.showwallpaper) g_wallpaperImg = setWallpaperImg(globalProperties.default_wallpaper,fb.GetNowPlaying());
     else update_wallpaper = true;
@@ -875,7 +883,7 @@ oCover = function() {
 
         var previousWidth = this.w_resized, previousHeight = this.h_resized;
         w = Math.max(1,w); h = Math.max(1,h);
-        if(globalProperties.keepProportion || nowPlayingLayout && nowPlayingLayout.adaptive) {
+        if(globalProperties.keepProportion) {
             var ratio = Math.min(w / this.artwork.Width,h / this.artwork.Height);
             this.w_resized = Math.max(1,Math.floor(this.artwork.Width*ratio));
             this.h_resized = Math.max(1,Math.floor(this.artwork.Height*ratio));
@@ -1107,14 +1115,15 @@ function on_layout_change() {
 	adaptButtons();
 }
 function on_notify_data(name, info) {
+    if (EoleScaling.onNotify(name, info)) { refreshNowPlayingTypography(); return; }
     if (name === "sidebar_cover_metrics_request") {
-        if (nowPlayingLayout && nowPlayingLayout.adaptive) window.NotifyOthers("sidebar_cover_metrics", nowPlayingLayout.preferred);
+        if (nowPlayingLayout && nowPlayingLayout.preferred) window.NotifyOthers("sidebar_cover_metrics", nowPlayingLayout.preferred);
         return;
     }
-    if (EoleScaling.onNotify(name, info)) { refreshNowPlayingTypography(); return; }
     switch(name) {
 		case "setGlobalParameter":
 			setGlobalParameter(info[0],info[1]);
+			if (info[0] === "keepProportion") window.Repaint();
 		break;	
 		case "use_lastfm_play_count":
 			globalProperties.use_lastfm_play_count = info;
@@ -2100,6 +2109,7 @@ function on_mouse_wheel(step, stepstrait, delta){
 }
 var colors = {};
 function get_colors(){
+    nowPlayingLayout = null;
 	get_colors_global();
 	if(properties.darklayout) {
 		colors.grad_bottom = GetGrey(0,125);
