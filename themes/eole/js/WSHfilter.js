@@ -4029,6 +4029,7 @@ oBrowser = function(name) {
                     properties.wallpaperblurred = !properties.wallpaperblurred;
                     window.SetProperty("_DISPLAY: Wallpaper Blurred", properties.wallpaperblurred);
 					on_colours_changed();
+					if(properties.showwallpaper) g_wallpaperImg = setWallpaperImg(globalProperties.default_wallpaper, fb.GetNowPlaying());
                     break;
                 case (idx == 221):
                     properties.wallpaperdisplay = 0;
@@ -5914,6 +5915,7 @@ function toggleBlurWallpaper(wallpaper_blur_state){
 	properties.wallpaperblurred = wallpaper_blur_state;
 	window.SetProperty("_DISPLAY: Wallpaper Blurred", properties.wallpaperblurred);
 	on_colours_changed();
+	if(properties.showwallpaper) g_wallpaperImg = setWallpaperImg(globalProperties.default_wallpaper, fb.GetNowPlaying());
 }
 function on_init() {
     window.DlgCode = 0x0004;

@@ -28,8 +28,14 @@ var properties = {
 	Remember_previous_state: window.GetProperty("Resume panel state on startup, except on visualization tab", false),
 	background_color: window.GetProperty("Background color", "255-255-255"),
 	fullMode_savedwidth: window.GetProperty("Full mode saved width", 1100),
+	fullMode_savedx: window.GetProperty("Full mode saved x", -999999),
+	fullMode_savedy: window.GetProperty("Full mode saved y", -999999),
+	fullMode_savedheight: window.GetProperty("Full mode saved height", 0),
 	fullMode_pmanagerheight: window.GetProperty("Full mode pmanager saved height", 820),
 	miniMode_savedwidth: window.GetProperty("Mini mode saved width", 290),
+	miniMode_savedheight: window.GetProperty("Mini mode saved height", 0),
+	miniMode_savedx: window.GetProperty("Mini mode saved x", -999999),
+	miniMode_savedy: window.GetProperty("Mini mode saved y", -999999),
 	miniMode_playlistheight: window.GetProperty("Mini mode playlist saved height", 380),
 	autosearch: window.GetProperty("_DISPLAY: autosearch", true),
 	miniMode_defaultwidth:290,
@@ -306,7 +312,8 @@ function get_colors(){
 		colors.search_reset_icon = GetGrey(255);
 		colors.bottom_line = GetGrey(255,35);
 		colors.icons_folder = "white";
-
+		colors.top_border =  GetGrey(40);
+		
 		colors.titlebar_btn_hover_bg = GetGrey(255,50);
 		colors.settings_btn_hover_bg = GetGrey(255,30);
 		if(compact_titlebar.isActive()) {
@@ -334,7 +341,8 @@ function get_colors(){
 		colors.search_reset_icon = GetGrey(0);
 		colors.bottom_line =  colors.sidesline;
 		colors.icons_folder = "";
-
+		colors.top_border =  GetGrey(112);
+		
 		colors.titlebar_btn_hover_bg = GetGrey(0,27);
 		colors.settings_btn_hover_bg = GetGrey(0,7);
 		if(compact_titlebar.isActive()) {
@@ -653,15 +661,7 @@ function build_buttons(){
 				fb.Exit();
 			},false,images.close_icon,images.close_icon_hover,-1,false,RGB(232,17,35),true),
 			Max: new JSButton(-titlePx(90), 0, titlePx(45), titlePx(29), "", "max", "Maximize / Main player", false, function () {
-				if(layout_state.isEqual(1)){
-					toggleLayoutMode();get_colors();g_searchbox.adapt_look_to_layout();
-					this.changeState(ButtonStates.normal);
-				} else {
-					if(g_uihacks.getMainWindowState()==WindowState.Normal)
-						g_uihacks.setMainWindowState(WindowState.Maximized);
-					else
-						g_uihacks.setMainWindowState(WindowState.Normal);
-				}
+				if(maximizeMainWindow()) this.changeState(ButtonStates.normal);
 			},false,images.max_icon,images.max_icon,-1,false,colors.titlebar_btn_hover_bg,true),
 			Mini: new JSButton(-titlePx(135), 0, titlePx(45), titlePx(29), "", "mini", "Mini player", false, function () {
 				toggleLayoutMode();get_colors();g_searchbox.adapt_look_to_layout();
@@ -695,20 +695,90 @@ function build_buttons(){
 		compact_btns.addButtons([buttons.Playlists,buttons.Artist_Bio,buttons.Lyrics,buttons.Visualization], [0,0,0,btn.margin]);
 	}
 }
+function maximizeMainWindow(){
+	if(layout_state.isEqual(1)){
+		toggleLayoutMode();get_colors();g_searchbox.adapt_look_to_layout();
+		return true;
+	}
+	if(g_uihacks.getMainWindowState()==WindowState.Normal)
+		g_uihacks.setMainWindowState(WindowState.Maximized);
+	else
+		g_uihacks.setMainWindowState(WindowState.Normal);
+	return false;
+}
 function toggleSearch(new_search_state){
 	g_searchbox.toggleVisibility();
 	if(!g_searchbox.hide) g_searchbox.inputbox.activate(0,0);
 }
 var layout_transition = false;
-function toggleLayoutMode(new_layout_state, main_window_state){
+var mini_restore_pending = false;
+var mini_return_maximized = false;
+var mini_position_timer = false;
+
+function saveFullRect(){
+	properties.fullMode_savedx = fb.Window.X;
+	properties.fullMode_savedy = fb.Window.Y;
+	properties.fullMode_savedwidth = fb.Window.Width;
+	properties.fullMode_savedheight = fb.Window.Height;
+	window.SetProperty("Full mode saved x", properties.fullMode_savedx);
+	window.SetProperty("Full mode saved y", properties.fullMode_savedy);
+	window.SetProperty("Full mode saved width", properties.fullMode_savedwidth);
+	window.SetProperty("Full mode saved height", properties.fullMode_savedheight);
+}
+function getFullRect(){
+	if(properties.fullMode_savedx === -999999 || properties.fullMode_savedy === -999999 || properties.fullMode_savedwidth <= 0 || properties.fullMode_savedheight <= 0) return null;
+	return {x: properties.fullMode_savedx, y: properties.fullMode_savedy, w: properties.fullMode_savedwidth, h: properties.fullMode_savedheight};
+}
+function saveMiniRect(force){
+	if(!force && (!layout_state.isEqual(1) || layout_transition)) return;
+	var x = fb.Window.X, y = fb.Window.Y, w = fb.Window.Width, h = fb.Window.Height;
+	if(properties.miniMode_savedx === x && properties.miniMode_savedy === y && properties.miniMode_savedwidth === w && properties.miniMode_savedheight === h) return;
+	properties.miniMode_savedx = x;
+	properties.miniMode_savedy = y;
+	properties.miniMode_savedwidth = w;
+	properties.miniMode_savedheight = h;
+	window.SetProperty("Mini mode saved x", x);
+	window.SetProperty("Mini mode saved y", y);
+	window.SetProperty("Mini mode saved width", w);
+	window.SetProperty("Mini mode saved height", h);
+}
+function applyMiniPosition(){
+	if(properties.miniMode_savedx === -999999 || properties.miniMode_savedy === -999999) return;
+	fb.Window.Move(properties.miniMode_savedx, properties.miniMode_savedy, fb.Window.Width, fb.Window.Height);
+}
+function startMiniPositionWatch(){
+	if(mini_position_timer) return;
+	// JSplitter has no on_moved; poll while Mini so closing foobar there still saves the position.
+	mini_position_timer = setInterval(function(){ saveMiniRect(false); }, 250);
+}
+function stopMiniPositionWatch(){
+	if(!mini_position_timer) return;
+	clearInterval(mini_position_timer);
+	mini_position_timer = false;
+}
+var needs_top_border = false;
+try { needs_top_border = utils.SystemInfo.Build < 22000; } catch (e) {}
+function toggleLayoutMode(new_layout_state, main_window_state, resuming_from_max){
 	layout_transition = true;
 	new_layout_state = typeof new_layout_state !== 'undefined' ? new_layout_state : 1-layout_state.value;
 	main_window_state = typeof main_window_state !== 'undefined' ? main_window_state : 0;
 
 	if(new_layout_state == 1) {
-		if(!g_uihacks.getFullscreenState() && g_uihacks.getMainWindowState()==0){
-			properties.fullMode_savedwidth=window.Width;
-			window.SetProperty("Full mode saved width", properties.fullMode_savedwidth);
+		var state = g_uihacks.getMainWindowState();
+		var fullscreen = g_uihacks.getFullscreenState();
+		if(state != WindowState.Normal && !fullscreen){
+			mini_return_maximized = state == WindowState.Maximized;
+			mini_restore_pending = true;
+			window.SetProperty("Mini mode return maximized", mini_return_maximized);
+			g_uihacks.setMainWindowState(WindowState.Normal);
+			return;
+		}
+		if(!fullscreen && state == WindowState.Normal){
+			if(!resuming_from_max){
+				mini_return_maximized = false;
+				window.SetProperty("Mini mode return maximized", false);
+			}
+			saveFullRect();
 			// Hidden JSplitter children do not report the playlist manager's current height.
 			var controls_height = mini_controlbar.isActive() ? (showtrackinfo_big.isActive() ? properties.compactcontrolsHeight : properties.compactNoTrackcontrolsHeight) : properties.fullcontrolsHeight;
 			properties.fullMode_pmanagerheight = Math.max(0, fb.Window.Height - window.Height - controls_height);
@@ -721,29 +791,36 @@ function toggleLayoutMode(new_layout_state, main_window_state){
 		g_uihacks.setMinWidth(globalProperties.miniMode_minwidth);
 		g_uihacks.setMinHeight(globalProperties.miniMode_minwidth);
 		g_uihacks.setMaxWidth(properties.miniMode_savedwidth);
-
+		var mini_height = properties.miniMode_savedheight > 0 ? properties.miniMode_savedheight : properties.miniMode_playlistheight + (showtrackinfo_small.isActive() ? properties.minicontrolsHeight : properties.miniNoTrackcontrolsHeight) + properties.minimode_titlebar_height + 1;
 		try{
-			g_uihacks.setMaxHeight(properties.miniMode_playlistheight+(showtrackinfo_small.isActive()?properties.minicontrolsHeight:properties.miniNoTrackcontrolsHeight)+properties.minimode_titlebar_height + 1);
+			g_uihacks.setMaxHeight(mini_height);
 		} catch (e) {
 			g_uihacks.setMaxHeight(window.Height);
 		}
 		g_uihacks.enableMaxSize();
+		applyMiniPosition();
 		maxsize_disabling = setTimeout(function(){
 			clearTimeout(maxsize_disabling);
 			maxsize_disabling = false;
 			g_uihacks.disableMaxSize();
 			layout_transition = false;
+			startMiniPositionWatch();
 		}, 100);
 		adapt_buttons_to_layout();
+		setMaxButton();
 	} else {
-		if(!g_uihacks.getFullscreenState() && g_uihacks.getMainWindowState()==0){
-			properties.miniMode_savedwidth=window.Width;
-			window.SetProperty("Mini mode saved width", properties.miniMode_savedwidth);
-		} else {
+		saveMiniRect(true);
+		stopMiniPositionWatch();
+		var full_rect = getFullRect();
+		if(g_uihacks.getFullscreenState() || g_uihacks.getMainWindowState()!=0){
 			g_uihacks.setFullscreenState(false);
 			g_uihacks.setMainWindowState(main_window_state);
 		}
 		layout_state.setValue(0);
+		if(full_rect){
+			fb.Window.Move(full_rect.x, full_rect.y, fb.Window.Width, fb.Window.Height);
+			fb.Window.Move(full_rect.x, full_rect.y, full_rect.w, full_rect.h);
+		}
 		g_uihacks.enableMinSize();
 		g_uihacks.setMinWidth(Math.max(properties.fullMode_savedwidth,globalProperties.fullMode_minwidth));
 		try{
@@ -760,6 +837,13 @@ function toggleLayoutMode(new_layout_state, main_window_state){
 		}, 100);
 		adapt_buttons_to_layout();
 		set_main_btns_visibility();
+		var return_maximized = mini_return_maximized || window.GetProperty("Mini mode return maximized", false);
+		mini_return_maximized = false;
+		window.SetProperty("Mini mode return maximized", false);
+		if(return_maximized){
+			g_uihacks.setMainWindowState(WindowState.Maximized);
+			setMaxButton();
+		}
 	}
 }
 function adapt_buttons_to_layout(){
@@ -968,12 +1052,23 @@ function on_size(w, h) {
     wh = typeof h === 'number' ? h : window.Height;
 	var fullscreen =  g_uihacks.getFullscreenState();
 	var mainWindowState =  g_uihacks.getMainWindowState();
+	if(mini_restore_pending){
+		if(!fullscreen && mainWindowState==0){
+			mini_restore_pending = false;
+			if(layout_state.isEqual(0)) setTimeout(function(){ toggleLayoutMode(1, 0, true); }, 0);
+			else RefreshLayout();
+			return;
+		}
+		return;
+	}
 	if(layout_state.isEqual(0)){
 		if(!layout_transition && !fullscreen && mainWindowState==0) properties.fullMode_savedwidth=ww;
 		set_main_btns_visibility();
 	} else {
-		if(mainWindowState==2){
+		if(!layout_transition && mainWindowState==2){
 			toggleLayoutMode(0 , 0, false);get_colors();g_searchbox.adapt_look_to_layout();
+		} else if(!layout_transition && !fullscreen && mainWindowState==0) {
+			saveMiniRect();
 		}
 	}
 	setMaxButton();
@@ -1041,6 +1136,8 @@ function on_paint(gr) {
 		g_searchbox.draw(gr, cSearchBox.marginLeft, cSearchBox.marginTop);
 	}
 
+	// NoCaption keeps the native side/bottom frame but drops the caption/top border.
+	if(needs_top_border) gr.FillSolidRect(0, 0, ww, 1, colors.top_border);
 }
 function on_playback_new_track(metadb){
 	//setPlaybackPlaylist();
@@ -1099,7 +1196,8 @@ function on_mouse_lbtn_up(x,y){
 	all_btns.on_mouse("lbtn_up",x, y);
 }
 function on_mouse_lbtn_dblclk(x, y) {
-	all_btns.on_mouse("dble_click",x, y);
+	if(all_btns.on_mouse("dble_click", x, y)) return;
+	maximizeMainWindow();
 }
 function on_mouse_rbtn_down(x, y, mask) {
 	g_searchbox.on_mouse("rbtn_down", x, y);
@@ -2612,7 +2710,7 @@ function on_notify_data(name, info) {
 			window.SetProperty("ARTIST IMG Load all at startup", globalProperties.load_artist_img_at_startup);
 		break;
 		case "pmanager_height":
-			if(!layout_transition && !g_uihacks.getFullscreenState() && g_uihacks.getMainWindowState()==0){
+			if(!layout_transition && !g_uihacks.getFullscreenState() && g_uihacks.getMainWindowState()==0 && !layout_state.isEqual(1)){
 				properties.fullMode_pmanagerheight=info;
 				window.SetProperty("Full mode pmanager saved height", properties.fullMode_pmanagerheight);
 			}
@@ -2621,7 +2719,7 @@ function on_notify_data(name, info) {
 			setScheduler(info,true);
 		break;
 		case "playlist_height":
-			if(!layout_transition && !g_uihacks.getFullscreenState() && g_uihacks.getMainWindowState()==0){
+			if(!layout_transition && !g_uihacks.getFullscreenState() && g_uihacks.getMainWindowState()==0 && layout_state.isEqual(1)){
 				properties.miniMode_playlistheight=info;
 				window.SetProperty("Mini mode playlist saved height", properties.miniMode_playlistheight);
 			}
@@ -2910,6 +3008,7 @@ oSearch = function() {
 
     this.on_char = function(code) {
 		if(this.hide) return;
+		if(!this.inputbox.isActive()) return;
 		if(code==13) {
 			if(this.inputbox.text.length < 3)
 				return;
@@ -3085,7 +3184,7 @@ function toggleWallpaper(wallpaper_state){
 }
 function toggleBlurWallpaper(wallpaper_blur_state){
 	wallpaper_blur_state = typeof wallpaper_blur_state !== 'undefined' ? wallpaper_blur_state : !properties.wallpaperblurred;
-	properties.wallpaperblurred = !properties.wallpaperblurred;
+	properties.wallpaperblurred = wallpaper_blur_state;
 	window.SetProperty("_DISPLAY: Wallpaper Blurred", properties.wallpaperblurred);
 	g_wallpaperImg = setWallpaperImg(globalProperties.default_wallpaper, fb.GetNowPlaying());
 	window.Repaint();

@@ -5110,7 +5110,7 @@ function toggleBlurWallpaper(wallpaper_blur_state){
 	properties.wallpaperblurred = wallpaper_blur_state;
 	on_colours_changed();
 	window.SetProperty("_DISPLAY: Wallpaper Blurred", properties.wallpaperblurred);
-	if(fb.IsPlaying) g_wallpaperImg = setWallpaperImg(globalProperties.default_wallpaper, fb.GetNowPlaying());
+	if(properties.showwallpaper) g_wallpaperImg = setWallpaperImg(globalProperties.default_wallpaper, fb.GetNowPlaying());
 	window.Repaint();
 }
 function on_init() {

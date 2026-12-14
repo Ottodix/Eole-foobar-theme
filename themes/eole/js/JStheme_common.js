@@ -343,7 +343,9 @@ function chooseMemorySettings(title, top_msg, bottom_msg, dialog_name, inter_tex
 			}
 		}
 	}
-	utils.ShowHtmlDialog(window.ID, htmlCode(skin_global_path+"\\html",dialog_name+".html"), {x :fb.Window.X+fb.Window.Width/2-750/2, y:fb.Window.Y+10,
+	utils.ShowHtmlDialog(window.ID, htmlCode(skin_global_path+"\\html",dialog_name+".html"), {
+		x :fb.Window.X+10, 
+		y:fb.Window.Y+10,
 		data: [title, top_msg, 'Cancel', ok_callback,'0 - Minimum##1 - Keep loaded covers in memory##2 - Load all covers at startup##3 - Load all covers & artist thumbnails at startup',globalProperties.mem_solicitation,bottom_msg,globalProperties.coverCacheWidthMax,inter_text],
 	});
 }
@@ -964,7 +966,7 @@ oUIHacks = function () {
     this.DisableSizing = function () {};
     this.SetPseudoCaption = function (x, y, w, h) {
         if (w <= 0 || h <= 0) fb.Window.ClearPseudoCaption();
-        else fb.Window.SetPseudoCaption(x, y, w, h, true);
+        else fb.Window.SetPseudoCaption(x, y, w, h, false);
     };
     this.getFullscreenState = function () { return fb.Window.Fullscreen; };
     this.setFullscreenState = function (value) { fb.Window.Fullscreen = value; };
@@ -989,8 +991,8 @@ oUIHacks = function () {
     this.setAero = function () {};
     this.setAeroEffect = function () {};
     this.setFrameStyle = function (style) {
-        // UIHacks NoBorder was 3; JSplitter's documented FrameStyle.NoBorder is 2.
-        fb.Window.FrameStyle = style === 3 ? 2 : style;
+        // UIHacks NoBorder(3) -> JSplitter NoCaption(1), keeping the native frame.
+        fb.Window.FrameStyle = style === 3 ? 1 : style;
     };
 };
 var g_uihacks = new oUIHacks();

@@ -100,8 +100,8 @@ for (const mode of [0, 1, 3, 5]) for (const dark of [false, true]) {
                     }
                 }
                 const duration = draws.find(c => c[0] === '3:33' && c[1].name === 'normal');
-                assert.ok(duration && duration[7] & flags.DT_RIGHT);
-                assert.equal(duration[3] + duration[5], f.panel.w - 8);
+                assert.equal(duration && duration[7] & flags.DT_RIGHT, 0);
+                assert.equal(duration[3] + 2 * f.fonts.normal.Size, f.panel.w - 8);
                 cases++;
             }
             if (mini && double) {

@@ -2728,22 +2728,22 @@ oHeaderBar = function(name) {
 			if(properties.CoverGridNoText)
 				this.GridModeButton = new button(this.grid_mode_on, this.grid_mode_on_hover, this.grid_mode_on,"gridmode","Display mode");
 			else if(properties.circleMode)
-				this.GridModeButton = new button(this.grid_mode_off, this.grid_mode_off_hover, this.grid_mode_off,"gridmode","Display mode");
-			else
 				this.GridModeButton = new button(this.grid_mode_off_circle, this.grid_mode_off_circle_hover, this.grid_mode_off_circle,"gridmode","Display mode");
+			else
+				this.GridModeButton = new button(this.grid_mode_off, this.grid_mode_off_hover, this.grid_mode_off,"gridmode","Display mode");
 		} else {
 			if(properties.CoverGridNoText){
 				this.GridModeButton.img[0] = this.grid_mode_on;
 				this.GridModeButton.img[1] = this.grid_mode_on_hover;
 				this.GridModeButton.img[2] = this.grid_mode_on;
 			} else if(!properties.circleMode){
-				this.GridModeButton.img[0] = this.grid_mode_off_circle;
-				this.GridModeButton.img[1] = this.grid_mode_off_circle_hover;
-				this.GridModeButton.img[2] = this.grid_mode_off_circle;
-			} else {
 				this.GridModeButton.img[0] = this.grid_mode_off;
 				this.GridModeButton.img[1] = this.grid_mode_off_hover;
 				this.GridModeButton.img[2] = this.grid_mode_off;
+			} else {
+				this.GridModeButton.img[0] = this.grid_mode_off_circle;
+				this.GridModeButton.img[1] = this.grid_mode_off_circle_hover;
+				this.GridModeButton.img[2] = this.grid_mode_off_circle;
 			}
 		}
 
@@ -3151,7 +3151,7 @@ oHeaderBar = function(name) {
 		basemenu.AppendMenuSeparator();
 		if(fb.IsPlaying) basemenu.AppendMenuItem(MF_STRING, 802, "Show now playing");
 		basemenu.AppendMenuItem(MF_STRING, 803, "Play all");
-		basemenu.AppendMenuSeparator();
+		//basemenu.AppendMenuSeparator();
 				
 		//basemenu.AppendMenuItem(MF_STRING, 801, "Tracks properties");		
 		actions[801] = function(){
@@ -6247,7 +6247,7 @@ function toggleBlurWallpaper(wallpaper_blur_state){
 	wallpaper_blur_state = typeof wallpaper_blur_state !== 'undefined' ? wallpaper_blur_state : !properties.wallpaperblurred;
 	properties.wallpaperblurred = wallpaper_blur_state; on_colours_changed();
 	window.SetProperty("_DISPLAY: Wallpaper Blurred", properties.wallpaperblurred);
-	if(fb.IsPlaying) g_wallpaperImg = setWallpaperImg(globalProperties.default_wallpaper, fb.GetNowPlaying());
+	if(properties.showwallpaper) g_wallpaperImg = setWallpaperImg(globalProperties.default_wallpaper, fb.GetNowPlaying());
 	brw.repaint();
 }
 

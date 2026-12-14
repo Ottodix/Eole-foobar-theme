@@ -319,29 +319,32 @@ function on_paint(gr) {
     return;
   }
 
-	if (!fb.IsPlaying) {
-		console.log( showtrackinfo_big.isActive())
-		if (layout_state.isEqual(0) && mini_controlbar.isActive() && showtrackinfo_big.isActive()) {
-			g_cover.setArtwork(images.nothing_played_compact, false, true);
-		} else if (layout_state.isEqual(0) && mini_controlbar.isActive()) {
-			g_cover.setArtwork(images.nothing_played_supercompact, false, true);
-		} else if (layout_state.isEqual(0)) {
-			g_cover.setArtwork(images.nothing_played, false, true);
-		} else {
-			g_cover.setArtwork(images.nothing_played_mini, false, true);
+	if (!fb.IsPlaying || !g_cover.isSetArtwork()) {
+		var placeholder;
+		if (!fb.IsPlaying) {
+			nowPlaying_cachekey = null;
+			if (layout_state.isEqual(1)) {
+				placeholder = images.nothing_played_mini;
+			} else if (mini_controlbar.isActive()) {
+				placeholder = showtrackinfo_big.isActive() ? images.nothing_played_compact : images.nothing_played_supercompact;
+			} else {
+				placeholder = images.nothing_played;
+			}
 		}
-    nowPlaying_cachekey = null;
-	}
 
-	if (!g_cover.isSetArtwork()) {
-		try {
-			tracktype = TrackType(fb.GetNowPlaying());
-			tracktype === 3
-        ? g_cover.setArtwork(globalProperties.stream_img, true, true)
-        : g_cover.setArtwork(globalProperties.nocover_img, true, true);
-		} catch (e) {
-      g_cover.setArtwork(globalProperties.nocover_img, true, true);
-    }
+		// Stopped SVGs are drawn directly. Only the fallback needs a resized bitmap.
+		var resize = !isImage(placeholder);
+		if (resize) {
+			try {
+				var track = fb.GetNowPlaying();
+				placeholder = track && TrackType(track) === 3 ? globalProperties.stream_img : globalProperties.nocover_img;
+			} catch (e) {
+				placeholder = globalProperties.nocover_img;
+			}
+		}
+		if (g_cover.artwork !== placeholder || !g_cover.isFiller() || g_cover.resized !== resize) {
+			g_cover.setArtwork(placeholder, resize, true);
+		}
 	}
 
 	g_cover.draw(gr,0,0);

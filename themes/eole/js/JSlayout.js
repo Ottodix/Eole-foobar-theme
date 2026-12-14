@@ -16,17 +16,23 @@ var EoleLayout = {
             var top = !s.compacttitlebar || !full ? 64 : s.compacttitlebar === 1 ? 36 : 50;
             if (typeof titleBarHeight === 'number') top = titleBarHeight;
             var controls = typeof controlsHeight === 'number' ? controlsHeight : EoleLayout.controlsHeight(s);
-            var width = full ? Math.min(s.rightplaylist_width, Math.max(0, w - 2)) : w;
+            var width = full ? Math.min(s.rightplaylist_width, w) : w;
             var infoHeight = infos[view] === 0 ? 0 : Math.min(Math.floor(h / 2), s.trackinfostext_state ? width + 41 : width);
             var body = h - top - controls;
-            place('top_bar', true, 1, 1, w-2, top-1);
+            place('top_bar', true, 0, 0, w, top);
             place('controls', true, 0, h - controls, w, controls);
             ['library', 'playlists', 'artist_info', 'visualization', 'lyrics'].forEach(function (name, i) {
-                place(name, full && view === i, 1, top, side[i] ? w - width-2 : w-2, body);
+                place(name, full && view === i, 0, top, side[i] ? w - width : w, body);
             });
-            place('now_playing', !full || side[view], full ? w - width-1 : 0,
+            if (full && infos[view] > 0 && s.trackinfostext_state && s.sidebar_cover_metrics) {
+                var metrics = s.sidebar_cover_metrics;
+                var coverSize = Math.floor(width * 0.825);
+                var reserve = Math.min(playlistHeaderHeight * 2,Math.floor(Math.max(0,body) * 0.25));
+                infoHeight = Math.max(0,Math.min(Math.ceil(coverSize * metrics[2]) + metrics[1] + metrics[0],body - reserve));
+            }
+            place('now_playing', !full || side[view], full ? w - width : 0,
                 full && infos[view] === 1 ? top + infoHeight : top, width, full ? body - infoHeight : body);
-            place('track_infos', full && side[view] && infos[view] > 0, w - width-1,
+            place('track_infos', full && side[view] && infos[view] > 0, w - width,
                 infos[view] === 1 ? top : h - controls - infoHeight, width, Math.min(infoHeight, body));
         } else if (kind === 'controls') {
             var cover = full ? s.coverpanel_state_big : s.coverpanel_state_mini;
@@ -88,6 +94,7 @@ if (typeof module !== 'undefined') module.exports = EoleLayout;
 if (typeof window !== 'undefined' && typeof eoleContainer !== 'undefined') {
     include(fb.ProfilePath + 'themes\\eole\\js\\JSdpi_diagnostics.js');
     // Only this container owns the horizontal Filters/Playlist boundary.
+    var sidebarCoverMetrics = null, firstRootPaint = eoleContainer === 'root';
     var playlistSplitter = eoleContainer === 'playlist_panel' ? {
         ratio: window.GetProperty('PLAYLIST: Filter height ratio', -1),
         preset: window.GetProperty('PLAYLIST: Filter height preset', -1),
@@ -137,6 +144,7 @@ if (typeof window !== 'undefined' && typeof eoleContainer !== 'undefined') {
         eoleStates.forEach(function (state) { s[state.name] = state.value; });
         if (playlistSplitter && playlistSplitter.preset === s.filters_panel_state)
             s.filters_panel_ratio = playlistSplitter.ratio;
+        if (sidebarCoverMetrics) s.sidebar_cover_metrics = sidebarCoverMetrics;
         return s;
     }
     function updateLayout(dragging) {
@@ -250,6 +258,16 @@ if (typeof window !== 'undefined' && typeof eoleContainer !== 'undefined') {
             }
             return;
         }
+        if (name === 'sidebar_cover_metrics') {
+            if (eoleContainer !== 'root' || typeof info !== 'string') return;
+            var metrics = info.split(":").map(Number);
+            if (metrics.length !== 3 || !metrics.every(function(n) { return isFinite(n) && n >= 0; })) return;
+            if (!sidebarCoverMetrics || metrics.some(function(n,i) { return n !== sidebarCoverMetrics[i]; })) {
+                sidebarCoverMetrics = metrics;
+                updateLayout();
+            }
+            return;
+        }
         if (EoleScaling.onNotify(name, info)) {
             finishSideResize();
             if (eoleContainer === 'playlist' || eoleContainer === 'root' || playlistSplitter) updateLayout();
@@ -266,11 +284,11 @@ if (typeof window !== 'undefined' && typeof eoleContainer !== 'undefined') {
         if (state || name === 'eole_layout_changed') updateLayout();
     }
     function on_paint(gr) {
-        var s = layoutState();
-        var dark = s.layout_state ? s.darkmini_state : [s.darklib_state, s.darkplaylist_state,
-            s.darkbio_state || s.darkbiostick_state, s.darkvisu_state, s.darklyrics_state][s.main_panel_state];
-        var background = dark ? eoleContainer === 'filters' ? RGB(0, 0, 0) : RGB(30, 30, 30) : RGB(30, 30, 30);
-        gr.FillSolidRect(0, 0, window.Width, window.Height, background);
+        if (firstRootPaint) {
+            firstRootPaint = false;
+            if (!sidebarCoverMetrics) window.NotifyOthers("sidebar_cover_metrics_request", null);
+        }
     }
     updateLayout();
+    if (eoleContainer === 'root') window.NotifyOthers("sidebar_cover_metrics_request", null);
 }
