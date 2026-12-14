@@ -4404,7 +4404,7 @@ function set_update_function(string){
 function on_paint(gr) {
     if(!ww || !wh || ww < 10 || wh < 10) return;
 	if(update_size) on_size(window.Width, window.Height);
-	if(update_wallpaper && properties.showwallpaper && properties.wallpapermode == 0){
+	if((update_wallpaper || !g_wallpaperImg || g_wallpaperImg.Width !== ww || g_wallpaperImg.Height !== wh) && properties.showwallpaper && properties.wallpapermode == 0){
 		g_wallpaperImg = setWallpaperImg(globalProperties.default_wallpaper, fb.GetNowPlaying());
 		update_wallpaper = false;		
 	}

@@ -436,7 +436,7 @@ function on_paint(gr) {
 		eval(Update_Required_function);
 		Update_Required_function = "";
 	}
-	if(update_wallpaper && properties.showwallpaper && properties.wallpapermode == 0){
+	if((update_wallpaper || !g_wallpaperImg || g_wallpaperImg.Width !== ww || g_wallpaperImg.Height !== wh) && properties.showwallpaper && properties.wallpapermode == 0){
 		g_wallpaperImg = setWallpaperImg(globalProperties.default_wallpaper, fb.GetNowPlaying());
 		update_wallpaper = false;
 	}
