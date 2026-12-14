@@ -5001,7 +5001,7 @@ function on_paint(gr) {
 		Update_Required_function = "";
 	}
 
-	if((typeof(g_wallpaperImg) == "undefined" || !g_wallpaperImg || update_wallpaper) && properties.showwallpaper){
+	if((typeof(g_wallpaperImg) == "undefined" || !g_wallpaperImg || update_wallpaper || g_wallpaperImg.Width !== ww || g_wallpaperImg.Height !== wh) && properties.showwallpaper){
 		updateWallpaper(fb.GetNowPlaying());
 		update_wallpaper = false;		
 	}
@@ -6221,7 +6221,7 @@ function on_playback_dynamic_info_track() {
 function updateWallpaper(metadb){
 	old_cachekey = nowplaying_cachekey;
 	nowplaying_cachekey = process_cachekey(metadb);
-	if(old_cachekey!=nowplaying_cachekey || nowplaying_cachekey=="undefined" || !g_wallpaperImg) {
+	if(old_cachekey!=nowplaying_cachekey || nowplaying_cachekey=="undefined" || !g_wallpaperImg || g_wallpaperImg.Width !== ww || g_wallpaperImg.Height !== wh) {
 		g_wallpaperImg = setWallpaperImg(globalProperties.default_wallpaper, metadb);
 	}	
 }

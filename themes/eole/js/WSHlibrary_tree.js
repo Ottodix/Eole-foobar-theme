@@ -3500,7 +3500,7 @@ function on_paint(gr) {
 	gr.SetTextRenderingHint(globalProperties.TextRendering);
     if (ui.bg) gr.FillSolidRect(0, 0, ui.w, ui.h, ui.backcol);
 
-	if((update_wallpaper || !g_wallpaperImg) && properties.showwallpaper && properties.wallpapermode == 0){
+	if((update_wallpaper || !g_wallpaperImg || g_wallpaperImg.Width !== ui.w || g_wallpaperImg.Height !== ui.h) && properties.showwallpaper && properties.wallpapermode == 0){
 		g_wallpaperImg = setWallpaperImg(globalProperties.default_wallpaper, fb.GetNowPlaying());
 		update_wallpaper = false;		
 	}

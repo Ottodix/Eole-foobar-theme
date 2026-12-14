@@ -1103,7 +1103,7 @@ function on_paint(gr) {
 
 	gr.FillSolidRect(0, 0, ww, wh, colors.normal_bg);
     // BG wallpaper
-    if(properties.showwallpaper && (typeof(g_wallpaperImg) == "undefined" || !g_wallpaperImg || update_wallpaper)) {
+    if(properties.showwallpaper && (typeof(g_wallpaperImg) == "undefined" || !g_wallpaperImg || update_wallpaper || g_wallpaperImg.Width !== ww || g_wallpaperImg.Height !== wh)) {
         g_wallpaperImg = setWallpaperImg(globalProperties.default_wallpaper, fb.GetNowPlaying());
     };
 	if(properties.showwallpaper && g_wallpaperImg) {
