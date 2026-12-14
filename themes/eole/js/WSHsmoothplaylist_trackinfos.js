@@ -5462,8 +5462,8 @@ function get_images() {
 function get_colors() {
 	get_colors_global();
 	if(properties.darklayout){
-		if(window.Name!="BottomPlaylist") colors.normal_txt = GetGrey(180);		
-		colors.fadedsmall_txt = GetGrey(180);
+		//if(window.Name!="BottomPlaylist") colors.normal_txt = GetGrey(180);		
+		colors.fadedsmall_txt = GetGrey(140);
 		colors.tracknumber_txt = GetGrey(190);
 		colors.flash_bg = GetGrey(255,30),
 		colors.flash_rectline = GetGrey(255,61),
