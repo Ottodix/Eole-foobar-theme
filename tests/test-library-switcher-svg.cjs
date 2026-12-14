@@ -18,7 +18,7 @@ for (const file of ['WSHfilter.js', 'WSHlibrary_tree.js']) {
     const isFilter = file === 'WSHfilter.js';
     const imageHelper = source.match(/^function (?:filterImage|treeImage)\(image\) \{[\s\S]*?^\}/m)[0];
 
-    for (const [mode, pixels] of [[0, 48], [1, 24], [3, 36], [5, 48]]) {
+    for (const [mode, pixels] of [[0, 48], [1, 24], [3, 32], [4, 36], [5, 40], [7, 48]]) {
         const loads = [], notifications = [], draws = [];
         let menuCount = 0, populateCount = 0, treeToggleCount = 0;
         let menuArguments;

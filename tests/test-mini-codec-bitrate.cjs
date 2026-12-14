@@ -17,7 +17,7 @@ const flags = { DT_LEFT: 0, DT_RIGHT: 2, DT_CENTER: 1, DT_VCENTER: 4,
     DT_BOTTOM: 8, DT_CALCRECT: 16, DT_END_ELLIPSIS: 32, DT_NOPREFIX: 64 };
 const noop = () => {};
 function fixture(text, mode, mini, double, dark, playing, width, artwork = false) {
-    const factor = mode === 0 ? 2 : [0, 1, 1.25, 1.5, 1.75, 2][mode];
+    const factor = mode === 0 ? 2 : [0, 1, 1.25, 1.33, 1.5, 1.66, 1.75, 2][mode];
     const fonts = Object.fromEntries(['normal', 'italicmin1', 'lightmin1', 'min1', 'light'].map(name => [name, { name, Size: 12 * factor }]));
     const calls = [], cache = new Map();
     const properties = { doubleRowText: double, doubleRowShowCover: false, showGroupHeaders: false,
@@ -65,7 +65,7 @@ function fixture(text, mode, mini, double, dark, playing, width, artwork = false
     return { draw, panel, host, properties, fonts, colors };
 }
 let cases = 0;
-for (const mode of [0, 1, 3, 5]) for (const dark of [false, true]) {
+for (const mode of [0, 1, 2, 3, 4, 5, 6, 7]) for (const dark of [false, true]) {
     for (const mini of [false, true]) for (const double of [false, true]) {
         for (const playing of [false, true]) {
             const f = fixture(source, mode, mini, double, dark, playing, 400);

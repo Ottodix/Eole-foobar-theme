@@ -2022,10 +2022,10 @@ function draw_main_menu(x,y){
 	font_size.AppendMenuItem(MF_DISABLED, 0, "Tip: Hold CTRL and use your");
 	font_size.AppendMenuItem(MF_DISABLED, 0, "mouse wheel over (almost) any panel!");
 	var scalingMenu = window.CreatePopupMenu();
-	['Automatic (DPI)', '100%', '125%', '150%', '175%', '200%'].forEach(function (label, mode) {
+	['Automatic (DPI)', '100%', '125%', '133%', '150%', '166%', '175%', '200%'].forEach(function (label, mode) {
 		scalingMenu.AppendMenuItem(MF_STRING, 4900 + mode, label);
 	});
-	scalingMenu.CheckMenuRadioItem(4900, 4905, 4900 + EoleScaling.getMode());
+	scalingMenu.CheckMenuRadioItem(4900, 4907, 4900 + EoleScaling.getMode());
 	scalingMenu.AppendTo(skin_settings_menu, MF_STRING, 'Interface scaling');
 
 	colors_menu = window.CreatePopupMenu();
@@ -2172,7 +2172,7 @@ function draw_main_menu(x,y){
 
     idx = basemenu.TrackPopupMenu(x, y);
 
-    if (idx >= 4900 && idx <= 4905) { EoleScaling.setMode(idx - 4900); refreshTitleBarScale(); }
+    if (idx >= 4900 && idx <= 4907) { EoleScaling.setMode(idx - 4900); refreshTitleBarScale(); }
 
     switch (true) {
     case(idx >= 1001 && idx < 1201):
