@@ -475,10 +475,10 @@ function on_paint(gr) {
 		gr.FillGradRect(side_padding, 0, ww - side_padding*2, 1, 0, RGBA(0, 0, 0, 0), colors.border, 0.5);		
 	}
 
-	if(g_resizing.showResizeBorder()) gr.FillSolidRect(0, 0, 1, wh, colors.dragdrop_marker_line);
-	else gr.FillSolidRect(0, 0, 1, wh, colors.sidesline);
+	gr.FillSolidRect(0, 0, 1, wh, colors.sidesline);
 }
 function on_size(w, h) {
+    rememberSideResize();
     ww = w;
     wh = h;
 	calculate_visu_margin_left();
@@ -549,18 +549,10 @@ function on_mouse_lbtn_dblclk(x, y) {
 }
 
 function on_mouse_move(x, y, m) {
-    if(g_cursor.x == x && g_cursor.y == y) return;
+    if(g_cursor.x == x && g_cursor.y == y && !g_resizing.isResizing()) return;
 	g_cursor.onMouse("move", x, y, m);
 	var isResizing = g_resizing.on_mouse("move", x, y, m, layout_state.isEqual(0));
-	if(isResizing){
-		if(g_resizing.resizing_x>x+5){
-			g_resizing.resizing_x = x;
-			rightplaylist_width.increment(5);
-		} else if(g_resizing.resizing_x<x-5){
-			g_resizing.resizing_x = x;
-			rightplaylist_width.decrement(5);
-		}
-	} else {
+	if(!isResizing){
 		if(ratingButtonAt(x,y)>=0) { g_cover.onMouse("leave",-1,-1);cur_btn=null; }
         else g_cover.onMouse("move", x, y, m);
 		g_infos.onMouse("move", x, y, m);
@@ -1115,6 +1107,7 @@ function on_layout_change() {
 	adaptButtons();
 }
 function on_notify_data(name, info) {
+    if (name === "side_panels_resized") { repaintSideResize(); return; }
     if (EoleScaling.onNotify(name, info)) { refreshNowPlayingTypography(); return; }
     if (name === "sidebar_cover_metrics_request") {
         if (nowPlayingLayout && nowPlayingLayout.preferred) window.NotifyOthers("sidebar_cover_metrics", nowPlayingLayout.preferred);
@@ -2255,3 +2248,7 @@ function on_init(){
 	else g_cover.getArtwork(fb.GetFocusItem(), false, plman.ActivePlaylist);
 }
 on_init();
+
+function on_focus(is_focused) {
+	if (!is_focused && g_resizing.isResizing()) g_resizing.on_mouse("lbtn_up", -1, -1);
+}

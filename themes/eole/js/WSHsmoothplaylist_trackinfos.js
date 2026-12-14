@@ -3282,7 +3282,7 @@ oBrowser = function(name) {
 
                 };
 				if(!(getTrackInfosState()==2 && window.Name!='BottomPlaylist')) {
-					var fadeViewportHeight = window.Name=='NowPlayingPlaylist' ? window.Height : wh;
+					var fadeViewportHeight = window.Height;
 					var fadeHeight = Math.min(fadeViewportHeight, colors.fading_bottom_height);
 					if(ww > 0 && fadeHeight > 0) gr.FillGradRect(0, fadeViewportHeight-fadeHeight, ww, fadeHeight, 90, colors.grad_bottom_2, colors.grad_bottom_1, 1);
 				}
@@ -3328,6 +3328,11 @@ oBrowser = function(name) {
                 gr.GdiDrawText(text1, smoothFonts.plus5, colors.normal_txt, this.x, titleBottom - titleHeight, this.w, titleHeight, DT_CENTER | DT_BOTTOM | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
                 gr.FillSolidRect(this.x + this.w / 2 - 75, py, 150, 1, colors.border);
                 gr.GdiDrawText(text2, smoothFonts.italicplus1, colors.faded_txt, this.x, py + 6, this.w, Math.max(20, smoothEmptyText.subtitleHeight), DT_CENTER | DT_TOP | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+				if(!(getTrackInfosState()==2 && window.Name!='BottomPlaylist')) {
+					var fadeViewportHeight = window.Height;
+					var fadeHeight = Math.min(fadeViewportHeight, colors.fading_bottom_height);
+					if(ww > 0 && fadeHeight > 0) gr.FillGradRect(0, fadeViewportHeight-fadeHeight, ww, fadeHeight, 90, colors.grad_bottom_2, colors.grad_bottom_1, 1);
+				}
             };
 
 			this.drawLeftLine = layout_state.isEqual(0) && !(main_panel_state.isEqual(1) && window.Name=='BottomPlaylist');
@@ -3356,8 +3361,7 @@ oBrowser = function(name) {
 					} catch(e) {console.log(e)};
 				}
             };
-			if(g_resizing.showResizeBorder()) gr.FillSolidRect(0, 0, 1, wh, colors.dragdrop_marker_line);
-			else if(this.drawLeftLine) gr.FillSolidRect(0, 0, 1, wh, colors.sidesline);
+			if(this.drawLeftLine) gr.FillSolidRect(0, 0, 1, wh, colors.sidesline);
 
 			if(cScrollBar.enabled && pman.state !=1)  {
 				brw.scrollbar && brw.scrollbar.draw(gr);
@@ -4945,6 +4949,7 @@ var g_image_cache = false;
 
 // START
 function on_size() {
+    rememberSideResize();
     window.DlgCode = 0x0004;
 
     ww = Math.max(window.Width,globalProperties.miniMode_minwidth);
@@ -5256,7 +5261,7 @@ function on_mouse_rbtn_up(x, y){
 }
 
 function on_mouse_move(x, y, m) {
-	if(g_cursor.x==x && g_cursor.y==y) return;
+	if(g_cursor.x==x && g_cursor.y==y && !g_resizing.isResizing()) return;
 	g_cursor.onMouse("move", x, y, m);
 
     // inputBox
@@ -5265,15 +5270,7 @@ function on_mouse_move(x, y, m) {
     };
 
 	var isResizing = g_resizing.on_mouse("move", x, y, m, layout_state.isEqual(0));
-	if(isResizing){
-		if(g_resizing.resizing_x>x+5){
-			g_resizing.resizing_x = x;
-			rightplaylist_width.increment(5);
-		} else if(g_resizing.resizing_x<x-5){
-			g_resizing.resizing_x = x;
-			rightplaylist_width.decrement(5);
-		}
-	} else {
+	if(!isResizing){
 		if(properties.DropInplaylist && pman.state == 1) {
 			pman.on_mouse("move", x, y);
 		} else if(brw.drag_tracks){
@@ -5483,11 +5480,7 @@ function get_colors() {
 
 		colors.grad_bottom_1 = GetGrey(0,70);
 		colors.grad_bottom_2 = GetGrey(0,0);
-		colors.fading_bottom_height = 39;
-		if(window.Name=='NowPlayingPlaylist' && layout_state.isEqual(0) && getTrackInfosState()!=2) {
-			colors.grad_bottom_1 = GetGrey(22);
-			colors.fading_bottom_height = 65;
-		}
+		colors.fading_bottom_height = 50;
 
 		colors.progressbar = GetGrey(255,45);
 		colors.progressbar_bg_off = GetGrey(0,0);
@@ -5520,11 +5513,7 @@ function get_colors() {
 
 		colors.grad_bottom_1 = GetGrey(0,10);
 		colors.grad_bottom_2 = GetGrey(0,0);
-		colors.fading_bottom_height = 39;
-		if(window.Name=='NowPlayingPlaylist' && layout_state.isEqual(0) && getTrackInfosState()!=2) {
-			colors.grad_bottom_1 = GetGrey(246);
-			colors.grad_bottom_2 = GetGrey(230,0);
-		}
+		colors.fading_bottom_height = 30;
 
 		colors.progressbar = GetGrey(0,70);
 		colors.progressbar_bg_off = GetGrey(255,0);
@@ -6550,6 +6539,7 @@ function on_playlist_items_selection_change() {
 };
 
 function on_focus(is_focused) {
+	if (!is_focused && g_resizing.isResizing()) g_resizing.on_mouse("lbtn_up", -1, -1);
     g_focus = is_focused;
     if(!is_focused && g_filterbox.inputbox.edit) {
 		g_filterbox.inputbox.on_focus(is_focused)
@@ -6622,6 +6612,7 @@ function stopFlashNowPlaying() {
 	cNowPlaying.flash = false;
 }
 function on_notify_data(name, info) {
+    if (name === "side_panels_resized") { repaintSideResize(); return; }
     if (EoleScaling.onNotify(name, info)) { refreshSmoothGeometry(); return; }
     switch(name) {
 		case "setGlobalParameter":
