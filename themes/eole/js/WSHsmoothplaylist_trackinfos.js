@@ -5550,7 +5550,6 @@ function setDarkLayout(){
 
 function on_colours_changed(force) {
 	new_darklayout_state = setDarkLayout();
-	get_colors();
 	if(properties.darklayout!=new_darklayout_state || force){
 		setOneProperty("darklayout",new_darklayout_state);
 		get_colors();
@@ -6796,7 +6795,7 @@ function on_notify_data(name, info) {
 		case "wallpaperVisibility2":
 			if(window.IsVisible) {
 				setOneProperty("showwallpaper",info);
-				on_colours_changed();
+				on_colours_changed(true);
 				if(properties.showwallpaper) {
 					g_wallpaperImg = setWallpaperImg(globalProperties.default_wallpaper, fb.IsPlaying ? fb.GetNowPlaying() : null);
 					if(properties.darklayout) window.NotifyOthers("minimode_dark_theme", true);
@@ -7229,7 +7228,7 @@ function toggleWallpaper(wallpaper_state, layout_state_2_update){
 	var layout_state_2_update = typeof layout_state_2_update !== 'undefined' ? layout_state_2_update : undefined;
 
 	setOneProperty("showwallpaper",wallpaper_state, false, layout_state_2_update);
-	on_colours_changed();
+	on_colours_changed(true);
 	if(properties.showwallpaper) {
 		g_wallpaperImg = setWallpaperImg(globalProperties.default_wallpaper, fb.IsPlaying ? fb.GetNowPlaying() : null);
 	}
