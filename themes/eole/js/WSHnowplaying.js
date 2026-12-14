@@ -139,6 +139,7 @@ var properties = {
 if(properties.single_click_action>1) properties.single_click_action=1;
 
 var g_wallpaperImg = null;
+var img_blank_cover = null;
 var update_wallpaper = false;
 var track_infos_height = 85;
 var rating_height = 12;
@@ -2171,10 +2172,12 @@ function get_images(){
 	img_rating_on = gdi.LoadSVG(theme_img_path + "\\"+theme_path+"\\star.svg",EoleScaling.scale(imgw));
 	img_rating_off = gdi.LoadSVG(theme_img_path + "\\"+theme_path+"\\star_off.svg",EoleScaling.scale(imgw));
 	
-	img_blank_cover = gdi.CreateImage(10, 10);
+	var old_blank = img_blank_cover;
+	img_blank_cover = gdi.CreateImage(256, 256);
 	gb = img_blank_cover.GetGraphics();
-		gb.FillSolidRect(0,0,10,10,colors.normal_bg);
-	img_blank_cover.ReleaseGraphics(gb);	
+		gb.FillSolidRect(0,0,256,256,colors.normal_bg);
+	img_blank_cover.ReleaseGraphics(gb);
+	if(g_cover && g_cover.artwork === old_blank) g_cover.setArtwork(img_blank_cover,true,true);
 }
 function toggleWallpaper(wallpaper_state){
 	wallpaper_state = typeof wallpaper_state !== 'undefined' ? wallpaper_state : !properties.showwallpaper;
