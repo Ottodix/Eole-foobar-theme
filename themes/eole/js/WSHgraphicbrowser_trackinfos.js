@@ -6310,8 +6310,9 @@ function on_paint(gr) {
 		eval(Update_Required_function);
 		Update_Required_function = "";
 	}
-    if(properties.showwallpaper && (typeof(g_wallpaperImg) == "undefined" || !g_wallpaperImg || update_wallpaper)) {
-        g_wallpaperImg = setWallpaperImg(globalProperties.default_wallpaper, fb.GetNowPlaying());
+    var wallpaperNeedsResize = g_wallpaperImg && (g_wallpaperImg.Width !== ww || g_wallpaperImg.Height !== wh);
+    if(properties.showwallpaper && (!g_wallpaperImg || update_wallpaper || wallpaperNeedsResize)) {
+        g_wallpaperImg = setWallpaperImg(globalProperties.default_wallpaper, fb.IsPlaying ? fb.GetNowPlaying() : null);
 		update_wallpaper = false;
     };
 	if(update_headerbar) g_headerbar.setDisplayedInfo();
