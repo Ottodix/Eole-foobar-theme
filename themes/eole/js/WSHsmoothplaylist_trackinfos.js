@@ -6228,7 +6228,7 @@ function on_playback_dynamic_info_track() {
 function updateWallpaper(metadb){
 	old_cachekey = nowplaying_cachekey;
 	nowplaying_cachekey = process_cachekey(metadb);
-	if(old_cachekey!=nowplaying_cachekey || nowplaying_cachekey=="undefined") {
+	if(old_cachekey!=nowplaying_cachekey || nowplaying_cachekey=="undefined" || !g_wallpaperImg) {
 		g_wallpaperImg = setWallpaperImg(globalProperties.default_wallpaper, metadb);
 	}	
 }
@@ -7245,7 +7245,7 @@ function toggleBlurWallpaper(wallpaper_blur_state){
 	wallpaper_blur_state = typeof wallpaper_blur_state !== 'undefined' ? wallpaper_blur_state : !properties.wallpaperblurred;
 	setOneProperty("wallpaperblurred",wallpaper_blur_state);
 	on_colours_changed();
-	if(fb.IsPlaying) g_wallpaperImg = setWallpaperImg(globalProperties.default_wallpaper, fb.GetNowPlaying());
+	if(properties.showwallpaper) g_wallpaperImg = setWallpaperImg(globalProperties.default_wallpaper, fb.GetNowPlaying());
 	window.Repaint();
 }
 function on_init() {
