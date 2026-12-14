@@ -3789,7 +3789,7 @@ oBrowser = function(name) {
             _menu2.AppendMenuItem(MF_STRING, 901, "Album Art (Text on bottom)");
             _menu2.AppendMenuItem(MF_STRING, 903, "Album Art Grid");
 			_menu2.AppendMenuItem(MF_STRING, 1806, "Album Art Grid (without Text)");
-			if (properties.displayModeGridNoText) _menu2.CheckMenuItem(1806, properties.showTagSwitcherBar);
+			if (properties.displayModeGridNoText) _menu2.CheckMenuRadioItem(1806, 1806, 1806);
 			else _menu2.CheckMenuRadioItem(900, 903, 900 + properties.displayMode);
             _menu2.AppendMenuSeparator();
 			if(properties.tagMode!=1){
