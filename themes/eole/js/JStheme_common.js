@@ -856,7 +856,8 @@ oTooltip = function (varName) {
         // Preserve its font policy, including its Eole overlay buttons.
         if (typeof tooltip !== 'undefined' && tooltip === this.tooltip) return;
         if (typeof EoleScaling === 'undefined') return;
-        var size = EoleScaling.scale(12);
+        // Apply the Ctrl+wheel global font adjustment in addition to the interface scale.
+        var size = Math.max(1, EoleScaling.scale(12) + (globalProperties.fontAdjustement || 0));
         if (size === this.fontSize) return;
         try {
             this.tooltip.SetFont('Segoe UI', size, 0);
