@@ -351,11 +351,22 @@ class Server {
 		}
 	}
 
-	getCover(force, alb) { // stndAlb
+	async getCover(force, alb) { // stndAlb
 		const handle = $.handle(alb.focus, true);
 		if (!handle) return;
-		const g_img = utils.GetAlbumArtV2(handle, 0, false);
-		if (g_img) return;
+		// Check only the front cover, independently of the displayed cover type,
+		// using the async API so slow sources do not block the UI.
+		try {
+			const g_img = await utils.GetAlbumArtAsyncV2(0, handle, 0, false, false, false);
+			if (g_img && g_img.image) return;
+		} catch(e) {}
+		const current = $.handle(panel.id.focus, true);
+		if (!current || !current.Compare(handle)) return; // The item changed while waiting; do not use the new item's metadata for the old album.
+		this.runCoverDownload(handle, force, alb);
+	}
+
+	// Download side of getCover, called after the async check finds no local front cover.
+	runCoverDownload(handle, force, alb) {
 		const covCanBeSaved = !handle.RawPath.startsWith('fy+') && !handle.RawPath.startsWith('3dydfy:') && !handle.RawPath.startsWith('http');
 		const sw = cfg.dlLfmCov && covCanBeSaved ? 1 : cfg.dlRevImg ? 0 : 2;
 		let lfm_cov;
@@ -528,16 +539,11 @@ class Server {
 			const lfm_cov = new LfmAlbum(() => lfm_cov.onStateChange());
 			lfm_cov.search(a, l, false, pe, fe, l, false, true);
 		} else {
-			const metadb = lib.inLibrary(2, a, l);
-			if (metadb) {
-				const g_img = utils.GetAlbumArtV2(metadb, 0, false);
-				if (g_img) return;
-			} else {
-				const pth = panel.getPth('img', panel.id.focus, a, l, '', cfg.supCache);
-				if (img.chkPths(pth.pe, pth.fe, 2)) return;
-				const lfm_cov = new LfmAlbum(() => lfm_cov.onStateChange());
-				lfm_cov.search(a, l, false, pth.pe[cfg.supCache], pth.pe[cfg.supCache] + pth.fe, l, true, true);
-			}
+			if (lib.inLibrary(2, a, l)) return; // In-library items have no remote fallback; the old synchronous art check did nothing in either branch.
+			const pth = panel.getPth('img', panel.id.focus, a, l, '', cfg.supCache);
+			if (img.chkPths(pth.pe, pth.fe, 2)) return;
+			const lfm_cov = new LfmAlbum(() => lfm_cov.onStateChange());
+			lfm_cov.search(a, l, false, pth.pe[cfg.supCache], pth.pe[cfg.supCache] + pth.fe, l, true, true);
 		}
 	}
 

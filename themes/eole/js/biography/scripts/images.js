@@ -4,6 +4,8 @@ class Images {
 	constructor() {
 		this.artist = '';
 		this.blur = null;
+		this.bgSrcKey = ''; // Key of the cover cached in this.blur (when populated from the cover slot)
+		this.pendingArt = {}; // In-flight GetAlbumArtAsync requests
 		this.counter = 0;
 		this.cur = null;
 		this.cur_artist = '';
@@ -14,10 +16,11 @@ class Images {
 		this.nw = 10;
 		this.removed = 0;
 		this.themed = null;
+		this.tfCache = null; // Lazily created title-format evaluator for the Eole cover cache key
 		this.x = 0;
 		this.y = 0;
 		this.exclArr = [6467, 6473, 6500, 24104, 24121, 34738, 29520, 35875, 37235, 47700, 52526, 68626, 86884, 92172];
-		this.ext = ['.jpg', '.png', 'webp', '.gif', '.bmp', '.jpeg'];
+		this.ext = ['.jpg', '.png', '.webp', '.gif', '.bmp', '.jpeg'];
 
 		this.art = {
 			allFilesLength: 0,
@@ -59,6 +62,8 @@ class Images {
 			list: [],
 			newBlur: false,
 			blur: null,
+			bgSrc: null, // Cached album cover for the current item {key, image, path, embedded}
+			artSrc: null, // Cached artist image (art_id 4) {key, alb, image, path, embedded}; key includes the track path and alb enables same-album fallback
 			selection: $.jsonParse(ppt.loadCovSelFb, [0, 1, 2, 3, 4])
 		}
 
@@ -199,6 +204,7 @@ class Images {
 			}
 		});
 
+		// Load only user-supplied backup stubs; automatic stub capture is disabled.
 		for (let i = 0; i < 5; i++) {
 			if (!this.stub[i].user) {
 				const pth = i != 4 ? 'cov' : 'art';
@@ -317,36 +323,25 @@ class Images {
 	blurImage(image, o) {
 		if (!image || !panel.w || !panel.h) return;
 		if (this.covBlur() && this.cov.newBlur) {
-			let handle = null;
+			const handle = $.handle(panel.id.focus);
+			const f = this.covFallback(handle); // Share the unified fallback chain with the main cover image
 			this.cov.blur = null;
-			if (cfg.cusCov && !ppt.covType) {
-				this.chkPths(cfg.cusCovPaths, '', 1, true);
+			this.bgSrcKey = '';
+			if (f.kind === 'slot') {
+				this.cov.blur = f.image;
+				this.bgSrcKey = handle ? this.covKey(handle) + ppt.covType : '';
+			} else if (f.kind === 'custom') {
+				this.cov.blur = gdi.Image(f.path);
+				this.bgSrcKey = this.slotKey();
+			} else if (f.kind === 'disk' || f.kind === 'rev' || f.kind === 'cache') {
+				this.cov.blur = gdi.Image(f.path);
+			} else {
+				this.cov.blur = f.image;
 			}
-			if (!this.cov.blur) {
-				handle = $.handle(panel.id.focus);
-				if (handle) this.cov.blur = utils.GetAlbumArtV2(handle, ppt.covType, !ppt.covType ? false : true);
-			}
-			if (!this.cov.blur && !ppt.covType) {
-				const pth_cov = panel.getPth('cov', panel.id.focus).pth;
-				this.ext.some(v => {
-					if ($.file(pth_cov + v)) {
-						this.cov.blur = gdi.Image(pth_cov + v);
-						return true;
-					}
-				});
-			}
-			if (!this.cov.blur && !ppt.covType) {
-				const a = name.albumArtist(panel.id.focus);
-				const l = name.album(panel.id.focus);
-				const pth_cov = [panel.getPth('cov', panel.id.focus).pth, panel.getPth('img', panel.id.focus, a, l).pth];
-				this.chkPths(pth_cov, '', 1);
-			}
-			if (!this.cov.blur && !ppt.covType)
-				if (handle) this.cov.blur = utils.GetAlbumArtV2(handle, 0);
-			if (!this.cov.blur) this.cov.blur = this.stub.default[0].Clone(0, 0, this.stub.default[0].Width, this.stub.default[0].Height);
 			this.cov.newBlur = false;
 			if (this.cov.blur && !ppt.blurAutofill) this.cov.blur = this.cov.blur.Resize(panel.w, panel.h);
 		}
+		if (!this.covBlur()) this.bgSrcKey = ''; // In normal mode the background comes from the current photo, not the cover slot
 		if (this.covBlur() && this.cov.blur) image = this.cov.blur.Clone(0, 0, this.cov.blur.Width, this.cov.blur.Height); // clone to stop blurring same img more than once
 		image = ppt.blurAutofill ? this.format(image, 1, 'crop', panel.w, panel.h, 'blurAutofill', o) : this.format(image, 1, 'stretch', panel.w, panel.h, 'blurStretch', o);
 		const i = $.gr(panel.w, panel.h, true, (g, gi) => {
@@ -372,6 +367,148 @@ class Images {
 			}
 		});
 		return i;
+	}
+
+	covKey(handle) {
+		// Derive the album key from the supplied handle. Do not use name.albID/$.eval here:
+		// they evaluate the focused item, which would assign late results to the wrong key.
+		if (!handle) return '';
+		let k = '';
+		try { k = FbTitleFormat(cfg.tf.albumArtist + cfg.tf.album + '%discnumber%%date%').EvalWithMetadb(handle); } catch (e) { k = ''; }
+		return k || handle.Path;
+	}
+
+	artKey(handle) {
+		// Include the track path so each track in the same album checks its own artist image.
+		if (!handle) return '';
+		return this.covKey(handle) + 4 + (handle.Path || '');
+	}
+
+	slotKey() {
+		const handle = $.handle(panel.id.focus);
+		return handle ? this.covKey(handle) + ppt.covType : '';
+	}
+
+	deferImg(ca, image, key, embedded, view, aKey, type) {
+		// Defer materialising the image so the click/display path stays responsive; abandon it if the view, slot key, or type changed.
+		setTimeout(() => {
+			if (ppt.artistView !== view) return;
+			const h = $.handle(panel.id.focus);
+			if (!h || (view ? this.artKey(h) : this.covKey(h) + type) !== aKey) return;
+			if (!ca.cacheHit(key)) ca.cacheIt(image, key, embedded);
+		}, 0);
+	}
+
+	coverCachePth(handle) {
+		// Look up the cover already cached by Eole: <profile>\wsh-data\eole-img-cache\<crc32>.jpg
+		if (!handle) return '';
+		if (!this.tfCache) this.tfCache = FbTitleFormat('$if(%album artist%,$if(%album%,$crc32(%album artist%##%album%),undefined),undefined)');
+		let key = '';
+		try { key = this.tfCache.EvalWithMetadb(handle); } catch (e) { return ''; }
+		key = (key || '').toLowerCase();
+		if (!key || key === 'undefined') return '';
+		const pth = fb.ProfilePath + 'wsh-data\\eole-img-cache\\' + key + '.jpg';
+		return $.file(pth) ? pth : '';
+	}
+
+	applyBgSlot() {
+		// Apply a cached cover slot before drawing if the cache path missed it earlier.
+		if (!ui.style.isBlur || this.themed || !this.covBlur() || !this.cov.bgSrc) return;
+		const bgKey = this.slotKey();
+		if (!bgKey || this.cov.bgSrc.key !== bgKey || this.bgSrcKey === bgKey) return;
+		this.cov.blur = this.cov.bgSrc.image;
+		const b = this.blurImage(this.cov.blur, {});
+		if (!b) return;
+		this.blur = b;
+		this.bgSrcKey = bgKey;
+		const ca = this.cache();
+		const e = ca.cache[ca.pth];
+		if (e && e.img) {
+			e.blur = b;
+			e.bgSrcKey = bgKey;
+		}
+	}
+
+	covFallback(handle) {
+		// Unified cover fallback for the main image and background:
+		// custom -> slot -> disk -> Eole cover cache -> rev_img (front only) -> user stub -> watermark.
+		if (cfg.cusCov && !ppt.covType) {
+			const p = this.chkPths(cfg.cusCovPaths, '', 3, true);
+			if (p) return { kind: 'custom', path: p, embedded: false };
+		}
+		const key = handle ? this.covKey(handle) + ppt.covType : '';
+		if (key && this.cov.bgSrc && this.cov.bgSrc.key === key && isImage(this.cov.bgSrc.image)) {
+			return { kind: 'slot', image: this.cov.bgSrc.image, path: this.cov.bgSrc.path, embedded: this.cov.bgSrc.embedded };
+		}
+		if (!ppt.covType) { // Disk and rev_img fallbacks apply only to the front cover; other types use their own stub
+			const pth_cov = panel.getPth('cov', panel.id.focus).pth;
+			for (let i = 0; i < this.ext.length; i++) {
+				if ($.file(pth_cov + this.ext[i])) return { kind: 'disk', path: pth_cov + this.ext[i], embedded: false };
+			}
+			const cache = this.coverCachePth(handle); // Use Eole's cached cover if the theme has already fetched this album.
+			if (cache) return { kind: 'cache', path: cache, embedded: false };
+			const a = name.albumArtist(panel.id.focus);
+			const l = name.album(panel.id.focus);
+			const p = this.chkPths([panel.getPth('img', panel.id.focus, a, l).pth], '', 3);
+			if (p) return { kind: 'rev', path: p, embedded: false };
+		}
+		const id = ppt.covType;
+		if (this.stub[id] && this.stub[id].user) return { kind: 'user', image: this.stub[id].user, path: this.stub[id].path };
+		return { kind: 'wm', image: this.stub.default[ppt.artistView || id === 4 ? 1 : 0] };
+	}
+
+	applyCovFallback(handle) {
+		// Apply the cover fallback immediately while the async request is in flight.
+		if (ppt.artistView) return;
+		const f = this.covFallback(handle);
+		if (f.kind === 'slot') {
+			const pth = f.path + (f.embedded ? ppt.covType : '');
+			const aKey = handle ? this.covKey(handle) + ppt.covType : '';
+			if (!this.cache().cacheHit(pth)) this.deferImg(this.cache(), f.image, pth, f.embedded, false, aKey, ppt.covType);
+		} else if (f.kind === 'custom' || f.kind === 'disk' || f.kind === 'rev' || f.kind === 'cache') {
+			this.loadImg(cov, f.path, true, this.cov.ix);
+		} else if (f.kind === 'user') {
+			if (!this.cache().cacheHit(f.path)) this.cache().cacheIt(f.image, f.path);
+		} else {
+			this.setStub(this.cache(), 'stub' + ppt.covType, true, ppt.covType === 4 ? 1 : 0);
+		}
+	}
+
+	applyArtFallback(handle) {
+		// Apply the artist-image fallback immediately when no photo is available: artist slot -> user stub -> watermark.
+		if (!ppt.artistView) return;
+		const slot = handle ? this.artKey(handle) : '';
+		const s = this.cov.artSrc;
+		if (s && s.image && (s.key === slot || s.alb && s.alb === this.covKey(handle))) {
+			// Use the previous track's artist image from the same album until this track's result arrives.
+			const pth = s.path + (s.embedded ? 4 : '');
+			if (!this.cache().cacheHit(pth)) this.deferImg(this.cache(), s.image, pth, s.embedded, true, slot, 4);
+		} else if (this.stub[4].user) {
+			if (!this.cache().cacheHit(this.stub[4].path)) this.cache().cacheIt(this.stub[4].user, this.stub[4].path);
+		} else {
+			this.setStub(this.cache(), 'stub4', true, 1);
+		}
+	}
+
+	bgArtDone(handle, art_id, image, image_path, embedded) {
+		// Handle a cover/artist result: populate the slot only for the current item, and keep artist results out of the cover display route.
+		// Returns true when the result has been fully handled here.
+		const isCov = art_id === ppt.covType;
+		const bgKey = isCov ? this.covKey(handle) + art_id : '';
+		if (isCov && image && image_path && bgKey === this.slotKey()) this.cov.bgSrc = { key: bgKey, image: image, path: image_path, embedded: embedded }; // Store in the current slot
+		if (art_id === 4) { // Artist image: populate the slot for the current item only; prefetched results must not enter the album cover route.
+			const artKey = this.artKey(handle);
+			const cur = $.handle(panel.id.focus);
+			if (image && image_path && cur && this.artKey(cur) === artKey) this.cov.artSrc = { key: artKey, alb: this.covKey(handle), image: image, path: image_path, embedded: embedded };
+			if (ppt.artistView && this.art.images.length && ppt.cycPhoto) return true; // While photos are cycling, only update the slot and keep the displayed photo.
+			if (!ppt.artistView && !ppt.loadCovAllFb && !isCov) return true;
+		}
+		if (!ppt.artistView || art_id === 4) return false; // Album view, or an artist image (type 4): continue through the normal display route.
+		if (image && image_path) {
+			this.loadCycCov(handle, art_id, image, image_path); // Build the cycle list as usual.
+			if (isCov && this.covBlur()) window.Repaint(); // Background application is handled by applyBgSlot during draw.
+		}
+		return true; // Artist view: non-artist results must not enter the display route.
 	}
 
 	cache() {
@@ -437,28 +574,29 @@ class Images {
 	}
 
 	checkUserStub(type, handle) {
-		switch (type) {
-			case 'art': {
-				if (this.stub[4].user) break;
-				const stubArtUser = utils.GetAlbumArtV2(handle, 4);
-				if (stubArtUser) stubArtUser.SaveAs(this.stub.art.file);
-				if ($.file(this.stub.art.file)) {
-					this.stub[4].user = gdi.Image(this.stub.art.file);
-					this.stub[4].path = this.stub.art.file;
-				}
-				break;
-			}
-			case 'cov': {
-				if (this.stub[0].user) break;
-				const stubCovUser = utils.GetAlbumArtV2(handle, 0);
-				if (stubCovUser) stubCovUser.SaveAs(this.stub.cov.file);
-				if ($.file(this.stub.cov.file)) {
-					this.stub[0].user = gdi.Image(this.stub.cov.file);
-					this.stub[0].path = this.stub.cov.file;
-				}
-				break;
-			}
-		}
+		// Automatic capture/saving of UserStub images is disabled because it can turn another item's artwork into the global placeholder.
+		// switch (type) {
+		// 	case 'art': {
+		// 		if (this.stub[4].user) break;
+		// 		const stubArtUser = utils.GetAlbumArtV2(handle, 4);
+		// 		if (stubArtUser) stubArtUser.SaveAs(this.stub.art.file);
+		// 		if ($.file(this.stub.art.file)) {
+		// 			this.stub[4].user = gdi.Image(this.stub.art.file);
+		// 			this.stub[4].path = this.stub.art.file;
+		// 		}
+		// 		break;
+		// 	}
+		// 	case 'cov': {
+		// 		if (this.stub[0].user) break;
+		// 		const stubCovUser = utils.GetAlbumArtV2(handle, 0);
+		// 		if (stubCovUser) stubCovUser.SaveAs(this.stub.cov.file);
+		// 		if ($.file(this.stub.cov.file)) {
+		// 			this.stub[0].user = gdi.Image(this.stub.cov.file);
+		// 			this.stub[0].path = this.stub.cov.file;
+		// 		}
+		// 		break;
+		// 	}
+		// }
 	}
 
 	chkPths(pths, fn, type, cusCovPaths) {
@@ -504,6 +642,12 @@ class Images {
 
 	clearCovCache() {
 		cov.cache = {};
+	}
+	clearRequestState() {
+		this.cov.bgSrc = null;
+		this.bgSrcKey = '';
+		this.cov.artSrc = null;
+		this.pendingArt = {};
 	}
 
 	clearCache() {
@@ -559,6 +703,7 @@ class Images {
 			return;
 		}
 		if (ui.style.isBlur) {
+			this.applyBgSlot(); // Ensure a cached background slot is applied before drawing.
 			const bImg = !this.themed ? this.blur : this.themed;
 			if (bImg) gr.DrawImage(bImg, 0, 0, panel.w, panel.h, 0, 0, bImg.Width, bImg.Height);
 		}
@@ -627,7 +772,10 @@ class Images {
 					image = image.Clone(ix, iy, iw, ih);
 				}
 				if (caller == 'blurAutofill') return image;
-				if (type == 'circular') this.circularMask(image, image.Width, image.Height);
+				if (type == 'circular') {
+					image = image.Clone(0, 0, image.Width, image.Height); // Clone before masking so shared slot/background images are not permanently rounded.
+					this.circularMask(image, image.Width, image.Height);
+				}
 				if (!border) image = image.Resize(w, h, 2);
 				if (caller == 'filmStrip') return image;
 				break;
@@ -773,7 +921,7 @@ class Images {
 	}
 
 	getCovImages() {
-		if (ppt.artistView || !this.cov.cycle || panel.alb.ix) return false;
+		if (!this.cov.cycle || panel.alb.ix) return false; // Cycle mode also prefetches in artist view; display below is guarded by !ppt.artistView.
 		if (!panel.lock) this.setAlbID();
 		const new_album = this.id.albCyc != this.id.curAlbCyc || !this.id.albCyc;
 		if (ppt.loadCovFolder && !panel.lock) this.cov.folder = panel.cleanPth(cfg.albCovFolder, panel.id.focus);
@@ -804,10 +952,33 @@ class Images {
 			}
 			if (ppt.loadCovAllFb) {
 				const handle = $.handle(panel.id.focus);
-				if (handle) this.cov.selFiltered.forEach(v => this.getImg(handle, v, false));
+				if (!ppt.artistView) { // Artist view prefetches only; do not show a placeholder
+					const sid = this.cov.selFiltered[0];
+					if (this.stub[sid].user) this.cache().cacheIt(this.stub[sid].user, this.stub[sid].path);
+					else this.setStub(this.cache(), 'stub' + sid, true, sid === 4 ? 1 : 0);
+				}
+				if (handle) this.cov.selFiltered.forEach(v => this.getImg(handle, v, false)); // Prefetch the selected cover types.
 				else if (!ppt.loadCovFolder || !this.cov.images.length) return false;
+			} else { // Folder cycle: displayed images come from the folder, but a cover-based background still needs the selected cover type.
+				if (!ppt.artistView) { // Artist view prefetches only; do not show a placeholder
+					const sid = this.cov.selFiltered[0];
+					if (this.stub[sid].user) this.cache().cacheIt(this.stub[sid].user, this.stub[sid].path);
+					else this.setStub(this.cache(), 'stub' + sid, true, sid === 4 ? 1 : 0);
+				}
+				const handle = $.handle(panel.id.focus);
+				const key = handle ? this.covKey(handle) + ppt.covType : '';
+				if (key && !(this.cov.bgSrc && this.cov.bgSrc.key === key)) {
+					this.getImg(handle, ppt.covType, false);
+				}
+				if (!ppt.artistView && handle && ppt.covType !== 4) { // Also prefetch the artist image in folder cycle mode.
+					const artKey = this.artKey(handle);
+					if (!(this.cov.artSrc && this.cov.artSrc.key === artKey && this.cov.artSrc.image)) {
+						this.getImg(handle, 4, false);
+					}
+				}
 			}
 		}
+		if (ppt.artistView) return false; // Artist view does not display cover cycles here; continue with the standard album fallback.
 		if (!new_album || !ppt.loadCovAllFb) {
 			const key = this.cov.images[this.cov.ix];
 			if (!key) return false;
@@ -817,7 +988,6 @@ class Images {
 	}
 
 	getFbImg() {
-		if (ppt.artistView && this.art.images.length && ppt.cycPhoto) return;
 		const forceStnd = this.forceStnd();
 		this.cov.ix = this.cov.cycle && !panel.alb.ix ? this.cov.cycle_ix : panel.alb.ix + 1000000;
 		this.blurCheck();
@@ -847,7 +1017,7 @@ class Images {
 		if ((forceStnd || !panel.alb.ix) && cfg.cusCov && !ppt.artistView && !ppt.covType) {
 			if (this.chkPths(cfg.cusCovPaths, '', 0, true)) return;
 		}
-		if (!forceStnd && (panel.art.ix && panel.art.ix < panel.art.list.length && ppt.artistView)) { // !stndBio
+		if (!forceStnd && (panel.art.ix && panel.art.ix < panel.art.list.length && ppt.artistView) && !(this.art.images.length && ppt.cycPhoto)) { // !stndBio (skip fallback while photos are available)
 			const a_handle = lib.inLibrary(3, this.artist);
 			if (a_handle) {
 				this.getImg(a_handle, 4, false);
@@ -859,9 +1029,19 @@ class Images {
 		// stndAlb
 		const handle = $.handle(panel.id.focus);
 		if (handle) {
-			let id = ppt.artistView ? 4 : ppt.covType;
-			if (!ppt.loadCovAllFb || forceStnd || ppt.artistView) this.getImg(handle, id, this.stub[id].panel ? false : !ppt.covType || ppt.artistView ? false : true);
-			else {
+			let id = ppt.covType; // Prefetch the album cover in both views.
+			if (!ppt.loadCovAllFb || forceStnd || ppt.artistView) {
+				this.getImg(handle, id, this.stub[id].panel ? false : !ppt.covType || ppt.artistView ? false : true);
+				if (ppt.covType !== 4 && // Also prefetch the artist image unless we are already displaying one in photo-cycle mode.
+					!(ppt.artistView && this.art.images.length && ppt.cycPhoto)) {
+					const artKey = this.artKey(handle);
+					if (!(this.cov.artSrc && this.cov.artSrc.key === artKey && this.cov.artSrc.image)) {
+						this.getImg(handle, 4, false);
+					}
+				}
+				// Apply the unified fallback immediately while the async result is pending; a real result replaces it later.
+				if (!ppt.artistView) this.applyCovFallback(handle);
+			} else {
 				id = this.cov.selFiltered[0];
 				let image = null;
 				if (cov.cacheHit(this.stub[id].path)) return;
@@ -879,14 +1059,29 @@ class Images {
 
 	getImages(force) {
 		if (ppt.text_only && !ui.style.isBlur && !ppt.showFilmStrip) return;
+		if (force) this.clearRequestState();
 		if (ppt.artistView && ppt.cycPhoto) {
 			if (!panel.art.ix) this.artistReset(force);
 			this.getArtImg();
-		} else this.getFbImg();
+		}
+		this.getFbImg(); // Always go through getFbImg for prefetching and fallback handling.
 	}
 
 	getImg(handle, id, needStub) {
 		this.cur_handle = handle;
+		const qKey = handle ? this.covKey(handle) + id : '';
+		if (qKey && id === ppt.covType && !ppt.loadCovAllFb && this.cov.bgSrc && this.cov.bgSrc.key === qKey) {
+			if (!ppt.artistView && !this.blackListed(this.cov.bgSrc.path)) {
+				const key = this.cov.bgSrc.path + (this.cov.bgSrc.embedded ? id : '');
+				if (!this.cache().cacheHit(key)) this.deferImg(this.cache(), this.cov.bgSrc.image, key, this.cov.bgSrc.embedded, false, qKey, id);
+			}
+			return;
+		}
+		const pendingKey = handle ? (id === 4 ? this.artKey(handle) : this.covKey(handle)) + id : '';
+		if (pendingKey) {
+			if (this.pendingArt[pendingKey]) return;
+			this.pendingArt[pendingKey] = true;
+		}
 		utils.GetAlbumArtAsync(0, handle, id, needStub);
 	}
 
@@ -983,6 +1178,7 @@ class Images {
 
 	grab(force) {
 		if (panel.block()) return this.get = true;
+		if (force) this.clearRequestState();
 		this.getArtImg(true);
 		if (force) this.getFbImg();
 	}
@@ -1100,13 +1296,6 @@ class Images {
 	loadAltCov(handle, n) {
 		let a, l;
 		switch (n) {
-			case 0: // stndAlb !fbImg: chkCov save pths: if !found chk/save stubCovUser
-				a = name.albumArtist(panel.id.focus);
-				l = name.album(panel.id.focus);
-				if (this.chkPths([panel.getPth('cov', panel.id.focus).pth, panel.getPth('img', panel.id.focus, a, l).pth], '', 0)) return true;
-				if (cov.cacheHit(this.stub.cov.path)) return true;
-				this.checkUserStub('cov', handle);
-				return false;
 			case 1: { // !stndAlb inLib !fbImg: chkCov save pths: if !found getRevImg else load stub || metadb
 				a = panel.alb.list[panel.alb.ix].artist;
 				l = panel.alb.list[panel.alb.ix].album;
@@ -1127,7 +1316,10 @@ class Images {
 
 	loadArtImage() {
 		if (this.art.images.length && ppt.cycPhoto) this.loadImg(art, this.art.images[this.art.ix], true, this.art.ix);
-		else if (!this.init) this.getFbImg();
+		else if (!this.init) {
+			this.getFbImg(); // Start the request and register it as in flight.
+			this.applyArtFallback($.handle(panel.id.focus)); // Apply the artist-image fallback immediately when no photo is available.
+		}
 	}
 
 	loadCycCov(handle, art_id, image, image_path) { // stndAlb
@@ -1202,12 +1394,9 @@ class Images {
 		}
 		if (!image) {
 			if (ppt.artistView) {
-				if (art.cacheHit(this.stub[art_id].path)) return;
-				this.checkUserStub('art', handle);
-				if (this.stub[art_id].user) {
-					image = this.stub[art_id].user;
-					image_path = this.stub[art_id].path;
-				}
+				// Empty artist result: apply the unified fallback, as the original code did for each empty result.
+				this.applyArtFallback(handle);
+				return;
 			} else {
 				if (ppt.loadCovAllFb) art_id = this.cov.selFiltered[0];
 				if (cov.cacheHit(this.stub[art_id].path)) return;
@@ -1258,14 +1447,20 @@ class Images {
 	}
 
 	on_get_album_art_done(handle, art_id, image, image_path) {
+		if (handle) delete this.pendingArt[(art_id === 4 ? this.artKey(handle) : this.covKey(handle)) + art_id];
 		const embedded = handle.Path == image_path;
+		if (this.bgArtDone(handle, art_id, image, image_path, embedded)) return; // Store the result in the appropriate slot and block artist results from the cover route.
 		const forceStnd = this.forceStnd();
 		if (!this.cur_handle || !this.cur_handle.Compare(handle) || image && this.cache().cacheHit(image_path + (!embedded ? '' : art_id))) return;
 		if (!forceStnd && this.loadCycCov(handle, art_id, image, image_path)) return;
 		if (!forceStnd && panel.alb.ix && panel.alb.ix < panel.alb.list.length && !image && !ppt.artistView) return this.loadAltCov(handle, 1);
-		if (!image && !ppt.artistView && (!art_id || ppt.loadCovAllFb) && (!panel.alb.ix || forceStnd)) {
-			if (this.loadAltCov(handle, 0)) return;
-			if (ppt.loadCovAllFb) art_id = this.cov.selFiltered[0];
+		if (!image && !ppt.artistView && !ppt.loadCovAllFb && (!panel.alb.ix || forceStnd)) {
+			// Standard album, non-cyclic: apply the unified fallback as the original did for each empty result.
+			this.applyCovFallback(handle);
+			return;
+		}
+		if (!image && !ppt.artistView && ppt.loadCovAllFb && (!panel.alb.ix || forceStnd)) {
+			art_id = this.cov.selFiltered[0];
 			if (this.stub[art_id].user) {
 				image = this.stub[art_id].user;
 				image_path = this.stub[art_id].path;
@@ -1319,9 +1514,11 @@ class Images {
 
 	on_playback_new_track(force) {
 		this.resetCounters();
+		if (force) this.clearRequestState();
 		if (!panel.updateNeeded() && !force) return;
 		if (panel.block()) {
 			this.get = true;
+			if (!ppt.text_only || ui.style.isBlur || ppt.showFilmStrip) this.getFbImg(); // Prefetch cover/artist images even while hidden, so the slot is ready when the panel becomes visible.
 			filmStrip.logScrollPos();
 			this.artistReset();
 		} else {
@@ -1329,7 +1526,8 @@ class Images {
 				filmStrip.logScrollPos();
 				this.artistReset();
 				this.getArtImg();
-			} else this.getFbImg();
+			}
+			this.getFbImg(); // Always go through getFbImg for prefetching and fallback handling.
 			this.get = false;
 		}
 	}
@@ -1345,6 +1543,7 @@ class Images {
 		if (ppt.artistView) {
 			if (this.init) this.artistReset();
 			this.getArtImg();
+			this.getFbImg(); // Always go through getFbImg for prefetching; it returns early when photos are displayed.
 		} else {
 			this.getFbImg();
 			if (this.init) {
@@ -1365,14 +1564,18 @@ class Images {
 		}
 		this.id.curImg = this.id.img;
 		this.id.img = this.cur_pth();
-		if (this.id.curImg != this.id.img) this.style.alpha = this.transition.level;
-		else this.style.alpha = 255;
-		timer.clear(timer.transition);
-		timer.transition.id = setInterval(() => {
-			this.style.alpha = Math.min(this.style.alpha *= this.transition.incr, 255);
-			txt.paint();
-			if (this.style.alpha == 255) timer.clear(timer.transition);
-		}, 12);
+		if (this.id.curImg != this.id.img) {
+			this.style.alpha = this.transition.level;
+			timer.clear(timer.transition);
+			timer.transition.id = setInterval(() => {
+				this.style.alpha = Math.min(this.style.alpha *= this.transition.incr, 255);
+				txt.paint();
+				if (this.style.alpha == 255) timer.clear(timer.transition);
+			}, 12);
+		} else if (!timer.transition.id) {
+			this.style.alpha = 255;
+			txt.paint(); // Even an unchanged image still needs a repaint (for example, when the seeker moves).
+		}
 	}
 
 	pth() {
@@ -1751,7 +1954,9 @@ class ImageCache {
 				const start = Date.now();
 				const o = this.cache[key] = {};
 				o.img = img.cur = img.process(image, this.type, o);
+				o.bgSrcKey = img.bgSrcKey; // Keep the background source key with the cached entry.
 				o.filmID = filmStrip.id();
+				o.circular = img.isType('Circ'); // Record the circular style used while rendering so cacheHit can invalidate it.
 				o.time = Date.now() - start;
 			}
 			this.pth = key;
@@ -1766,18 +1971,22 @@ class ImageCache {
 	}
 
 	cacheHit(key) {
+		if (this.type != ppt.artistView) return false; // Caches from the other view must not match (symmetric with cacheIt).
 		if (ppt.text_only && !ui.style.isBlur) {
 			this.pth = key;
 			return;
 		}
 		const o = this.cache[key];
 		const id = filmStrip.id();
-		if (!o || !o.img || o.filmID.id != id.id || o.filmID.bor != id.bor || img.refl.adjust) return false;
+		if (!o || !o.img || o.filmID.id != id.id || o.filmID.bor != id.bor || img.refl.adjust || o.circular !== img.isType('Circ')) return false; // A circular-style change invalidates the cached rendering.
 		img.x = o.x;
 		seeker.counter.x = o.counter_x;
 		img.y = o.y;
 		seeker.counter.y = o.counter_y;
-		if (ui.style.isBlur && o.blur && !(ppt.img_only && img.style.crop)) img.blur = o.blur;
+		if (ui.style.isBlur && o.blur && !(ppt.img_only && img.style.crop)) {
+			img.blur = o.blur;
+			img.bgSrcKey = o.bgSrcKey || ''; // Restore the background source key along with the cached background.
+		}
 		img.cur = o.img;
 		this.pth = key;
 		if (this.type && !img.art.images.length || !this.type && !img.cov.images.length) filmStrip.check();
@@ -1856,7 +2065,7 @@ class Seeker {
 			this.bar.y5 = (panel.h - panel.filmStripSize.b) * 0.97;
 		}
 		if (ppt.imgSeeker && ppt.imgSeekerDots == 1) { // dots
-			gr.SetSmoothingMode(2);
+			//gr.SetSmoothingMode(2);
 			prog = this.dn ? $.clamp(panel.m.x - this.bar.x2 - this.bar.grip_h / 2, this.prog.min, this.prog.max) : (ppt.artistView ? img.art.ix + 0.5 : img.cov.ix + 0.5) * this.bar.w1 / this.imgNo - (this.bar.grip_h - this.bar.dot_w) / 2;
 			for (let i = 0; i < this.imgNo; i++) {
 				gr.FillEllipse(this.bar.x2 + ((i + 0.5) / this.imgNo) * this.bar.w1, this.bar.y2, this.bar.dot_w, this.bar.h, RGB(245, 245, 245));
@@ -1864,7 +2073,7 @@ class Seeker {
 			}
 			gr.FillEllipse(this.bar.x2 + prog, this.bar.y3 - this.bar.gripOffset, this.bar.grip_h, this.bar.grip_h, RGB(245, 245, 245));
 			gr.DrawEllipse(this.bar.x2 + prog, this.bar.y3 - this.bar.gripOffset, this.bar.grip_h, this.bar.grip_h, ui.style.l_w, RGB(128, 128, 128));
-			gr.SetSmoothingMode(0);
+			//gr.SetSmoothingMode(0);
 		}
 		
 		if (ppt.imgSeeker && ppt.imgSeekerDots == 0) { // bar
