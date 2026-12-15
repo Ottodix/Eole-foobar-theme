@@ -2609,7 +2609,7 @@ oHeaderBar = function(name) {
 		this.hide_bt_off = gdi.CreateImage(this.hscr_btn_w, this.h);
 		gb = this.hide_bt_off.GetGraphics();
 			gb.FillSolidRect(this.hscr_btn_w-1, 0, 1, this.h, colors.sidesline);
-			var arrow = gdi.LoadSVG(theme_img_path + "\\icons"+icon_theme_subfolder+"\\arrow_right.svg",EoleScaling.scale(7));
+			var arrow = gdi.LoadSVG(theme_img_path + "\\icons"+icon_theme_subfolder+"\\arrow_right.svg",EoleScaling.scale(8));
 			gb.DrawImage(arrow, Math.round(this.hscr_btn_w/2-arrow.Width/2), Math.round(this.h/2-arrow.Height/2), arrow.Width, arrow.Height, 0, 0, arrow.Width, arrow.Height);
 		this.hide_bt_off.ReleaseGraphics(gb);
 		this.hide_bt_ov = gdi.CreateImage(this.hscr_btn_w, this.h);

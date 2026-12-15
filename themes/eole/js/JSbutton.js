@@ -61,7 +61,7 @@ function JSButton(x, y, w, h, label, name, tooltip_text, fonDown, fonUp, fonDble
 		this.img_x_adjustement = value;	
 	}		
 	this.imgYAdjust = function (value){
-		this.img_y_adjustement = value;		
+		this.img_y_adjustement = value;
 	}	
 	this.txtXAdjust = function (value){
 		this.txt_x_adjustement = value;	

@@ -49,22 +49,18 @@ var main_txt_space = 0;
 var black_images, white_images;
 function get_images() {
     // Header has a solid background; keep the shared cover-overlay SVG untouched.
-    function reduceIcon(filename) {
-        var svg = utils.ReadTextFile(filename).replace(/<ellipse\b[^>]*fill="url\(#SVGID_1_\)"[^>]*\/>/, '');
-        return gdi.LoadSVG(svg, EoleScaling.scale(32));
-    }
     black_images = {
-        playlist_decrease_icon : gdi.LoadSVG(theme_img_path + "\\icons\\filter_increase.svg",EoleScaling.scale(24)),
-        playlist_decrease_hover_icon : gdi.LoadSVG(theme_img_path + "\\icons\\filter_increase_hover.svg",EoleScaling.scale(24)),
-        filters_reduce_icon : reduceIcon(theme_img_path + "\\icons\\filter_decrease.svg"),
-        filters_reduce_hover_icon : reduceIcon(theme_img_path + "\\icons\\filter_decrease_hover.svg"),
+        playlist_decrease_icon : gdi.LoadSVG(theme_img_path + "\\icons\\arrow_down.svg",EoleScaling.scale(14)),
+        playlist_decrease_hover_icon : gdi.LoadSVG(theme_img_path + "\\icons\\arrow_down_hover.svg",EoleScaling.scale(14)),
+        filters_reduce_icon : gdi.LoadSVG(theme_img_path + "\\icons\\arrow_up.svg",EoleScaling.scale(14)),
+        filters_reduce_hover_icon :  gdi.LoadSVG(theme_img_path + "\\icons\\arrow_up_hover.svg",EoleScaling.scale(14)),
     }
     white_images = {
-        playlist_decrease_icon : gdi.LoadSVG(theme_img_path + "\\icons\\white\\filter_increase.svg",EoleScaling.scale(24)),
-        playlist_decrease_hover_icon : gdi.LoadSVG(theme_img_path + "\\icons\\white\\filter_increase_hover.svg",EoleScaling.scale(24)),
-        filters_reduce_icon : reduceIcon(theme_img_path + "\\icons\\white\\filter_decrease.svg"),
-        filters_reduce_hover_icon : reduceIcon(theme_img_path + "\\icons\\white\\filter_decrease_hover.svg"),
-    }
+        playlist_decrease_icon : gdi.LoadSVG(theme_img_path + "\\icons\\white\\arrow_down.svg",EoleScaling.scale(14)),
+        playlist_decrease_hover_icon : gdi.LoadSVG(theme_img_path + "\\icons\\white\\arrow_down_hover.svg",EoleScaling.scale(14)),
+        filters_reduce_icon : gdi.LoadSVG(theme_img_path + "\\icons\\white\\arrow_up.svg",EoleScaling.scale(14)),
+        filters_reduce_hover_icon : gdi.LoadSVG(theme_img_path + "\\icons\\white\\arrow_up_hover.svg",EoleScaling.scale(14)),
+    }	
 }
 get_images();
 

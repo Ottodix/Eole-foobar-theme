@@ -25,9 +25,6 @@ var filterScrollBase = Object.assign({}, cScrollBar);
 function filterPx(value) { return EoleScaling.scale(value); }
 function filterZoom(value) { return filterPx(Math.round(value * g_zoom_percent / 100)); }
 function filterRowHeight(base) { return Math.max(1, filterFontSize + filterPx(Math.floor(base * g_zoom_percent / 100) - 11)); }
-function filterImage(image) {
-    return EoleScaling.getFactor() === 1 ? image : image.Resize(Math.max(1, filterPx(image.Width)), Math.max(1, filterPx(image.Height)), 2);
-}
 function filterHitIndex(browser, x, y, offset) {
     if (x < browser.x + browser.marginLR || x >= browser.x + browser.w || y < browser.y || y >= browser.y + browser.h) return -1;
     var row = Math.floor((y + offset - browser.y - properties.first_item_top_margin) / browser.rowHeight);
@@ -849,35 +846,39 @@ oFilterBox = function() {
 		if(properties.darklayout) icon_theme_subfolder = "\\white";
 		else icon_theme_subfolder = "";
 
-		size = EoleScaling.scale(24);
+		var size = EoleScaling.scale(24);
+        var button_size = EoleScaling.scale(18);
+		
 		this.images.search_icon = gdi.LoadSVG(theme_img_path + "\\icons"+icon_theme_subfolder+"\\search_icon.svg",size);				
 		this.search_bt = new button(this.images.search_icon, this.images.search_icon, this.images.search_icon,"search_bt", "Filter items");
 
-        this.images.resetIcon_off = gdi.CreateImage(w, w);
+        this.images.resetIcon_off = gdi.CreateImage(button_size, button_size);
         gb = this.images.resetIcon_off.GetGraphics();
             gb.SetSmoothingMode(2);
-            gb.DrawLine(5, 5, w-5, w-5, 1.0, colors.normal_txt);
-            gb.DrawLine(5, w-5, w-5, 5, 1.0, colors.normal_txt);
+			var resetIcon_off_size=EoleScaling.scale(5);
+            gb.DrawLine(resetIcon_off_size, resetIcon_off_size, button_size-resetIcon_off_size, button_size-resetIcon_off_size, 1.0, colors.search_reset_icon);
+            gb.DrawLine(resetIcon_off_size, button_size-resetIcon_off_size, button_size-resetIcon_off_size, resetIcon_off_size, 1.0, colors.search_reset_icon);
             gb.SetSmoothingMode(0);
         this.images.resetIcon_off.ReleaseGraphics(gb);
 
-        this.images.resetIcon_ov = gdi.CreateImage(w, w);
+        this.images.resetIcon_ov = gdi.CreateImage(button_size, button_size);
         gb = this.images.resetIcon_ov.GetGraphics();
             gb.SetSmoothingMode(2);
-            gb.DrawLine(4, 4, w-4, w-4, 1.0, colors.normal_txt);
-            gb.DrawLine(4, w-4, w-4, 4, 1.0, colors.normal_txt);
+			var resetIcon_ov_size=EoleScaling.scale(3);
+            gb.DrawLine(resetIcon_ov_size, resetIcon_ov_size, button_size-resetIcon_ov_size, button_size-resetIcon_ov_size, 1.0, colors.search_reset_icon);
+            gb.DrawLine(resetIcon_ov_size, button_size-resetIcon_ov_size, button_size-resetIcon_ov_size, resetIcon_ov_size, 1.0, colors.search_reset_icon);
             gb.SetSmoothingMode(0);
         this.images.resetIcon_ov.ReleaseGraphics(gb);
 
-        this.images.resetIcon_dn = gdi.CreateImage(w, w);
+        this.images.resetIcon_dn = gdi.CreateImage(button_size, button_size);
         gb = this.images.resetIcon_dn.GetGraphics();
             gb.SetSmoothingMode(2);
-            gb.DrawLine(4, 4, w-4, w-4, 1.0, colors.reseticon_down);
-            gb.DrawLine(4, w-4, w-4, 4, 1.0, colors.reseticon_down);
+			var resetIcon_dn_size=EoleScaling.scale(5);
+            gb.DrawLine(resetIcon_dn_size, resetIcon_dn_size, button_size-resetIcon_dn_size, button_size-resetIcon_dn_size, 1.0, colors.reseticon_down);
+            gb.DrawLine(resetIcon_dn_size, button_size-resetIcon_dn_size, button_size-resetIcon_dn_size, resetIcon_dn_size, 1.0, colors.reseticon_down);
             gb.SetSmoothingMode(0);
         this.images.resetIcon_dn.ReleaseGraphics(gb);
 
-        ["resetIcon_off", "resetIcon_ov", "resetIcon_dn"].forEach(function(key) { this.images[key] = filterImage(this.images[key]); }, this);
         this.reset_bt = new button(this.images.resetIcon_off, this.images.resetIcon_ov, this.images.resetIcon_dn,"reset_bt", "Reset filter");
 	};
 	//this.getImages();
@@ -1092,7 +1093,7 @@ oTagSwitcherBar = function() {
 		this.hide_bt_off = gdi.CreateImage(this.hscr_btn_w, this.h);
 		gb = this.hide_bt_off.GetGraphics();
 			gb.FillSolidRect(0, 0, 1, this.h-1, colors.sidesline);
-			var arrow = gdi.LoadSVG(theme_img_path + "\\icons"+icon_theme_subfolder+"\\arrow_left.svg",EoleScaling.scale(7));
+			var arrow = gdi.LoadSVG(theme_img_path + "\\icons"+icon_theme_subfolder+"\\arrow_left.svg",EoleScaling.scale(8));
 			gb.DrawImage(arrow, Math.round(this.hscr_btn_w/2-arrow.Width/2), Math.round(this.h/2-arrow.Height/2), arrow.Width, arrow.Height, 0, 0, arrow.Width, arrow.Height);
 		this.hide_bt_off.ReleaseGraphics(gb);
 		this.hide_bt_ov = gdi.CreateImage(this.hscr_btn_w, this.h);
@@ -1107,9 +1108,9 @@ oTagSwitcherBar = function() {
 		if(properties.darklayout) icon_theme_subfolder = "\\white";
 		else icon_theme_subfolder = "";
 		if(this.hide_bt) this.setHideButton();
-		size = EoleScaling.scale(24); 
-		this.images.search_history_icon = gdi.LoadSVG(theme_img_path  + "\\icons"+icon_theme_subfolder+"\\search_history.svg",size);
-		this.images.search_history_hover_icon = gdi.LoadSVG(theme_img_path  + "\\icons"+icon_theme_subfolder+"\\search_history_hover.svg",size);		
+		size = EoleScaling.scale(12); 
+		this.images.search_history_icon = gdi.LoadSVG(theme_img_path  + "\\icons"+icon_theme_subfolder+"\\arrow_down.svg",size);
+		this.images.search_history_hover_icon = gdi.LoadSVG(theme_img_path  + "\\icons"+icon_theme_subfolder+"\\arrow_down_hover.svg",size);		
 		this.search_history_bt = new button(this.images.search_history_icon, this.images.search_history_hover_icon, this.images.search_history_hover_icon,"search_history_bt","Change grouping");		
 	};
 	this.getImages();
@@ -1140,13 +1141,11 @@ oTagSwitcherBar = function() {
 			this.items_width[i] = gr.CalcTextWidth(this.items_txt[i],filterFonts.min1);
 			total_txt_size += this.items_width[i];
 		}
-		var tx = this.x + this.margin_left;
 
-		//Draw texts	
-		brw.margin_left = 5;
-		var text_x = brw.x + brw.marginSide + brw.marginLR + brw.margin_left + brw.marginCover*2;
+		//Draw texts
+		var text_x = brw.x + this.margin_left;
 		gr.GdiDrawText(this.items_txt[this.activeItem], filterFonts.normal, colors.full_txt, text_x, this.txt_top_margin, this.w, this.h, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_NOPREFIX | DT_END_ELLIPSIS);
-		var switcher_x = gr.CalcTextWidth(this.items_txt[this.activeItem],filterFonts.normal)+text_x;
+		var switcher_x = gr.CalcTextWidth(this.items_txt[this.activeItem],filterFonts.normal)+text_x+EoleScaling.scale(4);
 		this.search_history_bt.draw(gr, switcher_x, this.y+Math.round(this.h/2 - this.images.search_history_icon.Height/2), 255);
 		
 		if(properties.showFiltersTogglerBtn) this.hide_bt.draw(gr, this.x+this.w-(this.hide_bt.w), this.y, 255);
@@ -4835,7 +4834,7 @@ function get_metrics() {
 
     ['normalWidth','hoverWidth','downWidth','activeWidth','marginTop','marginBottom'].forEach(function(key) { filterScroll[key] = filterPx(filterScrollBase[key]); });
     g_tagswitcherbar.default_height = filterPx(40);
-    g_tagswitcherbar.margin_left = filterPx(6);
+    g_tagswitcherbar.margin_left = filterPx(14);
     g_tagswitcherbar.margin_right = filterPx(2);
     if(brw) {
         if(filterScroll.enabled)  {
@@ -4886,7 +4885,8 @@ function get_colors() {
 
 		colors.icon_inactive_opacity = 130;
 		colors.btn_inactive_txt = GetGrey(140);
-
+		colors.search_reset_icon = GetGrey(255);
+		
 		colors.grad_bottom_color1 = GetGrey(0,70);
 		colors.grad_bottom_color_library_panel = GetGrey(0,70);
 		colors.grad_bottom_color2 = GetGrey(0,0);
@@ -4900,7 +4900,8 @@ function get_colors() {
 
 		colors.icon_inactive_opacity = 110;
 		colors.btn_inactive_txt = colors.faded_txt;
-
+		colors.search_reset_icon = GetGrey(0);
+		
 		colors.grad_bottom_color1 = GetGrey(0,10);
 		colors.grad_bottom_color_library_panel = GetGrey(0,10);
 		colors.grad_bottom_color2 = GetGrey(0,0);

@@ -235,9 +235,9 @@ oTagSwitcherBar = function() {
 		if(properties.darklayout) icon_theme_subfolder = "\\white";
 		else icon_theme_subfolder = "";
 		if(this.hide_bt) this.setHideButton();
-		size = EoleScaling.scale(24); 
-		this.images.search_history_icon = gdi.LoadSVG(theme_img_path  + "\\icons"+icon_theme_subfolder+"\\search_history.svg",size);
-		this.images.search_history_hover_icon = gdi.LoadSVG(theme_img_path  + "\\icons"+icon_theme_subfolder+"\\search_history_hover.svg",size);
+		size = EoleScaling.scale(12); 
+		this.images.search_history_icon = gdi.LoadSVG(theme_img_path  + "\\icons"+icon_theme_subfolder+"\\arrow_down.svg",size);
+		this.images.search_history_hover_icon = gdi.LoadSVG(theme_img_path  + "\\icons"+icon_theme_subfolder+"\\arrow_down_hover.svg",size);
 		this.search_history_bt = new button(this.images.search_history_icon, this.images.search_history_hover_icon, this.images.search_history_hover_icon,"search_history_bt","Change grouping");		
 	};
 	this.getImages();
@@ -273,7 +273,7 @@ oTagSwitcherBar = function() {
 		//Draw texts	
 		var text_x = 16;
 		gr.GdiDrawText(this.items_txt[0], treeFonts.normal, colors.full_txt, text_x, this.txt_top_margin, this.w, this.h, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_NOPREFIX | DT_END_ELLIPSIS);
-		var switcher_x = gr.CalcTextWidth(this.items_txt[0],treeFonts.normal)+text_x;
+		var switcher_x = gr.CalcTextWidth(this.items_txt[0],treeFonts.normal)+text_x+EoleScaling.scale(4);
 		this.search_history_bt.draw(gr, switcher_x, this.y+Math.round(this.h/2 - this.images.search_history_icon.Height/2), 255);
 		
 		if(p.showFiltersTogglerBtn) this.hide_bt.draw(gr, this.x+this.w-(this.hide_bt.w), this.y, 255);

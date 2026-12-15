@@ -3,5 +3,6 @@
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
 <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
 	 width="10px" height="14px" viewBox="0 0 10 14" enable-background="new 0 0 10 14" xml:space="preserve">
-<polyline fill="none" stroke="#fff" stroke-miterlimit="10" points="2.792,2.028 7.754,6.99 2.771,11.973 "/>
+<polyline fill="none" stroke="#fff" stroke-width="0.75" stroke-miterlimit="10" points="2.529,2.028 7.491,6.99 2.509,11.973 
+	"/>
 </svg>

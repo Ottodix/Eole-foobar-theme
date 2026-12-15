@@ -262,6 +262,7 @@ function build_images() {
 	images.nowplaying_off_icon = gdi.LoadSVG(`${theme_img_path}\\icons\\${colors.icons_folder}\\nowplaying_off.svg`,size24);		
 	images.nowplaying_on_icon = gdi.LoadSVG(`${theme_img_path}\\icons\\${colors.icons_folder}\\nowplaying_on.svg`,size24);	
 	images.trackinfos_on = gdi.LoadSVG(`${theme_img_path}\\icons\\${colors.icons_folder}\\trackinfos_on.svg`,size24);	
+	images.trackinfos_on_bottom = gdi.LoadSVG(`${theme_img_path}\\icons\\${colors.icons_folder}\\trackinfos_on_bottom.svg`,size24);	
 	images.trackinfos_off = gdi.LoadSVG(`${theme_img_path}\\icons\\${colors.icons_folder}\\trackinfos_off.svg`,size24);	
 	images.lightswitch_img = gdi.LoadSVG(`${theme_img_path}\\icons\\${colors.icons_folder}\\lightswitch_icon.svg`,size24);
 	images.fullscreen_img = gdi.LoadSVG(`${theme_img_path}\\icons\\${colors.icons_folder}\\fullscreen_icon.svg`,size24);
@@ -274,8 +275,15 @@ function build_images() {
 	images.reduce_icon = gdi.LoadSVG(`${theme_img_path}\\icons\\${colors.icons_folder}\\reduce_icon.svg`,size16);	
 	images.mini_icon = gdi.LoadSVG(`${theme_img_path}\\icons\\${colors.icons_folder}\\mini_icon.svg`,size16);		
 	images.global_settings_img = gdi.LoadSVG(`${theme_img_path}\\icons\\${colors.icons_folder}\\global_settings.svg`,size25);	
-	images.global_settings_big_img = gdi.LoadSVG(`${theme_img_path}\\icons\\${colors.icons_folder}\\global_settings_big.svg`,size25);		
+	images.global_settings_big_img = gdi.LoadSVG(`${theme_img_path}\\icons\\${colors.icons_folder}\\global_settings_big.svg`,size25);	
+
+	images.nowplaying_on_icon = gdi.LoadSVG(`${theme_img_path}\\icons\\${colors.icons_folder}\\arrow_right.svg`,EoleScaling.scale(10));	
+	images.nowplaying_off_icon = gdi.LoadSVG(`${theme_img_path}\\icons\\${colors.icons_folder}\\arrow_left.svg`,EoleScaling.scale(10));	
+	
 	build_buttons();
+	
+
+	 
 }
 
 function setDarkLayout(){
@@ -552,13 +560,17 @@ function build_buttons(){
 		buttons.ConfigLayout.N_img = images.config_layout_img;
 		buttons.ConfigLayout.D_img = buttons.ConfigLayout.H_img;
 
-		if(getTrackInfosState()>=1) {
-			buttons.RightSidebar.H_img = images.trackinfos_off;
-			buttons.RightSidebar.N_img = images.trackinfos_off;
-		} else {
+		if(getTrackInfosState()==1) {
 			buttons.RightSidebar.H_img = images.trackinfos_on;
 			buttons.RightSidebar.N_img = images.trackinfos_on;
+		} else if(getTrackInfosState()>1) {
+			buttons.RightSidebar.H_img = images.trackinfos_on_bottom;
+			buttons.RightSidebar.N_img = images.trackinfos_on_bottom;
+		} else {
+			buttons.RightSidebar.H_img = images.trackinfos_off;
+			buttons.RightSidebar.N_img = images.trackinfos_off;
 		}
+		
 		buttons.RightSidebar.D_img = buttons.RightSidebar.H_img;
 
 		buttons.ShowSearch.H_img = images.search_toggle_img;
@@ -639,7 +651,7 @@ function build_buttons(){
 						trigger_refresh_PSS = false;
 					}, 100);*/
 				}
-			}, false, false,(getTrackInfosState()>=1?images.trackinfos_off:images.trackinfos_on),(getTrackInfosState()>=1?images.trackinfos_off:images.trackinfos_on),-1, false, false, true),
+			}, false, false,(getTrackInfosState()==1?images.trackinfos_on:getTrackInfosState()>1?images.trackinfos_on_bottom:images.trackinfos_off),(getTrackInfosState()==1?images.trackinfos_on:getTrackInfosState()>1?images.trackinfos_on_bottom:images.trackinfos_off),-1, false, false, true),
 			Lightswitch: new JSButton(-titlePx(38), btn.top_m, btn.width_small_btns, btn.height, "", "lightswitch", "Dark/light switch"+"\n"+"(double click to switch globally)", false, function () {
 				previous_darkvalue = properties.darklayout;				
 				Lightswitch();
@@ -965,7 +977,7 @@ function adapt_buttons_to_layout(){
 			cSearchBoxMainLight.marginRight -= titlePx(10);
 			cSearchBoxMainDark.marginRight -= titlePx(10);
 		}
-		main_panel_btns.txtYAdjust(compact_titlebar.isEqual(2)?0:titlePx(1));
+		//main_panel_btns.txtYAdjust(compact_titlebar.isEqual(2)?0:titlePx(1));
 		if(properties.toUpperCase) main_panel_btns.toUpperCase(true);
 		if(!properties.showPanelBtnText) main_panel_btns.displayLabel(false);
 	}
@@ -2768,8 +2780,8 @@ oSearch = function() {
 		this.images.search_icon = gdi.LoadSVG(theme_img_path + "\\icons\\"+colors.icons_folder+"\\search_icon.svg",EoleScaling.scale(24));			
 		this.search_bt = new button(this.images.search_icon, this.images.search_icon, this.images.search_icon,"search_bt","Search whole library");
 
-		this.images.search_history_icon = gdi.LoadSVG(theme_img_path  + "\\icons\\"+colors.icons_folder+"\\search_history.svg",EoleScaling.scale(24));
-		this.images.search_history_hover_icon = gdi.LoadSVG(theme_img_path  + "\\icons\\"+colors.icons_folder+"\\search_history_hover.svg",EoleScaling.scale(24));
+		this.images.search_history_icon = gdi.LoadSVG(theme_img_path  + "\\icons\\"+colors.icons_folder+"\\arrow_down.svg",EoleScaling.scale(12));
+		this.images.search_history_hover_icon = gdi.LoadSVG(theme_img_path  + "\\icons\\"+colors.icons_folder+"\\arrow_down_hover.svg",EoleScaling.scale(12));
 		this.search_history_bt = new button(this.images.search_history_icon, this.images.search_history_hover_icon, this.images.search_history_hover_icon,"search_history_bt","Search history");
 
         this.images.resetIcon_off = gdi.CreateImage(button_size, button_size);
@@ -2901,7 +2913,7 @@ oSearch = function() {
 		this.search_history_bt.draw(gr, this.x+this.w-Math.round(cSearchBox.paddingRight/2 + this.images.search_history_icon.Width/2), this.y+Math.round(this.h/2 - this.images.search_history_icon.Height/2)-titlePx(2), 255);
 
         if(this.inputbox.text.length > 0 || (!(properties.alwaysShowSearch && !compact_titlebar.isActive()) && layout_state.isEqual(0))) {
-            this.reset_bt.draw(gr, this.x+cSearchBox.paddingLeft-this.images.search_icon.Width-titlePx(1), titleSearchIconY(this.y, cSearchBox.paddingTop, this.inputbox.h, this.reset_bt.h), 255);
+            this.reset_bt.draw(gr, this.x+cSearchBox.paddingLeft-this.images.search_icon.Width-titlePx(1), titleSearchIconY(this.y, cSearchBox.paddingTop-EoleScaling.scale(1), this.inputbox.h, this.reset_bt.h), 255);
         } else {
 			this.search_bt.draw(gr, this.x+cSearchBox.paddingLeft-this.images.search_icon.Width-titlePx(4), titleSearchIconY(this.y, cSearchBox.paddingTop, this.inputbox.h, this.search_bt.h), 255);
         };

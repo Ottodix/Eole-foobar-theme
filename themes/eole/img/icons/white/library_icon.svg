@@ -2,12 +2,13 @@
 <!-- Generator: Adobe Illustrator 16.0.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
 <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
-	 width="27px" height="25px" viewBox="0 0 27 25" enable-background="new 0 0 27 25" xml:space="preserve">
+	 width="24px" height="24px" viewBox="0 0 24 24" enable-background="new 0 0 24 24" xml:space="preserve">
 <g>
-	<g>
-		<path fill-rule="evenodd" clip-rule="evenodd" fill="#ffffff" d="M17,11.484h-1v1.031h1V11.484z M17,13.484h-1v1.031h1V13.484z
-			 M11,9.484h-1v1.031h1V9.484z M8,7.516v10.969h11V7.516H8z M17.969,17.484H9v-9h8.969V17.484z M17,9.484h-1v1.031h1V9.484z
-			 M11,15.484h-1v1.031h1V15.484z M11,13.484h-1v1.031h1V13.484z M11,11.484h-1v1.031h1V11.484z M17,15.484h-1v1.031h1V15.484z"/>
-	</g>
+	
+		<rect x="7.146" y="11.896" fill="none" stroke="#ffffff" stroke-width="0.75" stroke-miterlimit="10" width="9.709" height="5.709"/>
+	<line fill="none" stroke="#ffffff" stroke-width="0.75" stroke-miterlimit="10" x1="7.146" y1="9.212" x2="16.854" y2="9.212"/>
 </g>
+<line fill="none" stroke="#ffffff" stroke-width="0.75" stroke-miterlimit="10" x1="8.146" y1="6.396" x2="15.854" y2="6.396"/>
+<polyline display="none" fill="none" stroke="#ffffff" stroke-miterlimit="10" points="12.289,14.01 13.701,15.422 12.313,16.811 
+	"/>
 </svg>
