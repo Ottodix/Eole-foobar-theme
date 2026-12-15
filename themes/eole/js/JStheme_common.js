@@ -3166,11 +3166,7 @@ oImageCache = function () {
         var cover_type = null;
 
         if(!isImage(image)) {
-            if(brw.groups[albumId].tracktype != 3) {
-                cover_type = 0;
-            } else {
-                cover_type = 3;
-            };
+            cover_type = 0; // Treat missing artwork as no cover for every source, including network streams.
         } else {
             if(cover.keepaspectratio) {
                 if(image.Height>=image.Width) {
@@ -3187,13 +3183,11 @@ oImageCache = function () {
                 var ph = ch;
             };
             // cover.type : 0 = nocover, 1 = external cover, 2 = embedded cover, 3 = stream
-            if(brw.groups[albumId].tracktype != 3) {
-                if(metadb) {
-                    img = FormatCover(image, pw, ph, false);
-                    cover_type = 1;
-                };
-            } else {
-                cover_type = 3;
+            // Allow network streams (tracktype == 3) to use the normal cover cache path.
+            // An embedded artwork fallback may now provide valid artwork for these tracks.
+            if(metadb) {
+                img = FormatCover(image, pw, ph, false);
+                cover_type = 1;
             };
 
             //try{this.cachelist[brw.groups[albumId].cachekey] = img;}catch(e){}
