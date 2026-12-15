@@ -2237,7 +2237,7 @@ function on_init(){
 	setButtons();
 	updateNowPlayingFonts();
 	g_infos = new oInfos();
-	on_layout_change();
+	adaptButtons();
 	initbutton();
 	if(fb.IsPlaying) on_playback_new_track(fb.GetNowPlaying());
 	else g_infos.on_item_focus_change(-1,-1,-1,fb.GetFocusItem()); //g_cover.getArtwork(fb.GetFocusItem(), false);
