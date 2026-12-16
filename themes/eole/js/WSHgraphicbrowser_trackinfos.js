@@ -2787,7 +2787,7 @@ oHeaderBar = function(name) {
 		gr.FillSolidRect(0, 0, ww, this.h,colors.headerbar_bg);
 
 		//bottom line
-		gr.FillSolidRect(0, this.h, ww, 1,colors.headerbar_line);
+		gr.FillSolidRect(0, this.h, ww, 1,colors.sidesline);
 
 		if(brw.playlistName != globalProperties.whole_library && !libraryfilter_state.isActive()) {
 			this.FullLibraryButton.hide = false;
@@ -7125,9 +7125,6 @@ function get_colors() {
 				colors.showlist_border_color = GetGrey(255,30);
 				break;
 		}
-		colors.grad_bottom_1 = GetGrey(0,70);
-		colors.grad_bottom_2 = GetGrey(0,0);
-		colors.fading_bottom_height = 65;
 
 		colors.flash_bg = GetGrey(255,40);
 		colors.flash_rectline = GetGrey(255,71);
@@ -7135,8 +7132,6 @@ function get_colors() {
 		image_playing_playlist = now_playing_progress1;
 
 		colors.headerbar_settings_bghv = GetGrey(255,40);
-		colors.headerbar_grad1 = GetGrey(0,0);
-		colors.headerbar_grad2 = GetGrey(0,0);
 		colors.headerbar_resize_btn = GetGrey(255,200);
 		colors.headerbar_resize_btnhv = GetGrey(255);
 		colors.no_headerbar_top = GetGrey(0,0);
@@ -7208,12 +7203,6 @@ function get_colors() {
 				colors.showlist_border_color = GetGrey(210);
 				break;
 		}
-		colors.grad_bottom_1 = GetGrey(0,10);
-		colors.grad_bottom_2 = GetGrey(0,0);
-		colors.fading_bottom_height = 30;
-
-		colors.grad_bottom_12 = GetGrey(0,15);
-		colors.grad_bottom_22 = GetGrey(0,0);
 
 		colors.flash_bg = GetGrey(0,10);
 		colors.flash_rectline = GetGrey(0,41);
@@ -7221,12 +7210,9 @@ function get_colors() {
 		image_playing_playlist = now_playing_img1;
 
 		colors.headerbar_settings_bghv = GetGrey(230);
-		colors.headerbar_grad1 = GetGrey(255,0);
-		colors.headerbar_grad2 = GetGrey(255,40);
 		colors.headerbar_resize_btn = GetGrey(0,120);
 		colors.headerbar_resize_btnhv = GetGrey(0);
 		colors.no_headerbar_top = GetGrey(255);
-
 
 		colors.albumartprogressbar_txt = GetGrey(255);
 		colors.albumartprogressbar_overlay = GetGrey(0,80);

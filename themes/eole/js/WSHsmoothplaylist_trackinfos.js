@@ -2482,14 +2482,14 @@ oBrowser = function(name) {
 							}
                             if(this.groups[g].selected) {
 								if(g>0) {
-									gr.FillGradRect(ax+gradient_m, ay - ((ghrh - 1) * ah)-line_vertical_fix, gradient_w-gradient_m, 1, 0, colors.grad_line_bg, colors.grad_line, 1.0);
-									gr.FillGradRect(ax+gradient_w, ay - ((ghrh - 1) * ah)-line_vertical_fix, aw+this.paddingRight, 1, 0, colors.grad_line, colors.grad_line, 1.0);
+									gr.FillGradRect(ax+gradient_m, ay - ((ghrh - 1) * ah)-line_vertical_fix, gradient_w-gradient_m, 1, 0, colors.grad_line_bg, colors.sidesline, 1.0);
+									gr.FillGradRect(ax+gradient_w, ay - ((ghrh - 1) * ah)-line_vertical_fix, aw+this.paddingRight, 1, 0, colors.sidesline, colors.sidesline, 1.0);
 									gr.FillSolidRect(ax+gradient_m-1, ay - ((ghrh - 1) * ah)-line_vertical_fix, 2, 1, colors.grad_line_bg);
 								}
                             } else {
 								if(g>0) {
-									gr.FillGradRect(ax+gradient_m, ay - ((ghrh - 1) * ah)-line_vertical_fix, gradient_w-gradient_m, 1, 0, colors.grad_line_bg, colors.grad_line, 1.0);
-									gr.FillGradRect(ax+gradient_w, ay - ((ghrh - 1) * ah)-line_vertical_fix, aw+this.paddingRight, 1, 0, colors.grad_line, colors.grad_line, 1.0);
+									gr.FillGradRect(ax+gradient_m, ay - ((ghrh - 1) * ah)-line_vertical_fix, gradient_w-gradient_m, 1, 0, colors.grad_line_bg, colors.sidesline, 1.0);
+									gr.FillGradRect(ax+gradient_w, ay - ((ghrh - 1) * ah)-line_vertical_fix, aw+this.paddingRight, 1, 0, colors.sidesline, colors.sidesline, 1.0);
 									gr.FillSolidRect(ax+gradient_m-1, ay - ((ghrh - 1) * ah)-line_vertical_fix, 2, 1, colors.grad_line_bg);
 								}
                             };
@@ -2616,7 +2616,7 @@ oBrowser = function(name) {
                             // selected track bg
 							var t_selected_old = t_selected;
 							var t_selected = this.rows[i].selected;
-							var color_selected = colors.grad_line;
+							var color_selected = colors.sidesline;
 							var color_selected_off = colors.grad_line_bg;
                             if(t_selected) {
 								//top
@@ -2826,7 +2826,7 @@ oBrowser = function(name) {
 												gr.FillGradRect(ax+25-properties.track_gradient_size, ay-1+ah, (properties.track_gradient_size>current_size+6)?current_size+6:properties.track_gradient_size, 1, 0, colors.progressbar_bg_off, colors.progressbar, 1.0); //grad bottom
 												gr.FillSolidRect(ax+25-properties.track_gradient_size, ay-1+ah,1,1,colors.progressbar_bg_off)  // 1px bug fix
 												gr.FillSolidRect(ax+25, ay-1+ah, current_size+12-19, 1, colors.progressbar); //line bottom
-												if(t_selected) gr.FillSolidRect(ax+current_size+17, ay+1, 1, ah-2, colors.grad_line); //vertical line when selected
+												if(t_selected) gr.FillSolidRect(ax+current_size+17, ay+1, 1, ah-2, colors.sidesline); //vertical line when selected
 												gr.FillSolidRect(ax+current_size+17, ay+1, 1, ah-2, colors.progressbar);	//vertical line
 												gr.FillSolidRect(ax+current_size+18, ay+1, 2, ah+1, colors.progressbar_shadow);	//vertical shadow
 												gr.FillSolidRect(ax+25-properties.track_gradient_size, ay+ah, current_size-5+properties.track_gradient_size, 2, colors.progressbar_shadow);	//horizontal shadow
@@ -3185,7 +3185,7 @@ oBrowser = function(name) {
 												gr.FillSolidRect(ax+25-properties.track_gradient_size, ay-1+ah,1,1,colors.progressbar_bg_off) // 1px bug fix
 												gr.FillSolidRect(ax+25, ay-1+ah, current_size+12-19, 1, colors.progressbar); //line bottom
 												gr.FillSolidRect(ax+current_size+17, ay+1, 1, ah-2, colors.progressbar);	//vertical line
-												if(t_selected) gr.FillSolidRect(ax+current_size+17, ay+1, 1, ah-2, colors.grad_line); //vertical line when selected
+												if(t_selected) gr.FillSolidRect(ax+current_size+17, ay+1, 1, ah-2, colors.sidesline); //vertical line when selected
 												gr.FillSolidRect(ax+current_size+18, ay+1, 2, ah+1, colors.progressbar_shadow);	//vertical shadow
 												gr.FillSolidRect(ax+25-properties.track_gradient_size, ay+ah, current_size-5+properties.track_gradient_size, 2, colors.progressbar_shadow);	//horizontal shadow
 											}
@@ -3345,7 +3345,7 @@ oBrowser = function(name) {
                 // draw background part above playlist (headerbar)
 				gr.FillSolidRect(0, 0, ww, properties.headerBarHeight, colors.headerbar_bg);
 
-				gr.FillGradRect(this.x+(this.drawLeftLine?1:0), properties.headerBarHeight, ww, 1, 0, colors.headerbar_line, colors.headerbar_line, 1.0);
+				gr.FillSolidRect(this.x+(this.drawLeftLine?1:0), properties.headerBarHeight, ww, 1, colors.sidesline);
 
 				if(g_filterbox.inputbox.text.length>0) {
 					var text_width = gr.CalcTextWidth(boxText,smoothFonts.min1)
@@ -5474,14 +5474,9 @@ function get_colors() {
 
 		colors.playing_cover_overlay = GetGrey(0,150);
 
-		colors.grad_line = GetGrey(255,35);
 		colors.grad_line_bg = GetGrey(0,0);
 		colors.grad_line_selected = GetGrey(255,35);
 		colors.grad_line_bg_selected = GetGrey(0,0);
-
-		colors.grad_bottom_1 = GetGrey(0,70);
-		colors.grad_bottom_2 = GetGrey(0,0);
-		colors.fading_bottom_height = 50;
 
 		colors.progressbar = GetGrey(255,45);
 		colors.progressbar_bg_off = GetGrey(0,0);
@@ -5501,14 +5496,9 @@ function get_colors() {
 		colors.flash_bg = GetGrey(0,10);
 		colors.flash_rectline = GetGrey(0,41);
 
-		colors.grad_line = GetGrey(0,37);
 		colors.grad_line_bg = GetGrey(255,0);
 		colors.grad_line_selected = GetGrey(0,16);
 		colors.grad_line_bg_selected = GetGrey(255,0);
-
-		colors.grad_bottom_1 = GetGrey(0,10);
-		colors.grad_bottom_2 = GetGrey(0,0);
-		colors.fading_bottom_height = 30;
 
 		colors.progressbar = GetGrey(0,70);
 		colors.progressbar_bg_off = GetGrey(255,0);

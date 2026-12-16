@@ -1292,7 +1292,7 @@ oBrowser = function(name) {
 				else var boxText = this.rows.length+" playlist"+(this.rows.length>1?"s":"");
 
                 gr.FillSolidRect(this.x, 0, this.w - this.x -1, properties.headerBarHeight, colors.headerbar_bg);
-                gr.FillSolidRect(this.x, properties.headerBarHeight, this.w - this.x -1, 1, colors.headerbar_line);
+                gr.FillSolidRect(this.x, properties.headerBarHeight, this.w - this.x -1, 1, colors.sidesline);
 
                 g_filterbox.headerTextBounds = drawPlaylistManagerCounter(gr,this.w,g_filterbox.inputbox,boxText);
 				if(properties.showFilterBox && g_filterbox) {
@@ -2597,24 +2597,12 @@ function get_colors() {
 		colors.dragdrop_bg_selected_item = GetGrey(0,190);
 		colors.dragdrop_line_selected_item = GetGrey(255,45);
 		colors.dragdrop_disabled_item = RGBA(255,0,0,60)
-
-		colors.grad_bottom_1 = GetGrey(0,70);
-		colors.grad_bottom_2 = GetGrey(0,0);
-		colors.fading_bottom_height = 50;
 	} else {
 		colors.icon_opacity = 255;		
 		colors.full_txt = GetGrey(0);				
 		colors.dragdrop_bg_selected_item = GetGrey(220);
 		colors.dragdrop_line_selected_item = GetGrey(205);
 		colors.dragdrop_disabled_item = RGBA(255,0,0,60);
-
-		colors.grad_bottom_1 = GetGrey(0,10);
-		colors.grad_bottom_2 = GetGrey(0,0);
-		colors.fading_bottom_height = 30;
-
-		if(properties.showwallpaper) {
-			colors.headerbar_line = GetGrey(0,40);
-		}
 	}
 }
 

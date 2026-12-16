@@ -536,7 +536,6 @@ function get_colors_global(){
 		colors.highlight = RGB(255,175,050);
 
 		colors.headerbar_bg = GetGrey(30,220);
-		colors.headerbar_line = GetGrey(255,38);
 
 		colors.scrollbar_normal_cursor = GetGrey(255,60);
 		colors.scrollbar_hover_cursor = GetGrey(225);
@@ -576,7 +575,7 @@ function get_colors_global(){
 		colors.keyboard_search_txt = GetGrey(255,245);
 		colors.keyboard_search_txtred = RGB(255,80,80);
 
-		colors.sidesline = GetGrey(255,25);
+		colors.sidesline = GetGrey(255,35);
 		colors.border = GetGrey(255,50);
 		colors.border_dark = GetGrey(0,40);
 		colors.border_light = colors.border;
@@ -585,6 +584,10 @@ function get_colors_global(){
 		colors.marker_hover_item = GetGrey(255);
 		colors.width_marker_hover_item = 2;
 		colors.dragdrop_marker_line = GetGrey(255,205);
+		
+		colors.grad_bottom_1 = GetGrey(0,70);
+		colors.grad_bottom_2 = GetGrey(0,0);
+		colors.fading_bottom_height = 50;		
 	} else {
 		if(globalProperties.colorsMainPanel==0 || globalProperties.colorsMainPanel==1){
 			colors.normal_bg = GetGrey(255);
@@ -616,7 +619,6 @@ function get_colors_global(){
 		colors.highlight = RGB(255,175,050);
 
 		colors.headerbar_bg = GetGrey(255,240);
-		colors.headerbar_line = GetGrey(0,36);
 
 		colors.scrollbar_normal_cursor = GetGrey(0,120);
 		colors.scrollbar_hover_cursor = GetGrey(0);
@@ -666,6 +668,10 @@ function get_colors_global(){
 		colors.marker_hover_item = GetGrey(30);
 		colors.width_marker_hover_item = 2;
 		colors.dragdrop_marker_line = GetGrey(20);
+		
+		colors.grad_bottom_1 = GetGrey(0,10);
+		colors.grad_bottom_2 = GetGrey(0,0);
+		colors.fading_bottom_height = 30;		
 	}
 }
 //Files, Folders, FileSystemObject ----------------------------------------------------

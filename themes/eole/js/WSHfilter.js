@@ -1133,7 +1133,7 @@ oTagSwitcherBar = function() {
 
 		// draw background part above playlist (headerbar)
 		gr.FillSolidRect(this.x, this.y, this.w, this.h-1, colors.headerbar_bg);
-		gr.FillSolidRect(this.x, this.y+this.h-1, this.w - this.x -((brw.draw_right_line)?1:0), 1, colors.headerbar_line);
+		gr.FillSolidRect(this.x, this.y+this.h-1, this.w - this.x -((brw.draw_right_line)?1:0), 1, colors.sidesline);
 
 		//Calculate text size
 		total_txt_size = 0
@@ -3078,10 +3078,7 @@ oBrowser = function(name) {
 				};
 
 				//if(properties.darklayout) Draw bottom gradient
-				if(main_panel_state.isEqual(0))
-					gr.FillGradRect(0, wh-colors.fading_bottom_height, ww, colors.fading_bottom_height, 90, colors.grad_bottom_color2,  colors.grad_bottom_color_library_panel,1);
-				else
-					gr.FillGradRect(0, wh-colors.fading_bottom_height, ww, colors.fading_bottom_height, 90, colors.grad_bottom_color2,  colors.grad_bottom_color1,1);
+				gr.FillGradRect(0, wh-colors.fading_bottom_height, ww, colors.fading_bottom_height, 90, colors.grad_bottom_2,  colors.grad_bottom_1,1);
 				// Incremental Search Display
 				if(cList.search_string.length > 0) {
 					brw.tt_x = Math.floor(((brw.w) / 2) - (((cList.search_string.length*13)+(10*2)) / 2));
@@ -3191,10 +3188,7 @@ oBrowser = function(name) {
 					} else {
 						gr.GdiDrawText(text2, filterFonts.italicplus1, colors.faded_txt, this.x, py - 50, this.w, 100, DT_CENTER | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
 					}
-				if(main_panel_state.isEqual(0))
-					gr.FillGradRect(0, wh-colors.fading_bottom_height, ww, colors.fading_bottom_height, 90, colors.grad_bottom_color2,  colors.grad_bottom_color_library_panel,1);
-				else
-					gr.FillGradRect(0, wh-colors.fading_bottom_height, ww, colors.fading_bottom_height, 90, colors.grad_bottom_color2,  colors.grad_bottom_color1,1);
+					gr.FillGradRect(0, wh-colors.fading_bottom_height, ww, colors.fading_bottom_height, 90, colors.grad_bottom_2,  colors.grad_bottom_1,1);
 			} else { // no track, playlist is empty
 					var px = 0;
 					var line_width = Math.min(130,Math.round(this.w-40));
@@ -3217,7 +3211,7 @@ oBrowser = function(name) {
 				height_top_fix1 = (properties.showTagSwitcherBar) ? g_tagswitcherbar.default_height-1 : 0;
 				height_top_fix2 = (properties.showTagSwitcherBar) ? g_tagswitcherbar.default_height : 0;
                 gr.FillSolidRect(this.x, height_top_fix1, this.w + (filterScroll.enabled ? filterScroll.width : 0), properties.headerBarHeight+(properties.showTagSwitcherBar ? 1 : 0), colors.headerbar_bg);
-                gr.FillSolidRect(this.x, height_top_fix2+properties.headerBarHeight, this.w - this.x -((this.draw_right_line)?1:0), 1, colors.headerbar_line);
+                gr.FillSolidRect(this.x, height_top_fix2+properties.headerBarHeight, this.w - this.x -((this.draw_right_line)?1:0), 1, colors.sidesline);
 
 				if(g_filterbox.inputbox.text.length==0) {
 					var text_width = gr.CalcTextWidth(boxText,filterFonts.min1)
@@ -4887,10 +4881,6 @@ function get_colors() {
 		colors.btn_inactive_txt = GetGrey(140);
 		colors.search_reset_icon = GetGrey(255);
 		
-		colors.grad_bottom_color1 = GetGrey(0,70);
-		colors.grad_bottom_color_library_panel = GetGrey(0,70);
-		colors.grad_bottom_color2 = GetGrey(0,0);
-		colors.fading_bottom_height = 50;
 	} else {
 		colors.grid_txt = GetGrey(255)
 		colors.grid_bg = GetGrey(0,190)
@@ -4901,16 +4891,8 @@ function get_colors() {
 		colors.icon_inactive_opacity = 110;
 		colors.btn_inactive_txt = colors.faded_txt;
 		colors.search_reset_icon = GetGrey(0);
-		
-		colors.grad_bottom_color1 = GetGrey(0,10);
-		colors.grad_bottom_color_library_panel = GetGrey(0,10);
-		colors.grad_bottom_color2 = GetGrey(0,0);
-		colors.fading_bottom_height = 30;
 
 		colors.headerbar_bg = GetGrey(255,240);
-		if(properties.showwallpaper) {
-			colors.headerbar_line = GetGrey(0,40);
-		}
 	}
 	colors.selected_txt = colors.normal_txt;
 	get_images();
