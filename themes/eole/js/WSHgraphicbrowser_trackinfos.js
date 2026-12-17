@@ -526,7 +526,7 @@ oFilterBox = function() {
 		this.x = x;
 		this.y = y;
 
-		this.btn_left_margin = (brw.playlistName !== globalProperties.whole_library && !libraryfilter_state.isActive())
+		this.btn_left_margin = (brw.finishLoading && brw.playlistName !== globalProperties.whole_library)
 			? 0
 			: -7;
 
@@ -2789,15 +2789,18 @@ oHeaderBar = function(name) {
 		//bottom line
 		gr.FillSolidRect(0, this.h, ww, 1,colors.sidesline);
 
-		if(brw.playlistName != globalProperties.whole_library && !libraryfilter_state.isActive()) {
-			this.FullLibraryButton.hide = false;
-			if(properties.displayToggleBtns){
+		var show_full_library_button = brw.finishLoading && brw.playlistName != globalProperties.whole_library;
+		this.FullLibraryButton.hide = !show_full_library_button;
+		if (!show_full_library_button) this.FullLibraryButton.state = ButtonStates.normal;
+		if (show_full_library_button) {
+			if(properties.displayToggleBtns && !libraryfilter_state.isActive()){
 				this.hide_filters_bt.hide = false;
 				this.hide_filters_bt.draw(gr, this.x, this.y, 255);
 				this.btn_left_margin = EoleScaling.scale(30);
 				this.FullLibraryButton.draw(gr,this.MarginLeft+EoleScaling.scale(4),this.padding_top-2,255);
 			}
 			else {
+				this.hide_filters_bt.hide = true;
 				this.btn_left_margin = EoleScaling.scale(24);
 				this.FullLibraryButton.draw(gr,this.MarginLeft-3,this.padding_top-2,255);
 			}
@@ -2806,9 +2809,11 @@ oHeaderBar = function(name) {
 				this.hide_filters_bt.hide = false;
 				this.hide_filters_bt.draw(gr, this.x, this.y, 255);
 				this.btn_left_margin = EoleScaling.scale(10);
-			} else this.btn_left_margin = EoleScaling.scale(4);
+			} else {
+				this.hide_filters_bt.hide = true;
+				this.btn_left_margin = EoleScaling.scale(4);
+			}
 		} else {
-			this.FullLibraryButton.hide = true;
 			this.hide_filters_bt.hide = true;
 			this.btn_left_margin = EoleScaling.scale(4);
 		}
@@ -2938,7 +2943,7 @@ oHeaderBar = function(name) {
 				}
                 break;
             case "lbtn_dblclk":
-				if((brw.playlistName != globalProperties.whole_library && !libraryfilter_state.isActive())  && this.FullLibraryButton.state == ButtonStates.hover) {
+				if(!this.FullLibraryButton.hide && brw.playlistName != globalProperties.whole_library && this.FullLibraryButton.state == ButtonStates.hover) {
 					//g_avoid_on_playlist_switch = true;
 					g_history.fullLibrary();
 					g_history.reset();
@@ -4807,8 +4812,13 @@ oBrowser = function(name) {
 				this.followActivePlaylist = true;
 			}
 		} else if(properties.showInLibrary && libraryfilter_state.isActive()){
-			new_SourcePlaylistIdx = this.getSelectionPlaylist();
-			this.followActivePlaylist = false;
+			if(plman.GetPlaylistName(plman.ActivePlaylist)==globalProperties.whole_library){
+				new_SourcePlaylistIdx = plman.ActivePlaylist;
+				this.followActivePlaylist = true;
+			} else {
+				new_SourcePlaylistIdx = this.getSelectionPlaylist();
+				this.followActivePlaylist = false;
+			}
 		}
 		if (new_SourcePlaylistIdx<0 && properties.followActivePlaylist){
 			this.followActivePlaylist = true;
