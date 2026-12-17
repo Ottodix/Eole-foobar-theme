@@ -2372,7 +2372,7 @@ function on_mouse_rbtn_up(x, y){
     g_rbtn_click = false;
 
     if(!utils.IsKeyPressed(VK_SHIFT)) {
-        return;
+        return true;
     };
 };
 
