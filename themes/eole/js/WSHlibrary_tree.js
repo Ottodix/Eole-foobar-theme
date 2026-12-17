@@ -1,5 +1,6 @@
 // Local CUI typography; shared fonts and tooltip keep their original sizes.
 var treeFonts = {}, treeFontSize = 12, treeTextDirty = true;
+var treeEmptyText = {};
 function updateTreeFonts() {
     get_font();
     var dpi = Number(window.DPI), ratio = 1, source = null;
@@ -13,6 +14,7 @@ function updateTreeFonts() {
     });
     treeFontSize = Math.max(1, g_fsize * ratio);
     treeTextDirty = true;
+    treeEmptyText = {};
 }
 function measureTreeItems() {
     var image = gdi.CreateImage(1, 1), gr = image.GetGraphics();
@@ -2488,28 +2490,27 @@ function populate() {
     this.draw = function(gr) {
 
         if (!pop.tree.length) { // no track, tree is empty
-			if(p.s_txt.length>0){
-				var px = 0;
-				var line_width = Math.min(130,Math.round(ui.w-40));
-				var py = p.s_h + Math.round((ui.h-p.s_h)  / 2)-1;
-				var text1 = "No items";
-				var text2 = "matching";
-				gr.GdiDrawText(text1, treeFonts.plus5, colors.normal_txt, px, py - 40, ui.w, 36, DT_CENTER | DT_BOTTOM | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
-				gr.FillSolidRect(px+Math.round(ui.w/2-line_width/2),py, line_width, 1, colors.border);
-				gr.GdiDrawText(text2, treeFonts.italicplus1, colors.faded_txt, px, py + 6, ui.w, 20, DT_CENTER | DT_TOP | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
-				return;
-				//return gr.GdiDrawText(lib.none, ui.font, ui.textcol, ui.margin, p.s_h, ui.w - p.r_mg, ui.row_h * (lib.none.length > 14 ? 5 : 1), 0x00000004 | 0x00000400);
-			} else {
-				var px = 0;
-				var line_width = Math.min(130,Math.round(ui.w-40));
-				var py = p.s_h + Math.round((ui.h-p.s_h)  / 2)-1;
-				gr.GdiDrawText("Loading...", treeFonts.plus3, colors.normal_txt, px, py - 40, ui.w, 36, DT_CENTER | DT_BOTTOM | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
-				gr.FillSolidRect(px+Math.round(ui.w/2-line_width/2),py, line_width, 1, colors.border);
-				gr.GdiDrawText("library tree", treeFonts.italicplus1, colors.faded_txt, px, py + 6, ui.w, 20, DT_CENTER | DT_TOP | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
-				return;
-				//return gr.GdiDrawText(lib.none, ui.font, ui.textcol, ui.margin, p.s_h, ui.w - p.r_mg, ui.row_h * (lib.none.length > 14 ? 5 : 1), 0x00000004 | 0x00000400);
-			}
-		}
+            var px = 0;
+            var line_width = Math.min(130, Math.round(ui.w - 40));
+            var py = p.s_h + Math.round((ui.h - p.s_h) / 2) - 1;
+            var search_empty = p.s_txt.length > 0;
+            var text1 = search_empty ? "No items" : "Loading...";
+            var text2 = search_empty ? "matching" : "library tree";
+            var title_font = search_empty ? treeFonts.plus5 : treeFonts.plus3;
+            if (treeEmptyText.title !== text1) {
+                treeEmptyText.title = text1;
+                treeEmptyText.titleHeight = Math.max(1, Math.ceil(gr.CalcTextHeight(text1, title_font)));
+            }
+            if (treeEmptyText.subtitle !== text2) {
+                treeEmptyText.subtitle = text2;
+                treeEmptyText.subtitleHeight = Math.max(1, Math.ceil(gr.CalcTextHeight(text2, treeFonts.italicplus1)));
+            }
+            var emptyTitleHeight = Math.max(36, treeEmptyText.titleHeight);
+            gr.GdiDrawText(text1, title_font, colors.normal_txt, px, py - 4 - emptyTitleHeight, ui.w, emptyTitleHeight, DT_CENTER | DT_BOTTOM | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+            gr.FillSolidRect(px + Math.round(ui.w / 2 - line_width / 2), py, line_width, 1, colors.border);
+            gr.GdiDrawText(text2, treeFonts.italicplus1, colors.faded_txt, px, py + 6, ui.w, Math.max(20, treeEmptyText.subtitleHeight), DT_CENTER | DT_TOP | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+            return;
+        }
         var item_x = 0,
             item_y = 0,
             item_w = 0,
