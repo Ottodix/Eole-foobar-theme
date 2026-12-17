@@ -4681,8 +4681,8 @@ function on_mouse_rbtn_down(x, y, mask) {
 	if(pman.state == 1) {
 		pman.on_mouse("right", x, y);
 	};
-    if (y < p.s_h && x > p.s_x && x < p.s_x + p.s_w2) {
-        if (p.s_show) sL.rbtn_down(x, y);
+    if (p.s_show && y < p.s_h && x > p.s_x && x < p.s_x + p.s_w2) {
+        sL.rbtn_down(x, y);
         return true;
     } else {
         men.rbtn_down(x, y);
@@ -4693,7 +4693,7 @@ function on_mouse_rbtn_down(x, y, mask) {
 	};
 };
 function on_mouse_rbtn_up(x, y) {
-
+    return true;
 }
 
 function on_mouse_lbtn_up(x, y, m) {
