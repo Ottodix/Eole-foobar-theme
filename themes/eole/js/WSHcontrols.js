@@ -192,6 +192,8 @@ var hoovervolume=false;
 var g_pos_progress = 0;
 var g_length_progress = fb.PlaybackLength;
 var hooverprogress=false;
+var progress_animation_timer = false;
+var progress_animation_interval_ms = 33;
 
 var time_font = null;
 
@@ -226,6 +228,54 @@ function resetControlsMetrics() {
     volume_vars.margin_right = controlsPx(40);
     volume_vars.margin_left = 0;
     volume_vars.width = controlsPx(154);
+}
+// Smooth progress: callback time only arrives once per second, so a lightweight timer follows the
+// precise playback clock while playing and repaints only the progress strip.
+function progressPositionFromTime(time) {
+    if (!(g_length_progress > 0) || !(ww_progress > 0) || !isFinite(time)) return 0;
+    return clamp(ww_progress * time / g_length_progress, 0, ww_progress);
+}
+function syncProgressPosition(time) {
+    if (!progress_vars.drag) g_pos_progress = progressPositionFromTime(time);
+}
+function syncProgressFromPlaybackClock() {
+    var playback_time = fb.PlaybackTime;
+    if (isFinite(playback_time) && playback_time >= 0) syncProgressPosition(playback_time);
+}
+function repaintProgressAnimation() {
+    var offset_top = controlsHasSecondLine() ? controlsPx(10) : 0;
+    var bar_top = progress_margin_top - (controlsHasSecondLine() ? controlsPx(4) : 0) + offset_top;
+    var pad = controlsPx(20);
+    var left = Math.max(0, Math.floor(progress_margin_left - pad));
+    var top = Math.max(0, Math.floor(bar_top - pad));
+    var right = Math.min(ww, Math.ceil(progress_margin_left + ww_progress + pad));
+    var bottom = Math.min(wh, Math.ceil(bar_top + pad));
+    if (right > left && bottom > top) {
+        window.RepaintRect(left, top, right - left, bottom - top);
+    } else {
+        window.Repaint();
+    }
+}
+function stopProgressAnimation() {
+    if (progress_animation_timer) {
+        clearInterval(progress_animation_timer);
+        progress_animation_timer = false;
+    }
+}
+function updateProgressAnimation() {
+    if (!fb.IsPlaying || fb.IsPaused || progress_vars.drag || !(g_length_progress > 0) || !(ww_progress > 0)) return;
+    var playback_time = fb.PlaybackTime;
+    if (!isFinite(playback_time) || playback_time < 0) return;
+    var position = progressPositionFromTime(playback_time);
+    if (position === g_pos_progress) return;
+    g_pos_progress = position;
+    repaintProgressAnimation();
+}
+function startProgressAnimation() {
+    stopProgressAnimation();
+    if (fb.IsPlaying && !fb.IsPaused && g_length_progress > 0) {
+        progress_animation_timer = setInterval(updateProgressAnimation, progress_animation_interval_ms);
+    }
 }
 function cancelControlsDrag() {
     // Cancel a drag in the old coordinate system, including its pending seek.
@@ -889,8 +939,10 @@ function on_size(w, h) {
 
 	calculate_onsize_vars(ww, wh);
 
-	if (fb.IsPlaying) {on_playback_time(fb.PlaybackTime);}
-
+	if (fb.IsPlaying) {
+		on_playback_time(fb.PlaybackTime);
+		startProgressAnimation();
+	}
 }
 function calculate_onsize_vars(w, h){
 	if(!properties.volumeA1waysVisible || layout_state.isEqual(1)){
@@ -982,9 +1034,18 @@ function on_paint(gr) {
 		}
 
 		if (fb.IsPlaying && g_length_progress > 0) {
-			gr.FillSolidRect(progress_margin_left, offset_progress_top+margin_top_adapted-Math.round(progress_vars.height/2)+controlsPx(1), Math.max(0, g_pos_progress-ellipse_radius), progress_vars.height,progressOncolor);
-			if(!(properties.cursor_style==2 && !(progress_vars.hover_slider || progress_vars.drag))){
+			var draw_progress_knob = !(properties.cursor_style==2 && !(progress_vars.hover_slider || progress_vars.drag));
+			var progress_fill_end = g_pos_progress;
+			if (draw_progress_knob) {
 				var slider2draw = (progress_vars.hover_slider || progress_vars.drag)?slider_cursor_hover:slider_cursor;
+				// Let the fill overlap the ring's stroke up to its inner edge, as before, but never into the hollow center.
+				// The previous symmetric-radius subtraction overshot for fractional positions; the negative offset alone fell short.
+				var knob_left_offset = Math.round(slider2draw.Width/2) + controlsPx(1);
+				var knob_inner_edge_offset = controlsPx(1) + progress_vars.ellipse_line_width/2;
+				progress_fill_end = Math.max(0, g_pos_progress - knob_left_offset + knob_inner_edge_offset);
+			}
+			gr.FillSolidRect(progress_margin_left, offset_progress_top+margin_top_adapted-Math.round(progress_vars.height/2)+controlsPx(1), progress_fill_end, progress_vars.height,progressOncolor);
+			if(draw_progress_knob){
 				gr.DrawImage(slider2draw,progress_margin_left+g_pos_progress-Math.round(slider2draw.Width/2)-controlsPx(1),offset_progress_top+margin_top_adapted-Math.round(slider2draw.Height/2)+controlsPx(1),slider2draw.Width,slider2draw.Height,0,0,slider2draw.Width,slider2draw.Height,0,255);
 			}
 		}
@@ -1445,19 +1506,30 @@ function on_playlist_items_removed(playlist) {
 function on_playback_seek(time) {
 	evalTimeDisplayed(time,false);
 	g_length_progress = fb.PlaybackLength;
-    if (!progress_vars.drag) {
-        if (g_length_progress > 0) g_pos_progress = Math.round(ww_progress * time / g_length_progress);
-    }
+    syncProgressPosition(time);
+    if (!progress_animation_timer) startProgressAnimation();
     window.Repaint();
 }
 function on_playback_time(time) {
 	evalTimeDisplayed(time,false);
     if (!progress_vars.drag) {
-        if (g_length_progress > 0) g_pos_progress = Math.round(ww_progress * time / g_length_progress);
+        // Use the live clock here too: the callback's whole-second value could pull the smooth bar backwards.
+        syncProgressFromPlaybackClock();
         window.Repaint();
     }
+    if (!progress_animation_timer) startProgressAnimation();
 }
-function on_playback_pause(){
+function on_playback_pause(state){
+    var paused = typeof state === 'boolean' ? state : fb.IsPaused;
+    if (paused) {
+        // Freeze at the real paused position; pausing is not a seek and must not reset the bar.
+        syncProgressFromPlaybackClock();
+        stopProgressAnimation();
+    } else {
+        // Resume from the current playback clock and restart the timer without waiting for on_playback_time.
+        syncProgressFromPlaybackClock();
+        startProgressAnimation();
+    }
     window.Repaint();
 }
 function on_playback_edited() {
@@ -1473,6 +1545,7 @@ function on_playback_dynamic_info_track() {
 	if(old_artist!=g_text_artist || old_title!=g_text_title) window.Repaint();
 }
 function on_playback_new_track(metadb) {
+	stopProgressAnimation();
 	if(properties.displayStop) {
 		adapt_display_to_layout(true);
 		calculate_onsize_vars(ww, wh);
@@ -1493,9 +1566,11 @@ function on_playback_new_track(metadb) {
 			g_wallpaperImg = setWallpaperImg(globalProperties.default_wallpaper, metadb);
 		}
 	};
+	startProgressAnimation();
 	window.Repaint();
 }
 function on_playback_stop(reason) {
+	stopProgressAnimation();
 	// reason: 0 user, 1 eof, 2 starting_another.
 	if((scheduler.shutdown_after_current || scheduler.hibernate_after_current || scheduler.shutdown_after_playlist || scheduler.hibernate_after_playlist) && reason!=0 && reason!=2){
 		if(!scheduler_timer) {
@@ -3976,6 +4051,10 @@ function on_init(){
 	get_text();
 	fb.StopAfterCurrent = false;
 	setSchedulerText();
+	startProgressAnimation();
+}
+function on_script_unload() {
+	stopProgressAnimation();
 }
 on_init();
 

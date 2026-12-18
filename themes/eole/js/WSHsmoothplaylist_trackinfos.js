@@ -2779,9 +2779,10 @@ oBrowser = function(name) {
 											var elapsed_seconds = g_elapsed_seconds;
 											var total_seconds =  g_total_seconds;
 											if(total_seconds==0) total_seconds = 2
-											var ratio = elapsed_seconds/total_seconds;
+											var progress_elapsed = (g_progress_seconds !== null && isFinite(g_progress_seconds)) ? g_progress_seconds : elapsed_seconds;
+											var ratio = Math.min(1, Math.max(0, progress_elapsed/total_seconds));
 											if(track_time_part == "ON AIR" || elapsed_seconds == "ON AIR") var current_size = properties.track_gradient_size+total_size-1;
-											else var current_size =  properties.track_gradient_size+Math.round(total_size*ratio);
+											else var current_size =  properties.track_gradient_size+total_size*ratio;
 											if(properties.doubleRowShowCover) var text_limit = current_size-34;
 											else var text_limit = current_size-23;
 											if(isNaN(current_size) || current_size<0) current_size = properties.track_gradient_size+total_size-1;
@@ -3139,9 +3140,10 @@ oBrowser = function(name) {
 											var total_size=aw-3+select_start-12-progress_start;
 											var elapsed_seconds = g_elapsed_seconds;
 											var total_seconds =  g_total_seconds;
-											var ratio = elapsed_seconds/total_seconds;
+											var progress_elapsed = (g_progress_seconds !== null && isFinite(g_progress_seconds)) ? g_progress_seconds : elapsed_seconds;
+											var ratio = Math.min(1, Math.max(0, progress_elapsed/total_seconds));
 											if(track_time_part == "ON AIR" || elapsed_seconds == "ON AIR") var current_size =  progress_start + total_size;
-											else var current_size =  progress_start + Math.round(total_size*ratio);
+											else var current_size =  progress_start + total_size*ratio;
 											if(isNaN(current_size) || current_size<0) current_size = progress_start + total_size;
 
 											if(properties.AlbumArtProgressbar) {
@@ -4870,6 +4872,32 @@ oBrowser = function(name) {
 ===================================================================================================
 */
 var g_elapsed_seconds = null;
+// Fractional playback clock used only by progress bars; g_elapsed_seconds stays on the whole-second callback for text/timed icons.
+var g_progress_seconds = null;
+var g_progress_timer = false;
+var g_progress_interval_ms = 33;
+function stopSmoothProgressTimer() {
+    if(g_progress_timer) { clearInterval(g_progress_timer); g_progress_timer = false; }
+}
+function startSmoothProgressTimer() {
+    stopSmoothProgressTimer();
+    if(fb.IsPlaying && !fb.IsPaused) g_progress_timer = setInterval(function() {
+        if(syncSmoothProgressClock()) repaintSmoothProgressRow();
+    }, g_progress_interval_ms);
+}
+function syncSmoothProgressClock() {
+    if(!fb.IsPlaying || fb.IsPaused) return false;
+    var playback_time = fb.PlaybackTime;
+    if(!isFinite(playback_time) || playback_time < 0 || g_progress_seconds === playback_time) return false;
+    g_progress_seconds = playback_time;
+    return true;
+}
+function repaintSmoothProgressRow() {
+    if(!window.IsVisible || !brw || !(brw.isPlayingIdx >= 0) || !(brw.nowplaying_y + properties.rowHeight > brw.y && brw.nowplaying_y < brw.y + brw.h)) return;
+    var top = Math.max(0, Math.floor(brw.nowplaying_y) - 2);
+    var bottom = Math.min(wh, Math.ceil(brw.nowplaying_y + properties.rowHeight) + 2);
+    if(bottom > top) window.RepaintRect(0, top, ww, bottom - top);
+}
 var g_time_remaining = null;
 var g_total_seconds = null;
 var g_radio_title = "loading live tag ...";
@@ -5555,6 +5583,7 @@ function on_colours_changed(force) {
 };
 
 function on_script_unload() {
+    stopSmoothProgressTimer();
     //brw.resetTimer();
 };
 
@@ -6177,7 +6206,9 @@ function on_char(code) {
 
 //=================================================// Playback Callbacks
 function on_playback_stop(reason) {
+	stopSmoothProgressTimer();
 	g_elapsed_seconds = null;
+	g_progress_seconds = null;
 	g_time_remaining = null;
 	g_total_seconds = null;
 	g_metadb = null;
@@ -6200,6 +6231,14 @@ function on_playback_stop(reason) {
 	g_radio_title = "loading live tag ...";
 	g_radio_artist = "";
 };
+function on_playback_pause(state) {
+	var paused = typeof state === 'boolean' ? state : fb.IsPaused;
+	var playback_time = fb.PlaybackTime;
+	if(isFinite(playback_time) && playback_time >= 0) g_progress_seconds = playback_time;
+	if(paused) stopSmoothProgressTimer();
+	else startSmoothProgressTimer();
+	repaintSmoothProgressRow();
+}
 function on_playback_dynamic_info_track() {
 	g_radio_title = TF.title.Eval(true);
 	g_radio_artist = TF.artist.Eval(true);
@@ -6216,6 +6255,8 @@ function updateWallpaper(metadb){
 	}	
 }
 function on_playback_new_track(metadb) {
+	g_progress_seconds = 0;
+	startSmoothProgressTimer();
 	if(brw.isPlayingIdx>=0) try{brw.groups[brw.isPlayingIdx].isPlaying = false;} catch(e){}
 	try{
 		playing_track_playcount = TF.play_count.Eval();
@@ -6262,6 +6303,7 @@ function on_playback_new_track(metadb) {
 
 function on_playback_time(time) {
 	g_elapsed_seconds = time;
+	if(!g_progress_timer) startSmoothProgressTimer();
 	if(window.IsVisible && plman.PlayingPlaylist==g_active_playlist){
 		if(g_total_seconds>0 && g_total_seconds!="ON AIR"){
 			g_time_remaining = g_total_seconds - time;
@@ -6285,6 +6327,7 @@ function on_playback_time(time) {
 
 function on_playback_seek(time) {
 	g_elapsed_seconds = time;
+	g_progress_seconds = time;
 	if(window.IsVisible){
 		if(g_total_seconds>0){
 			g_time_remaining = g_total_seconds - time;
@@ -7258,7 +7301,11 @@ function on_init() {
 	brw.startTimer();
     pman = new oPlaylistManager("pman");
 
-    if(fb.IsPlaying) playing_track_playcount = TF.play_count.Eval();
+    if(fb.IsPlaying) {
+		playing_track_playcount = TF.play_count.Eval();
+		g_progress_seconds = fb.PlaybackTime;
+	}
+	startSmoothProgressTimer();
 	g_total_seconds =  properties.tf_total_seconds.Eval(true);
 	on_playback_dynamic_info_track();
 };
