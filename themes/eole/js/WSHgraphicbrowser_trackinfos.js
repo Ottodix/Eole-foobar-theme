@@ -83,6 +83,32 @@ var g_showlist = null;
 
 var g_genre_cache = null;
 var g_seconds = 0;
+// Fractional playback clock for progress bars only; g_seconds remains the whole-second callback value for countdown text/icons.
+var g_progress_seconds = 0;
+var g_progress_timer = false;
+var g_progress_interval_ms = 33;
+function stopGraphicBrowserProgressTimer() {
+    if(g_progress_timer) { clearInterval(g_progress_timer); g_progress_timer = false; }
+}
+function startGraphicBrowserProgressTimer() {
+    stopGraphicBrowserProgressTimer();
+    if(fb.IsPlaying && !fb.IsPaused) g_progress_timer = setInterval(function() {
+        if(syncGraphicBrowserProgressClock()) repaintGraphicBrowserPlayingRow();
+    }, g_progress_interval_ms);
+}
+function syncGraphicBrowserProgressClock() {
+    if(!fb.IsPlaying || fb.IsPaused) return false;
+    var playback_time = fb.PlaybackTime;
+    if(!isFinite(playback_time) || playback_time < 0 || g_progress_seconds === playback_time) return false;
+    g_progress_seconds = playback_time;
+    return true;
+}
+function repaintGraphicBrowserPlayingRow() {
+    if(!window.IsVisible || !g_showlist || !(g_showlist.idx > -1) || !(g_showlist.playing_row_w > 0)) return;
+    if(g_showlist.y > 0 - g_showlist.h && g_showlist.y < wh && g_showlist.playing_row_y > 0) {
+        brw.RepaintRect(g_showlist.playing_row_x, g_showlist.playing_row_y, g_showlist.playing_row_w+4, g_showlist.playing_row_h+4);
+    }
+}
 
 var g_avoid_on_playlists_changed = false;
 var g_avoid_on_playlist_switch = false;
@@ -1019,7 +1045,8 @@ oRow = function(metadb,itemIndex) {
 
 			var total_size=this.w-3+select_start-track_gradient_size;
 			var elapsed_seconds = g_seconds;
-			var ratio = elapsed_seconds/this.length_seconds;
+			var progress_elapsed = (g_progress_seconds !== null && isFinite(g_progress_seconds)) ? g_progress_seconds : elapsed_seconds;
+			var ratio = Math.min(1, Math.max(0, progress_elapsed/this.length_seconds));
 			if(this.length=="ON AIR") {
 				var current_size = track_gradient_size+total_size;
 				duration = 'ON AIR';
@@ -7289,16 +7316,24 @@ function on_colours_changed() {
 
 
 function on_script_unload() {
+    stopGraphicBrowserProgressTimer();
     //brw.resetTimer();
 }
 
 //=================================================// Playback Callbacks =================================================
-/*function on_playback_pause(state) {
-    if(window.IsVisible) brw.repaint();
-}*/
+function on_playback_pause(state) {
+	var paused = typeof state === 'boolean' ? state : fb.IsPaused;
+	var playback_time = fb.PlaybackTime;
+	if(isFinite(playback_time) && playback_time >= 0) g_progress_seconds = playback_time;
+	if(paused) stopGraphicBrowserProgressTimer();
+	else startGraphicBrowserProgressTimer();
+	repaintGraphicBrowserPlayingRow();
+}
 
 function on_playback_stop(reason) {
+	stopGraphicBrowserProgressTimer();
 	g_seconds = 0;
+	g_progress_seconds = 0;
 	g_showlist.CheckIfPlaying();
 	if(window.IsVisible) {
 		if(g_showlist.idx > -1) {
@@ -7324,6 +7359,8 @@ function on_playback_stop(reason) {
 function on_playback_new_track(metadb) {
 	g_showlist.CheckIfPlaying();
 	g_seconds = 0;
+	g_progress_seconds = 0;
+	startGraphicBrowserProgressTimer();
 	try{
 		playing_track_playcount = TF.play_count.Eval();
 	} catch(e){}
@@ -7368,6 +7405,7 @@ function on_playback_new_track(metadb) {
 
 function on_playback_time(time) {
 	g_seconds = time;
+	if(!g_progress_timer) startGraphicBrowserProgressTimer();
 	if(window.IsVisible) {
 		if(g_showlist.idx > -1 && g_showlist.playing_row_w>0) {
 			if(g_showlist.y > 0 - g_showlist.h && g_showlist.y < wh && g_showlist.playing_row_y>0) {
@@ -7378,6 +7416,7 @@ function on_playback_time(time) {
 }
 function on_playback_seek(time) {
 	g_seconds = time;
+	g_progress_seconds = time;
 	if(window.IsVisible) {
 		if(g_showlist.idx > -1 && g_showlist.playing_row_w>0) {
 			if(g_showlist.y > 0 - g_showlist.h && g_showlist.y < wh) {
@@ -8088,8 +8127,10 @@ function on_init() {
 	}
     if(fb.IsPlaying) {
 		g_seconds = TF.playback_time_seconds.Eval();
+		g_progress_seconds = fb.PlaybackTime;
 		playing_track_playcount = TF.play_count.Eval();
 	}
+	startGraphicBrowserProgressTimer();
 
 }
 
