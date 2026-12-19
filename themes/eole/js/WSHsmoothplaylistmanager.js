@@ -593,7 +593,10 @@ oScrollbar = function(themed) {
         var gb = this.cursorImage_normal.GetGraphics();
 		//gb.FillSolidRect(1, 0, this.cursorw-2, this.cursorh, blendColors(this.color_txt, this.color_bg, 0.5) & 0x88ffffff);
 		//gb.DrawRect(1, 0, this.cursorw-2 - 1, this.cursorh - 1, 1.0, this.color_txt & 0x44ffffff);
-		gb.FillSolidRect(this.cursorw-managerScroll.normalWidth-1, managerScroll.marginTop, managerScroll.normalWidth-2, this.cursorh-managerScroll.marginTop-managerScroll.marginBottom, colors.scrollbar_normal_cursor);
+        var thumbWidth = scrollbarThumbSize();
+        var thumbX = Math.max(0, this.cursorw - 2 * thumbWidth);
+        var thumbHeight = this.cursorh - managerScroll.marginTop - managerScroll.marginBottom;
+        gb.FillSolidRect(thumbX, managerScroll.marginTop, thumbWidth, thumbHeight, colors.scrollbar_normal_cursor);
         this.cursorImage_normal.ReleaseGraphics(gb);
 
         // hover cursor Image
@@ -614,7 +617,7 @@ oScrollbar = function(themed) {
         } else {
             //gb.FillSolidRect(1, 0, this.cursorw-2, this.cursorh, blendColors(this.color_txt, this.color_bg, 0.3) & 0x88ffffff);
             //gb.DrawRect(1, 0, this.cursorw-2 - 1, this.cursorh - 1, 1.0, this.color_txt & 0x44ffffff);
-			gb.FillSolidRect(this.cursorw-managerScroll.hoverWidth, 0, managerScroll.hoverWidth, this.cursorh,colors.scrollbar_hover_cursor);
+            gb.FillSolidRect(thumbX, managerScroll.marginTop, thumbWidth, thumbHeight, colors.scrollbar_hover_cursor);
         };
         this.cursorImage_hover.ReleaseGraphics(gb);
 
@@ -636,7 +639,7 @@ oScrollbar = function(themed) {
         } else {
             //gb.FillSolidRect(1, 0, this.cursorw-2, this.cursorh, blendColors(this.color_txt, this.color_bg, 0.05) & 0x88ffffff);
             //gb.DrawRect(1, 0, this.cursorw-2 - 1, this.cursorh - 1, 1.0, this.color_txt & 0x44ffffff);
-			gb.FillSolidRect(this.cursorw-managerScroll.downWidth, 0, managerScroll.downWidth, this.cursorh,colors.scrollbar_down_cursor);
+            gb.FillSolidRect(thumbX, managerScroll.marginTop, thumbWidth, thumbHeight, colors.scrollbar_down_cursor);
         };
         this.cursorImage_down.ReleaseGraphics(gb);
 
