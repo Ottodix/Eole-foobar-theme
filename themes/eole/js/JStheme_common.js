@@ -538,8 +538,8 @@ function get_colors_global(){
 		colors.headerbar_bg = GetGrey(30,220);
 
 		colors.scrollbar_normal_cursor = GetGrey(255,60);
-		colors.scrollbar_hover_cursor = GetGrey(225);
-		colors.scrollbar_down_cursor = colors.scrollbar_hover_cursor;
+		colors.scrollbar_hover_cursor = GetGrey(255,100);
+		colors.scrollbar_down_cursor = GetGrey(255,140);
 		colors.scrollbar_cursor_outline = GetGrey(0,60);
 
 		colors.pm_overlay = GetGrey(0,200);
@@ -621,8 +621,8 @@ function get_colors_global(){
 		colors.headerbar_bg = GetGrey(255,240);
 
 		colors.scrollbar_normal_cursor = GetGrey(0,120);
-		colors.scrollbar_hover_cursor = GetGrey(0);
-		colors.scrollbar_down_cursor = colors.scrollbar_hover_cursor;
+		colors.scrollbar_hover_cursor = GetGrey(0,150);
+		colors.scrollbar_down_cursor = GetGrey(0,180);
 		colors.scrollbar_cursor_outline = GetGrey(255,60);
 
 		colors.pm_overlay = GetGrey(255,200);
@@ -1463,6 +1463,10 @@ function RGB(r, g, b) {
 function RGBA(r, g, b, a) {
     return ((a << 24) | (r << 16) | (g << 8) | (b));
 };
+function scrollbarThumbSize() {
+    return Math.max(1, EoleScaling.scale(2));
+}
+
 function GetGrey(grey,alpha){
 	alpha = typeof alpha !== 'undefined' ? alpha : 255;
 	return RGBA(grey,grey,grey,alpha);
