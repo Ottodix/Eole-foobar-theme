@@ -673,6 +673,12 @@ function get_colors_global(){
 		colors.grad_bottom_2 = GetGrey(0,0);
 		colors.fading_bottom_height = 30;		
 	}
+	// Default-wallpaper raw images and their blurred per-row copies depend on the active light/dark layout.
+	if(typeof g_wallpaperImg !== 'undefined') g_wallpaperImg = null;
+	if(typeof g_showlist !== 'undefined' && g_showlist) g_showlist.g_wallpaperImg = null;
+	if(typeof brw !== 'undefined' && brw && brw.groups) {
+		for(var wallpaper_group = 0; wallpaper_group < brw.groups.length; wallpaper_group++) brw.groups[wallpaper_group].g_wallpaperImg = null;
+	}
 }
 //Files, Folders, FileSystemObject ----------------------------------------------------
 oFileSystObject = function () {
@@ -3272,6 +3278,26 @@ function draw_blurred_image(image,ix,iy,iw,ih,bx,by,bw,bh,blur_value,overlay_col
 
     return bbox;
 };
+var g_light_default_wallpaper_cache = null;
+// Light layouts derive a brighter version of the bundled default wallpaper at runtime.
+// Original luminance is 0..87. Lift it into 175..255 with a midtone-lifting curve: shadows stay defined, highlights reach white.
+function get_default_wallpaper() {
+	if(properties.darklayout || properties.stick2darklayout) return gdi.Image(globalProperties.default_wallpaper);
+	if(isImage(g_light_default_wallpaper_cache)) return g_light_default_wallpaper_cache;
+	var source = gdi.Image(globalProperties.default_wallpaper);
+	if(!isImage(source)) return source;
+	var pixels = source.GetPixelData("rgba32");
+	if(!pixels || pixels.length !== source.Width * source.Height * 4) return source;
+	var lifted = new Uint8Array(pixels.length);
+	for(var i = 0; i < pixels.length; i += 4) {
+		var source_gray = Math.min(87, Math.max(0, pixels[i]));
+		var grayscale = Math.round(175 + 80 * Math.pow(source_gray / 87, 0.4));
+		lifted[i] = lifted[i + 1] = lifted[i + 2] = grayscale;
+		lifted[i + 3] = pixels[i + 3];
+	}
+	g_light_default_wallpaper_cache = gdi.CreateImageFromPixelData(lifted, source.Width, source.Height, "rgba32");
+	return isImage(g_light_default_wallpaper_cache) ? g_light_default_wallpaper_cache : source;
+}
 function setWallpaperImgV2(image, metadb, progressbar_art, width, height, blur_value, rawBitmap, quality) {
 	progressbar_art = typeof progressbar_art !== 'undefined' ? progressbar_art : false;
 	rawBitmap = typeof rawBitmap !== 'undefined' ? rawBitmap : false;
@@ -3287,7 +3313,7 @@ function setWallpaperImgV2(image, metadb, progressbar_art, width, height, blur_v
     }
 
     if(!tmp_img) {
-        tmp_img = gdi.Image(globalProperties.default_wallpaper);
+        tmp_img = get_default_wallpaper();
     }
 
     if(!progressbar_art) {
@@ -3314,7 +3340,7 @@ function setWallpaperImg(defaultpath, metadb, progressbar_art, width, height, bl
 
     if(!tmp_img) {
         if(defaultpath) {
-            tmp_img = gdi.Image(defaultpath);
+            tmp_img = defaultpath === globalProperties.default_wallpaper ? get_default_wallpaper() : gdi.Image(defaultpath);
         } else {
             tmp_img = null;
         };
