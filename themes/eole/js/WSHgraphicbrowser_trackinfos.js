@@ -1415,8 +1415,6 @@ oShowList = function(parentPanelName) {
     this.playing_row_h = 0;
 	this.isHoverLink = false;
 	this.hscr_height = 20;
-	this.hscr_vpadding = 9;
-	this.hscr_vpadding_hover = 6;
 	this.hscr_btn_w = 30;
 	this.hscr_btn_h = this.hscr_height+2;
 	this.drag_showlist_hscrollbar = false;
@@ -2413,11 +2411,15 @@ oShowList = function(parentPanelName) {
 						this.hscr_y = this.y + this.marginTop + slh - this.hscr_height;
 						this.hscr_x = this.x+12+(this.prev_bt.w)+this.hscr_cursor_pos;
 
-						if(this.scrollbar_cursor_hover) var vpadding = this.hscr_vpadding_hover;
-						else var vpadding = this.hscr_vpadding;
+						var thumbHeight = scrollbarThumbSize();
+						var vpadding = Math.floor((this.hscr_height - thumbHeight) / 2);
+						var cursorColor = this.scrollbar_cursor_color;
+						if(this.drag_showlist_hscrollbar || (this.scrollbar_cursor_hover && this.click_down_scrollbar))
+							cursorColor = this.light_bg ? GetGrey(0,180) : GetGrey(255,140);
+						else if(this.scrollbar_cursor_hover)
+							cursorColor = this.light_bg ? GetGrey(0,150) : GetGrey(255,100);
 
 						if(this.drag_showlist_hscrollbar) {
-							var vpadding = this.hscr_vpadding_hover;
 							this.drag_Offset = this.drag_x - this.drag_start_x;
 							if(this.hscr_x+this.drag_Offset<this.x+12+this.prev_bt.w) this.drag_Offset = this.x+12+this.prev_bt.w-this.hscr_x;
 							else if(this.hscr_x+this.drag_Offset+this.hscr_cursor_width>this.x+this.hscr_width+this.prev_bt.w+52) this.drag_Offset = this.x+this.hscr_width+this.prev_bt.w+52-this.hscr_x-this.hscr_cursor_width;
@@ -2430,7 +2432,7 @@ oShowList = function(parentPanelName) {
 						gr.FillSolidRect(this.x, this.hscr_y +this.hscr_height, this.w, 1, this.border_color);
 
 						//Cursor
-						gr.FillSolidRect(this.hscr_x+this.drag_Offset, this.hscr_y+vpadding, this.hscr_cursor_width, this.hscr_height-vpadding*2, this.scrollbar_cursor_color);
+						gr.FillSolidRect(this.hscr_x+this.drag_Offset, this.hscr_y+vpadding, this.hscr_cursor_width, thumbHeight, cursorColor);
 
 						//Prev / next column buttons
 						gr.FillSolidRect(this.x+this.prev_bt.w-1, this.hscr_y, 1, this.hscr_height+1, this.scrollbar_border_color);
@@ -4058,26 +4060,19 @@ oScrollbar = function(parentObjectName) {
         // Raster bounds cover fractional geometry without changing drawing or hit-test.
         var imageWidth = Math.ceil(this.cursorWidth), imageHeight = Math.ceil(this.cursorHeight + 2);
         this.imageWidthNormal = this.cursorWidthNormal;
-        // normal cursor Image
-        this.cursorImage_normal = gdi.CreateImage(imageWidth, imageHeight);
-        var gb = this.cursorImage_normal.GetGraphics();
-			gb.FillSolidRect(this.cursorWidth-this.cursorWidthNormal-1, browserScroll.marginTop-1, this.cursorWidthNormal, this.cursorHeight-browserScroll.marginTop-browserScroll.marginBottom+3, colors.scrollbar_cursor_outline);
-			gb.FillSolidRect(this.cursorWidth-this.cursorWidthNormal, browserScroll.marginTop, this.cursorWidthNormal-2, this.cursorHeight-browserScroll.marginTop-browserScroll.marginBottom+1, colors.scrollbar_normal_cursor);
-        this.cursorImage_normal.ReleaseGraphics(gb);
-
-        // hover cursor Image
-        this.cursorImage_hover = gdi.CreateImage(imageWidth, imageHeight);
-        gb = this.cursorImage_hover.GetGraphics();
-			gb.FillSolidRect(this.cursorWidth-browserScroll.hoverWidth-1,0, browserScroll.hoverWidth+2,this.cursorHeight+2,colors.scrollbar_cursor_outline);
-			gb.FillSolidRect(this.cursorWidth-browserScroll.hoverWidth,1, browserScroll.hoverWidth,this.cursorHeight,colors.scrollbar_hover_cursor);
-        this.cursorImage_hover.ReleaseGraphics(gb);
-
-        // down cursor Image
-        this.cursorImage_down = gdi.CreateImage(imageWidth, imageHeight);
-        gb = this.cursorImage_down.GetGraphics();
-			gb.FillSolidRect(this.cursorWidth-browserScroll.downWidth-1,0, browserScroll.downWidth+2,this.cursorHeight+2,colors.scrollbar_cursor_outline);
-			gb.FillSolidRect(this.cursorWidth-browserScroll.downWidth,1, browserScroll.downWidth,this.cursorHeight,colors.scrollbar_down_cursor);
-        this.cursorImage_down.ReleaseGraphics(gb);
+        var w = scrollbarThumbSize();
+        var x = Math.max(0, this.cursorWidth - 2 * w), y = browserScroll.marginTop - 1;
+        var h = this.cursorHeight - y - browserScroll.marginBottom + 2;
+        function cursorImage(color) {
+            var image = gdi.CreateImage(imageWidth, imageHeight);
+            var gb = image.GetGraphics();
+            gb.FillSolidRect(x, y, w, h, color);
+            image.ReleaseGraphics(gb);
+            return image;
+        }
+        this.cursorImage_normal = cursorImage(colors.scrollbar_normal_cursor);
+        this.cursorImage_hover = cursorImage(colors.scrollbar_hover_cursor);
+        this.cursorImage_down = cursorImage(colors.scrollbar_down_cursor);
 
         // create/refresh cursor Button in buttons array
         this.buttons[browserScroll.ButtonType.cursor] = new button(this.cursorImage_normal, this.cursorImage_hover, this.cursorImage_down,"scrollbarcursor");
