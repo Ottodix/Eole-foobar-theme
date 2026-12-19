@@ -1278,10 +1278,10 @@ function get_images(){
 	images.nothing_played_compact = gdi.LoadSVG(theme_img_path + "\\"+theme_path+"\\nothing_played_compact.svg",EoleScaling.scale(58));
 	images.nothing_played_supercompact = gdi.LoadSVG(theme_img_path + "\\"+theme_path+"\\nothing_played_supercompact.svg",EoleScaling.scale(49));	
 	images.pause_img = gdi.LoadSVG(theme_img_path + "\\controls_Dark\\pause_btn.svg",EoleScaling.scale(32));
-	images.mini_pause_img = gdi.LoadSVG(theme_img_path + "\\controls_Dark\\pause_btn.svg",EoleScaling.scale(32));	
+	images.mini_pause_img = images.pause_img;
 	images.mini_mini_pause_img = gdi.LoadSVG(theme_img_path + "\\controls_Dark\\pause_btn.svg",EoleScaling.scale(25));	
 	images.random_img = gdi.LoadSVG(theme_img_path + "\\controls_Dark\\play_random.svg",EoleScaling.scale(48));	
-	images.random_img_mini = gdi.LoadSVG(theme_img_path + "\\controls_Dark\\play_random.svg",EoleScaling.scale(48));		
+	images.random_img_mini = images.random_img;
     coverButtonFactor = EoleScaling.getFactor();
 }
 function on_init(){
