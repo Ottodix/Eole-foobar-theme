@@ -150,10 +150,10 @@ var cScrollBar = {
     enabled: window.GetProperty("_DISPLAY: Show Scrollbar", true),
     visible: true,
     themed: false,
-    defaultWidth: 10,
-	width: 10,
-	normalWidth: 4,
-	hoverWidth: 10,
+    defaultWidth: 8,
+	width: 8,
+	normalWidth: 2,
+	hoverWidth: 8,
 	activeWidth: 20,
 	minHeight: 60,
 	downWidth: 10,
@@ -621,8 +621,8 @@ function get_colors_global(){
 		colors.headerbar_bg = GetGrey(255,240);
 
 		colors.scrollbar_normal_cursor = GetGrey(0,120);
-		colors.scrollbar_hover_cursor = GetGrey(0,150);
-		colors.scrollbar_down_cursor = GetGrey(0,180);
+		colors.scrollbar_hover_cursor = GetGrey(0);
+		colors.scrollbar_down_cursor = GetGrey(0);
 		colors.scrollbar_cursor_outline = GetGrey(255,60);
 
 		colors.pm_overlay = GetGrey(255,200);

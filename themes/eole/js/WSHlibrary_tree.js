@@ -1068,10 +1068,10 @@ function scrollbar() {
     this.draw = function(gr) {
         if (this.scrollable_lines > 0) {
             try {
-                var width = scrollbarThumbSize(this.b_is_dragging || this.hover ? 6 : 2);
-                var x = this.x + Math.max(0, this.w - 2 * width);
+                var width = scrollbarThumbSize(this.b_is_dragging || this.hover ? scrollbarThumbSize(cScrollBar.hoverWidth) : scrollbarThumbSize(cScrollBar.normalWidth));
+                var x = this.b_is_dragging || this.hover ? this.x + Math.max(0, this.w - width) : this.x + Math.max(0, this.w - 2 * width);
                 var color = this.b_is_dragging ? colors.scrollbar_down_cursor : this.hover ? colors.scrollbar_hover_cursor : colors.scrollbar_normal_cursor;
-                gr.FillSolidRect(x, this.y + this.bar_y + treeScroll.marginTop, width, this.bar_ht-treeScroll.marginTop-treeScroll.marginBottom, color);
+                gr.FillSolidRect(x, this.y + this.bar_y + (this.b_is_dragging || this.hover ? 0 : treeScroll.marginTop), width, this.b_is_dragging || this.hover ? this.bar_ht : this.bar_ht-treeScroll.marginTop-treeScroll.marginBottom, color);
             } catch (e) {}
         }
     }

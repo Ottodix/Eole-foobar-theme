@@ -4060,19 +4060,18 @@ oScrollbar = function(parentObjectName) {
         // Raster bounds cover fractional geometry without changing drawing or hit-test.
         var imageWidth = Math.ceil(this.cursorWidth), imageHeight = Math.ceil(this.cursorHeight + 2);
         this.imageWidthNormal = this.cursorWidthNormal;
-        var normalWidth = scrollbarThumbSize(2), activeWidth = scrollbarThumbSize(6);
-        var y = browserScroll.marginTop - 1;
-        var h = this.cursorHeight - y - browserScroll.marginBottom + 2;
-        function cursorImage(width, color) {
+        var normalWidth = scrollbarThumbSize(cScrollBar.normalWidth), activeWidth = scrollbarThumbSize(cScrollBar.hoverWidth);
+        function cursorImage(width, height, xpos, ypos, color_main, color_outline) {
             var image = gdi.CreateImage(imageWidth, imageHeight);
             var gb = image.GetGraphics();
-            gb.FillSolidRect(Math.max(0, this.cursorWidth - 2 * width), y, width, h, color);
+			gb.FillSolidRect(xpos-1, ypos-1, width+2, height+2, color_outline);
+            gb.FillSolidRect(xpos, ypos, width, height, color_main);
             image.ReleaseGraphics(gb);
             return image;
         }
-        this.cursorImage_normal = cursorImage.call(this, normalWidth, colors.scrollbar_normal_cursor);
-        this.cursorImage_hover = cursorImage.call(this, activeWidth, colors.scrollbar_hover_cursor);
-        this.cursorImage_down = cursorImage.call(this, activeWidth, colors.scrollbar_down_cursor);
+        this.cursorImage_normal = cursorImage.call(this, normalWidth, this.cursorHeight - browserScroll.marginTop - browserScroll.marginBottom+1, Math.max(0, this.cursorWidth - 2 * normalWidth), browserScroll.marginTop, colors.scrollbar_normal_cursor,colors.scrollbar_cursor_outline);
+        this.cursorImage_hover = cursorImage.call(this, activeWidth, this.cursorHeight, Math.max(0, this.cursorWidth - activeWidth), 1, colors.scrollbar_hover_cursor,colors.scrollbar_cursor_outline);
+        this.cursorImage_down = cursorImage.call(this, activeWidth, this.cursorHeight, Math.max(0, this.cursorWidth - activeWidth), 1, colors.scrollbar_down_cursor,colors.scrollbar_cursor_outline);
 
         // create/refresh cursor Button in buttons array
         this.buttons[browserScroll.ButtonType.cursor] = new button(this.cursorImage_normal, this.cursorImage_hover, this.cursorImage_down,"scrollbarcursor");
