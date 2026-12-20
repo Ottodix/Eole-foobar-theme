@@ -699,7 +699,7 @@ function on_playback_time() {
 	if(!animationTimer && properties.showVisualization>0) {startAnimation();}
 }
 
-function on_layout_change() {
+function on_layout_change(initialize) {
 	if(layout_state.isEqual(0)) properties.darklayout = properties.maindarklayout;
 	else properties.darklayout = properties.minidarklayout;
 
@@ -729,6 +729,7 @@ function on_layout_change() {
     }
 	get_colors();
 	get_images();
+	if(initialize) setButtons();
 	adaptButtons();
 }
 function on_notify_data(name, info) {
@@ -1291,10 +1292,7 @@ function on_init(){
 	g_cursor = new oCursor();
 	g_tooltip = new oTooltip();
 	setTooltipDoubleClicText();
-	get_colors();
-	get_images();
-	setButtons();
-	on_layout_change();
+	on_layout_change(true);
 	refreshCoverScale();
 	if(fb.IsPlaying) g_cover.getArtwork(fb.GetNowPlaying());
 }
