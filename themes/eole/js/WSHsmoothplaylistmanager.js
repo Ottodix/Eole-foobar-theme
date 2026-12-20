@@ -291,14 +291,14 @@ oPlaylist = function(idx, rowId, name) {
 
 oFilterBox = function() {
 	this.empty_txt_width = -1;
-	this.images = {
-        resetIcon_off: null,
-        resetIcon_ov: null
-	};
+	this.images = {};
 
+    var imageInputs;
     this.getImages = function() {
-		var gb;
-        var w = Math.round(18 * g_zoom_percent / 100);
+        var dpi;
+        try { dpi = window.DPI; } catch (e) {}
+        var inputs = [theme_img_path, properties.darklayout, colors.reseticon_down, EoleScaling.getFactor(), dpi];
+        if (imageInputs && inputs.every(function (value, index) { return Object.is(value, imageInputs[index]); })) return;
 
 		if(properties.darklayout){
 			icon_theme_subfolder = "\\white";
@@ -311,32 +311,8 @@ oFilterBox = function() {
 		
 		this.search_bt = new button(this.images.search_icon, this.images.search_icon, this.images.search_icon,"search_bt", "Filter playlists");
 
-        this.images.resetIcon_off = gdi.CreateImage(w, w);
-        gb = this.images.resetIcon_off.GetGraphics();
-            gb.SetSmoothingMode(2);
-            gb.DrawLine(5, 5, w-5, w-5, 1.0, colors.normal_txt);
-            gb.DrawLine(5, w-5, w-5, 5, 1.0, colors.normal_txt);
-            gb.SetSmoothingMode(0);
-        this.images.resetIcon_off.ReleaseGraphics(gb);
-
-        this.images.resetIcon_ov = gdi.CreateImage(w, w);
-        gb = this.images.resetIcon_ov.GetGraphics();
-            gb.SetSmoothingMode(2);
-            gb.DrawLine(4, 4, w-4, w-4, 1.0, colors.normal_txt);
-            gb.DrawLine(4, w-4, w-4, 4, 1.0, colors.normal_txt);
-            gb.SetSmoothingMode(0);
-        this.images.resetIcon_ov.ReleaseGraphics(gb);
-
-        this.images.resetIcon_dn = gdi.CreateImage(w, w);
-        gb = this.images.resetIcon_dn.GetGraphics();
-            gb.SetSmoothingMode(2);
-            gb.DrawLine(4, 4, w-4, w-4, 1.0, colors.reseticon_down);
-            gb.DrawLine(4, w-4, w-4, 4, 1.0, colors.reseticon_down);
-            gb.SetSmoothingMode(0);
-        this.images.resetIcon_dn.ReleaseGraphics(gb);
-
-        ["resetIcon_off", "resetIcon_ov", "resetIcon_dn"].forEach(function(key) { this.images[key] = managerImage(this.images[key]); }, this);
-        this.reset_bt = new button(this.images.resetIcon_off, this.images.resetIcon_ov, this.images.resetIcon_dn,"reset_bt","Reset filter");
+        this.reset_bt = createFilterClearButton(properties.darklayout, colors.reseticon_down, "reset_bt");
+        imageInputs = inputs;
 	};
 	this.getImages();
 	this.on_init = function() {
@@ -354,7 +330,6 @@ oFilterBox = function() {
     };
     this.setSize = function(w, h, font_size) {
         this.inputbox.setSize(Math.max(1, w - managerPx(39)), Math.max(1,h), font_size);
-        this.getImages();
     };
     this.clearInputbox = function() {
         if(this.inputbox.text.length > 0) {
@@ -374,14 +349,15 @@ oFilterBox = function() {
         var bx = x;
 		var by = y + properties.headerBarPaddingTop;
         var bw = this.inputbox.w + managerPx(Math.round(44 * g_zoom_percent / 100));
+        var textX = bx+managerPx(Math.round(22 * g_zoom_percent / 100))+managerPx(7);
         if(this.inputbox.text.length > 0) {
-            this.reset_bt.draw(gr, bx+managerPx(2), by+Math.round((this.inputbox.h-this.reset_bt.h)/2), 255);
+            drawFilterClearButton(gr, this.reset_bt, textX, by);
         } else {
 			this.search_bt.draw(gr, bx, by+Math.round((this.inputbox.h-this.search_bt.h)/2), 255);
         };
         var savedWidth = this.inputbox.w;
         if(this.headerTextBounds && !this.inputbox.edit && !this.inputbox.text.length) this.inputbox.w=this.headerTextBounds.titleWidth;
-        this.inputbox.draw(gr, bx+managerPx(Math.round(22 * g_zoom_percent / 100))+managerPx(7), by, 0, 0);
+        this.inputbox.draw(gr, textX, by, 0, 0);
         this.inputbox.w=savedWidth;
     };
 
@@ -593,7 +569,8 @@ oScrollbar = function(themed) {
         var gb = this.cursorImage_normal.GetGraphics();
 		//gb.FillSolidRect(1, 0, this.cursorw-2, this.cursorh, blendColors(this.color_txt, this.color_bg, 0.5) & 0x88ffffff);
 		//gb.DrawRect(1, 0, this.cursorw-2 - 1, this.cursorh - 1, 1.0, this.color_txt & 0x44ffffff);
-        var thumbWidth = scrollbarThumbSize();
+        var thumbWidth = scrollbarThumbSize(2);
+        var hoverThumbWidth = scrollbarThumbSize(6);
         var thumbX = Math.max(0, this.cursorw - 2 * thumbWidth);
         var thumbHeight = this.cursorh - managerScroll.marginTop - managerScroll.marginBottom;
         gb.FillSolidRect(thumbX, managerScroll.marginTop, thumbWidth, thumbHeight, colors.scrollbar_normal_cursor);
@@ -617,7 +594,7 @@ oScrollbar = function(themed) {
         } else {
             //gb.FillSolidRect(1, 0, this.cursorw-2, this.cursorh, blendColors(this.color_txt, this.color_bg, 0.3) & 0x88ffffff);
             //gb.DrawRect(1, 0, this.cursorw-2 - 1, this.cursorh - 1, 1.0, this.color_txt & 0x44ffffff);
-            gb.FillSolidRect(thumbX, managerScroll.marginTop, thumbWidth, thumbHeight, colors.scrollbar_hover_cursor);
+            gb.FillSolidRect(Math.max(0, this.cursorw - 2 * hoverThumbWidth), managerScroll.marginTop, hoverThumbWidth, thumbHeight, colors.scrollbar_hover_cursor);
         };
         this.cursorImage_hover.ReleaseGraphics(gb);
 
@@ -639,7 +616,7 @@ oScrollbar = function(themed) {
         } else {
             //gb.FillSolidRect(1, 0, this.cursorw-2, this.cursorh, blendColors(this.color_txt, this.color_bg, 0.05) & 0x88ffffff);
             //gb.DrawRect(1, 0, this.cursorw-2 - 1, this.cursorh - 1, 1.0, this.color_txt & 0x44ffffff);
-            gb.FillSolidRect(thumbX, managerScroll.marginTop, thumbWidth, thumbHeight, colors.scrollbar_down_cursor);
+            gb.FillSolidRect(Math.max(0, this.cursorw - 2 * hoverThumbWidth), managerScroll.marginTop, hoverThumbWidth, thumbHeight, colors.scrollbar_down_cursor);
         };
         this.cursorImage_down.ReleaseGraphics(gb);
 
@@ -956,6 +933,7 @@ oBrowser = function(name) {
         this.getlimits();
 
         g_filterbox.setSize(ww, cFilterBox.h+managerPx(2), managerFontSize+1);
+        g_filterbox.getImages();
 
         if(this.inputboxID > -1) {
             var rh = properties.rowHeight - managerPx(10);

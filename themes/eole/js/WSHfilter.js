@@ -988,7 +988,7 @@ oTagSwitcherBar = function() {
 			}
 		,
 			function() {
-				g_tagswitcherbar.activeItem = 1;
+				g_tagswitcherbar.activeItem = 1 - (properties.showLibraryTreeSwitch ? 0 : 1);
 				properties.tagMode = 1;
 				window.SetProperty("_PROPERTY: Tag Mode", properties.tagMode);
 				window.NotifyOthers("left_filter_state","album");
@@ -1008,7 +1008,7 @@ oTagSwitcherBar = function() {
 			}
 		,
 			function() {
-				g_tagswitcherbar.activeItem = 2;
+				g_tagswitcherbar.activeItem = 2 - (properties.showLibraryTreeSwitch ? 0 : 1);
 				properties.tagMode = 2;
 				window.SetProperty("_PROPERTY: Tag Mode", properties.tagMode);
 				window.NotifyOthers("left_filter_state","artist");
@@ -1028,7 +1028,7 @@ oTagSwitcherBar = function() {
 			}
 		,
 			function() {
-				g_tagswitcherbar.activeItem = 3;
+				g_tagswitcherbar.activeItem = 3 - (properties.showLibraryTreeSwitch ? 0 : 1);
 				properties.tagMode = 3;
 				window.SetProperty("_PROPERTY: Tag Mode", properties.tagMode);
 				window.NotifyOthers("left_filter_state","genre");
@@ -1116,7 +1116,7 @@ oTagSwitcherBar = function() {
 	this.getImages();
 	this.on_init = function() {
 		this.setItems_infos();
-		this.activeItem = properties.tagMode+((properties.showLibraryTreeSwitch)?0:1);
+		this.activeItem = properties.tagMode - ((properties.showLibraryTreeSwitch)?0:1);
     };
 	this.on_init();
 
@@ -1318,7 +1318,8 @@ oScrollbar = function(themed) {
         // normal cursor Image
         this.cursorImage_normal = gdi.CreateImage(this.cursorw, this.cursorh);
         var gb = this.cursorImage_normal.GetGraphics();
-        var thumbWidth = scrollbarThumbSize();
+        var thumbWidth = scrollbarThumbSize(2);
+        var hoverThumbWidth = scrollbarThumbSize(6);
         var thumbX = Math.max(0, this.cursorw - 2 * thumbWidth);
         var thumbHeight = this.cursorh - filterScroll.marginTop - filterScroll.marginBottom;
         gb.FillSolidRect(thumbX, filterScroll.marginTop, thumbWidth, thumbHeight, colors.scrollbar_normal_cursor);
@@ -1329,13 +1330,13 @@ oScrollbar = function(themed) {
         this.cursorImage_hover = gdi.CreateImage(this.cursorw, this.cursorh);
         gb = this.cursorImage_hover.GetGraphics();
         // Draw Themed Scrollbar (lg/col)
-        gb.FillSolidRect(thumbX, filterScroll.marginTop, thumbWidth, thumbHeight, colors.scrollbar_hover_cursor);
+        gb.FillSolidRect(Math.max(0, this.cursorw - 2 * hoverThumbWidth), filterScroll.marginTop, hoverThumbWidth, thumbHeight, colors.scrollbar_hover_cursor);
         this.cursorImage_hover.ReleaseGraphics(gb);
 
         // down cursor Image
         this.cursorImage_down = gdi.CreateImage(this.cursorw, this.cursorh);
         gb = this.cursorImage_down.GetGraphics();
-        gb.FillSolidRect(thumbX, filterScroll.marginTop, thumbWidth, thumbHeight, colors.scrollbar_down_cursor);
+        gb.FillSolidRect(Math.max(0, this.cursorw - 2 * hoverThumbWidth), filterScroll.marginTop, hoverThumbWidth, thumbHeight, colors.scrollbar_down_cursor);
 
         this.cursorImage_down.ReleaseGraphics(gb);
 
@@ -3744,7 +3745,6 @@ oBrowser = function(name) {
 
 
             _menu13.AppendMenuItem(MF_STRING, 113, "Default (%genre%)");
-			console.log(properties.tf_sort_genre == properties.tf_sort_genre_default)
             _menu13.CheckMenuItem(113, properties.tf_groupkey_genre == properties.tf_groupkey_genre_default && properties.genre_customGroup_label == "" && (properties.tf_sort_genre == properties.tf_sort_genre_default||properties.tf_sort_genre==''));
             _menu13.AppendMenuItem(MF_STRING, 116, "Custom titleformat...");
             _menu13.CheckMenuItem(116, !(properties.tf_groupkey_genre == properties.tf_groupkey_genre_default && properties.genre_customGroup_label == "" && (properties.tf_sort_genre == properties.tf_sort_genre_default||properties.tf_sort_genre=='')));
@@ -5558,7 +5558,7 @@ function on_notify_data(name, info) {
             break;
 		case "libraryFilter_tagMode":
 			if(properties.ParentName=="Library" && properties.tagMode != info){
-				g_tagswitcherbar.activeItem = info;
+				g_tagswitcherbar.activeItem = info - ((properties.showLibraryTreeSwitch)?0:1);
 				properties.tagMode = info;
 				window.SetProperty("_PROPERTY: Tag Mode", properties.tagMode);
 				switch(properties.tagMode) {
@@ -5875,7 +5875,7 @@ function toggleFilterState(new_filters_state, save_previous_state){
 }
 function setButtons(){
 	buttons = {
-		filtersToggle: new SimpleButton(filterPx(18), filterPx(7), filterPx(35), filterPx(40), "filtersToggle", "Reduce Filters", function () {
+		filtersToggle: new SimpleButton(filterPx(18), filterPx(7), filterPx(35), filterPx(40), "filtersToggle", filters_panel_state.isActive() ? "Hide filters" : "Show filters", function () {
 			if (main_panel_state.isEqual(1)) window.NotifyOthers("playlist_filters_toggle", null);
 			else if(properties.savedFilterState>0 && properties.savedFilterState < filters_panel_state.max_value && !properties.displayToggleBtns) toggleFilterState(properties.savedFilterState);
 			else toggleFilterState((!filters_panel_state.isActive())?1:filters_panel_state.value-1);
@@ -5885,6 +5885,7 @@ function setButtons(){
 function positionButtons(){
 	buttons.filtersToggle.x=ww-filterPx(42);
 	buttons.filtersToggle.y=wh+PanelToggleButtons_height-filterPx(34);
+	buttons.filtersToggle.tooltip_text = filters_panel_state.isActive() ? "Hide filters" : "Show filters";
 	if ((!main_panel_state.isEqual(1) || filters_panel_state.isMaximumValue()) && (properties.displayToggleBtns || filters_panel_state.isMaximumValue())){
 		buttons.filtersToggle.changeState(ButtonStates.normal);
 	} else {

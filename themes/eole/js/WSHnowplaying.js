@@ -451,13 +451,15 @@ function on_paint(gr) {
 		gr.FillSolidRect(0, 0, ww, wh, (properties.wallpaperblurred)?colors.wallpaper_overlay_blurred:colors.wallpaper_overlay);
 	}
 
-	if(!g_cover.isSetArtwork()) {
+	if(!g_cover.isSetArtwork() || g_cover.isFiller()) {
 		try{
-			tracktype = TrackType(fb.GetNowPlaying());
-			if(tracktype == 3) g_cover.setArtwork(globalProperties.stream_img,true,true)
-			else g_cover.setArtwork(img_blank_cover,true,true);
+			var artwork_track = g_cover.metadb || fb.GetNowPlaying();
+			var artwork_fallback = get_fallbackCover(artwork_track, TrackType(artwork_track));
+			if(g_cover.artwork !== artwork_fallback || !g_cover.isFiller()) {
+				g_cover.setArtwork(artwork_fallback,true,true,g_cover.isPlaying(),artwork_track);
+			}
 		} catch (e){
-			g_cover.setArtwork(img_blank_cover,true,true)
+			if(g_cover.artwork !== img_blank_cover || !g_cover.isFiller()) g_cover.setArtwork(img_blank_cover,true,true,g_cover.isPlaying(),g_cover.metadb);
 		}
 	}
 	updateNowPlayingLayout(gr);
@@ -678,7 +680,7 @@ oImageCache = function () {
 		var img;
 		old_cachekey = g_cover.cachekey;
 		g_cover.cachekey = process_cachekey(metadb);
-		try{img = this.cachelist[g_cover.cachekey];}catch(e){}
+		if(g_cover.cachekey != "undefined") try{img = this.cachelist[g_cover.cachekey];}catch(e){}
 		if (typeof(img) == "undefined" || img == null && globalProperties.enableDiskCache ) {
 			cache_filename = check_cache(metadb, 0, g_cover.cachekey);
 			// load img from cache
@@ -786,16 +788,21 @@ oCover = function() {
 		}
 	}
 	this.setArtwork = function(image, resize, filler, is_playing, metadb, cachekey, playlistIndex) {
-		this.filler = typeof filler !== 'undefined' ? filler : false;
+		// A late async cover for an older track must not replace the artwork or fallback of the item currently shown.
+		if(typeof is_playing !== 'undefined' && isValidHandle(metadb) && isValidHandle(this.metadb) && !this.metadb.Compare(metadb)) return;
+		var fallback_image = image === globalProperties.nocover_img || image === globalProperties.stream_img || image === img_blank_cover;
+		this.filler = fallback_image || (typeof filler !== 'undefined' ? filler : false);
 		if(typeof cachekey !== 'undefined') {
 			this.cachekey = cachekey;
-			g_image_cache.cachelist[cachekey] = image;
+			// Do not share track-specific art through the "undefined" key used by untagged tracks and streams.
+			if(cachekey !== "" && cachekey != "undefined") g_image_cache.cachelist[cachekey] = image;
 		}
 		if(typeof playlistIndex !== 'undefined') this.playlistIndex = playlistIndex;
 		this.resized = false;
 		this.artwork = image;
-		this.setPlaying(is_playing===true, metadb);
-		this.metadb = metadb;
+		// Fallback paints and legacy callbacks omit these arguments: keep the current playing/metadb state instead of clearing it.
+		if(typeof is_playing !== 'undefined') this.setPlaying(is_playing===true, metadb);
+		if(typeof metadb !== 'undefined') this.metadb = metadb;
 		if(!isImage(image)) return;
 		if(resize && this.w>0 && this.h>0) {
 			this.resize();
@@ -1060,6 +1067,7 @@ oCover = function() {
     }
 };
 function on_get_album_art_done(metadb, art_id, image, image_path) {
+    if(!metadb || !g_cover.metadb || !g_cover.metadb.Compare(metadb)) return;
     cover_path = image_path;
 	if(image){
 		cachekey = process_cachekey(metadb);
