@@ -363,7 +363,6 @@ var cover = {
 	marginBottom:30,
     masks: window.GetProperty("COVER album art masks (for disk cache)","*front*.*;*cover*.*;*folder*.*;*.*"),
 };
-console.log("cover.extend_img.Width "+cover.extend_img.Width);
 var cover_path = new RegExp("(artwork)|(cover)|(scan)|(image)");
 var cover_img = cover.masks.split(";");
 var avoidShowNowPlaying = false;

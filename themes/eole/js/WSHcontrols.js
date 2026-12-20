@@ -212,7 +212,6 @@ function resetControlsMetrics() {
     button_padding = controlsPx(14);
     mini_btns.button_width = mini_btns.button_left_m = controlsPx(20);
     mini_btns.button_top_m = controlsPx(8);
-	console.log("unscaled"+progress_vars.height+"scaled:"+EoleScaling.getFactor());
     [progress_vars, volume_vars].forEach(function (bar) {
         bar.ellipse_border_size = controlsPx(1);
         bar.ellipse_diameter_hover = controlsPx(15);
@@ -573,7 +572,6 @@ function adapt_display_to_layout(new_track){
 			} else {
 				volume_vars.width = controlsPx(80);
 				buttons_right.Volume.x = buttons_right.Volume.x - volume_vars.width	- button_padding - controlsPx(10);
-				console.log(buttons_right.Volume.x)				
 				volume_vars.margin_left = window.Width+buttons_right.Volume.x+button_width+button_padding;	
 				progress_margin_right = progress_margin_right + volume_vars.width + button_padding+controlsPx(5);
 			}			
@@ -1487,7 +1485,6 @@ function on_playback_new_track(metadb) {
 	if(properties.showwallpaper && properties.wallpapermode == 0) {
 		old_cachekey = nowplaying_cachekey;
 		nowplaying_cachekey = process_cachekey(metadb);
-		console.log(nowplaying_cachekey)
 		if(old_cachekey!=nowplaying_cachekey || !fb.IsMetadbInMediaLibrary(metadb) || nowplaying_cachekey=="undefined") {
 			if(!globalProperties.loaded_covers2memory) g_image_cache.resetAll();
 			g_wallpaperImg = setWallpaperImg(globalProperties.default_wallpaper, metadb);
