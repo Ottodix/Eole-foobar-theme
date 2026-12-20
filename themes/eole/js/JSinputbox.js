@@ -58,8 +58,29 @@ oInputbox = function (w, h, default_text, empty_text, textcolor, backcolor, bord
     };
 	this.onFontChanged();
     this.setSize = function(w, h) {
+        var oldWidth = this.w;
 		this.w = w;
 		this.h = h;
+        if (w === oldWidth || !this.text.length) return;
+
+        var caret = Math.min(this.Cpos, this.text.length);
+        var offset = Math.min(this.offset, caret);
+        var available = Math.max(1, w - this.right_margin);
+        var measure = cInputbox.temp_gr;
+        if (w > oldWidth) {
+            // Keep the visible suffix while bringing back as much of the prefix as fits.
+            while (offset > 0 && measure.CalcTextWidth(this.text.slice(offset - 1), this.font_search) < available) {
+                offset--;
+            }
+        }
+        while (offset < caret && measure.CalcTextWidth(this.text.slice(offset, caret), this.font_search) >= available) {
+            offset++;
+        }
+        if (offset !== this.offset) {
+            this.offset = offset;
+            this.CalcText();
+            this.Cx = this.GetCx(this.Cpos);
+        }
     };
 
     this.draw = function (gr, x, y) {
@@ -78,8 +99,7 @@ oInputbox = function (w, h, default_text, empty_text, textcolor, backcolor, bord
         // adjust offset to always see the cursor
         if(!this.drag && !this.select) {
             this.Cx = cInputbox.temp_gr.CalcTextWidth(this.text.substr(this.offset, this.Cpos - this.offset), this.font_search);
-			var text_length = this.text.length;
-            while(this.Cx >= this.w - this.right_margin && this.offset <= text_length) {
+            while(this.Cx >= this.w - this.right_margin && this.offset < this.Cpos) {
                 this.offset++;
                 this.Cx = cInputbox.temp_gr.CalcTextWidth(this.text.substr(this.offset, this.Cpos - this.offset), this.font_search);
             }
