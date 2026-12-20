@@ -1186,7 +1186,8 @@ oScrollbar = function(themed) {
         var gb = this.cursorImage_normal.GetGraphics();
 		//gb.FillSolidRect(1, 0, this.cursorw-2, this.cursorh, blendColors(this.color_txt, this.color_bg, 0.5) & 0x88ffffff);
 		//gb.DrawRect(1, 0, this.cursorw-2 - 1, this.cursorh - 1, 1.0, this.color_txt & 0x44ffffff);
-        var thumbWidth = scrollbarThumbSize();
+        var thumbWidth = scrollbarThumbSize(2);
+        var hoverThumbWidth = scrollbarThumbSize(6);
         var thumbX = Math.max(0, this.cursorw - 2 * thumbWidth);
         var thumbHeight = this.cursorh - cScrollBar.marginTop - cScrollBar.marginBottom;
         gb.FillSolidRect(thumbX, cScrollBar.marginTop, thumbWidth, thumbHeight, colors.scrollbar_normal_cursor);
@@ -1210,7 +1211,7 @@ oScrollbar = function(themed) {
         } else {
             //gb.FillSolidRect(1, 0, this.cursorw-2, this.cursorh, blendColors(this.color_txt, this.color_bg, 0.3) & 0x88ffffff);
             //gb.DrawRect(1, 0, this.cursorw-2 - 1, this.cursorh - 1, 1.0, this.color_txt & 0x44ffffff);
-            gb.FillSolidRect(thumbX, cScrollBar.marginTop, thumbWidth, thumbHeight, colors.scrollbar_hover_cursor);
+            gb.FillSolidRect(Math.max(0, this.cursorw - 2 * hoverThumbWidth), cScrollBar.marginTop, hoverThumbWidth, thumbHeight, colors.scrollbar_hover_cursor);
         };
         this.cursorImage_hover.ReleaseGraphics(gb);
 
@@ -1232,7 +1233,7 @@ oScrollbar = function(themed) {
         } else {
             //gb.FillSolidRect(1, 0, this.cursorw-2, this.cursorh, blendColors(this.color_txt, this.color_bg, 0.05) & 0x88ffffff);
             //gb.DrawRect(1, 0, this.cursorw-2 - 1, this.cursorh - 1, 1.0, this.color_txt & 0x44ffffff);
-            gb.FillSolidRect(thumbX, cScrollBar.marginTop, thumbWidth, thumbHeight, colors.scrollbar_down_cursor);
+            gb.FillSolidRect(Math.max(0, this.cursorw - 2 * hoverThumbWidth), cScrollBar.marginTop, hoverThumbWidth, thumbHeight, colors.scrollbar_down_cursor);
         };
         this.cursorImage_down.ReleaseGraphics(gb);
 

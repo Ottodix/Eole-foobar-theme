@@ -1469,8 +1469,8 @@ function RGB(r, g, b) {
 function RGBA(r, g, b, a) {
     return ((a << 24) | (r << 16) | (g << 8) | (b));
 };
-function scrollbarThumbSize() {
-    return Math.max(1, EoleScaling.scale(2));
+function scrollbarThumbSize(width) {
+    return Math.max(1, EoleScaling.scale(width || 2));
 }
 
 function GetGrey(grey,alpha){

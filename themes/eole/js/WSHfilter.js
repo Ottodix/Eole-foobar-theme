@@ -1318,7 +1318,8 @@ oScrollbar = function(themed) {
         // normal cursor Image
         this.cursorImage_normal = gdi.CreateImage(this.cursorw, this.cursorh);
         var gb = this.cursorImage_normal.GetGraphics();
-        var thumbWidth = scrollbarThumbSize();
+        var thumbWidth = scrollbarThumbSize(2);
+        var hoverThumbWidth = scrollbarThumbSize(6);
         var thumbX = Math.max(0, this.cursorw - 2 * thumbWidth);
         var thumbHeight = this.cursorh - filterScroll.marginTop - filterScroll.marginBottom;
         gb.FillSolidRect(thumbX, filterScroll.marginTop, thumbWidth, thumbHeight, colors.scrollbar_normal_cursor);
@@ -1329,13 +1330,13 @@ oScrollbar = function(themed) {
         this.cursorImage_hover = gdi.CreateImage(this.cursorw, this.cursorh);
         gb = this.cursorImage_hover.GetGraphics();
         // Draw Themed Scrollbar (lg/col)
-        gb.FillSolidRect(thumbX, filterScroll.marginTop, thumbWidth, thumbHeight, colors.scrollbar_hover_cursor);
+        gb.FillSolidRect(Math.max(0, this.cursorw - 2 * hoverThumbWidth), filterScroll.marginTop, hoverThumbWidth, thumbHeight, colors.scrollbar_hover_cursor);
         this.cursorImage_hover.ReleaseGraphics(gb);
 
         // down cursor Image
         this.cursorImage_down = gdi.CreateImage(this.cursorw, this.cursorh);
         gb = this.cursorImage_down.GetGraphics();
-        gb.FillSolidRect(thumbX, filterScroll.marginTop, thumbWidth, thumbHeight, colors.scrollbar_down_cursor);
+        gb.FillSolidRect(Math.max(0, this.cursorw - 2 * hoverThumbWidth), filterScroll.marginTop, hoverThumbWidth, thumbHeight, colors.scrollbar_down_cursor);
 
         this.cursorImage_down.ReleaseGraphics(gb);
 

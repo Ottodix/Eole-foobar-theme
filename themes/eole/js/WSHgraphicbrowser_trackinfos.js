@@ -2411,7 +2411,7 @@ oShowList = function(parentPanelName) {
 						this.hscr_y = this.y + this.marginTop + slh - this.hscr_height;
 						this.hscr_x = this.x+12+(this.prev_bt.w)+this.hscr_cursor_pos;
 
-						var thumbHeight = scrollbarThumbSize();
+						var thumbHeight = scrollbarThumbSize(this.drag_showlist_hscrollbar || this.scrollbar_cursor_hover ? 6 : 2);
 						var vpadding = Math.floor((this.hscr_height - thumbHeight) / 2);
 						var cursorColor = this.scrollbar_cursor_color;
 						if(this.drag_showlist_hscrollbar || (this.scrollbar_cursor_hover && this.click_down_scrollbar))
@@ -4060,19 +4060,19 @@ oScrollbar = function(parentObjectName) {
         // Raster bounds cover fractional geometry without changing drawing or hit-test.
         var imageWidth = Math.ceil(this.cursorWidth), imageHeight = Math.ceil(this.cursorHeight + 2);
         this.imageWidthNormal = this.cursorWidthNormal;
-        var w = scrollbarThumbSize();
-        var x = Math.max(0, this.cursorWidth - 2 * w), y = browserScroll.marginTop - 1;
+        var normalWidth = scrollbarThumbSize(2), activeWidth = scrollbarThumbSize(6);
+        var y = browserScroll.marginTop - 1;
         var h = this.cursorHeight - y - browserScroll.marginBottom + 2;
-        function cursorImage(color) {
+        function cursorImage(width, color) {
             var image = gdi.CreateImage(imageWidth, imageHeight);
             var gb = image.GetGraphics();
-            gb.FillSolidRect(x, y, w, h, color);
+            gb.FillSolidRect(Math.max(0, this.cursorWidth - 2 * width), y, width, h, color);
             image.ReleaseGraphics(gb);
             return image;
         }
-        this.cursorImage_normal = cursorImage(colors.scrollbar_normal_cursor);
-        this.cursorImage_hover = cursorImage(colors.scrollbar_hover_cursor);
-        this.cursorImage_down = cursorImage(colors.scrollbar_down_cursor);
+        this.cursorImage_normal = cursorImage.call(this, normalWidth, colors.scrollbar_normal_cursor);
+        this.cursorImage_hover = cursorImage.call(this, activeWidth, colors.scrollbar_hover_cursor);
+        this.cursorImage_down = cursorImage.call(this, activeWidth, colors.scrollbar_down_cursor);
 
         // create/refresh cursor Button in buttons array
         this.buttons[browserScroll.ButtonType.cursor] = new button(this.cursorImage_normal, this.cursorImage_hover, this.cursorImage_down,"scrollbarcursor");
