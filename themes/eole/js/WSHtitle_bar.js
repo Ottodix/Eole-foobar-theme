@@ -883,6 +883,8 @@ function adapt_buttons_to_layout(){
 
 		topleft_btns.setBtnsHeight(btn.height-titlePx(4));
 		topleft_btns.setPadding([0,titlePx(7),0,titlePx(2)]);
+		topleft_btns.imgXAdjust(0);	
+		
 		additional_btns.setBtnsHeight(btn.height-titlePx(1));
 		additional_btns.setBtnsWidth(btn.width_small_btns_compact);
 		cSearchBoxMini.marginRight = ((properties.showLightswitchBtn)?titlePx(32):0);
