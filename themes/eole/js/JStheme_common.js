@@ -2374,6 +2374,29 @@ function TrackType(metadb) {
 //}}
 
 //=================================================// Buttons objects
+function createFilterClearButton(dark, pressedColor, name) {
+    var size = EoleScaling.scale(18);
+    var normalColor = GetGrey(dark ? 255 : 0);
+    function raster(inset, color) {
+        var image = gdi.CreateImage(size, size);
+        var gr = image.GetGraphics();
+        var start = EoleScaling.scale(inset);
+        var end = size - start;
+        gr.SetSmoothingMode(2);
+        gr.DrawLine(start, start, end, end, 1.0, color);
+        gr.DrawLine(start, end, end, start, 1.0, color);
+        gr.SetSmoothingMode(0);
+        image.ReleaseGraphics(gr);
+        return image;
+    }
+    return new button(raster(5, normalColor), raster(3, normalColor), raster(5, pressedColor), name, "Reset filter");
+}
+
+function drawFilterClearButton(gr, resetButton, textX, y) {
+    // Filter draws at x+1 and starts text at x+scale(22)+5.
+    resetButton.draw(gr, textX - EoleScaling.scale(22) - 4, y + 1, 255);
+}
+
 button = function (normal, hover, down, name, tooltip_text) {
     this.img = Array(normal, hover, down, down);
     this.w = this.img[0].Width;
