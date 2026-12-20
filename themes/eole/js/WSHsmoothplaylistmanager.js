@@ -293,7 +293,12 @@ oFilterBox = function() {
 	this.empty_txt_width = -1;
 	this.images = {};
 
+    var imageInputs;
     this.getImages = function() {
+        var dpi;
+        try { dpi = window.DPI; } catch (e) {}
+        var inputs = [theme_img_path, properties.darklayout, colors.reseticon_down, EoleScaling.getFactor(), dpi];
+        if (imageInputs && inputs.every(function (value, index) { return Object.is(value, imageInputs[index]); })) return;
 
 		if(properties.darklayout){
 			icon_theme_subfolder = "\\white";
@@ -307,6 +312,7 @@ oFilterBox = function() {
 		this.search_bt = new button(this.images.search_icon, this.images.search_icon, this.images.search_icon,"search_bt", "Filter playlists");
 
         this.reset_bt = createFilterClearButton(properties.darklayout, colors.reseticon_down, "reset_bt");
+        imageInputs = inputs;
 	};
 	this.getImages();
 	this.on_init = function() {
@@ -324,7 +330,6 @@ oFilterBox = function() {
     };
     this.setSize = function(w, h, font_size) {
         this.inputbox.setSize(Math.max(1, w - managerPx(39)), Math.max(1,h), font_size);
-        this.getImages();
     };
     this.clearInputbox = function() {
         if(this.inputbox.text.length > 0) {
@@ -924,6 +929,7 @@ oBrowser = function(name) {
         this.getlimits();
 
         g_filterbox.setSize(ww, cFilterBox.h+managerPx(2), managerFontSize+1);
+        g_filterbox.getImages();
 
         if(this.inputboxID > -1) {
             var rh = properties.rowHeight - managerPx(10);
