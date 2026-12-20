@@ -105,7 +105,7 @@ buttons = {
     Settings: new SimpleButton(0, 8, 21, 21, "Settings", "Settings...", function () {
         if(plman.PlaylistItemCount(plman.ActivePlaylist)>0) draw_menu(buttons.Settings.x+EoleScaling.scale(25),buttons.Settings.y+EoleScaling.scale(25));
     },false,settings_off,settings_hover,ButtonStates.normal),
-    filtersToggle: new SimpleButton(18, 1, 50, 24, "filtersToggle", "Extend filters", function () {
+    filtersToggle: new SimpleButton(18, 1, 50, 24, "filtersToggle", "Show filters", function () {
         window.NotifyOthers("playlist_filters_toggle", null);
     },false,black_images.playlist_decrease_icon,black_images.playlist_decrease_hover_icon,ButtonStates.normal,255),
 }
@@ -138,7 +138,7 @@ function positionButtons(){
     buttons.filtersToggle.x = ww - EoleScaling.scale(26) - Math.round(buttons.filtersToggle.N_img.Width / 2);
     buttons.filtersToggle.y = Math.max(0, Math.round((wh - buttons.filtersToggle.N_img.Height) / 2));
     buttons.filtersToggle.h = buttons.filtersToggle.N_img.Height;
-	buttons.filtersToggle.tooltip_text = filters_panel_state.isActive() ? "Reduce filters" : "Extend filters";
+	buttons.filtersToggle.tooltip_text = filters_panel_state.isActive() ? "Hide filters" : "Show filters";
 	buttons.filtersToggle.changeState(ButtonStates.normal);
 	if(!properties.displayToggleBtns){
 		buttons.Settings.changeState(ButtonStates.normal);
@@ -279,8 +279,6 @@ function draw_menu(x, y) {
 	else
 		FiltersMenu.AppendMenuItem(MF_STRING, 4988, "Show");
 
-	FiltersMenu.AppendMenuItem((filters_panel_state.isActive())? MF_STRING : MF_GRAYED, 4991, "Decrease height");
-	FiltersMenu.AppendMenuItem(MF_STRING, 4992, "Increase height");
 
 	FiltersMenu.AppendMenuSeparator();
 	FiltersMenu.AppendMenuItem((filters_panel_state.isActive() ? MF_STRING : MF_GRAYED | MF_DISABLED), 4993, "Enable 1st filter");
@@ -473,16 +471,6 @@ function draw_menu(x, y) {
     case (idx == 4990):
 		saveFilterState();
 		filters_panel_state.setValue(0);
-		positionButtons();
-		window.Repaint();
-        break;
-    case (idx == 4991):
-		filters_panel_state.decrement(1);
-		positionButtons();
-		window.Repaint();
-        break;
-    case (idx == 4992):
-		filters_panel_state.increment(1);
 		positionButtons();
 		window.Repaint();
         break;
