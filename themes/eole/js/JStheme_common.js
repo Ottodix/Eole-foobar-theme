@@ -3272,6 +3272,21 @@ function draw_blurred_image(image,ix,iy,iw,ih,bx,by,bw,bh,blur_value,overlay_col
 
     return bbox;
 };
+// Wallpaper backgrounds use real artwork only. Missing covers must leave tmp_img empty so the caller
+// can substitute the default "nothing played" wallpaper instead of the black-disc placeholder.
+function get_wallpaperArtwork(metadb, cachekey) {
+	if(!metadb) return null;
+	cachekey = typeof cachekey !== 'undefined' ? cachekey : process_cachekey(metadb);
+	if(globalProperties.enableDiskCache) {
+		var cache_filename = check_cache(metadb, 0, cachekey);
+		if(cache_filename) {
+			var cached = load_image_from_cache_direct(cache_filename);
+			if(isImage(cached)) return cached;
+		}
+	}
+	var artwork = utils.GetAlbumArtV2(metadb, AlbumArtId.front);
+	return isImage(artwork) ? artwork : null;
+};
 function setWallpaperImgV2(image, metadb, progressbar_art, width, height, blur_value, rawBitmap, quality) {
 	progressbar_art = typeof progressbar_art !== 'undefined' ? progressbar_art : false;
 	rawBitmap = typeof rawBitmap !== 'undefined' ? rawBitmap : false;
@@ -3279,14 +3294,15 @@ function setWallpaperImgV2(image, metadb, progressbar_art, width, height, blur_v
 	width = typeof width !== 'undefined' ? width : ww;
 	height = typeof height !== 'undefined' ? height : wh;
 	blur_value = typeof blur_value !== 'undefined' ? blur_value : properties.wallpaperblurvalue;
-    if(isImage(image)) {
-		var tmp_img = image;
-    } else if(metadb && (properties.wallpapermode == 0 || progressbar_art)) {
+    var tmp_img = null;
+    if(metadb && (properties.wallpapermode == 0 || progressbar_art)) {
 		cachekey = process_cachekey(metadb);
-		var tmp_img = get_albumArt(metadb, cachekey);
+		tmp_img = get_wallpaperArtwork(metadb, cachekey);
+    } else if(isImage(image)) {
+		tmp_img = image;
     }
 
-    if(!tmp_img) {
+    if(!isImage(tmp_img)) {
         tmp_img = gdi.Image(globalProperties.default_wallpaper);
     }
 
@@ -3309,10 +3325,10 @@ function setWallpaperImg(defaultpath, metadb, progressbar_art, width, height, bl
 
     if(metadb && (properties.wallpapermode == 0 || progressbar_art)) {
 		cachekey = process_cachekey(metadb);
-		var tmp_img = get_albumArt(metadb, cachekey);
+		var tmp_img = get_wallpaperArtwork(metadb, cachekey);
     };
 
-    if(!tmp_img) {
+    if(!isImage(tmp_img)) {
         if(defaultpath) {
             tmp_img = gdi.Image(defaultpath);
         } else {
