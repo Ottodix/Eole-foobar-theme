@@ -3660,14 +3660,20 @@ function button_manager() {
             return x > this.x && x < this.x + this.w && y > this.y && y < this.y + this.h;
         }
         this.lbtn_dn = function() {
+            if(this.state == "hover") this.changestate("down", this.x, this.y);
             this.l_dn && this.l_dn(x, y);
         }
         this.lbtn_up = function() {
             this.l_up && this.l_up(x, y);
+            if(this.state == "down") this.changestate("hover", this.x, this.y);
         }
 
         this.changestate = function(state, x, y) {
-            if (state == "hover") {
+            if (state == "down") {
+                this.state = "down";
+                this.img = this.img_down;
+            } else if (state == "hover") {
+                this.state = "hover";
                 this.img = this.img_hover;
 				if(g_cursor.getCursor()!=IDC_HAND) {
 					g_cursor.setCursor(IDC_HAND, this.tooltext);
@@ -3675,6 +3681,7 @@ function button_manager() {
 				}
 				if(!g_tooltip.activated) g_tooltip.ActivateDelay(this.tooltext, x+10, y+20, globalProperties.tooltip_button_delay, 1200, false, this.tooltext);
             } else {
+                this.state = "normal";
                 this.img = this.img_normal;
 				if(this.cursor!=IDC_ARROW){
 					g_cursor.setCursor(IDC_ARROW,38);
@@ -3691,8 +3698,10 @@ function button_manager() {
         this.l_dn = l_dn;
         this.l_up = l_up;
         this.tooltext = tooltext;
+        this.state = "normal";
         this.img_normal = img_src.normal;
         this.img_hover = img_src.hover || this.img_normal;
+        this.img_down = img_src.down || this.img_hover;
         this.img = this.img_normal;
     }
 
@@ -3725,13 +3734,15 @@ function button_manager() {
             }, "", "Filter tree");
             this.btns.cross1 = new btn(qx, qy-2, qh, qh, 3, "", "", "", {
                 normal: images.resetIcon_off,
-                hover: images.resetIcon_ov
+                hover: images.resetIcon_ov,
+                down: images.resetIcon_dn
             }, "", function() {
                 if(!sL.lbtn_down) sL.clear();
             }, "Reset filter");
             this.btns.cross2 = new btn(qx+2, qy-2, qh, qh, 3, "", "", "", {
                 normal: images.resetIcon_off,
-                hover: images.resetIcon_ov
+                hover: images.resetIcon_ov,
+                down: images.resetIcon_dn
             }, "", function() {
                 if(!sL.lbtn_down) sL.clear();
             }, "Reset filter");
@@ -4926,33 +4937,11 @@ function get_images() {
 		gb.FillSolidRect(treePx(11),treePx(16),2,2,colors.normal_txt);
 	images.settings_hover.ReleaseGraphics(gb);
 
-	images.resetIcon_off = gdi.CreateImage(w, w);
-	gb = images.resetIcon_off.GetGraphics();
-		gb.SetSmoothingMode(2);
-		gb.DrawLine(5, 5, w-5, w-5, 1.0, colors.normal_txt);
-		gb.DrawLine(5, w-5, w-5, 5, 1.0, colors.normal_txt);
-		gb.SetSmoothingMode(0);
-	images.resetIcon_off.ReleaseGraphics(gb);
-
-	images.resetIcon_ov = gdi.CreateImage(w, w);
-	gb = images.resetIcon_ov.GetGraphics();
-		gb.SetSmoothingMode(2);
-		gb.DrawLine(4, 4, w-4, w-4, 1.0, colors.normal_txt);
-		gb.DrawLine(4, w-4, w-4, 4, 1.0, colors.normal_txt);
-		gb.SetSmoothingMode(0);
-	images.resetIcon_ov.ReleaseGraphics(gb);
-
-	images.resetIcon_dn = gdi.CreateImage(w, w);
-	gb = images.resetIcon_dn.GetGraphics();
-		gb.SetSmoothingMode(2);
-		gb.DrawLine(4, 4, w-4, w-4, 1.0, colors.reseticon_down);
-		gb.DrawLine(4, w-4, w-4, 4, 1.0, colors.reseticon_down);
-		gb.SetSmoothingMode(0);
-	images.resetIcon_dn.ReleaseGraphics(gb);
-
-	// The magnifier SVG and settings control are already rasterized at scaled size; only the legacy reset bitmaps need treeImage().
-	["resetIcon_off", "resetIcon_ov", "resetIcon_dn"].forEach(function (key) { images[key] = treeImage(images[key]); });
-	reset_bt = new button(images.resetIcon_off, images.resetIcon_ov, images.resetIcon_dn,"reset_bt", "Reset filter");
+	// Use the same scaled normal/hover/pressed clear icons as the other search fields.
+	reset_bt = createFilterClearButton(properties.darklayout, colors.reseticon_down, "reset_bt");
+	images.resetIcon_off = reset_bt.img[0];
+	images.resetIcon_ov = reset_bt.img[1];
+	images.resetIcon_dn = reset_bt.img[2];
 };
 function on_notify_data(name, info) {
     if (name === "side_panels_resized") { repaintSideResize(); return; }
