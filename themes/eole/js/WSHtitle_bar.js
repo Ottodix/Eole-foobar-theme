@@ -1609,8 +1609,6 @@ function draw_layout_menu(x,y){
 			FiltersMenu.AppendMenuItem(MF_STRING, 4990, "Hide");
 		else
 			FiltersMenu.AppendMenuItem(MF_STRING, 4988, "Show");
-		FiltersMenu.AppendMenuItem(MF_STRING, 4992, "Increase height");
-		FiltersMenu.AppendMenuItem((filters_panel_state.isActive()? MF_STRING : MF_GRAYED), 4991, "Decrease height");
 		FiltersMenu.AppendMenuSeparator();
 		FiltersMenu.AppendMenuItem((filters_panel_state.isActive() ? MF_STRING : MF_GRAYED | MF_DISABLED), 4993, "Enable 1st filter");
 		FiltersMenu.CheckMenuItem(4993, (filter1_state.isActive()));
@@ -1813,12 +1811,6 @@ function draw_layout_menu(x,y){
 		saveFilterState();
 		filters_panel_state.setValue(0);
         break;
-    case (idx == 4991):
-		filters_panel_state.decrement(1);
-        break;
-    case (idx == 4992):
-		filters_panel_state.increment(1);
-        break;
     case (idx == 4993):
 		if(!filter2_state.isActive() && !filter3_state.isActive()) filters_panel_state.setValue(0);
 		else filter1_state.toggleValue();
@@ -1954,8 +1946,6 @@ function draw_main_menu(x,y){
 			FiltersMenu.AppendMenuItem(MF_STRING, 4990, "Hide");
 		else
 			FiltersMenu.AppendMenuItem(MF_STRING, 4988, "Show");
-		FiltersMenu.AppendMenuItem(MF_STRING, 4992, "Increase height");
-		FiltersMenu.AppendMenuItem((filters_panel_state.isActive()? MF_STRING : MF_GRAYED), 4991, "Decrease height");
 		FiltersMenu.AppendMenuSeparator();
 		FiltersMenu.AppendMenuItem((filters_panel_state.isActive() ? MF_STRING : MF_GRAYED | MF_DISABLED), 4993, "Enable 1st filter");
 		FiltersMenu.CheckMenuItem(4993, (filter1_state.isActive()));
@@ -2435,12 +2425,6 @@ function draw_main_menu(x,y){
     case (idx == 4990):
 		saveFilterState();
 		filters_panel_state.setValue(0);
-        break;
-    case (idx == 4991):
-		filters_panel_state.decrement(1);
-        break;
-    case (idx == 4992):
-		filters_panel_state.increment(1);
         break;
     case (idx == 4993):
 		if(!filter2_state.isActive() && !filter3_state.isActive()) filters_panel_state.setValue(0);
