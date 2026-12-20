@@ -1315,25 +1315,29 @@ oScrollbar = function(themed) {
     };
 
     this.setCursorButton = function() {
+		
+		var thumbWidth = scrollbarThumbSize(cScrollBar.normalWidth);
+		var hoverThumbWidth = scrollbarThumbSize(cScrollBar.hoverWidth);
+		var thumbHeight = this.cursorh;
+		
         // normal cursor Image
         this.cursorImage_normal = gdi.CreateImage(this.cursorw, this.cursorh);
-        var gb = this.cursorImage_normal.GetGraphics();
-		gb.FillSolidRect(this.cursorw-filterScroll.normalWidth-1, filterScroll.marginTop, filterScroll.normalWidth-2, this.cursorh-filterScroll.marginTop-filterScroll.marginBottom, colors.scrollbar_normal_cursor);
-
+			var gb = this.cursorImage_normal.GetGraphics();
+			var thumbX = Math.max(0, this.cursorw - 2 * thumbWidth);
+			gb.FillSolidRect(thumbX, filterScroll.marginTop, thumbWidth, thumbHeight - filterScroll.marginTop - filterScroll.marginBottom, colors.scrollbar_normal_cursor);
         this.cursorImage_normal.ReleaseGraphics(gb);
 
         // hover cursor Image
         this.cursorImage_hover = gdi.CreateImage(this.cursorw, this.cursorh);
-        gb = this.cursorImage_hover.GetGraphics();
-        // Draw Themed Scrollbar (lg/col)
-		gb.FillSolidRect(this.cursorw-filterScroll.hoverWidth, 0, filterScroll.hoverWidth, this.cursorh,colors.scrollbar_hover_cursor);
+			gb = this.cursorImage_hover.GetGraphics();
+			// Draw Themed Scrollbar (lg/col)
+			gb.FillSolidRect(Math.max(0, this.cursorw - hoverThumbWidth), 0, hoverThumbWidth, thumbHeight, colors.scrollbar_hover_cursor);
         this.cursorImage_hover.ReleaseGraphics(gb);
 
         // down cursor Image
         this.cursorImage_down = gdi.CreateImage(this.cursorw, this.cursorh);
-        gb = this.cursorImage_down.GetGraphics();
-		gb.FillSolidRect(this.cursorw-filterScroll.downWidth, 0, filterScroll.downWidth, this.cursorh,colors.scrollbar_down_cursor);
-
+			gb = this.cursorImage_down.GetGraphics();
+			gb.FillSolidRect(Math.max(0, this.cursorw - hoverThumbWidth), 0, hoverThumbWidth, thumbHeight, colors.scrollbar_down_cursor);
         this.cursorImage_down.ReleaseGraphics(gb);
 
         // create/refresh cursor Button in buttons array
