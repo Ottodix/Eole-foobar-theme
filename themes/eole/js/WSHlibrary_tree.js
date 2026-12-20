@@ -1025,7 +1025,7 @@ function on_colours_changed() {
 	g_tagswitcherbar.getImages();
     if (p.s_show) {
         but.create_images();
-        but.refresh();
+        but.refresh(true);
     }
     window.Repaint();
 }
