@@ -92,9 +92,21 @@ function stopGraphicBrowserProgressTimer() {
 }
 function startGraphicBrowserProgressTimer() {
     stopGraphicBrowserProgressTimer();
-    if(fb.IsPlaying && !fb.IsPaused) g_progress_timer = setInterval(function() {
+    if(globalProperties.smoothProgress === true && fb.IsPlaying && !fb.IsPaused) g_progress_timer = setInterval(function() {
         if(syncGraphicBrowserProgressClock()) repaintGraphicBrowserPlayingRow();
     }, g_progress_interval_ms);
+}
+function applySmoothProgressSetting(enabled) {
+    globalProperties.smoothProgress = enabled === true;
+    stopGraphicBrowserProgressTimer();
+    if(globalProperties.smoothProgress) {
+        var playback_time = fb.PlaybackTime;
+        if(isFinite(playback_time) && playback_time >= 0) g_progress_seconds = playback_time;
+        startGraphicBrowserProgressTimer();
+    } else {
+        g_progress_seconds = null;
+    }
+    if(brw) brw.repaint(); else window.Repaint();
 }
 function syncGraphicBrowserProgressClock() {
     if(!fb.IsPlaying || fb.IsPaused) return false;
@@ -1045,7 +1057,7 @@ oRow = function(metadb,itemIndex) {
 
 			var total_size=this.w-3+select_start-track_gradient_size;
 			var elapsed_seconds = g_seconds;
-			var progress_elapsed = (g_progress_seconds !== null && isFinite(g_progress_seconds)) ? g_progress_seconds : elapsed_seconds;
+			var progress_elapsed = (globalProperties.smoothProgress === true && g_progress_seconds !== null && isFinite(g_progress_seconds)) ? g_progress_seconds : elapsed_seconds;
 			var ratio = Math.min(1, Math.max(0, progress_elapsed/this.length_seconds));
 			if(this.length=="ON AIR") {
 				var current_size = track_gradient_size+total_size;
@@ -7322,6 +7334,7 @@ function on_script_unload() {
 
 //=================================================// Playback Callbacks =================================================
 function on_playback_pause(state) {
+	if(globalProperties.smoothProgress !== true) return;
 	var paused = typeof state === 'boolean' ? state : fb.IsPaused;
 	var playback_time = fb.PlaybackTime;
 	if(isFinite(playback_time) && playback_time >= 0) g_progress_seconds = playback_time;
@@ -7359,8 +7372,10 @@ function on_playback_stop(reason) {
 function on_playback_new_track(metadb) {
 	g_showlist.CheckIfPlaying();
 	g_seconds = 0;
-	g_progress_seconds = 0;
-	startGraphicBrowserProgressTimer();
+	if(globalProperties.smoothProgress === true) {
+		g_progress_seconds = 0;
+		startGraphicBrowserProgressTimer();
+	}
 	try{
 		playing_track_playcount = TF.play_count.Eval();
 	} catch(e){}
@@ -7405,7 +7420,7 @@ function on_playback_new_track(metadb) {
 
 function on_playback_time(time) {
 	g_seconds = time;
-	if(!g_progress_timer) startGraphicBrowserProgressTimer();
+	if(globalProperties.smoothProgress === true && !g_progress_timer) startGraphicBrowserProgressTimer();
 	if(window.IsVisible) {
 		if(g_showlist.idx > -1 && g_showlist.playing_row_w>0) {
 			if(g_showlist.y > 0 - g_showlist.h && g_showlist.y < wh && g_showlist.playing_row_y>0) {
@@ -7416,7 +7431,7 @@ function on_playback_time(time) {
 }
 function on_playback_seek(time) {
 	g_seconds = time;
-	g_progress_seconds = time;
+	if(globalProperties.smoothProgress === true) g_progress_seconds = time;
 	if(window.IsVisible) {
 		if(g_showlist.idx > -1 && g_showlist.playing_row_w>0) {
 			if(g_showlist.y > 0 - g_showlist.h && g_showlist.y < wh) {
@@ -7648,6 +7663,10 @@ function on_notify_data(name, info) {
     if (name === "side_panels_resized") { repaintSideResize(); return; }
     if (EoleScaling.onNotify(name, info)) { refreshBrowserScale(); return; }
     switch(name) {
+		case "smoothProgressChanged":
+			window.SetProperty("GLOBAL Smooth progress bars", info === true);
+			applySmoothProgressSetting(info === true);
+		break;
 		case "setGlobalParameter":
 			setGlobalParameter(info[0],info[1]);
 		break;			
@@ -8127,7 +8146,7 @@ function on_init() {
 	}
     if(fb.IsPlaying) {
 		g_seconds = TF.playback_time_seconds.Eval();
-		g_progress_seconds = fb.PlaybackTime;
+		if(globalProperties.smoothProgress === true) g_progress_seconds = fb.PlaybackTime;
 		playing_track_playcount = TF.play_count.Eval();
 	}
 	startGraphicBrowserProgressTimer();

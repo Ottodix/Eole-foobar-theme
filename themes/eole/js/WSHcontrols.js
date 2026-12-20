@@ -263,7 +263,7 @@ function stopProgressAnimation() {
     }
 }
 function updateProgressAnimation() {
-    if (!fb.IsPlaying || fb.IsPaused || progress_vars.drag || !(g_length_progress > 0) || !(ww_progress > 0)) return;
+    if (globalProperties.smoothProgress !== true || !fb.IsPlaying || fb.IsPaused || progress_vars.drag || !(g_length_progress > 0) || !(ww_progress > 0)) return;
     var playback_time = fb.PlaybackTime;
     if (!isFinite(playback_time) || playback_time < 0) return;
     var position = progressPositionFromTime(playback_time);
@@ -273,9 +273,22 @@ function updateProgressAnimation() {
 }
 function startProgressAnimation() {
     stopProgressAnimation();
-    if (fb.IsPlaying && !fb.IsPaused && g_length_progress > 0) {
+    if (globalProperties.smoothProgress === true && fb.IsPlaying && !fb.IsPaused && g_length_progress > 0) {
         progress_animation_timer = setInterval(updateProgressAnimation, progress_animation_interval_ms);
     }
+}
+function applySmoothProgressSetting(enabled) {
+    globalProperties.smoothProgress = enabled === true;
+    stopProgressAnimation();
+    if (globalProperties.smoothProgress) {
+        syncProgressFromPlaybackClock();
+        startProgressAnimation();
+    } else if (fb.IsPlaying && g_length_progress > 0 && ww_progress > 0) {
+        // Return to the original whole-second callback position immediately when the option is turned off.
+        var playback_time = fb.PlaybackTime;
+        if (isFinite(playback_time) && playback_time >= 0) g_pos_progress = Math.round(ww_progress * Math.floor(playback_time) / g_length_progress);
+    }
+    window.Repaint();
 }
 function cancelControlsDrag() {
     // Cancel a drag in the old coordinate system, including its pending seek.
@@ -1034,19 +1047,28 @@ function on_paint(gr) {
 		}
 
 		if (fb.IsPlaying && g_length_progress > 0) {
-			var draw_progress_knob = !(properties.cursor_style==2 && !(progress_vars.hover_slider || progress_vars.drag));
-			var progress_fill_end = g_pos_progress;
-			if (draw_progress_knob) {
-				var slider2draw = (progress_vars.hover_slider || progress_vars.drag)?slider_cursor_hover:slider_cursor;
-				// Let the fill overlap the ring's stroke up to its inner edge, as before, but never into the hollow center.
-				// The previous symmetric-radius subtraction overshot for fractional positions; the negative offset alone fell short.
-				var knob_left_offset = Math.round(slider2draw.Width/2) + controlsPx(1);
-				var knob_inner_edge_offset = controlsPx(1) + progress_vars.ellipse_line_width/2;
-				progress_fill_end = Math.max(0, g_pos_progress - knob_left_offset + knob_inner_edge_offset);
-			}
-			gr.FillSolidRect(progress_margin_left, offset_progress_top+margin_top_adapted-Math.round(progress_vars.height/2)+controlsPx(1), progress_fill_end, progress_vars.height,progressOncolor);
-			if(draw_progress_knob){
-				gr.DrawImage(slider2draw,progress_margin_left+g_pos_progress-Math.round(slider2draw.Width/2)-controlsPx(1),offset_progress_top+margin_top_adapted-Math.round(slider2draw.Height/2)+controlsPx(1),slider2draw.Width,slider2draw.Height,0,0,slider2draw.Width,slider2draw.Height,0,255);
+			if(globalProperties.smoothProgress === true) {
+				var draw_progress_knob = !(properties.cursor_style==2 && !(progress_vars.hover_slider || progress_vars.drag));
+				var progress_fill_end = g_pos_progress;
+				if (draw_progress_knob) {
+					var slider2draw = (progress_vars.hover_slider || progress_vars.drag)?slider_cursor_hover:slider_cursor;
+					// Let the fill overlap the ring's stroke up to its inner edge, as before, but never into the hollow center.
+					// The previous symmetric-radius subtraction overshot for fractional positions; the negative offset alone fell short.
+					var knob_left_offset = Math.round(slider2draw.Width/2) + controlsPx(1);
+					var knob_inner_edge_offset = controlsPx(1) + progress_vars.ellipse_line_width/2;
+					progress_fill_end = Math.max(0, g_pos_progress - knob_left_offset + knob_inner_edge_offset);
+				}
+				gr.FillSolidRect(progress_margin_left, offset_progress_top+margin_top_adapted-Math.round(progress_vars.height/2)+controlsPx(1), progress_fill_end, progress_vars.height,progressOncolor);
+				if(draw_progress_knob){
+					gr.DrawImage(slider2draw,progress_margin_left+g_pos_progress-Math.round(slider2draw.Width/2)-controlsPx(1),offset_progress_top+margin_top_adapted-Math.round(slider2draw.Height/2)+controlsPx(1),slider2draw.Width,slider2draw.Height,0,0,slider2draw.Width,slider2draw.Height,0,255);
+				}
+			} else {
+				// Original Eole progress drawing: callback-driven integer position and the original round-knob clipping.
+				gr.FillSolidRect(progress_margin_left, offset_progress_top+margin_top_adapted-Math.round(progress_vars.height/2)+controlsPx(1), Math.max(0, g_pos_progress-ellipse_radius), progress_vars.height,progressOncolor);
+				if(!(properties.cursor_style==2 && !(progress_vars.hover_slider || progress_vars.drag))){
+					var slider2draw = (progress_vars.hover_slider || progress_vars.drag)?slider_cursor_hover:slider_cursor;
+					gr.DrawImage(slider2draw,progress_margin_left+g_pos_progress-Math.round(slider2draw.Width/2)-controlsPx(1),offset_progress_top+margin_top_adapted-Math.round(slider2draw.Height/2)+controlsPx(1),slider2draw.Width,slider2draw.Height,0,0,slider2draw.Width,slider2draw.Height,0,255);
+				}
 			}
 		}
     }
@@ -1506,20 +1528,33 @@ function on_playlist_items_removed(playlist) {
 function on_playback_seek(time) {
 	evalTimeDisplayed(time,false);
 	g_length_progress = fb.PlaybackLength;
-    syncProgressPosition(time);
-    if (!progress_animation_timer) startProgressAnimation();
-    window.Repaint();
+	if(globalProperties.smoothProgress === true) {
+		syncProgressPosition(time);
+		if (!progress_animation_timer) startProgressAnimation();
+	} else if (!progress_vars.drag) {
+		if (g_length_progress > 0) g_pos_progress = Math.round(ww_progress * time / g_length_progress);
+	}
+	window.Repaint();
 }
 function on_playback_time(time) {
 	evalTimeDisplayed(time,false);
-    if (!progress_vars.drag) {
-        // Use the live clock here too: the callback's whole-second value could pull the smooth bar backwards.
-        syncProgressFromPlaybackClock();
-        window.Repaint();
-    }
-    if (!progress_animation_timer) startProgressAnimation();
+	if(globalProperties.smoothProgress === true) {
+		if (!progress_vars.drag) {
+			// Use the live clock here too: the callback's whole-second value could pull the smooth bar backwards.
+			syncProgressFromPlaybackClock();
+			window.Repaint();
+		}
+		if (!progress_animation_timer) startProgressAnimation();
+	} else if (!progress_vars.drag) {
+		if (g_length_progress > 0) g_pos_progress = Math.round(ww_progress * time / g_length_progress);
+		window.Repaint();
+	}
 }
 function on_playback_pause(state){
+	if(globalProperties.smoothProgress !== true) {
+		window.Repaint();
+		return;
+	}
     var paused = typeof state === 'boolean' ? state : fb.IsPaused;
     if (paused) {
         // Freeze at the real paused position; pausing is not a seek and must not reset the bar.
@@ -1858,6 +1893,10 @@ function on_key_down(vkey) {
 function on_notify_data(name, info) {
     if (EoleScaling.onNotify(name, info)) { refreshControlsScale(); return; }
     switch(name) {
+		case "smoothProgressChanged":
+			window.SetProperty("GLOBAL Smooth progress bars", info === true);
+			applySmoothProgressSetting(info === true);
+		break;
 		case "use_ratings_file_tags":
 			globalProperties.use_ratings_file_tags = info;
 			window.SetProperty("GLOBAL use ratings in file tags", globalProperties.use_ratings_file_tags);
@@ -3326,6 +3365,8 @@ function draw_settings_menu(x,y){
 		_menu_slider.AppendMenuItem(MF_STRING, 3026, "Plain disk only on hover");
 		_menu_slider.CheckMenuItem(3026, properties.cursor_style==2);
 		_menu_slider.AppendTo(_menu,MF_STRING, "Sliders cursor");
+		_menu.AppendMenuItem(MF_STRING, 3033, "Smooth progress bars (higher CPU usage)");
+		_menu.CheckMenuItem(3033, globalProperties.smoothProgress === true);
 
 		_menu.AppendMenuSeparator();
 		_menu_button.AppendMenuItem(MF_STRING, 3028, "Stop button");
@@ -3498,6 +3539,12 @@ function draw_settings_menu(x,y){
 				adapt_display_to_layout();
 				window.Repaint();
                 break;
+			case (idx == 3033):
+				var smooth_progress_enabled = globalProperties.smoothProgress !== true;
+				window.SetProperty("GLOBAL Smooth progress bars", smooth_progress_enabled);
+				window.NotifyOthers("smoothProgressChanged", smooth_progress_enabled);
+				applySmoothProgressSetting(smooth_progress_enabled);
+				break;
             case (idx == 3027):
 				mini_controlbar.toggleValue(1);
 				build_buttons();
