@@ -916,14 +916,9 @@ oPlaylistManager = function(name) {
 };
 
 oFilterBox = function() {
-	this.images = {
-        resetIcon_off: null,
-        resetIcon_ov: null
-	};
+	this.images = {};
 
     this.getImages = function() {
-		var gb;
-        var w = smoothPx(18);
 
 		if(properties.darklayout){
 			icon_theme_subfolder = "\\white";
@@ -934,31 +929,7 @@ oFilterBox = function() {
 		this.images.search_icon = gdi.LoadSVG(theme_img_path + "\\icons"+icon_theme_subfolder+"\\search_icon.svg",size);
         this.search_bt = new button(this.images.search_icon, this.images.search_icon, this.images.search_icon,"search_bt","Filter tracks");
 
-        this.images.resetIcon_off = gdi.CreateImage(w, w);
-        gb = this.images.resetIcon_off.GetGraphics();
-            gb.SetSmoothingMode(2);
-            gb.DrawLine(5, 5, w-5, w-5, 1.0, colors.normal_txt);
-            gb.DrawLine(5, w-5, w-5, 5, 1.0, colors.normal_txt);
-            gb.SetSmoothingMode(0);
-        this.images.resetIcon_off.ReleaseGraphics(gb);
-
-        this.images.resetIcon_ov = gdi.CreateImage(w, w);
-        gb = this.images.resetIcon_ov.GetGraphics();
-            gb.SetSmoothingMode(2);
-            gb.DrawLine(4, 4, w-4, w-4, 1.0, colors.normal_txt);
-            gb.DrawLine(4, w-4, w-4, 4, 1.0, colors.normal_txt);
-            gb.SetSmoothingMode(0);
-        this.images.resetIcon_ov.ReleaseGraphics(gb);
-
-        this.images.resetIcon_dn = gdi.CreateImage(w, w);
-        gb = this.images.resetIcon_dn.GetGraphics();
-            gb.SetSmoothingMode(2);
-            gb.DrawLine(4, 4, w-4, w-4, 1.0, colors.reseticon_down);
-            gb.DrawLine(4, w-4, w-4, 4, 1.0, colors.reseticon_down);
-            gb.SetSmoothingMode(0);
-        this.images.resetIcon_dn.ReleaseGraphics(gb);
-
-        this.reset_bt = new button(this.images.resetIcon_off, this.images.resetIcon_ov, this.images.resetIcon_dn,"reset-bt","Reset filter");
+        this.reset_bt = createFilterClearButton(properties.darklayout, colors.reseticon_down, "reset-bt");
 	};
 	this.getImages();
 
@@ -999,13 +970,14 @@ oFilterBox = function() {
 		var by = y + properties.headerBarPaddingTop;
         var bw = this.inputbox.w + Math.round(44 * g_zoom_percent / 100);
 
+        var textX = bx+smoothPx(30);
         if(this.inputbox.text.length > 0) {
-            this.reset_bt.draw(gr, bx+smoothPx(3), by+Math.round((this.inputbox.h-this.reset_bt.h)/2), 255);
+            drawFilterClearButton(gr, this.reset_bt, textX, by);
         } else {
 			this.search_bt.draw(gr, bx, by+Math.round((this.inputbox.h-this.search_bt.h)/2), 255);
 			//gr.DrawImage(this.images.search_icon, bx, by+Math.round(this.inputbox.h/2-this.images.search_icon.Height/2), this.images.search_icon.Width, this.images.search_icon.Height, 0, 0, this.images.search_icon.Width, this.images.search_icon.Height, 0, 255);
         };
-		this.inputbox.draw(gr, bx+smoothPx(30), by, 0, 0);
+		this.inputbox.draw(gr, textX, by, 0, 0);
     };
 
     this.on_mouse = function(event, x, y, delta) {
@@ -5548,7 +5520,6 @@ function on_colours_changed(force) {
 		g_var_cache.resetAll();
 		brw.ratingImages = false;
 		if(brw) brw.scrollbar.setNewColors();
-		g_filterbox.getImages();
 		g_filterbox.reset_colors();
 		brw.repaint();
 	}
