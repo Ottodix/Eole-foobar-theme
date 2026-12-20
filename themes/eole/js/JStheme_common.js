@@ -40,6 +40,8 @@ var globalProperties = {
 	fontAdjustement_min:-5,
 	fontAdjustement_max:5,
     fontAdjustement: window.GetProperty("GLOBAL Font Adjustement", 0),
+	// Opt-in only: disabled means the original callback-driven progress and its rasterization are used unchanged.
+	smoothProgress: window.GetProperty("GLOBAL Smooth progress bars", false) === true,
 	mem_solicitation:window.GetProperty("GLOBAL memory solicitation", 0),
 	loaded_covers2memory:window.GetProperty("COVER keep loaded covers in memory", false),
     load_covers_at_startup: window.GetProperty("COVER Load all at startup", true),
