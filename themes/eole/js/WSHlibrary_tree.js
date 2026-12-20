@@ -1496,7 +1496,8 @@ function panel_operations() {
 
     this.on_size = function() {
         this.f_x1 = ui.w - ui.margin - this.f_w[this.filter_by] - this.f_sw;
-        this.s_x = Math.round(ui.margin + properties.headerbar_height*4/5)-treePx(4);
+        // Same horizontal slot as WSHfilter: 8px inset + scaled 22px icon slot + 5px gap.
+        this.s_x = 8 + treePx(22) + 5;
         this.s_w1 = ui.w - ui.margin;
         this.s_w2 = this.s_show > 1 ? this.f_x1 - this.s_x - treePx(11) : this.s_w1 - Math.round(ui.row_h * 0.75) - this.s_x + 1;
         this.ln_sp = this.s_show ? ui.row_h * 0.1 : 0;
@@ -3016,7 +3017,7 @@ function searchLibrary() {
     var calc_text = function() {
         var im = gdi.CreateImage(1, 1),
             g = im.GetGraphics();
-        txt_w = g.CalcTextWidth(p.s_txt.substr(offset), ui.font);
+        txt_w = g.CalcTextWidth(p.s_txt.substr(offset), treeFonts.plus1);
         im.ReleaseGraphics(g);
         im = undefined;
     }
@@ -3024,16 +3025,16 @@ function searchLibrary() {
         if (p.s_search && p.s_cursor && s == e && cx >= offset) {
             var x1 = p.s_x + get_cursor_x(cx),
                 x2 = x1;
-            gr.DrawLine(x1, p.s_sp * 0.2+this.y, x2, p.s_sp * 0.75+this.y, 1, ui.textcol);
+            gr.DrawLine(x1, this.text_y + 1, x2, this.text_y + this.text_h - 3, 1, ui.textcol);
         }
     }
 	this.drawsel = function(gr) {
         if (s == e) return;
         var clamp = p.s_x + p.s_w2;
 		var selection_bg_x = Math.min(p.s_x + get_cursor_x(s), clamp);
-		var selection_bg_y = p.s_sp * 0.5+this.y-1;
+		var selection_bg_y = this.text_y + 1;
 		var selection_bg_w = Math.min(p.s_x + get_cursor_x(e), clamp) - selection_bg_x;
-		var selection_bg_h = p.s_sp +this.y - selection_bg_y;
+		var selection_bg_h = this.text_h - 2;
 		//gr.FillSolidRect(selection_bg_x, selection_bg_y, selection_bg_w, selection_bg_h, colors.selected_bg);
         gr.DrawLine(Math.min(p.s_x + get_cursor_x(s), clamp), selection_bg_y, Math.min(p.s_x + get_cursor_x(e), clamp), selection_bg_y, selection_bg_h, colors.selected_bg);
     }
@@ -3043,7 +3044,7 @@ function searchLibrary() {
             nx = x - p.s_x,
             pos = 0;
         for (i = offset; i < p.s_txt.length; i++) {
-            pos += g.CalcTextWidth(p.s_txt.substr(i, 1), ui.font);
+            pos += g.CalcTextWidth(p.s_txt.substr(i, 1), treeFonts.plus1);
             if (pos >= nx + 3) break;
         }
         im.ReleaseGraphics(g);
@@ -3054,16 +3055,16 @@ function searchLibrary() {
         var im = gdi.CreateImage(1, 1),
             g = im.GetGraphics(),
             x = 0;
-        if (pos >= offset) x = g.CalcTextWidth(p.s_txt.substr(offset, pos - offset), ui.font);
+        if (pos >= offset) x = g.CalcTextWidth(p.s_txt.substr(offset, pos - offset), treeFonts.plus1);
         im.ReleaseGraphics(g);
         im = undefined;
         return x;
     }
     var get_offset = function(gr) {
-        var t = gr.CalcTextWidth(p.s_txt.substr(offset, cx - offset), ui.font);
+        var t = gr.CalcTextWidth(p.s_txt.substr(offset, cx - offset), treeFonts.plus1);
         while (t >= p.s_w2) {
             offset++;
-            t = gr.CalcTextWidth(p.s_txt.substr(offset, cx - offset), ui.font);
+            t = gr.CalcTextWidth(p.s_txt.substr(offset, cx - offset), treeFonts.plus1);
         }
     }
     var record = function() {
@@ -3105,8 +3106,11 @@ function searchLibrary() {
 			this.cursorSet = false;
 		}
     }
+    this.text_hit = function(x, y) {
+		return x >= p.s_x - 2 && x <= p.s_x + p.s_w2 + 1 && y > this.text_y && y < this.text_y + this.text_h;
+    }
     this.move = function(x, y) {
-		this.hover = (y < p.s_h && y > this.y && x > ui.margin + ui.row_h * 0.6 && x < p.s_x + p.s_w2);
+		this.hover = this.text_hit(x, y);
 		if(this.hover && !ui.drag_moving) {
 			g_cursor.setCursor(IDC_IBEAM, "searchbox");
 			this.cursorSet = true;
@@ -3152,7 +3156,7 @@ function searchLibrary() {
     this.lbtn_dn = function(x, y) {
 		
         p.search_paint();
-        this.lbtn_down = (y < p.s_h && y > this.y && x > ui.margin + ui.row_h * 0.6 && x < p.s_x + p.s_w2);
+        this.lbtn_down = this.text_hit(x, y);
         if (!this.lbtn_down) {
 			p.s_search = false;
             offset = s = e = cx = 0;
@@ -3370,6 +3374,9 @@ function searchLibrary() {
 		this.y = ((p.tag_switcherbar)?g_tagswitcherbar.default_height:0);
 		this.w = w;
 		this.h = h;
+		// WSHfilter draws a cFilterBox.h + 2px input box; using only the 20px slot puts the text 1px too high.
+		this.text_y = this.y + Math.round(p.s_sp / 2 - treePx(20) / 2) - 2;
+		this.text_h = treePx(20) + 2;
         calc_text();
 	}
     this.draw = function(gr) {
@@ -3383,8 +3390,8 @@ function searchLibrary() {
             e = (e < p.s_txt.length) ? e : p.s_txt.length;
             this.drawsel(gr);
             get_offset(gr);
-            gr.GdiDrawText(p.s_txt.substr(offset), ui.font, colors.normal_txt, p.s_x, this.y, p.s_w2, p.s_sp, p.l);
-        } else if(!(p.s_search)) gr.GdiDrawText("Filter...", treeFonts.plus1, colors.normal_txt, p.s_x, this.y, p.s_w2-5, p.s_sp-1, p.l | DT_END_ELLIPSIS);
+            gr.GdiDrawText(p.s_txt.substr(offset), treeFonts.plus1, colors.normal_txt, p.s_x, this.text_y, p.s_w2, this.text_h, p.l);
+        } else if(!(p.s_search)) gr.GdiDrawText("Filter...", treeFonts.plus1, colors.normal_txt, p.s_x, this.text_y, p.s_w2-5, this.text_h, p.l | DT_END_ELLIPSIS);
         sL.drawcursor(gr);
 
         if (p.s_show > 1) {
@@ -3698,9 +3705,11 @@ function button_manager() {
             byUp = p.s_h;
             byDn = sbar.y + sbar.h - ui.scr_w;
             fw = p.f_w[p.filter_by] + p.f_sw + treePx(12);
-            qx = ui.margin-1;
+            // Keep the magnifier at 7px and top-aligned 2px above the filter-style text box, like WSHfilter.
+            qx = 8 - 1;
             qy = sL.y;
             qh = p.s_sp;
+            var s_img_y = sL.text_y - 2 - Math.round((qh - images.search_icon.Height) / 2);
         }
         if (ui.scrollbar_show) {
             //this.btns.scrollUp = new btn(b_x, byUp, ui.scr_w, ui.scr_w, 1, "", "", "", {normal: scr[0], hover: scr[1]}, function() {sbar.but(1);}, "", "");
@@ -3708,7 +3717,7 @@ function button_manager() {
         }
 		this.btns = [];
         if (p.s_show) {
-            this.btns.s_img = new btn(qx, qy-1, images.search_icon.Width, qh, 3, "", "", "", {
+            this.btns.s_img = new btn(qx, s_img_y, images.search_icon.Width, qh, 3, "", "", "", {
                 normal: images.search_icon,
                 hover: images.search_icon
             }, function() {
@@ -4682,8 +4691,8 @@ function on_mouse_rbtn_down(x, y, mask) {
 	if(pman.state == 1) {
 		pman.on_mouse("right", x, y);
 	};
-    if (y < p.s_h && x > p.s_x && x < p.s_x + p.s_w2) {
-        if (p.s_show) sL.rbtn_down(x, y);
+    if (p.s_show && sL.text_hit(x, y)) {
+        sL.rbtn_down(x, y);
         return true;
     } else {
         men.rbtn_down(x, y);
@@ -4694,7 +4703,7 @@ function on_mouse_rbtn_down(x, y, mask) {
 	};
 };
 function on_mouse_rbtn_up(x, y) {
-
+    return true;
 }
 
 function on_mouse_lbtn_up(x, y, m) {
@@ -4892,28 +4901,29 @@ function get_images() {
 	}
 	images.search_icon =gdi.LoadSVG(theme_img_path + "\\icons"+icon_theme_subfolder+"\\search_icon.svg",size);	
 
-	images.settings_off = gdi.CreateImage(23, 23);
+	// Draw the vertical three-dot "more" control at its final scaled size, like GraphicBrowser's header button.
+	images.settings_off = gdi.CreateImage(treePx(23), treePx(23));
 	gb = images.settings_off.GetGraphics();
 		gb.SetSmoothingMode(0);
 		/*gb.FillSolidRect(7,7,9,1,colors.normal_txt);
 		gb.FillSolidRect(7,10,9,1,colors.normal_txt);
 		gb.FillSolidRect(7,13,9,1,colors.normal_txt);	*/
-		gb.FillSolidRect(6,11,2,2,colors.faded_txt);
-		gb.FillSolidRect(11,11,2,2,colors.faded_txt);
-		gb.FillSolidRect(16,11,2,2,colors.faded_txt);
+		gb.FillSolidRect(treePx(11),treePx(6),2,2,colors.faded_txt);
+		gb.FillSolidRect(treePx(11),treePx(11),2,2,colors.faded_txt);
+		gb.FillSolidRect(treePx(11),treePx(16),2,2,colors.faded_txt);
 	images.settings_off.ReleaseGraphics(gb);
 
-	images.settings_hover = gdi.CreateImage(23, 23);
+	images.settings_hover = gdi.CreateImage(treePx(23), treePx(23));
 	gb = images.settings_hover.GetGraphics();
 		gb.SetSmoothingMode(2);
-		gb.FillEllipse(0,0,23,23,colors.settings_hover_bg);
+		gb.FillEllipse(0,0,treePx(23),treePx(23),colors.settings_hover_bg);
 		gb.SetSmoothingMode(0);
 		/*gb.FillSolidRect(7,7,9,1,colors.normal_txt);
 		gb.FillSolidRect(7,10,9,1,colors.normal_txt);
 		gb.FillSolidRect(7,13,9,1,colors.normal_txt);*/
-		gb.FillSolidRect(6,11,2,2,colors.normal_txt);
-		gb.FillSolidRect(11,11,2,2,colors.normal_txt);
-		gb.FillSolidRect(16,11,2,2,colors.normal_txt);
+		gb.FillSolidRect(treePx(11),treePx(6),2,2,colors.normal_txt);
+		gb.FillSolidRect(treePx(11),treePx(11),2,2,colors.normal_txt);
+		gb.FillSolidRect(treePx(11),treePx(16),2,2,colors.normal_txt);
 	images.settings_hover.ReleaseGraphics(gb);
 
 	images.resetIcon_off = gdi.CreateImage(w, w);
@@ -4940,7 +4950,8 @@ function get_images() {
 		gb.SetSmoothingMode(0);
 	images.resetIcon_dn.ReleaseGraphics(gb);
 
-	["search_icon", "settings_off", "settings_hover", "resetIcon_off", "resetIcon_ov", "resetIcon_dn"].forEach(function (key) { images[key] = treeImage(images[key]); });
+	// The magnifier SVG and settings control are already rasterized at scaled size; only the legacy reset bitmaps need treeImage().
+	["resetIcon_off", "resetIcon_ov", "resetIcon_dn"].forEach(function (key) { images[key] = treeImage(images[key]); });
 	reset_bt = new button(images.resetIcon_off, images.resetIcon_ov, images.resetIcon_dn,"reset_bt", "Reset filter");
 };
 function on_notify_data(name, info) {
