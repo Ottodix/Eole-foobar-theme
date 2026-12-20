@@ -256,11 +256,11 @@ class DldArtImages {
 		const key = (dl_ar + '\n' + img_folder).toLowerCase();
 		const history = server.photoHistory || (server.photoHistory = new Map());
 		if (server.photoJob) {
-			if (server.photoJob.key === key) return;
+			if (server.photoJob.key === key && !force) return;
 			server.photoJob.cancel();
 		}
 		const state = history.get(key) || {attempts:0, next:0};
-		if (state.attempts >= 3 || Date.now() < state.next && (!force || state.attempts > 0)) return;
+		if (!force && (state.attempts >= 3 || Date.now() < state.next)) return;
 		try {
 			if (!history.has(key) && history.size >= 64) history.delete(history.keys().next().value);
 			const getNo = this.img_exp(dl_ar, img_folder, !force ? server.exp : 0);
