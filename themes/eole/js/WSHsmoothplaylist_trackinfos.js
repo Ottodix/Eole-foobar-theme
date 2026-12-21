@@ -5444,15 +5444,18 @@ function get_images() {
 		theme_path = "";
 	}
 	
-	if(properties.AlbumArtProgressbar || properties.darklayout || (properties.doubleRowText && properties.doubleRowShowCover)){
+	var whiteTrackIcons = properties.AlbumArtProgressbar || properties.darklayout || (properties.doubleRowText && properties.doubleRowShowCover);
+	if(whiteTrackIcons){
 		images.now_playing_1 = gdi.LoadSVG(theme_img_path + "\\icons\\white\\playing_track_1.svg",EoleScaling.scale(24));
 		images.now_playing_0 = gdi.LoadSVG(theme_img_path + "\\icons\\white\\playing_track_0.svg",EoleScaling.scale(24));
+		images.now_playing_black = gdi.LoadSVG(theme_img_path + "\\icons\\playing_track_0.svg",EoleScaling.scale(24));
 	} else {
 		images.now_playing_1 = gdi.LoadSVG(theme_img_path + "\\icons\\playing_track_1.svg",EoleScaling.scale(24));
 		images.now_playing_0 = gdi.LoadSVG(theme_img_path + "\\icons\\playing_track_0.svg",EoleScaling.scale(24));
+		images.now_playing_black = images.now_playing_0;
 	}
-	images.now_playing_black = gdi.LoadSVG(theme_img_path + "\\icons\\playing_track_0.svg",EoleScaling.scale(24));
-	images.playing_playlist = gdi.LoadSVG(theme_img_path + "\\icons\\"+theme_path+"playing_track_1.svg",EoleScaling.scale(24));
+	images.playing_playlist = properties.darklayout || !whiteTrackIcons ? images.now_playing_1
+		: gdi.LoadSVG(theme_img_path + "\\icons\\playing_track_1.svg",EoleScaling.scale(24));
 
 	g_filterbox.getImages();
     // PLAY icon
