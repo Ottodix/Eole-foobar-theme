@@ -438,7 +438,20 @@ oScrollbar = function(themed) {
         this.setCursorButton();
     };
 
+    var arrowImageInputs;
     this.setButtons = function() {
+        var dpi;
+        try { dpi = window.DPI; } catch (e) {}
+        var inputs = [this.w, properties.darklayout, colors.normal_txt, this.color_txt, this.color_bg, EoleScaling.getFactor(), dpi];
+        // Native theme rendering may change without changing the Eole palette.
+        if (!this.themed && arrowImageInputs && inputs.every(function (value, index) { return Object.is(value, arrowImageInputs[index]); })) {
+            // Reuse only the bitmaps. Resize still resets the arrow buttons' interaction state.
+            for (var index of [this.buttonType.up, this.buttonType.down]) {
+                var previous = this.buttons[index];
+                this.buttons[index] = new button(previous.img[0], previous.img[1], previous.img[2], previous.name);
+            }
+            return;
+        }
         // normal scroll_up Image
         // Draw Themed Scrollbar (lg/col)
         if(this.themed) {
@@ -560,6 +573,7 @@ oScrollbar = function(themed) {
                 break;
             };
         };
+        arrowImageInputs = this.themed ? undefined : inputs;
     };
 
     this.setCursorButton = function() {
