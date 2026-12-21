@@ -14,7 +14,7 @@ function drawPlaylistManagerCounter(gr,width,box,counter) {
     return bounds;
 }
 // Local CUI typography; shared fonts and tooltip keep their original sizes.
-var managerFonts = {}, managerFontSize = 12;
+var managerFonts = {}, managerFontSize = 12, managerEmptyText = {};
 function updateManagerFonts() {
     get_font();
     var dpi = Number(window.DPI), ratio = 1, source = null;
@@ -27,7 +27,7 @@ function updateManagerFonts() {
         if (font && typeof font.Size === 'number') managerFonts[key] = ratio === 1 ? font : gdi.Font(font.Name, Math.max(1, font.Size * ratio), font.Style);
     });
     managerFontSize = Math.max(1, g_fsize * ratio);
-
+    managerEmptyText = {};
 }
 function updateManagerSearchFont(box) {
     box.font_search = box.font_empty = managerFonts.plus1;
@@ -36,6 +36,12 @@ function updateManagerSearchFont(box) {
 }
 var managerScroll = Object.assign({}, cScrollBar), managerScrollBase = Object.assign({}, cScrollBar);
 function managerPx(n) { return EoleScaling.scale(n); }
+function managerEmptyTextHeight(gr, text, font, key) {
+	if(!text) return 0;
+	if(managerEmptyText.text !== text || managerEmptyText.font !== font) managerEmptyText = {text:text, font:font};
+	if(managerEmptyText[key] === undefined) managerEmptyText[key] = Math.max(1, Math.ceil(gr.CalcTextHeight(text, font)));
+	return managerEmptyText[key];
+}
 function managerImage(image) { return EoleScaling.getFactor() === 1 ? image : image.Resize(Math.max(1, managerPx(image.Width)), Math.max(1, managerPx(image.Height)), 2); }
 function refreshManagerScale() {
     var anchor = scroll_ / Math.max(1, properties.rowHeight);
@@ -1236,7 +1242,7 @@ oBrowser = function(name) {
 			if((properties.showNewPlaylistButton && this.rows.length <= 1) || (!properties.showNewPlaylistButton && this.rows.length == 0)) {
 				if(g_first_populate_done){ // no playlist, manager panel is empty
 						var px = 0;
-						var line_width = Math.min(150,Math.round(this.w-40));
+						var line_width = Math.min(managerPx(150),Math.max(1,Math.round(this.w-managerPx(40))));
 						var py = this.y + properties.rowHeight + Math.round(this.h  / 2)-1 - wh * 0.1;
 						if(g_filterbox.inputbox.text!='') {
 							var text1 = "No items";
@@ -1245,20 +1251,24 @@ oBrowser = function(name) {
 							var text1 = "";
 							var text2 = "Nothing seleted";
 						}
+						var titleHeight = Math.max(36, managerEmptyTextHeight(gr, text1, managerFonts.plus5, 'title'));
+						var subtitleHeight = Math.max(20, managerEmptyTextHeight(gr, text2, managerFonts.italicplus1, 'subtitle'));
 						if(text1!='') {
-							gr.GdiDrawText(text1, managerFonts.plus5, colors.normal_txt, this.x, py - 40, this.w, 36, DT_CENTER | DT_BOTTOM | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+							gr.GdiDrawText(text1, managerFonts.plus5, colors.normal_txt, this.x, py - 4 - titleHeight, this.w, titleHeight, DT_CENTER | DT_BOTTOM | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
 							gr.FillSolidRect(this.x+Math.round(this.w/2-line_width/2),py, line_width, 1, colors.border);
-							gr.GdiDrawText(text2, managerFonts.italicplus1, colors.faded_txt, this.x, py + 6, this.w, 20, DT_CENTER | DT_TOP | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+							gr.GdiDrawText(text2, managerFonts.italicplus1, colors.faded_txt, this.x, py + 6, this.w, subtitleHeight, DT_CENTER | DT_TOP | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
 						} else {
-							gr.GdiDrawText(text2, managerFonts.italicplus1, colors.faded_txt, this.x, py - 10, this.w, 20, DT_CENTER | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+							gr.GdiDrawText(text2, managerFonts.italicplus1, colors.faded_txt, this.x, py - Math.round(subtitleHeight/2), this.w, subtitleHeight, DT_CENTER | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
 						}
 				} else { // no track, playlist is empty
-						var px = 0;
-						var line_width = Math.min(150,Math.round(this.w-40));
+						var line_width = Math.min(managerPx(150),Math.max(1,Math.round(this.w-managerPx(40))));
 						var py = this.y + Math.round(this.h  / 2)-1;
-						gr.GdiDrawText("Loading...", managerFonts.plus5, colors.normal_txt, this.x, py - 40, this.w, 36, DT_CENTER | DT_BOTTOM | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+						var loadingTitle = "Loading...", loadingSubtitle = "Playlists manager";
+						var titleHeight = Math.max(36, managerEmptyTextHeight(gr, loadingTitle, managerFonts.plus5, 'title'));
+						var subtitleHeight = Math.max(20, managerEmptyTextHeight(gr, loadingSubtitle, managerFonts.italicplus1, 'subtitle'));
+						gr.GdiDrawText(loadingTitle, managerFonts.plus5, colors.normal_txt, this.x, py - 4 - titleHeight, this.w, titleHeight, DT_CENTER | DT_BOTTOM | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
 						gr.FillSolidRect(this.x+Math.round(this.w/2-line_width/2),py, line_width, 1, colors.border);
-						gr.GdiDrawText("Playlists manager", managerFonts.italicplus1, colors.faded_txt, this.x, py + 6, this.w, 20, DT_CENTER | DT_TOP | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+						gr.GdiDrawText(loadingSubtitle, managerFonts.italicplus1, colors.faded_txt, this.x, py + 6, this.w, subtitleHeight, DT_CENTER | DT_TOP | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
 				}
 			}
 			// draw bottom gradient
