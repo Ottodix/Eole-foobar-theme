@@ -2744,7 +2744,8 @@ oBrowser = function(name) {
                                             gr.GdiDrawText(track_title_part, smoothFonts.normal, colors.normal_txt, tx+10, ay_1, tw-cColumns.track_time_part-15-(this.rows[i].rating_length+10), ah_1, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
                                             gr.GdiDrawText(track_artist_part, smoothFonts.italicmin1, colors.faded_txt, tx+10, ay_2, artist_text_w, ah_2, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
                                         };
-                                        gr.GdiDrawText(track_time_part, smoothFonts.normal, colors.normal_txt, (tx+tw-8)-gr.CalcTextWidth(track_time_part, smoothFonts.normal, true), ay_1, cColumns.track_time_part, ah_1, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+                                        let time_x = (tx+tw-8)-gr.CalcTextWidth(track_time_part, smoothFonts.normal, true);
+                                        gr.GdiDrawText(track_time_part, smoothFonts.normal, colors.normal_txt, time_x, ay_1, cColumns.track_time_part, ah_1, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
 
 										if(properties.drawProgressBar && (cNowPlaying.flashescounter<5 || !cNowPlaying.flashEnable)){
 											if(track_num_part>9) var select_start=4;
@@ -2765,13 +2766,11 @@ oBrowser = function(name) {
 												var playingText = gdi.CreateImage(Math.max(1,Math.ceil(total_size+15)), Math.max(1,Math.ceil(ah)));
 												pt = playingText.GetGraphics();
 													pt.FillSolidRect(0, 0, total_size+15, ah,colors.normal_bg)
-													pt.SetTextRenderingHint(5);
 													if(typeof(this.groups[this.rows[i].albumId].g_wallpaperImg) == "undefined" || !this.groups[this.rows[i].albumId].g_wallpaperImg){
 														this.groups[this.rows[i].albumId].g_wallpaperImg = setWallpaperImgV2(undefined, this.groups[this.rows[i].albumId].metadb, true, ww, ah*16);
 													};
 													pt.DrawImage(this.groups[this.rows[i].albumId].g_wallpaperImg, 0, 0, total_size+15,  ah, 0, 0, this.groups[this.rows[i].albumId].g_wallpaperImg.Width, ah);
 													pt.FillSolidRect(0, 0, total_size+15, ah,colors.albumartprogressbar_overlay)
-													pt.SetTextRenderingHint(5);
 												playingText.ReleaseGraphics(pt);
 
 												var progress_x = ax+22-properties.track_gradient_size
@@ -2787,7 +2786,6 @@ oBrowser = function(name) {
 													gr.GdiDrawText(track_title_part, smoothFonts.normal, colors.albumartprogressbar_txt, progress_x + margin_left, ay_1, Math.min(progress_w-margin_left,tw-cColumns.track_time_part-15-this.rows[i].rating_length), ah_1, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_NOPREFIX);
 													gr.GdiDrawText(track_artist_part, smoothFonts.italicmin1, colors.albumartprogressbar_txt, progress_x + margin_left, ay_2, Math.min(progress_w-margin_left,artist_text_w), ah_2, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_NOPREFIX);
 												};
-													var time_x = (tx+tw-8)-gr.CalcTextWidth(track_time_part, smoothFonts.normal, true);
 													gr.GdiDrawText(track_time_part, smoothFonts.normal, colors.albumartprogressbar_txt, time_x, ay_1, Math.max((progress_x+progress_w)-time_x, 0), ah_1, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_NOPREFIX);
 
 											} else {
@@ -3105,7 +3103,8 @@ oBrowser = function(name) {
                                         } else if(show_track_part2) {
                                             gr.GdiDrawText(track_part2, smoothFonts.lightmin1, colors.faded_txt, tx+this.rows[i].track_part1+8, ay, tw-this.rows[i].track_part1-cColumns.track_time_part-5-(this.rows[i].rating_length+5), ah, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
                                         };
-                                        gr.GdiDrawText(track_time_part, smoothFonts.normal, colors.normal_txt, (tx+tw-8)-gr.CalcTextWidth(track_time_part, smoothFonts.normal, true), ay, cColumns.track_time_part, ah, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+                                        let time_x = (tx+tw-8)-gr.CalcTextWidth(track_time_part, smoothFonts.normal, true);
+                                        gr.GdiDrawText(track_time_part, smoothFonts.normal, colors.normal_txt, time_x, ay, cColumns.track_time_part, ah, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
 
 										if(properties.drawProgressBar && (cNowPlaying.flashescounter<5 || !cNowPlaying.flashEnable)){
 											if(track_num_part>9) var select_start=4;
@@ -3123,14 +3122,12 @@ oBrowser = function(name) {
 											if(properties.AlbumArtProgressbar) {
 												var playingText = gdi.CreateImage(total_size+15, ah);
 												pt = playingText.GetGraphics();
-													pt.SetTextRenderingHint(globalProperties.TextRendering);
 
 													if(typeof(this.groups[this.rows[i].albumId].g_wallpaperImg) == "undefined" || !this.groups[this.rows[i].albumId].g_wallpaperImg) {
 														this.groups[this.rows[i].albumId].g_wallpaperImg = setWallpaperImgV2(undefined, this.groups[this.rows[i].albumId].metadb, true, ww, ah*16);
 													};
 													pt.DrawImage(this.groups[this.rows[i].albumId].g_wallpaperImg, 0, 0, total_size+15,  ah, 0, 0, this.groups[this.rows[i].albumId].g_wallpaperImg.Width, ah);
 													pt.FillSolidRect(0, 0, total_size+15, ah,colors.albumartprogressbar_overlay)
-													pt.SetTextRenderingHint(5);
 												playingText.ReleaseGraphics(pt);
 												var progress_x = ax+22-properties.track_gradient_size
 												var progress_w = ax+current_size+5;
@@ -3147,7 +3144,6 @@ oBrowser = function(name) {
 														gr.GdiDrawText(track_part2, smoothFonts.lightmin1, colors.albumartprogressbar_txt, tx+this.rows[i].track_part1+8, ay, Math.min(progress_w-margin_left-this.rows[i].track_part1+5,tw-this.rows[i].track_part1-cColumns.track_time_part-10-this.rows[i].rating_length), ah, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_NOPREFIX);
 
 												};
-													var time_x = (tx+tw-8)-gr.CalcTextWidth(track_time_part, smoothFonts.normal, true);
 													gr.GdiDrawText(track_time_part, smoothFonts.normal, colors.albumartprogressbar_txt, time_x, ay, Math.max((progress_x+progress_w)-time_x, 0), ah, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_NOPREFIX);
 											} else {
 												gr.FillGradRect(ax+25-properties.track_gradient_size, ay, (properties.track_gradient_size>current_size+6)?current_size+6:properties.track_gradient_size, 1, 0, colors.progressbar_bg_off, colors.progressbar, 1.0); //grad top
