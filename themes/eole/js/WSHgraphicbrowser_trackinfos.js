@@ -2668,6 +2668,14 @@ oHeaderBar = function(name) {
 	}
     this.setButtons = function () {
 		var gb;
+		var displayModeImageSize = EoleScaling.scale(23);
+		var displayModeSquareSize = EoleScaling.scale(10);
+		var displayModeCircleSize = EoleScaling.scale(11);
+		var displayModeGridCellSize = EoleScaling.scale(3);
+		var displayModeGridStep = EoleScaling.scale(7);
+		var displayModeSquareOffset = Math.round((displayModeImageSize - displayModeSquareSize) / 2);
+		var displayModeCircleOffset = Math.round((displayModeImageSize - displayModeCircleSize) / 2);
+		var displayModeGridOffset = Math.round((displayModeImageSize - displayModeGridStep - displayModeGridCellSize) / 2);
 		
 
 		
@@ -2706,8 +2714,8 @@ oHeaderBar = function(name) {
 		this.grid_mode_off = gdi.CreateImage(EoleScaling.scale(23), EoleScaling.scale(23));
 		gb = this.grid_mode_off.GetGraphics();
 			gb.SetSmoothingMode(0);
-			var rect_x = EoleScaling.scale(7);
-			var rect_y = EoleScaling.scale(7);
+			var rect_x = displayModeSquareOffset;
+			var rect_y = displayModeSquareOffset;
 			gb.DrawRect(rect_x, rect_y, EoleScaling.scale(10), EoleScaling.scale(10), 1.0, colors.faded_txt);
 		this.grid_mode_off.ReleaseGraphics(gb);
         this.grid_mode_off = this.grid_mode_off;
@@ -2717,8 +2725,8 @@ oHeaderBar = function(name) {
 			gb.SetSmoothingMode(2);
 			gb.FillEllipse(0,0,EoleScaling.scale(23), EoleScaling.scale(23),colors.headerbar_settings_bghv);
 			gb.SetSmoothingMode(0);
-			var rect_x = EoleScaling.scale(7);
-			var rect_y = EoleScaling.scale(7);
+			var rect_x = displayModeSquareOffset;
+			var rect_y = displayModeSquareOffset;
 			gb.DrawRect(rect_x, rect_y, EoleScaling.scale(10), EoleScaling.scale(10), 1.0, colors.normal_txt);
 		this.grid_mode_off_hover.ReleaseGraphics(gb);
         this.grid_mode_off_hover = this.grid_mode_off_hover;
@@ -2726,7 +2734,7 @@ oHeaderBar = function(name) {
 		this.grid_mode_off_circle = gdi.CreateImage(EoleScaling.scale(23), EoleScaling.scale(23));
 		gb = this.grid_mode_off_circle.GetGraphics();
 			gb.SetSmoothingMode(2);
-			gb.DrawEllipse(EoleScaling.scale(6),EoleScaling.scale(6),EoleScaling.scale(11),EoleScaling.scale(11),1.0, colors.faded_txt);
+			gb.DrawEllipse(displayModeCircleOffset,displayModeCircleOffset,displayModeCircleSize,displayModeCircleSize,1.0, colors.faded_txt);
 		this.grid_mode_off_circle.ReleaseGraphics(gb);
         this.grid_mode_off_circle = this.grid_mode_off_circle;
 
@@ -2734,19 +2742,19 @@ oHeaderBar = function(name) {
 		gb = this.grid_mode_off_circle_hover.GetGraphics();
 			gb.SetSmoothingMode(2);
 			gb.FillEllipse(0,0,EoleScaling.scale(23), EoleScaling.scale(23),colors.headerbar_settings_bghv);
-			gb.DrawEllipse(EoleScaling.scale(6),EoleScaling.scale(6),EoleScaling.scale(11),EoleScaling.scale(11),1.0, colors.normal_txt);			
+			gb.DrawEllipse(displayModeCircleOffset,displayModeCircleOffset,displayModeCircleSize,displayModeCircleSize,1.0, colors.normal_txt);
 		this.grid_mode_off_circle_hover.ReleaseGraphics(gb);
         this.grid_mode_off_circle_hover = this.grid_mode_off_circle_hover;
 
 		this.grid_mode_on = gdi.CreateImage(EoleScaling.scale(23), EoleScaling.scale(23));
 		gb = this.grid_mode_on.GetGraphics();
 			gb.SetSmoothingMode(0);
-			var rect_x = EoleScaling.scale(7);
-			var rect_y = EoleScaling.scale(7);
+			var rect_x = displayModeGridOffset;
+			var rect_y = displayModeGridOffset;
 			gb.DrawRect(rect_x, rect_y, EoleScaling.scale(3), EoleScaling.scale(3), 1.0, colors.faded_txt);
-			gb.DrawRect(rect_x, rect_y+7, EoleScaling.scale(3), EoleScaling.scale(3), 1.0, colors.faded_txt);
-			gb.DrawRect(rect_x+7, rect_y, EoleScaling.scale(3), EoleScaling.scale(3), 1.0, colors.faded_txt);
-			gb.DrawRect(rect_x+7, rect_y+7, EoleScaling.scale(3), EoleScaling.scale(3), 1.0, colors.faded_txt);
+			gb.DrawRect(rect_x, rect_y+displayModeGridStep, EoleScaling.scale(3), EoleScaling.scale(3), 1.0, colors.faded_txt);
+			gb.DrawRect(rect_x+displayModeGridStep, rect_y, EoleScaling.scale(3), EoleScaling.scale(3), 1.0, colors.faded_txt);
+			gb.DrawRect(rect_x+displayModeGridStep, rect_y+displayModeGridStep, EoleScaling.scale(3), EoleScaling.scale(3), 1.0, colors.faded_txt);
 		this.grid_mode_on.ReleaseGraphics(gb);
         this.grid_mode_on = this.grid_mode_on;
 
@@ -2755,12 +2763,12 @@ oHeaderBar = function(name) {
 			gb.SetSmoothingMode(2);
 			gb.FillEllipse(0,0,EoleScaling.scale(23), EoleScaling.scale(23),colors.headerbar_settings_bghv);
 			gb.SetSmoothingMode(0);
-			var rect_x = EoleScaling.scale(7);
-			var rect_y = EoleScaling.scale(7);
+			var rect_x = displayModeGridOffset;
+			var rect_y = displayModeGridOffset;
 			gb.DrawRect(rect_x, rect_y, EoleScaling.scale(3), EoleScaling.scale(3), 1.0, colors.normal_txt);
-			gb.DrawRect(rect_x, rect_y+7, EoleScaling.scale(3), EoleScaling.scale(3), 1.0, colors.normal_txt);
-			gb.DrawRect(rect_x+7, rect_y, EoleScaling.scale(3), EoleScaling.scale(3), 1.0, colors.normal_txt);
-			gb.DrawRect(rect_x+7, rect_y+7, EoleScaling.scale(3), EoleScaling.scale(3), 1.0, colors.normal_txt);
+			gb.DrawRect(rect_x, rect_y+displayModeGridStep, EoleScaling.scale(3), EoleScaling.scale(3), 1.0, colors.normal_txt);
+			gb.DrawRect(rect_x+displayModeGridStep, rect_y, EoleScaling.scale(3), EoleScaling.scale(3), 1.0, colors.normal_txt);
+			gb.DrawRect(rect_x+displayModeGridStep, rect_y+displayModeGridStep, EoleScaling.scale(3), EoleScaling.scale(3), 1.0, colors.normal_txt);
 		this.grid_mode_on_hover.ReleaseGraphics(gb);
         this.grid_mode_on_hover = this.grid_mode_on_hover;
 
