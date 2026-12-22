@@ -2626,6 +2626,7 @@ oBrowser = function(name) {
                                 //var track_num = arr_t[0] == "?" ? this.rows[i].albumTrackId+1 : arr_t[0];
 								var track_num = arr_t[0] == "?" ? "" : arr_t[0];
                                 var track_num_part = arr_t[0] == "?" ? "-    " : parseInt(track_num,10)+"    ";
+								var track_num_text = arr_t[0] == "?" ? "-" : parseInt(track_num,10).toString()+".";
 								var add_infos = this.getAdditionalFields(arr_t);
                                 var miniCodecInfo = '', miniCodecWidth = 0;
                                 if(layout_state.isEqual(1) && properties.doubleRowText) {
@@ -2977,7 +2978,7 @@ oBrowser = function(name) {
 											}
 										}
 
-                                        if(!properties.doubleRowShowCover) gr.GdiDrawText(track_num_part, smoothFonts.light, colors.tracknumber_txt, ax+8, ay_1, cColumns.track_num_part, ah_1, DT_RIGHT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+                                        if(!properties.doubleRowShowCover) gr.GdiDrawText(track_num_text, smoothFonts.light, colors.tracknumber_txt, ax+8, ay_1, tx-(ax+8), ah_1, DT_RIGHT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
                                         gr.GdiDrawText(track_artist_part, smoothFonts.italicmin1, colors.faded_txt, tx+10, ay_2, artist_text_w, ah_2, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
                                         gr.GdiDrawText(track_title_part, smoothFonts.normal, colors.normal_txt, tx+10, ay_1, tw-cColumns.track_time_part-15-(this.rows[i].rating_length+5), ah_1, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
                                         gr.GdiDrawText(track_time_part, smoothFonts.normal, colors.normal_txt, (tx+tw-8)-gr.CalcTextWidth(track_time_part, smoothFonts.normal, true), ay_1, cColumns.track_time_part, ah_1, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
@@ -3197,7 +3198,7 @@ oBrowser = function(name) {
 
                                         var tx = ax + cColumns.track_num_part;
                                         var tw = aw - cColumns.track_num_part;
-                                        gr.GdiDrawText(track_num_part, smoothFonts.light, colors.tracknumber_txt, ax+10, ay, cColumns.track_num_part, ah, DT_RIGHT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+                                        gr.GdiDrawText(track_num_text, smoothFonts.light, colors.tracknumber_txt, ax+10, ay, tx-(ax+10), ah, DT_RIGHT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
 										if(track_time_part == "ON AIR"){
 											 track_part1 = track_artist_part;
 											 if(!isDefined(this.rows[i].track_part1)) this.rows[i].track_part1 = track_part1.length > 0 ? gr.CalcTextWidth(track_part1 + " - ", smoothFonts.normal) + 5 : 5;
