@@ -237,6 +237,37 @@ function getProperty(properties_name, value) {
 		return window.GetProperty("BIG:"+properties_name, value);
 	}
 }
+function setPlaylistShowGroupHeaders(value) {
+	if(g_active_playlist > -1 && plman.GetPlaylistName(g_active_playlist) == "Radios") {
+		window.SetProperty("RADIOS:showGroupHeaders", value);
+		properties.showGroupHeaders = value;
+	} else {
+		setOneProperty("showGroupHeaders", value);
+	}
+}
+function setPlaylistDoubleRowText(value) {
+	if(g_active_playlist > -1 && plman.GetPlaylistName(g_active_playlist) == "Radios") {
+		window.SetProperty("RADIOS:doubleRowText", value);
+		properties.doubleRowText = value;
+	} else {
+		setOneProperty("doubleRowText", value);
+	}
+}
+function updatePlaylistSpecificProperties(playlistIndex) {
+	var previous_showGroupHeaders = properties.showGroupHeaders;
+	var previous_doubleRowText = properties.doubleRowText;
+	var playlistName = playlistIndex > -1 ? plman.GetPlaylistName(playlistIndex) : "";
+	if(playlistName == "Radios") {
+		properties.showGroupHeaders = window.GetProperty("RADIOS:showGroupHeaders", false);
+		properties.doubleRowText = window.GetProperty("RADIOS:doubleRowText", true);
+	} else {
+		properties.showGroupHeaders = getProperty("showGroupHeaders", layout_state.isEqual(1) ? false : true);
+		properties.doubleRowText = getProperty("doubleRowText", true);
+	}
+	var changed = previous_showGroupHeaders != properties.showGroupHeaders || previous_doubleRowText != properties.doubleRowText;
+	if(changed) playlistDisplaySettingsChanged = true;
+	return changed;
+}
 var TF = {
 	genre: fb.TitleFormat('%genre%'),
 	albumartist: fb.TitleFormat("%album artist%"),
@@ -258,6 +289,7 @@ var gradient_w = 31;
 var gradient_m = 15;
 var draw_right_line = false;
 var g_active_playlist = null;
+var playlistDisplaySettingsChanged = false;
 var Update_Required_function = "";
 var playing_track_playcount = 0;
 var update_size = true;
@@ -1695,7 +1727,8 @@ oBrowser = function(name) {
 							}
 							return;
 						}
-                        g_active_playlist = plman.ActivePlaylist = plman.PlayingPlaylist;
+						g_active_playlist = plman.ActivePlaylist = plman.PlayingPlaylist;
+						updatePlaylistSpecificProperties(g_active_playlist);
 						this.showNowPlaying_trigger = true;
 						this.populate(is_first_populate = true,21);
                     } else {
@@ -1886,9 +1919,13 @@ oBrowser = function(name) {
 		else changed = false;
 
 		g_active_playlist = g_active_playlist_new;
+		if(updatePlaylistSpecificProperties(g_active_playlist)) {
+			changed = true;
+		}
 		return changed;
 	};
 	this.setDisplayedPlaylistProperties = function(call_setAllProperties){
+		var displaySettingsChanged = false;
 		if(properties.enableAutoSwitchPlaylistMode){
 			var old_properties_lockOnNowPlaying = new_properties_lockOnNowPlaying = properties.lockOnNowPlaying;
 			var old_properties_lockOnPlaylistNamed = new_properties_lockOnPlaylistNamed = properties.lockOnPlaylistNamed;
@@ -1903,11 +1940,14 @@ oBrowser = function(name) {
 				new_properties_lockOnNowPlaying=true;
 				new_properties_lockOnPlaylistNamed="";
 			}
-			if(call_setAllProperties) setAllProperties();
-			if(old_properties_lockOnNowPlaying != properties.lockOnNowPlaying || old_properties_lockOnPlaylistNamed != properties.lockOnPlaylistNamed || new_properties_lockOnNowPlaying != properties.lockOnNowPlaying || new_properties_lockOnPlaylistNamed != properties.lockOnPlaylistNamed){
+			if(call_setAllProperties) {
+				setAllProperties();
+				displaySettingsChanged = updatePlaylistSpecificProperties(g_active_playlist);
+			}
+			if(displaySettingsChanged || old_properties_lockOnNowPlaying != properties.lockOnNowPlaying || old_properties_lockOnPlaylistNamed != properties.lockOnPlaylistNamed || new_properties_lockOnNowPlaying != properties.lockOnNowPlaying || new_properties_lockOnPlaylistNamed != properties.lockOnPlaylistNamed){
 				setOneProperty("lockOnPlaylistNamed","");
 				setOneProperty("lockOnNowPlaying",new_properties_lockOnNowPlaying);
-				if(!(this.source_idx == plman.PlayingPlaylist && properties.lockOnNowPlaying) && !(this.source_idx == plman.ActivePlaylist && !properties.lockOnNowPlaying)) brw.populate(true,17);
+				if(displaySettingsChanged || (!(this.source_idx == plman.PlayingPlaylist && properties.lockOnNowPlaying) && !(this.source_idx == plman.ActivePlaylist && !properties.lockOnNowPlaying))) brw.populate(true,17);
 			}
 		} else {
 			if(call_setAllProperties) setAllProperties();
@@ -2122,11 +2162,14 @@ oBrowser = function(name) {
 		if (this.playlist_on_next_populate > -1){
 			g_active_playlist = this.playlist_on_next_populate;
 			this.playlist_on_next_populate = -1;
+			updatePlaylistSpecificProperties(g_active_playlist);
 		} else if (set_active_playlist && !g_avoid_playlist_displayed_switch) {
             brw.setActivePlaylist(1);
         } else {
             g_avoid_playlist_displayed_switch = false;
         }
+		var displaySettingsChanged = playlistDisplaySettingsChanged;
+		playlistDisplaySettingsChanged = false;
 
 		is_first_populate && (this.expanded_group = -1);
 
@@ -2136,6 +2179,7 @@ oBrowser = function(name) {
 		properties.showHeaderBar && g_filterbox.set_default_text();
         this.list = plman.GetPlaylistItems(g_active_playlist);
 		this.source_idx = g_active_playlist;
+		if(displaySettingsChanged) get_metrics(false, true);
         this.init_groups();
 
         if (properties.autocollapse) {
@@ -4504,8 +4548,8 @@ oBrowser = function(name) {
                         g_wallpaperImg = setWallpaperImg(globalProperties.default_wallpaper, fb.GetNowPlaying());
                         brw.repaint();
                         break;
-                    case 300:
-                        setOneProperty("showGroupHeaders",!properties.showGroupHeaders);
+					case 300:
+						setPlaylistShowGroupHeaders(!properties.showGroupHeaders);
                         get_metrics();
                         on_colours_changed();
                         if(properties.autocollapse) {
@@ -4609,7 +4653,7 @@ oBrowser = function(name) {
                         break;
                     case 911:
                         if(properties.doubleRowText) {
-                            setOneProperty("doubleRowText",false);
+                            setPlaylistDoubleRowText(false);
                             get_metrics();
                             get_images();
                             brw.ratingImages = false;
@@ -4618,7 +4662,7 @@ oBrowser = function(name) {
                         break;
                     case 912:
                         if(!properties.doubleRowText || (properties.doubleRowText && properties.doubleRowShowCover)) {
-                            setOneProperty("doubleRowText",true);
+                            setPlaylistDoubleRowText(true);
                             setOneProperty("doubleRowShowCover",false);
                             get_metrics();
                             get_images();
@@ -4628,7 +4672,7 @@ oBrowser = function(name) {
                         break;
                     case 913:
                         if(!properties.doubleRowText || !properties.doubleRowShowCover) {
-                            setOneProperty("doubleRowText",true);
+                            setPlaylistDoubleRowText(true);
                             setOneProperty("doubleRowShowCover",true);
                             on_colours_changed();
                             get_metrics();
@@ -6336,10 +6380,8 @@ function on_playlists_changed() {
 			if(properties.DropInplaylist && pman.drop_done) {
 				plman.ActivePlaylist = g_active_playlist;
 			} else {
-				if(g_active_playlist != plman.ActivePlaylist) {
-					changed = brw.setActivePlaylist(2);
-					if(changed) brw.populate(is_first_populate = true,7, false);
-				};
+				changed = brw.setActivePlaylist(2);
+				if(changed) brw.populate(is_first_populate = true,7, false);
 			};
 		} else {
 			set_update_function('on_playlists_changed();');
@@ -6945,7 +6987,7 @@ function on_notify_data(name, info) {
 			brw.populate(true,20);
 		break;
 		case "showGroupHeaders":
-			setOneProperty("showGroupHeaders",!properties.showGroupHeaders)
+			setPlaylistShowGroupHeaders(!properties.showGroupHeaders)
 			get_metrics();
 			if(properties.autocollapse) {
 				setOneProperty("autocollapse",false);
@@ -6955,7 +6997,7 @@ function on_notify_data(name, info) {
 			window.Repaint();
 			break;
 		case "doubletrackline":
-			setOneProperty("doubleRowText",!properties.doubleRowText);
+			setPlaylistDoubleRowText(!properties.doubleRowText);
 			get_metrics();
 			window.Repaint();
 			break;
