@@ -182,6 +182,7 @@ var track_gradient_size = 13;
 var x_previous_lbtn_up=0;
 var y_previous_lbtn_up=0;
 var already_saved=false;
+var g_lbtn_click=false;
 
 //=================================================// Properties
 var properties = {
@@ -6396,6 +6397,7 @@ function on_mouse_mbtn_up(x, y, mask) {
 	}
 }
 function on_mouse_lbtn_down(x, y, m) {
+	g_lbtn_click = true;
 	var isResizing = g_resizing.on_mouse("lbtn_down", x, y, m, !g_scrollbar.ishover && ((g_showlist.idx > -1 && g_showlist.prev_bt.state != ButtonStates.hover && g_showlist.next_bt.state != ButtonStates.hover) || (g_showlist.idx<=-1)));
 	if(!isResizing){
 		if(g_cursor.x!=x || g_cursor.y!=y) on_mouse_move(x,y);
@@ -6530,6 +6532,8 @@ function on_mouse_lbtn_up_delayed(x, y){
 }
 
 function on_mouse_lbtn_up(x, y, m) {
+	if(!g_lbtn_click) return;
+	g_lbtn_click = false;
 	if(g_dragA || g_dragR) g_drag_up_action=true;
 	else g_drag_up_action=false;
 
@@ -7614,6 +7618,7 @@ function on_drag_enter(action, x, y, mask) {
 }
 
 function on_drag_leave() {
+	g_lbtn_click = false;
 	g_resizing.on_mouse("lbtn_up", 0, 0, null);
 	if(properties.DragToPlaylist) {
 		len = g_plmanager.playlists.length;
@@ -7629,6 +7634,7 @@ function on_drag_leave() {
 }
 
 function on_drag_drop(action, x, y, mask) {
+	g_lbtn_click = false;
 	if(g_dragA || g_dragR) {
 		g_resizing.on_mouse("lbtn_up", 0, 0, null);
 	}
