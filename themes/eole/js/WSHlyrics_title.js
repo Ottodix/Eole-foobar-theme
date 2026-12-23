@@ -1,4 +1,4 @@
-var padding_top = 27;
+﻿var padding_top = 27;
 var padding_top_nobio = 17;
 var padding_bottom = 5;
 var padding_left = 35;
@@ -21,7 +21,8 @@ var properties = {
     wallpaperdisplay: window.GetProperty("Wallpaper 0=Filling 1=Adjust 2=Stretch", 2),
 	showwallpaper: window.GetProperty("_DISPLAY: Show Wallpaper", false),
 	darklayout: window.GetProperty("_DISPLAY: Dark layout", false),
-	stick2darklayout: window.GetProperty("_DISPLAY: stick to Dark layout", true),
+	lyrics_follow_background: window.GetProperty("LYRICS panel background follows theme", true),
+	lyrics_follow_text: window.GetProperty("LYRICS panel text follows theme", true),
     album_review: window.GetProperty("_SYSTEM: Display album review", false)
 }
 function build_buttons(){
@@ -103,7 +104,7 @@ function on_font_changed() {
 
 function get_colors() {
 	get_colors_global();
-	if(properties.darklayout || properties.stick2darklayout){
+	if(properties.darklayout){
 		colors.highlight_txt = RGB(255,193,0);
 		colors.icons_folder = "white";
 		colors.icon_inactive_opacity = 255;
@@ -117,16 +118,15 @@ function get_colors() {
 	//images.lyrics_off_icon = gdi.Image(theme_img_path + "\\icons\\"+colors.icons_folder+"\\nowplaying_on.png");
 	//images.lyrics_off_hover_icon = gdi.Image(theme_img_path + "\\icons\\"+colors.icons_folder+"\\nowplaying_on_hover.png");
 	eslPanel = esl.GetAll();
-	eslPanel.SetTextColor(colors.normal_txt);
-	eslPanel.SetTextHighlightColor(colors.highlight_txt);
-	eslPanel.SetBackgroundColor(colors.normal_bg);
+	if(properties.lyrics_follow_text) {
+		eslPanel.SetTextColor(colors.normal_txt);
+		eslPanel.SetTextHighlightColor(colors.highlight_txt);
+	}
+	if(properties.lyrics_follow_background) eslPanel.SetBackgroundColor(colors.normal_bg);
 };
 function on_mouse_rbtn_up(x, y){
 	var _menu = window.CreatePopupMenu();
 	var idx;
-
-	_menu.AppendMenuItem(MF_STRING, 99, "Stick to dark layout");
-	_menu.CheckMenuItem(99,properties.stick2darklayout);
 
 	if(utils.IsKeyPressed(VK_SHIFT)) {
 		_menu.AppendMenuSeparator();
@@ -137,12 +137,6 @@ function on_mouse_rbtn_up(x, y){
 	}
 	idx = _menu.TrackPopupMenu(x,y);
 	switch(true) {
-		case (idx == 99):
-			properties.stick2darklayout=!properties.stick2darklayout;
-			window.SetProperty("_DISPLAY: stick to Dark layout", properties.stick2darklayout);
-			get_colors();
-			window.Repaint();
-			break
 		case (idx == 100):
 			window.ShowProperties();
 			break;
@@ -246,6 +240,16 @@ function on_notify_data(name, info) {
 			get_colors();
 			window.Repaint();
             break;
+		case "lyrics_follow_background":
+			properties.lyrics_follow_background = info;
+			window.SetProperty("LYRICS panel background follows theme", properties.lyrics_follow_background);
+			get_colors();
+			break;
+		case "lyrics_follow_text":
+			properties.lyrics_follow_text = info;
+			window.SetProperty("LYRICS panel text follows theme", properties.lyrics_follow_text);
+			get_colors();
+			break;
 		case "settings_file_not_found":
 			// esl.ShowDesktopLyric = false;
 			// esl.DesktopLyricAlwaysOnTop = false;
