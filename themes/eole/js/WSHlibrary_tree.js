@@ -1628,6 +1628,7 @@ function library_manager() {
             }
             //exp = JSON_parse(JSON_stringify(tr_sort(expanded_items)));
         }
+        if (Update_Required_function.indexOf("lib.update(") !== -1) Update_Required_function = "";
         lib_update = true;
         this.get_library();
         this.rootNodes(callID);
@@ -2369,7 +2370,7 @@ function populate() {
 		var np_item = np_node = -1;
 		var dont_scroll = false;
 		var first_node_loaded = false
-        if (fb.IsPlaying && now_playing){
+        if (fb.IsPlaying && now_playing && lib.list){
 			var items = p.items();
 			for (var i = 0; i < lib.list.Count; i++) items.Add(lib.list[i]);
             for (i = 0; i < items.Count; i++) {
@@ -4616,7 +4617,10 @@ function on_playlist_switch() {
 			pop.clearSelectedItem();
 		}
 		window.Repaint();
-	} else set_update_function('on_playlist_switch()');
+	} else {
+		set_update_function('on_playlist_switch()');
+		pman.refresh_required = true;
+	}
 	ui.force_SelectedDraw = false;	
 };
 //=================================================// Playback Callbacks
@@ -5122,13 +5126,14 @@ function on_init() {
 	pman = new oPlaylistManager("pman");
 	pman.populate(exclude_active = false, reset_scroll = true);
 	timer = new oTimers();
-	timer.lib('on_init');
-
-
-
-	if (timer.init === 0) {
-		lib.get_library();
-		lib.rootNodes();
+	if (window.IsVisible) {
+		timer.lib('on_init');
+		if (timer.init === 0) {
+			lib.get_library();
+			lib.rootNodes();
+		}
+	} else {
+		set_update_function("lib.update('on_init')");
 	}
     if(fb.IsPlaying) playing_track_playcount = TF.play_count.Eval();
 };
