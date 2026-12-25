@@ -3562,18 +3562,19 @@ oBrowser = function(name) {
 		}, globalProperties.refreshRate);
 	}
     this.timerScript = function() {
+        if(!window.IsVisible) {
+            window_visible = false;
+            return;
+        }
         if(!g_first_populate_launched) {
             if(isNaN(scroll) || isNaN(scroll_)) {
                 scroll = scroll_ = 0;
             };
             g_first_populate_launched = true;
+            g_active_playlist = plman.ActivePlaylist;
+            Update_Required_function = "";
             brw.launch_populate();
-        }
-        if(!window.IsVisible) {
-            window_visible = false;
-            return;
-        }
-		if(Update_Required_function!="") {
+        } else if(Update_Required_function!="") {
 			eval(Update_Required_function);
 			Update_Required_function = "";
 		}
@@ -5574,7 +5575,8 @@ function on_notify_data(name, info) {
 						break;
 				};
 				get_metrics();
-				brw.populate(true,1);
+				if(window.IsVisible) brw.populate(true,1);
+				else set_update_function("brw.populate(true,1)");
 			}
 			break;
         case "refresh_filters":
@@ -5746,7 +5748,8 @@ function updateIndividualFilterState(){
 	else properties.showPanelToggleButtons=true;
 	if((!filter1_state.isActive() && properties.filterOrder==1) || (!filter1_state.isActive() && !filter2_state.isActive() && properties.filterOrder==2)) {
 		browser_refresh_required=true;
-		brw.populate(is_first_populate = true,17);
+		if(window.IsVisible) brw.populate(is_first_populate = true,17);
+		else set_update_function("brw.populate(true,17)");
 	}
 }
 
