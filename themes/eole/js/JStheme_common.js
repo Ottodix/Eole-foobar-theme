@@ -1634,35 +1634,39 @@ oGenreCache = function () {
 		}
     };
     this.on_metadb_changed = function (metadbs, fromhook) {
-		if(fromhook) return;
-		var previous = "123456789";
+		if(fromhook || !this.initialized) return;
 		var total = metadbs.Count;
-		var item_genre = "";
+		if(total === 0) return;
+		var genres = typeof this.tf_genre.EvalWithMetadbs === "function" ? this.tf_genre.EvalWithMetadbs(metadbs) : null;
+		var seen = Object.create(null);
+		for (var j = 0; j < this.genreList.length; j++) {
+			seen[this.genreList[j][0]] = true;
+		}
 		var genre_added = false;
-		for(var i=0; i < total; i++) {
-			item_genre = this.tf_genre.EvalWithMetadb(metadbs[i]);
-			if(item_genre!=previous){
-				//genre_added = this.add(item_genre);
-				if(this.add(item_genre)) genre_added = true;
-				previous=item_genre;
+		for(var i = 0; i < total; i++) {
+			var item_genre = genres ? genres[i] : this.tf_genre.EvalWithMetadb(metadbs[i]);
+			if(!seen[item_genre]){
+				seen[item_genre] = true;
+				this.genreList.push([item_genre, "0"]);
+				genre_added = true;
 			}
 		}
 		if(genre_added) this.onFinish();
     };
 	this.build_from_library = function () {
+		this.genreList = [];
 		var libraryList = fb.GetLibraryItems();
-		libraryList.OrderByFormat(globalProperties.tf_genre, 1);
-		var i = 0;
-		var previous = "123456789";
 		var total = libraryList.Count;
-		var item_genre = "";
-		while(i < total){
-			item_genre = this.tf_genre.EvalWithMetadb(libraryList[i]);
-			if(item_genre!=previous){
-				this.add(item_genre);
-				previous=item_genre;
+		if(total > 0) {
+			var genres = typeof this.tf_genre.EvalWithMetadbs === "function" ? this.tf_genre.EvalWithMetadbs(libraryList) : null;
+			var seen = Object.create(null);
+			for(var i = 0; i < total; i++) {
+				var item_genre = genres ? genres[i] : this.tf_genre.EvalWithMetadb(libraryList[i]);
+				if(!seen[item_genre]){
+					seen[item_genre] = true;
+					this.genreList.push([item_genre, "0"]);
+				}
 			}
-			i++;
 		}
 		libraryList = undefined;
 		this.onFinish();
