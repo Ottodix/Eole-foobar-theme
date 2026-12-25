@@ -1624,7 +1624,7 @@ oGroup = function(index, start, handle, groupkey, sortkey) {
                 this.cachekey = process_cachekey(handle);
                 break;
             case 2:
-                this.cachekey = process_cachekey(handle,properties.tf_crc_artist);
+                this.cachekey = process_cachekey(handle,properties.tf_crc_artist) + 'artistv2';
                 this.cachekey_album = process_cachekey(handle);
                 break;
             case 3:
