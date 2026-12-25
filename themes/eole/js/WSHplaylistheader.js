@@ -581,12 +581,9 @@ playlistInfo = function(){
 			return;
 		}
 		if (this.playlist_name!=globalProperties.playing_playlist && this.playlist_name!=globalProperties.selection_playlist && this.playlist_name!=globalProperties.filter_playlist) {
-			i=0;this.totalTime=0;
-			while (i < this.items_count) {
-				this.totalTime += this.plist_items[i].Length;
-				i++;
-			}
-			this.setTexts(); 
+			this.totalTime = this.plist_items.CalcTotalDuration();
+			this.setTexts();
+			this.plist_items = undefined;
 			return;
 		}
 
@@ -599,7 +596,7 @@ playlistInfo = function(){
 		this.artists = "";
 		this.albums = "";
 		this.dates = "";
-		this.totalTime = this.plist_items[0].Length;
+		this.totalTime = this.plist_items.CalcTotalDuration();
 
 		all_metas = TF.genre_artist_album_date.EvalWithMetadb(this.plist_items[0]).split(" ^^ ");
 
@@ -607,6 +604,8 @@ playlistInfo = function(){
 		this.artists = all_metas[1];
 		this.albums = all_metas[2];
 		this.dates = all_metas[3];
+		var first_artist_lower = this.artists.toLowerCase();
+		var first_album_lower = this.albums.toLowerCase();
 
 		i=1;
 		while(i < this.items_count){
@@ -617,18 +616,18 @@ playlistInfo = function(){
 			}
 			if(!multiples_artist){
 				artist_name=TF.artist.EvalWithMetadb(this.plist_items[i]);
-				if(this.artists.toLowerCase()!=artist_name.toLowerCase()) multiples_artist=true;
+				if(first_artist_lower!=artist_name.toLowerCase()) multiples_artist=true;
 			}
 			if(!multiples_albums){
 				album_name=TF.album.EvalWithMetadb(this.plist_items[i]);
-				if(this.albums.toLowerCase()!=album_name.toLowerCase()) multiples_albums=true;
+				if(first_album_lower!=album_name.toLowerCase()) multiples_albums=true;
 			}
 			if(!multiples_dates){
 				album_date=TF.date.EvalWithMetadb(this.plist_items[i]);
 				if(this.dates!=album_date) multiples_dates=true;
 			}
+			if(multiples_genres && multiples_artist && multiples_albums && multiples_dates) break;
 
-			this.totalTime+=this.plist_items[i].Length;
 			i++;
 		}
 
@@ -713,9 +712,7 @@ playlistInfo = function(){
 			this.populate();
 		} else {
 			if(this.selected_count>1){
-				for(i=0;i<this.selected_count;i++){
-					this.selected_time+=selected_items[i].Length;
-				}
+				this.selected_time = selected_items.CalcTotalDuration();
 			}
 			this.setTexts();
 			selected_items = undefined;
