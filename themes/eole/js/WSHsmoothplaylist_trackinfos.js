@@ -3971,14 +3971,15 @@ oBrowser = function(name) {
 		}, globalProperties.refreshRate);
 	}
     this.timerScript = function() {
-        if(!g_first_populate_done) {
-            brw.populate(true,2);
-			if(properties.DropInplaylist) pman.populate(exclude_active = false, reset_scroll = true);
-        }
         if(!window.IsVisible) {
             window_visible = false;
             return;
         };
+        if(!g_first_populate_done) {
+            Update_Required_function = "";
+            brw.populate(true,2);
+			if(properties.DropInplaylist) pman.populate(exclude_active = false, reset_scroll = true);
+        }
 
         var repaint_1 = false;
 
@@ -5144,7 +5145,11 @@ function set_update_function(string){
 }
 
 function on_paint(gr) {
-	if(Update_Required_function!="") {
+	if(!g_first_populate_done) {
+		Update_Required_function = "";
+		brw.populate(true,2);
+		if(properties.DropInplaylist) pman.populate(exclude_active = false, reset_scroll = true);
+	} else if(Update_Required_function!="") {
 		eval(Update_Required_function);
 		Update_Required_function = "";
 	}
@@ -7004,7 +7009,8 @@ function on_notify_data(name, info) {
 					if(old_properties_lockOnNowPlaying != properties.lockOnNowPlaying){
 						setOneProperty("lockOnPlaylistNamed","");
 						setOneProperty("lockOnNowPlaying",properties.lockOnNowPlaying);
-						brw.populate(true,22);
+						if(window.IsVisible) brw.populate(true,22);
+						else set_update_function("brw.populate(true,22)");
 					}
 				}
 				on_colours_changed(window.Name=='NowPlayingPlaylist');
@@ -7065,18 +7071,21 @@ function on_notify_data(name, info) {
 				if(old_properties_lockOnNowPlaying != properties.lockOnNowPlaying){
 					setOneProperty("lockOnPlaylistNamed","");
 					setOneProperty("lockOnNowPlaying",properties.lockOnNowPlaying);
-					brw.populate(true,19);
+					if(window.IsVisible) brw.populate(true,19);
+					else set_update_function("brw.populate(true,19)");
 				}
 			}
 		break;
 		case "lockOnNowPlaying":
 			setOneProperty("lockOnNowPlaying",info);
 			setOneProperty("lockOnPlaylistNamed","");
-			brw.populate(true,18);
+			if(window.IsVisible) brw.populate(true,18);
+			else set_update_function("brw.populate(true,18)");
 		break;
 		case "lockOnSpecificPlaylist":
 			setOneProperty("lockOnPlaylistNamed",info);
-			brw.populate(true,20);
+			if(window.IsVisible) brw.populate(true,20);
+			else set_update_function("brw.populate(true,20)");
 		break;
 		case "showGroupHeaders":
 			setOneProperty("showGroupHeaders",!properties.showGroupHeaders)
@@ -7085,8 +7094,10 @@ function on_notify_data(name, info) {
 				setOneProperty("autocollapse",false);
 			}
 			if(!properties.showGroupHeaders) brw.collapseAll(false);
-			brw.populate(is_first_populate = false,22);
-			window.Repaint();
+			if(window.IsVisible) {
+				brw.populate(is_first_populate = false,22);
+				window.Repaint();
+			} else set_update_function("brw.populate(false,22)");
 			break;
 		case "doubletrackline":
 			setOneProperty("doubleRowText",!properties.doubleRowText);
@@ -7096,8 +7107,10 @@ function on_notify_data(name, info) {
 		case "autocollapse":
 			if(properties.showGroupHeaders) {
 				setOneProperty("autocollapse",!properties.autocollapse);
-				brw.populate(false,19);
-				brw.showFocusedItem();
+				if(window.IsVisible) {
+					brw.populate(false,19);
+					brw.showFocusedItem();
+				} else set_update_function("brw.populate(false,19);brw.showFocusedItem();");
 			}
 			break;
 		case "collapseAll":
