@@ -1628,6 +1628,7 @@ function library_manager() {
             }
             //exp = JSON_parse(JSON_stringify(tr_sort(expanded_items)));
         }
+        if (Update_Required_function.indexOf("lib.update(") !== -1) Update_Required_function = "";
         lib_update = true;
         this.get_library();
         this.rootNodes(callID);
@@ -1685,17 +1686,22 @@ function library_manager() {
 
         total = li.Count;
         var tree_type = !search ? p.view_by != p.folder_view ? !p.base ? 0 : 1 : !p.base ? 2 : 3 : p.view_by != p.folder_view ? !p.base ? 4 : 7 : !p.base ? 5 : 6;
+        var bulkNames = (total > 0 && (tree_type === 0 || tree_type === 1 || tree_type === 4) && typeof tf.EvalWithMetadbs === "function") ? tf.EvalWithMetadbs(li) : null;
         switch (tree_type) {
             case 0:
                 for (i = 0; i < total; i++) {
-                    name = tf.EvalWithMetadb(li[i]);
+                    name = bulkNames ? bulkNames[i] : tf.EvalWithMetadb(li[i]);
                     name_idx[i] = !name.length || name == "#!##!#" ? "?" : name;
                 };
                 break;
             case 1:
-                for (i = 0; i < total; i++) {
-                    this.allmusic[i] = tf.EvalWithMetadb(li[i]);
-                };
+                if (bulkNames) {
+                    this.allmusic = bulkNames;
+                } else {
+                    for (i = 0; i < total; i++) {
+                        this.allmusic[i] = tf.EvalWithMetadb(li[i]);
+                    };
+                }
                 break;
             case 2:
                 for (i = 0; i < total; i++) {
@@ -1710,7 +1716,7 @@ function library_manager() {
                 break;
             case 4:
                 for (i = 0; i < total; i++) {
-                    name = tf.EvalWithMetadb(li[i]);
+                    name = bulkNames ? bulkNames[i] : tf.EvalWithMetadb(li[i]);
                     name_ix[i] = !name.length || name == "#!##!#" ? "?" : name;
                 };
                 break
@@ -1824,10 +1830,15 @@ function library_manager() {
             this.node = [];
             for (h = 0; h < gp; h++) this.node[h] = [];
             var tf_gr = [];
-            for (j = 1; j < gp; j++) tf_gr[j] = fb.TitleFormat(p.grp_split[j])
-            for (i = 0; i < tot; i++)
-                for (j = 1; j < gp; j++)
-					this.node[j][i] = tf_gr[j].EvalWithMetadb(this.list[i]);
+            for (j = 1; j < gp; j++) tf_gr[j] = fb.TitleFormat(p.grp_split[j]);
+            for (j = 1; j < gp; j++) {
+                if (tot > 0 && typeof tf_gr[j].EvalWithMetadbs === "function") {
+                    this.node[j] = tf_gr[j].EvalWithMetadbs(this.list);
+                } else {
+                    for (i = 0; i < tot; i++)
+                        this.node[j][i] = tf_gr[j].EvalWithMetadb(this.list[i]);
+                }
+            }
         }
         if (lib_update && process) {
             try {
@@ -2359,7 +2370,7 @@ function populate() {
 		var np_item = np_node = -1;
 		var dont_scroll = false;
 		var first_node_loaded = false
-        if (fb.IsPlaying && now_playing){
+        if (fb.IsPlaying && now_playing && lib.list){
 			var items = p.items();
 			for (var i = 0; i < lib.list.Count; i++) items.Add(lib.list[i]);
             for (i = 0; i < items.Count; i++) {
@@ -4606,7 +4617,10 @@ function on_playlist_switch() {
 			pop.clearSelectedItem();
 		}
 		window.Repaint();
-	} else set_update_function('on_playlist_switch()');
+	} else {
+		set_update_function('on_playlist_switch()');
+		pman.refresh_required = true;
+	}
 	ui.force_SelectedDraw = false;	
 };
 //=================================================// Playback Callbacks
@@ -5112,13 +5126,14 @@ function on_init() {
 	pman = new oPlaylistManager("pman");
 	pman.populate(exclude_active = false, reset_scroll = true);
 	timer = new oTimers();
-	timer.lib('on_init');
-
-
-
-	if (timer.init === 0) {
-		lib.get_library();
-		lib.rootNodes();
+	if (window.IsVisible) {
+		timer.lib('on_init');
+		if (timer.init === 0) {
+			lib.get_library();
+			lib.rootNodes();
+		}
+	} else {
+		set_update_function("lib.update('on_init')");
 	}
     if(fb.IsPlaying) playing_track_playcount = TF.play_count.Eval();
 };
