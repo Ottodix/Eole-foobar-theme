@@ -1685,17 +1685,22 @@ function library_manager() {
 
         total = li.Count;
         var tree_type = !search ? p.view_by != p.folder_view ? !p.base ? 0 : 1 : !p.base ? 2 : 3 : p.view_by != p.folder_view ? !p.base ? 4 : 7 : !p.base ? 5 : 6;
+        var bulkNames = (total > 0 && (tree_type === 0 || tree_type === 1 || tree_type === 4) && typeof tf.EvalWithMetadbs === "function") ? tf.EvalWithMetadbs(li) : null;
         switch (tree_type) {
             case 0:
                 for (i = 0; i < total; i++) {
-                    name = tf.EvalWithMetadb(li[i]);
+                    name = bulkNames ? bulkNames[i] : tf.EvalWithMetadb(li[i]);
                     name_idx[i] = !name.length || name == "#!##!#" ? "?" : name;
                 };
                 break;
             case 1:
-                for (i = 0; i < total; i++) {
-                    this.allmusic[i] = tf.EvalWithMetadb(li[i]);
-                };
+                if (bulkNames) {
+                    this.allmusic = bulkNames;
+                } else {
+                    for (i = 0; i < total; i++) {
+                        this.allmusic[i] = tf.EvalWithMetadb(li[i]);
+                    };
+                }
                 break;
             case 2:
                 for (i = 0; i < total; i++) {
@@ -1710,7 +1715,7 @@ function library_manager() {
                 break;
             case 4:
                 for (i = 0; i < total; i++) {
-                    name = tf.EvalWithMetadb(li[i]);
+                    name = bulkNames ? bulkNames[i] : tf.EvalWithMetadb(li[i]);
                     name_ix[i] = !name.length || name == "#!##!#" ? "?" : name;
                 };
                 break
@@ -1824,10 +1829,15 @@ function library_manager() {
             this.node = [];
             for (h = 0; h < gp; h++) this.node[h] = [];
             var tf_gr = [];
-            for (j = 1; j < gp; j++) tf_gr[j] = fb.TitleFormat(p.grp_split[j])
-            for (i = 0; i < tot; i++)
-                for (j = 1; j < gp; j++)
-					this.node[j][i] = tf_gr[j].EvalWithMetadb(this.list[i]);
+            for (j = 1; j < gp; j++) tf_gr[j] = fb.TitleFormat(p.grp_split[j]);
+            for (j = 1; j < gp; j++) {
+                if (tot > 0 && typeof tf_gr[j].EvalWithMetadbs === "function") {
+                    this.node[j] = tf_gr[j].EvalWithMetadbs(this.list);
+                } else {
+                    for (i = 0; i < tot; i++)
+                        this.node[j][i] = tf_gr[j].EvalWithMetadb(this.list[i]);
+                }
+            }
         }
         if (lib_update && process) {
             try {
