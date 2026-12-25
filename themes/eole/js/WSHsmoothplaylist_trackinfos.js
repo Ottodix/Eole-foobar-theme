@@ -1501,58 +1501,139 @@ oGroup = function(index, start, handle, groupkey) {
     this.marginTop = 10;
     this.marginBottom = 10;
     this.groupkey = groupkey;
-	this.groupkeysplit = groupkey.split(" ^^ ");
-    this.cachekey = process_cachekey(handle);
+	this._groupkeysplit = null;
+    this._cachekey = undefined;
     this.is_fallback = false;
     this.cover_img = null;
 	this.isPlaying = false;
     this.cover_type = null;
-    this.tracktype = TrackType(handle);
-    this.tracks = [];
+    this._tracktype = undefined;
+    this._tracks = [];
+    this._tracksRaw = null;
     this.load_requested = 0;
 	this.cover_formated = false;
 	this.mask_applied = false;
     this.save_requested = false;
     this.collapsed = properties.autocollapse;
-    this.TimeString = "";
-    this.TotalTime = 0;
+    this._timeString = null;
+    this._totalTime = null;
 	this.track_rating = false;
+};
 
-	this.FormatTime = function(time) {
-		time_txt = "";
-		if (time > 0) {
-			totalS = Math.round(time);
-			totalS -= (totalW = Math.floor(totalS / 604800)) * 604800;
-			totalS -= (totalD = Math.floor(totalS / 86400)) * 86400;
-			totalS -= (totalH = Math.floor(totalS / 3600)) * 3600;
-			totalS -= (totalM = Math.floor(totalS / 60)) * 60;
-
-			txt_week = (totalW > 0) ? `${totalW} week${totalW > 1 ? 's' : ''} ` : '';
-			txt_day = (totalD > 0) ? `${totalD} day${totalD > 1 ? 's' : ''} ` : '';
-			txt_hour = (totalH > 0) ? `${totalH} h ` : '';
-            txt_mins = (totalM > 0) ? `${totalM} min ` : '';
-
-			time_txt = `${txt_week}${txt_day}${txt_hour}${txt_mins}${totalS} s`;
+Object.defineProperties(oGroup.prototype, {
+	groupkeysplit: {
+		get: function() {
+			if (this._groupkeysplit === null) this._groupkeysplit = this.groupkey.split(" ^^ ");
+			return this._groupkeysplit;
+		},
+		set: function(v) { this._groupkeysplit = v; }
+	},
+	cachekey: {
+		get: function() {
+			if (typeof this._cachekey === "undefined") this._cachekey = process_cachekey(this.metadb);
+			return this._cachekey;
+		},
+		set: function(v) { this._cachekey = v; }
+	},
+	tracktype: {
+		get: function() {
+			if (typeof this._tracktype === "undefined") this._tracktype = TrackType(this.metadb);
+			return this._tracktype;
+		},
+		set: function(v) { this._tracktype = v; }
+	},
+	tracks: {
+		get: function() {
+			if (this._tracks === null) {
+				var raw = this._tracksRaw;
+				var parsed = raw ? new Array(raw.length) : [];
+				if (raw) {
+					for (var k = 0; k < raw.length; k++) {
+						parsed[k] = raw[k].split(" ^^ ");
+					}
+					this._tracksRaw = null;
+				}
+				this._tracks = parsed;
+			}
+			return this._tracks;
+		},
+		set: function(v) {
+			this._tracks = v;
+			this._tracksRaw = null;
 		}
-		return time_txt;
+	},
+	TotalTime: {
+		get: function() {
+			if (this._totalTime === null) {
+				var sum = 0;
+				if (brw.list) {
+					var end = Math.min(this.start + this.count, brw.list.Count);
+					for (var k = this.start; k < end; k++) {
+						sum += brw.list[k].Length;
+					}
+				}
+				this._totalTime = sum;
+			}
+			return this._totalTime;
+		},
+		set: function(v) {
+			this._totalTime = v;
+			this._timeString = null;
+		}
+	},
+	TimeString: {
+		get: function() {
+			if (this._timeString === null) this._timeString = this.FormatTime(this.TotalTime);
+			return this._timeString;
+		},
+		set: function(v) { this._timeString = v; }
 	}
-    this.finalize = function(count, tracks) {
-        this.tracks = tracks.slice(0);
-        this.tooltip = Array();
-        this.count = count;
-        if(count < properties.minimumRowsNumberPerGroup) {
-            this.rowsToAdd = properties.minimumRowsNumberPerGroup - count;
-        } else {
-            this.rowsToAdd = 0;
-        };
-        this.rowsToAdd += properties.extraRowsNumber;
-		this.TimeString = this.FormatTime(this.TotalTime);
-        if(this.collapsed) {
-            if(brw.expanded_group<0 && brw.focusedTrackId >= this.start && brw.focusedTrackId < this.start + count) { // focused track is in this group!
-				brw.expand_group(index);
-            }
-        };
-    };
+});
+
+oGroup.prototype.FormatTime = function(time) {
+	var time_txt = "";
+	if (time > 0) {
+		var totalS = Math.round(time);
+		var totalW = Math.floor(totalS / 604800); totalS -= totalW * 604800;
+		var totalD = Math.floor(totalS / 86400); totalS -= totalD * 86400;
+		var totalH = Math.floor(totalS / 3600); totalS -= totalH * 3600;
+		var totalM = Math.floor(totalS / 60); totalS -= totalM * 60;
+
+		var txt_week = (totalW > 0) ? `${totalW} week${totalW > 1 ? 's' : ''} ` : '';
+		var txt_day = (totalD > 0) ? `${totalD} day${totalD > 1 ? 's' : ''} ` : '';
+		var txt_hour = (totalH > 0) ? `${totalH} h ` : '';
+		var txt_mins = (totalM > 0) ? `${totalM} min ` : '';
+
+		time_txt = `${txt_week}${txt_day}${txt_hour}${txt_mins}${totalS} s`;
+	}
+	return time_txt;
+};
+
+oGroup.prototype.finalize = function(count, tracks) {
+	if (tracks && tracks.length > 0 && typeof tracks[0] === "string") {
+		this._tracksRaw = tracks;
+		this._tracks = null;
+	} else if (tracks) {
+		this._tracks = tracks.slice(0);
+		this._tracksRaw = null;
+	} else {
+		this._tracks = [];
+		this._tracksRaw = null;
+	}
+	this.tooltip = Array();
+	this.count = count;
+	if(count < properties.minimumRowsNumberPerGroup) {
+		this.rowsToAdd = properties.minimumRowsNumberPerGroup - count;
+	} else {
+		this.rowsToAdd = 0;
+	};
+	this.rowsToAdd += properties.extraRowsNumber;
+	this._timeString = null;
+	if(this.collapsed) {
+		if(brw.expanded_group<0 && brw.focusedTrackId >= this.start && brw.focusedTrackId < this.start + count) { // focused track is in this group!
+			brw.expand_group(this.index);
+		}
+	};
 };
 
 oBrowser = function(name) {
@@ -1670,15 +1751,15 @@ oBrowser = function(name) {
         this.expanded_group = new_id;
 		this.groups[new_id].collapsed = false;
     };
+    this.isRowSelected = function(row) {
+        return !!(row && row.type !== 99 && plman.IsPlaylistItemSelected(g_active_playlist, row.playlistTrackId_original));
+    };
+    this.getRowGroupKeySplit = function(row) {
+        return row.groupkeysplit || this.groups[row.albumId].groupkeysplit;
+    };
     this.set_selected_items = function() {
-		var tot = this.rows.length;
-		for(r = 0; r < tot; r++) {
-			if(this.rows[r].type !== 99)
-				this.rows[r].selected = plman.IsPlaylistItemSelected(g_active_playlist, this.rows[r].playlistTrackId_original);
-				if(this.rows[r].selected)
-					this.groups[this.rows[r].albumId].selected = true;
-		}
-	};
+        // Selection is queried on demand for visible rows so large playlists don't scan every row on each click.
+    };
 
     this.showNowPlaying = function(flash_nowplaying) {
 		var flash_nowplaying = typeof flash_nowplaying !== 'undefined' ? flash_nowplaying : true;
@@ -1920,7 +2001,6 @@ oBrowser = function(name) {
 		var current = "";
 		var previous = "";
         var g = 0, t = 0, r = 0, j = 0;
-        var arr = [];
         var tr = [];
 		
         var total = this.list.Count;
@@ -1934,13 +2014,26 @@ oBrowser = function(name) {
 		this.groups.splice(0, this.groups.length);
 		this.rows.splice(0, this.rows.length);
         var tf = properties.tf_groupkey;
+        var rawList = total > 0 ? tf.EvalWithMetadbs(this.list) : [];
         var str_filter = process_string(filter_text);
+        var hasFilter = str_filter.length > 0;
+        var showHeaders = properties.showGroupHeaders;
+        var autocollapse = properties.autocollapse;
+        var headerRows = properties.groupHeaderRowsNumber;
+        var buildTrackRows = !(autocollapse && showHeaders);
+        var buildHeaderRows = showHeaders && !autocollapse;
+        var currentGroup = null;
 		for(var i = 0; i < total; i++) {
-			handle = this.list[i];
-            arr = tf.EvalWithMetadb(handle).replace(/\r?\n/gm, ' ').split(/ ## ([^]*)/);
-            current = arr[0].toLowerCase();
-            if(str_filter.length > 0) {
-                var toAdd = match(arr[0]+" "+arr[1], str_filter);
+            var raw = rawList[i];
+            if(raw.indexOf('\n') !== -1 || raw.indexOf('\r') !== -1) {
+                raw = raw.replace(/\r?\n/gm, ' ');
+            }
+            var sep = raw.indexOf(' ## ');
+            var groupStr = sep !== -1 ? raw.slice(0, sep) : raw;
+            var trackStr = sep !== -1 ? raw.slice(sep + 4) : '';
+            current = groupStr.toLowerCase();
+            if(hasFilter) {
+                var toAdd = match(groupStr + " " + trackStr, str_filter);
             } else {
                 var toAdd = true;
             };
@@ -1949,63 +2042,54 @@ oBrowser = function(name) {
                 if(current != previous) {
                     if(g > 0) {
                         // finalize current group
-                        this.groups[g-1].finalize(t, tr);
-						p = this.groups[g-1].rowsToAdd;
+                        currentGroup.finalize(t, tr);
+						var p = currentGroup.rowsToAdd;
 
-						if(!properties.autocollapse){
-							for(n = 0; n < p; n++) {
-								this.rows[r] = new Object();
-								this.rows[r].selected = false;
-								this.rows[r].type = 99; // extra row at bottom of the album/group
-								this.rows[r].albumId = g;
+						if(!autocollapse){
+							for(var n = 0; n < p; n++) {
+								this.rows[r] = { selected: false, type: 99, albumId: g };
 								r++;
 							};
 						}
-                        tr.splice(0, t);
+                        tr = [];
                         t = 0;
                     };
                     if(i < total) {
                         // add new group
-                        tr.push(arr[1].split(" ^^ "));
+                        handle = this.list[i];
+                        tr.push(trackStr);
                         t++;
-                        this.groups.push(new oGroup(g, i, handle, arr[0]));
-						this.groups[g].TotalTime+=handle.Length;
-						this.groups[g].load_requested = 0;
-						this.groups[g].cover_formated = false;
-						this.groups[g].mask_applied = false;
-						this.groups[g].rowId = r;
-						if(properties.showGroupHeaders && !properties.autocollapse) {
-							for(k=0; k < properties.groupHeaderRowsNumber; k++) {
-								this.rows[r] = new Object();
-								this.rows[r].type = k + 1; // 1st line of group header
-								this.rows[r].metadb = this.groups[g].metadb;
-								this.rows[r].albumId = g;
-								this.rows[r].albumTrackId = 0;
-								this.rows[r].playlistTrackId = this.groups[g].start;
-								this.rows[r].playlistTrackId_original = i;								
-								this.rows[r].groupkey = this.groups[g].groupkey;;
-								this.rows[r].groupkeysplit = this.groups[g].groupkeysplit;
-								this.rows[r].selected = plman.IsPlaylistItemSelected(g_active_playlist, this.rows[r].playlistTrackId_original);
+                        currentGroup = new oGroup(g, i, handle, groupStr);
+                        this.groups.push(currentGroup);
+						if(hasFilter) currentGroup._totalTime = handle.Length;
+						currentGroup.rowId = r;
+						currentGroup.headerTotalRows = headerRows;
+						if(buildHeaderRows) {
+							for(var k = 0; k < headerRows; k++) {
+								this.rows[r] = {
+									type: k + 1,
+									metadb: handle,
+									albumId: g,
+									albumTrackId: 0,
+									playlistTrackId: i,
+									playlistTrackId_original: i,
+									groupkey: groupStr
+								};
 								r++;
 							};
-							this.groups[g].headerTotalRows = properties.groupHeaderRowsNumber;
-						} else this.groups[g].headerTotalRows = properties.groupHeaderRowsNumber;
-						if(!(properties.autocollapse && properties.showGroupHeaders)) {
-							this.rows[r] = new Object();
-							this.rows[r].type = 0; // track
-							this.rows[r].metadb = this.list[this.groups[g].start];
+						}
+						if(buildTrackRows) {
 							this.playlistId2row[i] = r;
-							this.rows[r].albumId = g;
-							this.rows[r].albumTrackId = 0;
-							this.rows[r].playlistTrackId = this.groups[g].start;
-							this.rows[r].playlistTrackId_original = i;							
-							this.rows[r].groupkey = this.groups[g].groupkey;
-							this.rows[r].groupkeysplit = this.groups[g].groupkeysplit;
-							this.rows[r].tracktype = TrackType(this.rows[r].metadb);
-							this.rows[r].selected = plman.IsPlaylistItemSelected(g_active_playlist, this.rows[r].playlistTrackId_original);
-							//if(this.rows[r].selected)
-								//this.groups[g-1].selected = true;
-							this.rows[r].rating = -1;
+							this.rows[r] = {
+								type: 0,
+								metadb: handle,
+								albumId: g,
+								albumTrackId: 0,
+								playlistTrackId: i,
+								playlistTrackId_original: i,
+								groupkey: groupStr,
+								rating: -1
+							};
 							r++;
 						}
                         g++;
@@ -2014,25 +2098,25 @@ oBrowser = function(name) {
                     };
                 } else {
                     // add track to current group
-                    tr.push(arr[1].split(" ^^ "));
-					this.groups[g-1].TotalTime+=handle.Length;
+                    tr.push(trackStr);
+					if(hasFilter) {
+						handle = this.list[i];
+						currentGroup._totalTime += handle.Length;
+					}
 					// add track to rows list
-					if(!(properties.autocollapse && properties.showGroupHeaders)) {
-						this.rows[r] = new Object();
-						this.rows[r].type = 0; // track
-						this.rows[r].metadb = this.list[i];
+					if(buildTrackRows) {
+						if(!hasFilter) handle = this.list[i];
 						this.playlistId2row[i] = r;
-						this.rows[r].albumId = g-1;
-						this.rows[r].albumTrackId = j;
-						this.rows[r].playlistTrackId = this.groups[g-1].start + j;
-						this.rows[r].playlistTrackId_original = i;						
-						this.rows[r].groupkey = this.groups[g-1].groupkey;
-						this.rows[r].groupkeysplit = this.groups[g-1].groupkeysplit;
-						this.rows[r].tracktype = TrackType(this.rows[r].metadb);
-						this.rows[r].selected = plman.IsPlaylistItemSelected(g_active_playlist, this.rows[r].playlistTrackId_original);
-						//if(this.rows[r].selected)
-							//this.groups[g-1].selected = true;
-						this.rows[r].rating = -1;
+						this.rows[r] = {
+							type: 0,
+							metadb: handle,
+							albumId: g - 1,
+							albumTrackId: j,
+							playlistTrackId: currentGroup.start + j,
+							playlistTrackId_original: i,
+							groupkey: currentGroup.groupkey,
+							rating: -1
+						};
 						j++;
 						r++;
 					}
@@ -2044,7 +2128,7 @@ oBrowser = function(name) {
         this.rowsCount = r;
 
         // update last group properties
-        if(g > 0) this.groups[g-1].finalize(t, tr);
+        if(g > 0) currentGroup.finalize(t, tr);
 		//Open group if there is only one group
 		if(brw.groups.length==1) {
 			this.expand_group(0);
@@ -2055,59 +2139,54 @@ oBrowser = function(name) {
         this.rows.splice(0, this.rows.length);
         var r = 0, i = 0, j = 0, m = 0, n = 0, p = 0;
         var headerTotalRows = properties.groupHeaderRowsNumber;
+        var showHeaders = properties.showGroupHeaders;
 
         var end = this.groups.length;
 		this.isPlayingIdx = -1;
         for(i = 0; i < end; i++) {
+            var grp = this.groups[i];
 
-			if(finalize_groups) this.groups[i].finalize(this.groups[i].count, this.groups[i].tracks);
+			if(finalize_groups) grp.finalize(grp.count, grp._tracksRaw !== null ? grp._tracksRaw : grp.tracks);
 
-			this.groups[i].rowId = r;
-			if(properties.showGroupHeaders) {
-				for(k=0; k < headerTotalRows; k++) {
-					this.rows[r] = new Object();
-					this.rows[r].type = k + 1; // 1st line of group header
-					this.rows[r].metadb = this.groups[i].metadb;
-					this.rows[r].albumId = i;
-					this.rows[r].albumTrackId = 0;
-					this.rows[r].playlistTrackId = this.groups[i].start;
-					this.rows[r].playlistTrackId_original = this.groups[i].start;						
-					this.rows[r].groupkey = this.groups[i].groupkey;
-					this.rows[r].groupkeysplit = this.groups[i].groupkeysplit;
-					this.rows[r].selected = plman.IsPlaylistItemSelected(g_active_playlist, this.rows[r].playlistTrackId_original);
+			grp.rowId = r;
+			if(showHeaders) {
+				for(var k = 0; k < headerTotalRows; k++) {
+					this.rows[r] = {
+						type: k + 1,
+						metadb: grp.metadb,
+						albumId: i,
+						albumTrackId: 0,
+						playlistTrackId: grp.start,
+						playlistTrackId_original: grp.start,
+						groupkey: grp.groupkey
+					};
 					r++;
 				};
 			};
 
-            if(!(this.groups[i].collapsed && properties.showGroupHeaders)) {
+            if(!(grp.collapsed && showHeaders)) {
                 // tracks
-                m = this.groups[i].count;
+                m = grp.count;
                 for(j = 0; j < m; j++) {
-                    this.rows[r] = new Object();
-                    this.rows[r].type = 0; // track
-                    this.rows[r].metadb = this.list[this.groups[i].start + j];
-					this.playlistId2row[this.groups[i].start + j] = r;
-                    this.rows[r].albumId = i;
-                    this.rows[r].albumTrackId = j;
-                    this.rows[r].playlistTrackId = this.groups[i].start + j;
-					this.rows[r].playlistTrackId_original = this.groups[i].start + j;					
-                    this.rows[r].groupkey = this.groups[i].groupkey;
-					this.rows[r].groupkeysplit = this.groups[i].groupkeysplit;
-                    this.rows[r].tracktype = TrackType(this.rows[r].metadb);
-					this.rows[r].selected = plman.IsPlaylistItemSelected(g_active_playlist, this.rows[r].playlistTrackId_original);
-					if(this.rows[r].selected)
-						this.groups[i].selected = true;
-                    this.rows[r].rating = -1;
+                    var tid = grp.start + j;
+					this.playlistId2row[tid] = r;
+                    this.rows[r] = {
+                        type: 0,
+                        metadb: this.list[tid],
+                        albumId: i,
+                        albumTrackId: j,
+                        playlistTrackId: tid,
+                        playlistTrackId_original: tid,
+                        groupkey: grp.groupkey,
+                        rating: -1
+                    };
                     r++;
                 };
             };
-			p = this.groups[i].rowsToAdd;
+			p = grp.rowsToAdd;
 
 			for(n = 0; n < p; n++) {
-				this.rows[r] = new Object();
-				this.rows[r].selected = false;
-				this.rows[r].type = 99; // extra row at bottom of the album/group
-				this.rows[r].albumId = i;
+				this.rows[r] = { selected: false, type: 99, albumId: i };
 				r++;
 			};
         };
@@ -2410,7 +2489,7 @@ oBrowser = function(name) {
 
 							var t_selected = false;
                             try {
-                                arr_groupinfo = this.rows[i].groupkeysplit;
+                                arr_groupinfo = this.getRowGroupKeySplit(this.rows[i]);
 								album_artist_name = arr_groupinfo[1];
 								album_name = arr_groupinfo[0];
                                 arr_e = this.groups[g].tracks[0];
@@ -2579,7 +2658,7 @@ oBrowser = function(name) {
 							if(ay > this.y - properties.headerBarHeight - ah && ay < this.y + this.h) {
                             try {
                                 arr_t = this.rows[i].infos;
-                                arr_groupinfo = this.rows[i].groupkeysplit;
+                                arr_groupinfo = this.getRowGroupKeySplit(this.rows[i]);
                                 arr_e = this.groups[this.rows[i].albumId].tracks[this.rows[i].albumTrackId];
                             } catch(e) {};
 
@@ -2589,7 +2668,7 @@ oBrowser = function(name) {
 
                             // selected track bg
 							var t_selected_old = t_selected;
-							var t_selected = this.rows[i].selected;
+							var t_selected = this.isRowSelected(this.rows[i]);
 							var color_selected = colors.sidesline;
 							var color_selected_off = colors.grad_line_bg;
                             if(t_selected) {
@@ -2600,7 +2679,7 @@ oBrowser = function(name) {
 									gr.FillSolidRect(ax+properties.track_gradient_margin+properties.track_gradient_size, ay, aw-(properties.track_gradient_size*2)-properties.track_gradient_margin, 1, color_selected);
 								}
 								//bottom
-								if(!(this.rows[i+1] && this.rows[i+1].selected)){
+								if(!this.isRowSelected(this.rows[i+1])){
 									gr.FillGradRect(ax+properties.track_gradient_margin, ay+ah-1, properties.track_gradient_size, 1, 0, color_selected_off,  color_selected, 1.0);
 									gr.FillGradRect(ax+aw-properties.track_gradient_size, ay+ah-1, properties.track_gradient_size, 1, 0, color_selected, color_selected_off, 1.0);
 									gr.FillSolidRect(ax+properties.track_gradient_margin+properties.track_gradient_size, ay+ah-1, aw-(properties.track_gradient_size*2)-properties.track_gradient_margin, 1, color_selected);
@@ -3415,7 +3494,7 @@ oBrowser = function(name) {
                 var rating_x = this.x + this.w - cColumns.track_time_part - this.rows[this.activeRow].rating_length -5;
             }
             var rating_y = Math.floor(this.y + (this.activeRow * properties.rowHeight) - scroll_);
-            if(properties.showRating && (!properties.showRatingSelected || this.rows[this.activeRow].selected || (properties.showRatingRated && this.rows[this.activeRow].rating>0))) {
+            if(properties.showRating && (!properties.showRatingSelected || this.isRowSelected(this.rows[this.activeRow]) || (properties.showRatingRated && this.rows[this.activeRow].rating>0))) {
                 this.ishover_rating = (this.rows[this.activeRow].type == 0 && x >= rating_x-this.rows[this.activeRow].rating_length/5  && x <= rating_x + this.rows[this.activeRow].rating_length && y >= rating_y && y <= rating_y + properties.rowHeight);
             } else {
                 this.ishover_rating = false;
@@ -3583,7 +3662,7 @@ oBrowser = function(name) {
 					if(l_rating > 5) l_rating = 5;
 					else if(l_rating < 0) l_rating = 0;
 					// update if new rating <> current track rating
-					if (this.rows[this.activeRow].tracktype < 2) {
+					if (TrackType(this.rows[this.activeRow].metadb) < 2) {
 						g_rating_updated = true;
 						this.rating_rowId = this.activeRow;
 						if(l_rating!=this.rows[this.activeRow].rating) this.rows[this.activeRow].rating = rateSong(l_rating,this.rows[this.activeRow].rating, this.rows[this.activeRow].metadb);
@@ -3654,7 +3733,7 @@ oBrowser = function(name) {
 							};
 							var items = plman.GetPlaylistSelectedItems(g_active_playlist);
 							if(this.activeRow>-1 && (this.rows[this.activeRow].type==2 || this.rows[this.activeRow].type==1)){
-								album_info=this.rows[this.activeRow].groupkeysplit;
+								album_info=this.getRowGroupKeySplit(this.rows[this.activeRow]);
 								if(items.Count>1) {
 									var line1 = "Dragging";
 									var line2 = items.Count+" tracks";
@@ -3690,7 +3769,7 @@ oBrowser = function(name) {
 								var items = plman.GetPlaylistSelectedItems(g_active_playlist);
 
 								if(this.activeRow>-1 && (this.rows[this.activeRow].type==2 || this.rows[this.activeRow].type==1)){
-									album_info=this.rows[this.activeRow].groupkeysplit;
+									album_info=this.getRowGroupKeySplit(this.rows[this.activeRow]);
 									if(items.Count>1) {
 										var line1 = "Dragging";
 										var line2 = items.Count+" tracks";
@@ -3767,7 +3846,7 @@ oBrowser = function(name) {
 						if(g_tooltip.activeZone!='') g_tooltip.Deactivate();
 						if(this.rows[this.activeRowTooltip].tooltip && !(this.scrollbar.cursorDrag || this.scrollbar.cursorHover)){
 							if(this.rows[this.activeRowTooltip].type==2 || this.rows[this.activeRowTooltip].type==1){
-								album_info=this.rows[this.activeRowTooltip].groupkeysplit;
+								album_info=this.getRowGroupKeySplit(this.rows[this.activeRowTooltip]);
 								new_tooltip_text=album_info[0]+"\n"+album_info[1];
 							} else if(this.rows[this.activeRowTooltip].type==0){
 								track_info=this.groups[this.rows[this.activeRowTooltip].albumId].tracks[this.rows[this.activeRowTooltip].albumTrackId];
@@ -4790,27 +4869,82 @@ oBrowser = function(name) {
 
         } else {
 
-            // 1st search on tf_group_key of current group by pattern
+            // 1st search on cached groupkey strings when unfiltered, avoiding per-track EvalWithMetadb
             var format_str = "";
-			var tot = this.list.Count;
-            for(var i = gstart; i < tot; i++) {
-                groupkey = properties.tf_groupkey.EvalWithMetadb(this.list[i]);
-                format_str = groupkey.substring(0,len).toUpperCase();
-                if(format_str == cList.search_string) {
-                    pid = i;
-                    break;
+            var gtot = this.groups.length;
+            if (gtot > 0 && filter_text.length === 0) {
+                var needFallback = false;
+                var startGroup = 0;
+                if (gstart > 0) {
+                    for (var sgi = 0; sgi < gtot; sgi++) {
+                        if (this.groups[sgi].start + this.groups[sgi].count > gstart) {
+                            startGroup = sgi;
+                            break;
+                        }
+                    }
+                }
+                for (var gi = startGroup; gi < gtot; gi++) {
+                    var gk = this.groups[gi].groupkey;
+                    if (gk.length < len) needFallback = true;
+                    format_str = gk.substring(0, len).toUpperCase();
+                    if (format_str == cList.search_string) {
+                        pid = Math.max(this.groups[gi].start, gstart);
+                        break;
+                    };
                 };
-            };
-
-            // if not found, search in the first part (from 0 to gstart)
-            if(pid < 0) {
-                var format_str = "";
-                for(var i = 0; i < gstart; i++) {
+                if (pid < 0 && startGroup > 0) {
+                    for (var gi = 0; gi < startGroup; gi++) {
+                        var gk = this.groups[gi].groupkey;
+                        if (gk.length < len) needFallback = true;
+                        format_str = gk.substring(0, len).toUpperCase();
+                        if (format_str == cList.search_string) {
+                            pid = this.groups[gi].start;
+                            break;
+                        };
+                    };
+                };
+                if (pid < 0 && needFallback) {
+                    var tot = this.list.Count;
+                    for (var i = gstart; i < tot; i++) {
+                        groupkey = properties.tf_groupkey.EvalWithMetadb(this.list[i]);
+                        format_str = groupkey.substring(0, len).toUpperCase();
+                        if (format_str == cList.search_string) {
+                            pid = i;
+                            break;
+                        };
+                    };
+                    if (pid < 0) {
+                        for (var i = 0; i < gstart; i++) {
+                            groupkey = properties.tf_groupkey.EvalWithMetadb(this.list[i]);
+                            format_str = groupkey.substring(0, len).toUpperCase();
+                            if (format_str == cList.search_string) {
+                                pid = i;
+                                break;
+                            };
+                        };
+                    };
+                };
+            } else {
+                var tot = this.list.Count;
+                for(var i = gstart; i < tot; i++) {
                     groupkey = properties.tf_groupkey.EvalWithMetadb(this.list[i]);
                     format_str = groupkey.substring(0,len).toUpperCase();
                     if(format_str == cList.search_string) {
                         pid = i;
                         break;
+                    };
+                };
+
+                // if not found, search in the first part (from 0 to gstart)
+                if(pid < 0) {
+                    var format_str = "";
+                    for(var i = 0; i < gstart; i++) {
+                        groupkey = properties.tf_groupkey.EvalWithMetadb(this.list[i]);
+                        format_str = groupkey.substring(0,len).toUpperCase();
+                        if(format_str == cList.search_string) {
+                            pid = i;
+                            break;
+                        };
                     };
                 };
             };
