@@ -2738,6 +2738,13 @@ function on_notify_data(name, info) {
 				window.Repaint();
 			}
 		break;
+		case "hereIsGenreList":
+			var parsedGenreCache = JSON_parse(info);
+			if(parsedGenreCache && Array.isArray(parsedGenreCache.genreList)) {
+				g_genre_cache.genreList = parsedGenreCache.genreList;
+				g_genre_cache.initialized = !!parsedGenreCache.initialized;
+			}
+		break;
 		case "giveMeGenreList":
 			if(!g_genre_cache.isEmpty()){
 				window.NotifyOthers("hereIsGenreList",JSON_stringify(g_genre_cache));
@@ -3209,7 +3216,6 @@ function on_init(){
 	g_searchHistory.readSearchHistoryIni();
 	adapt_buttons_to_layout();
 	g_genre_cache = new oGenreCache();
-	g_genre_cache.build_from_library();
 	g_uihacks.setFrameStyle(3);
 	window.SetTimeout(function () {
 		// Columns UI can retain framed client dimensions after an in-place layout import.
