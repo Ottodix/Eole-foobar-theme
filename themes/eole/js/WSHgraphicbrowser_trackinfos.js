@@ -2637,7 +2637,7 @@ oHeaderBar = function(name) {
 		this.x=x;
 		this.y=y;
 		this.w = ww;
-		this.h = brw.headerBarHeight-(properties.CoverGridNoText?0:this.white_space);
+		this.h = Math.max(1, EoleScaling.scale(40) - 1);
 		this.setHideButton();
 	}
     this.setHideButton = function () {
@@ -4396,7 +4396,7 @@ oBrowser = function(name) {
 	this.searched_track_rawpath = "";
 	this.repaint_rect = false;
 	if(properties.showheaderbar)
-		this.headerBarHeight = EoleScaling.scale(properties.CoverGridNoText?39:43);
+		this.headerBarHeight = EoleScaling.scale(properties.CoverGridNoText?40:43);
 	else
 		this.headerBarHeight = EoleScaling.scale(properties.CoverGridNoText?0:4);
 
@@ -4441,7 +4441,7 @@ oBrowser = function(name) {
 	}
 	this.showheaderbar = function(){
 		if(properties.showheaderbar)
-			this.headerBarHeight = EoleScaling.scale(properties.CoverGridNoText?39:43);
+			this.headerBarHeight = EoleScaling.scale(properties.CoverGridNoText?40:43);
 		else
 			this.headerBarHeight = EoleScaling.scale(properties.CoverGridNoText?0:4);
 		if(properties.showheaderbar){
