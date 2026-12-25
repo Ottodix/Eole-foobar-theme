@@ -56,7 +56,7 @@ var treeScrollBase = { normalWidth: cScrollBar.normalWidth, hoverWidth: cScrollB
 var treeScroll = {};
 var treeScrollAnchor = null;
 function resetTreeMetrics() {
-    properties.headerbar_height = treePx(39);
+    properties.headerbar_height = Math.max(1, treePx(40) - 1);
     properties.TagSwitcherBarHeight = treePx(40);
     properties.TagSwitcherBarHeight_old = treePx(30);
     Object.keys(treeScrollBase).forEach(function (key) { treeScroll[key] = treePx(treeScrollBase[key]); });

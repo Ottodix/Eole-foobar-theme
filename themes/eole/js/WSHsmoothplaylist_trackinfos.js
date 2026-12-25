@@ -5383,8 +5383,8 @@ function get_metrics(finalize_groups, preserveRows) {
     if(properties.showHeaderBar) {
         //properties.headerBarHeight = Math.round(properties.defaultHeaderBarHeight * g_zoom_percent / 100);
         //properties.headerBarHeight = Math.floor(properties.headerBarHeight / 2) != properties.headerBarHeight / 2 ? properties.headerBarHeight : properties.headerBarHeight - 1;
-		if(main_panel_state.isEqual(0) && properties.ParentName=="MainPanel") properties.headerBarHeight = smoothPx(properties.libraryHeaderBarHeight-1);
-		else properties.headerBarHeight = smoothPx(properties.defaultHeaderBarHeight-1);
+		var headerTotalHeight = main_panel_state.isEqual(0) && properties.ParentName=="MainPanel" ? properties.libraryHeaderBarHeight : properties.defaultHeaderBarHeight;
+		properties.headerBarHeight = Math.max(1, smoothPx(headerTotalHeight) - 1);
     } else {
         properties.headerBarHeight = 0;
     };

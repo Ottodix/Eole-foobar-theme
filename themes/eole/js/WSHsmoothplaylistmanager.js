@@ -2458,9 +2458,7 @@ function get_metrics() {
     ['activeWidth','normalWidth','hoverWidth','downWidth','marginTop','marginBottom','maxCursorHeight'].forEach(function(key) { managerScroll[key] = managerPx(managerScrollBase[key]); });
     cFilterBox.x = managerPx(10); cFilterBox.y = managerPx(2);
     if(properties.showHeaderBar) {
-        properties.headerBarHeight = Math.round(properties.defaultHeaderBarHeight * g_zoom_percent / 100);
-        properties.headerBarHeight = Math.floor(properties.headerBarHeight / 2) != properties.headerBarHeight / 2 ? properties.headerBarHeight : properties.headerBarHeight - 1;
-        properties.headerBarHeight = managerPx(properties.headerBarHeight);
+        properties.headerBarHeight = Math.max(1, managerPx(Math.round(properties.defaultHeaderBarHeight * g_zoom_percent / 100)) - 1);
     } else {
         properties.headerBarHeight = 0;
     };

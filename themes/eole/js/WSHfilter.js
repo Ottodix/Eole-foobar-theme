@@ -4809,9 +4809,8 @@ function get_metrics() {
     if(properties.MinNumberOfColumns<1) properties.MinNumberOfColumns=1;
 
     if(properties.showHeaderBar) {
-        properties.headerBarHeight = Math.round(properties.defaultHeaderBarHeight * g_zoom_percent / 100);
-        properties.headerBarHeight = Math.floor(properties.headerBarHeight / 2) != properties.headerBarHeight / 2 ? properties.headerBarHeight : properties.headerBarHeight - 1;
-        properties.headerBarHeight = filterPx(properties.headerBarHeight);
+        var headerTotalHeight = Math.round(properties.defaultHeaderBarHeight * g_zoom_percent / 100);
+        properties.headerBarHeight = Math.max(1, filterPx(headerTotalHeight) - 1);
     } else {
         properties.headerBarHeight = 0;
     };
