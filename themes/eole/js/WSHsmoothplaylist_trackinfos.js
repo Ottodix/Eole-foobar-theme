@@ -4850,12 +4850,14 @@ var g_elapsed_seconds = null;
 var g_progress_seconds = null;
 var g_progress_timer = false;
 var g_progress_interval_ms = 33;
+var g_progress_pause_stable_ticks = 0;
 function stopSmoothProgressTimer() {
     if(g_progress_timer) { clearInterval(g_progress_timer); g_progress_timer = false; }
 }
 function startSmoothProgressTimer() {
     stopSmoothProgressTimer();
-    if(globalProperties.smoothProgress === true && fb.IsPlaying && !fb.IsPaused) g_progress_timer = setInterval(function() {
+    g_progress_pause_stable_ticks = 0;
+    if(globalProperties.smoothProgress === true && (fb.IsPlaying || fb.IsPaused)) g_progress_timer = setInterval(function() {
         if(syncSmoothProgressClock()) repaintSmoothProgressRow();
     }, g_progress_interval_ms);
 }
@@ -4872,9 +4874,14 @@ function applySmoothProgressSetting(enabled) {
     if(brw) brw.repaint(); else window.Repaint();
 }
 function syncSmoothProgressClock() {
-    if(!fb.IsPlaying || fb.IsPaused) return false;
+    if(globalProperties.smoothProgress !== true || (!fb.IsPlaying && !fb.IsPaused)) return false;
     var playback_time = fb.PlaybackTime;
-    if(!isFinite(playback_time) || playback_time < 0 || g_progress_seconds === playback_time) return false;
+    if(!isFinite(playback_time) || playback_time < 0) return false;
+    if(g_progress_seconds === playback_time) {
+        if(fb.IsPaused && ++g_progress_pause_stable_ticks >= 3) stopSmoothProgressTimer();
+        return false;
+    }
+    g_progress_pause_stable_ticks = 0;
     g_progress_seconds = playback_time;
     return true;
 }
@@ -6218,11 +6225,7 @@ function on_playback_stop(reason) {
 };
 function on_playback_pause(state) {
 	if(globalProperties.smoothProgress !== true) return;
-	var paused = typeof state === 'boolean' ? state : fb.IsPaused;
-	var playback_time = fb.PlaybackTime;
-	if(isFinite(playback_time) && playback_time >= 0) g_progress_seconds = playback_time;
-	if(paused) stopSmoothProgressTimer();
-	else startSmoothProgressTimer();
+	startSmoothProgressTimer();
 	repaintSmoothProgressRow();
 }
 function on_playback_dynamic_info_track() {
@@ -6291,7 +6294,7 @@ function on_playback_new_track(metadb) {
 
 function on_playback_time(time) {
 	g_elapsed_seconds = time;
-	if(globalProperties.smoothProgress === true && !g_progress_timer) startSmoothProgressTimer();
+	if(globalProperties.smoothProgress === true && !g_progress_timer && !fb.IsPaused) startSmoothProgressTimer();
 	if(window.IsVisible && plman.PlayingPlaylist==g_active_playlist){
 		if(g_total_seconds>0 && g_total_seconds!="ON AIR"){
 			g_time_remaining = g_total_seconds - time;
