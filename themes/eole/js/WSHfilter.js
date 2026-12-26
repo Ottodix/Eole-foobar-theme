@@ -74,14 +74,14 @@ var update_size = true;
 var first_on_size = true;
 var properties = {
 	panelName: 'WSHfilter',
-    ParentName:  window.GetProperty("_PROPERTY: Parent Panel", ""),
+    ParentName:  window.GetProperty("_PROPERTY: Parent Panel"),
     followFocusChange: window.GetProperty("_PROPERTY: Follow focus change", false), // only in source mode = Playlist
     sourceMode: window.GetProperty("_PROPERTY: Source Mode", 0), // 0 = Library, 1 = Playlist, 2 = Playlist named like below, 3 = Filter selection from a lower filter order
     sourcePlaylist: globalProperties.selection_playlist,//window.GetProperty("_PROPERTY: Source Playlist", globalProperties.selection_playlist),
     selectionPlaylist: globalProperties.selection_playlist,//window.GetProperty("_PROPERTY: Selection Playlist", globalProperties.selection_playlist),
     playingPlaylist: globalProperties.playing_playlist,
     filterPlaylist: globalProperties.filter_playlist,	
-    filterOrder: window.GetProperty("_PROPERTY: filter Order", 0),
+    filterOrder: window.GetProperty("_PROPERTY: filter Order"),
     tagMode: window.GetProperty("_PROPERTY: Tag Mode", 3), // 1 = album, 2 = artist, 3 = genre
     albumArtId: 0, // 0 = front
     tagModedisplay1: window.GetProperty("_PROPERTY: Display Mode for tag mode 1", 2),
@@ -162,7 +162,7 @@ var properties = {
 	removePrefix2: window.GetProperty("_PROPERTY: ignore prefix for tag mode 2", false),
 	removePrefix3: window.GetProperty("_PROPERTY: ignore prefix for tag mode 3", false),	
 	showToolTip: window.GetProperty("_PROPERTY: Show tooltips", true),
-	showLibraryTreeSwitch: window.GetProperty("_PROPERTY: Show library tree switch", false),
+	showLibraryTreeSwitch: window.GetProperty("_PROPERTY: Show library tree switch"),
     rowHeight: 22,
     rowScrollStep: 1,
     scrollSmoothness: 2.5,
@@ -192,8 +192,34 @@ var properties = {
     addedRows_end_default: window.GetProperty("_PROPERTY: empty rows at the end", 1),
 	panelFontAdjustement: -1,
 	load_image_from_cache_direct: true,
-	adapt_to_playlist: window.GetProperty("_PROPERTY: populate from active playlist", false),
+	adapt_to_playlist: window.GetProperty("_PROPERTY: populate from active playlist"),
 };
+var filterPanelName = String(window.Name || "");
+var filterNameRole = "";
+var filterNameOrder = 0;
+var filterNameMatch = /^PlaylistFilter([123])$/.exec(filterPanelName);
+if (filterPanelName == "LibraryFilter") {
+    filterNameRole = "Library";
+} else if (filterNameMatch) {
+    filterNameRole = "Playlists";
+    filterNameOrder = Number(filterNameMatch[1]) - 1;
+}
+if (!properties.ParentName && filterNameRole) {
+    properties.ParentName = filterNameRole;
+    window.SetProperty("_PROPERTY: Parent Panel", properties.ParentName);
+}
+if (properties.showLibraryTreeSwitch === null || typeof properties.showLibraryTreeSwitch === 'undefined') {
+    properties.showLibraryTreeSwitch = properties.ParentName == "Library";
+    window.SetProperty("_PROPERTY: Show library tree switch", properties.showLibraryTreeSwitch);
+}
+if (properties.filterOrder === null || typeof properties.filterOrder === 'undefined') {
+    properties.filterOrder = filterNameOrder;
+    window.SetProperty("_PROPERTY: filter Order", properties.filterOrder);
+}
+if (properties.adapt_to_playlist === null || typeof properties.adapt_to_playlist === 'undefined') {
+    properties.adapt_to_playlist = properties.ParentName == "Playlists";
+    window.SetProperty("_PROPERTY: populate from active playlist", properties.adapt_to_playlist);
+}
 if(properties.adapt_to_playlist && properties.ParentName=="Library") properties.adapt_to_playlist = false;
 	
 var TF = {
