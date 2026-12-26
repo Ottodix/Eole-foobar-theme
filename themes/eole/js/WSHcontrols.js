@@ -194,6 +194,7 @@ var g_length_progress = fb.PlaybackLength;
 var hooverprogress=false;
 var progress_animation_timer = false;
 var progress_animation_interval_ms = 33;
+var progress_pause_stable_ticks = 0;
 
 var time_font = null;
 
@@ -262,17 +263,23 @@ function stopProgressAnimation() {
     }
 }
 function updateProgressAnimation() {
-    if (globalProperties.smoothProgress !== true || !fb.IsPlaying || fb.IsPaused || progress_vars.drag || !(g_length_progress > 0) || !(ww_progress > 0)) return;
+    if (globalProperties.smoothProgress !== true || (!fb.IsPlaying && !fb.IsPaused) || progress_vars.drag || !(g_length_progress > 0) || !(ww_progress > 0)) return;
     var playback_time = fb.PlaybackTime;
     if (!isFinite(playback_time) || playback_time < 0) return;
     var position = progressPositionFromTime(playback_time);
-    if (position === g_pos_progress) return;
+    if (position < g_pos_progress) return;
+    if (position === g_pos_progress) {
+        if (fb.IsPaused && ++progress_pause_stable_ticks >= 3) stopProgressAnimation();
+        return;
+    }
+    progress_pause_stable_ticks = 0;
     g_pos_progress = position;
     repaintProgressAnimation();
 }
 function startProgressAnimation() {
     stopProgressAnimation();
-    if (globalProperties.smoothProgress === true && fb.IsPlaying && !fb.IsPaused && g_length_progress > 0) {
+    progress_pause_stable_ticks = 0;
+    if (globalProperties.smoothProgress === true && (fb.IsPlaying || fb.IsPaused) && g_length_progress > 0) {
         progress_animation_timer = setInterval(updateProgressAnimation, progress_animation_interval_ms);
     }
 }
@@ -1542,7 +1549,7 @@ function on_playback_time(time) {
 			syncProgressFromPlaybackClock();
 			window.Repaint();
 		}
-		if (!progress_animation_timer) startProgressAnimation();
+		if (!progress_animation_timer && !fb.IsPaused) startProgressAnimation();
 	} else if (!progress_vars.drag) {
 		if (g_length_progress > 0) g_pos_progress = Math.round(ww_progress * time / g_length_progress);
 		window.Repaint();
@@ -1553,16 +1560,8 @@ function on_playback_pause(state){
 		window.Repaint();
 		return;
 	}
-    var paused = typeof state === 'boolean' ? state : fb.IsPaused;
-    if (paused) {
-        // Freeze at the real paused position; pausing is not a seek and must not reset the bar.
-        syncProgressFromPlaybackClock();
-        stopProgressAnimation();
-    } else {
-        // Resume from the current playback clock and restart the timer without waiting for on_playback_time.
-        syncProgressFromPlaybackClock();
-        startProgressAnimation();
-    }
+    // Keep following the clock through pause fade-out; stop after it settles. Resume continues from that position.
+    startProgressAnimation();
     window.Repaint();
 }
 function on_playback_edited() {
