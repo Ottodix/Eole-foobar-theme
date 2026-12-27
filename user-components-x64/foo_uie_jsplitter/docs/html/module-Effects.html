@@ -4,229 +4,487 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Effects — JSplitter API</title>
+    <script>try { var mode = localStorage.getItem('jsplitter-docgen-theme'); if (mode === 'dark' || mode === 'light') document.documentElement.dataset.theme = mode; } catch (_) {}</script>
     <link rel="stylesheet" href="assets/style.css">
+    <script defer src="assets/search-data.js"></script>
+    <script src="assets/sidebar.js"></script>
+    <noscript><style>.search-box { display: none; }</style></noscript>
 </head>
-<body>
+<body id="top">
     <aside class="sidebar">
-        <a class="brand" href="index.html">JSplitter API</a>
+        <div class="brand-row">
+            <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#08776f"/><path d="M7 14v4m4.5-9v14M16 6v20m4.5-15v10M25 14v4" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>JSplitter <span>API</span></a>
+            <button class="theme" type="button" hidden aria-label="Change color theme"></button>
+            <button class="menu-toggle" type="button" hidden aria-label="Navigation" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h16M2 10h16M2 16h16"/></svg></button>
+        </div>
         <div class="search-box">
-            <input id="doc-search" type="search" placeholder="Search API" autocomplete="off">
+            <svg class="search-icon" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5"/></svg>
+            <input id="doc-search" type="search" placeholder="Search API" aria-label="Search API" aria-controls="search-results" autocomplete="off" spellcheck="false"><kbd hidden>/</kbd>
             <div id="search-results" class="search-results" hidden></div>
         </div>
-        <nav class="nav-groups">
+        <nav class="nav-groups" aria-label="API navigation">
             <div class="nav-page-tree" data-nav-root="__globals__">
-        <a class="nav-link nav-page-link" href="globals.html">Globals</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Globals members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="globals.html">Globals</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div>
             <div class="nav-group"><div class="nav-title">Namespaces</div><div class="nav-page-tree" data-nav-root="console">
-        <a class="nav-link nav-page-link" href="console.html">console</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle console members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="console.html">console</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="d2d">
-        <a class="nav-link nav-page-link" href="d2d.html">d2d</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle d2d members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="d2d.html">d2d</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="fb">
-        <a class="nav-link nav-page-link" href="fb.html">fb</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle fb members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="fb.html">fb</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="gdi">
-        <a class="nav-link nav-page-link" href="gdi.html">gdi</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle gdi members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="gdi.html">gdi</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="http">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle http members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="http.html">http</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="performance">
-        <a class="nav-link nav-page-link" href="performance.html">performance</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle performance members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="performance.html">performance</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="plman">
-        <a class="nav-link nav-page-link" href="plman.html">plman</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle plman members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="plman.html">plman</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="utils">
-        <a class="nav-link nav-page-link" href="utils.html">utils</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle utils members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="utils.html">utils</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="vis">
-        <a class="nav-link nav-page-link" href="vis.html">vis</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle vis members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="vis.html">vis</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="window">
-        <a class="nav-link nav-page-link" href="window.html">window</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle window members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="window.html">window</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="zip">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle zip members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="zip.html">zip</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div></div><div class="nav-group"><div class="nav-title">Classes</div><div class="nav-page-tree" data-nav-root="ActiveXObject">
-        <a class="nav-link nav-page-link" href="ActiveXObject.html">ActiveXObject</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ActiveXObject members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ActiveXObject.html">ActiveXObject</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="BinaryReader">
-        <a class="nav-link nav-page-link" href="BinaryReader.html">BinaryReader</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle BinaryReader members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="BinaryReader.html">BinaryReader</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="BinaryWriter">
-        <a class="nav-link nav-page-link" href="BinaryWriter.html">BinaryWriter</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle BinaryWriter members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="BinaryWriter.html">BinaryWriter</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="BroadcastChannel">
-        <a class="nav-link nav-page-link" href="BroadcastChannel.html">BroadcastChannel</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle BroadcastChannel members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="BroadcastChannel.html">BroadcastChannel</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="ButtonObject">
-        <a class="nav-link nav-page-link" href="ButtonObject.html">ButtonObject</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ButtonObject members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ButtonObject.html">ButtonObject</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="ContextMenuManager">
-        <a class="nav-link nav-page-link" href="ContextMenuManager.html">ContextMenuManager</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ContextMenuManager members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ContextMenuManager.html">ContextMenuManager</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="D2DBitmap">
-        <a class="nav-link nav-page-link" href="D2DBitmap.html">D2DBitmap</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DBitmap members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DBitmap.html">D2DBitmap</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="D2DBrush">
-        <a class="nav-link nav-page-link" href="D2DBrush.html">D2DBrush</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DBrush members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DBrush.html">D2DBrush</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="D2DCompileInfo">
-        <a class="nav-link nav-page-link" href="D2DCompileInfo.html">D2DCompileInfo</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DCompileInfo members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DCompileInfo.html">D2DCompileInfo</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="D2DEffect">
-        <a class="nav-link nav-page-link" href="D2DEffect.html">D2DEffect</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DEffect members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DEffect.html">D2DEffect</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="D2DFont">
-        <a class="nav-link nav-page-link" href="D2DFont.html">D2DFont</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DFont members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DFont.html">D2DFont</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="D2DGraphics">
-        <a class="nav-link nav-page-link" href="D2DGraphics.html">D2DGraphics</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DGraphics members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DGraphics.html">D2DGraphics</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="D2DStrokeStyle">
-        <a class="nav-link nav-page-link" href="D2DStrokeStyle.html">D2DStrokeStyle</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DStrokeStyle members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DStrokeStyle.html">D2DStrokeStyle</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DTextLayout">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DTextLayout members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DTextLayout.html">D2DTextLayout</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="DriveInfo">
-        <a class="nav-link nav-page-link" href="DriveInfo.html">DriveInfo</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle DriveInfo members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="DriveInfo.html">DriveInfo</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="DropTargetAction">
-        <a class="nav-link nav-page-link" href="DropTargetAction.html">DropTargetAction</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle DropTargetAction members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="DropTargetAction.html">DropTargetAction</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="Enumerator">
-        <a class="nav-link nav-page-link" href="Enumerator.html">Enumerator</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Enumerator members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="Enumerator.html">Enumerator</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="ErrorEvent">
-        <a class="nav-link nav-page-link" href="ErrorEvent.html">ErrorEvent</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ErrorEvent members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ErrorEvent.html">ErrorEvent</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="Event">
-        <a class="nav-link nav-page-link" href="Event.html">Event</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Event members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="Event.html">Event</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="EventTarget">
-        <a class="nav-link nav-page-link" href="EventTarget.html">EventTarget</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle EventTarget members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="EventTarget.html">EventTarget</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbAudioChunk">
-        <a class="nav-link nav-page-link" href="FbAudioChunk.html">FbAudioChunk</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbAudioChunk members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbAudioChunk.html">FbAudioChunk</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbFileInfo">
-        <a class="nav-link nav-page-link" href="FbFileInfo.html">FbFileInfo</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbFileInfo members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbFileInfo.html">FbFileInfo</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbMetadbHandle">
-        <a class="nav-link nav-page-link" href="FbMetadbHandle.html">FbMetadbHandle</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbMetadbHandle members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbMetadbHandle.html">FbMetadbHandle</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbMetadbHandleList">
-        <a class="nav-link nav-page-link" href="FbMetadbHandleList.html">FbMetadbHandleList</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbMetadbHandleList members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbMetadbHandleList.html">FbMetadbHandleList</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbPlaybackQueueItem">
-        <a class="nav-link nav-page-link" href="FbPlaybackQueueItem.html">FbPlaybackQueueItem</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbPlaybackQueueItem members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbPlaybackQueueItem.html">FbPlaybackQueueItem</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbPlayingItemLocation">
-        <a class="nav-link nav-page-link" href="FbPlayingItemLocation.html">FbPlayingItemLocation</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbPlayingItemLocation members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbPlayingItemLocation.html">FbPlayingItemLocation</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbPlaylistRecycler">
-        <a class="nav-link nav-page-link" href="FbPlaylistRecycler.html">FbPlaylistRecycler</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbPlaylistRecycler members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbPlaylistRecycler.html">FbPlaylistRecycler</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbProfiler">
-        <a class="nav-link nav-page-link" href="FbProfiler.html">FbProfiler</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbProfiler members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbProfiler.html">FbProfiler</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbTitleFormat">
-        <a class="nav-link nav-page-link" href="FbTitleFormat.html">FbTitleFormat</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbTitleFormat members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbTitleFormat.html">FbTitleFormat</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbTooltip">
-        <a class="nav-link nav-page-link" href="FbTooltip.html">FbTooltip</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbTooltip members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbTooltip.html">FbTooltip</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbUiSelectionHolder">
-        <a class="nav-link nav-page-link" href="FbUiSelectionHolder.html">FbUiSelectionHolder</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbUiSelectionHolder members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbUiSelectionHolder.html">FbUiSelectionHolder</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbWindow">
-        <a class="nav-link nav-page-link" href="FbWindow.html">FbWindow</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbWindow members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbWindow.html">FbWindow</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="GdiBitmap">
-        <a class="nav-link nav-page-link" href="GdiBitmap.html">GdiBitmap</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiBitmap members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiBitmap.html">GdiBitmap</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="GdiBrush">
-        <a class="nav-link nav-page-link" href="GdiBrush.html">GdiBrush</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiBrush members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiBrush.html">GdiBrush</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="GdiFont">
-        <a class="nav-link nav-page-link" href="GdiFont.html">GdiFont</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiFont members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiFont.html">GdiFont</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="GdiGraphics">
-        <a class="nav-link nav-page-link" href="GdiGraphics.html">GdiGraphics</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiGraphics members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiGraphics.html">GdiGraphics</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="GdiRawBitmap">
-        <a class="nav-link nav-page-link" href="GdiRawBitmap.html">GdiRawBitmap</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiRawBitmap members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiRawBitmap.html">GdiRawBitmap</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="HtmlDocument">
-        <a class="nav-link nav-page-link" href="HtmlDocument.html">HtmlDocument</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle HtmlDocument members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="HtmlDocument.html">HtmlDocument</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="HtmlNode">
-        <a class="nav-link nav-page-link" href="HtmlNode.html">HtmlNode</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle HtmlNode members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="HtmlNode.html">HtmlNode</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HttpTask">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle HttpTask members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="HttpTask.html">HttpTask</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="MainMenuManager">
-        <a class="nav-link nav-page-link" href="MainMenuManager.html">MainMenuManager</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle MainMenuManager members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="MainMenuManager.html">MainMenuManager</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="MenuObject">
-        <a class="nav-link nav-page-link" href="MenuObject.html">MenuObject</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle MenuObject members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="MenuObject.html">MenuObject</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="MessageEvent">
-        <a class="nav-link nav-page-link" href="MessageEvent.html">MessageEvent</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle MessageEvent members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="MessageEvent.html">MessageEvent</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="PanelObject">
-        <a class="nav-link nav-page-link" href="PanelObject.html">PanelObject</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle PanelObject members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="PanelObject.html">PanelObject</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="PerformanceObserver">
-        <a class="nav-link nav-page-link" href="PerformanceObserver.html">PerformanceObserver</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle PerformanceObserver members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="PerformanceObserver.html">PerformanceObserver</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="PerformanceObserverEntryList">
-        <a class="nav-link nav-page-link" href="PerformanceObserverEntryList.html">PerformanceObserverEntryList</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle PerformanceObserverEntryList members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="PerformanceObserverEntryList.html">PerformanceObserverEntryList</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="PromiseRejectionEvent">
-        <a class="nav-link nav-page-link" href="PromiseRejectionEvent.html">PromiseRejectionEvent</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle PromiseRejectionEvent members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="PromiseRejectionEvent.html">PromiseRejectionEvent</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="RunResult">
-        <a class="nav-link nav-page-link" href="RunResult.html">RunResult</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle RunResult members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="RunResult.html">RunResult</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="ScriptDialog">
-        <a class="nav-link nav-page-link" href="ScriptDialog.html">ScriptDialog</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ScriptDialog members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ScriptDialog.html">ScriptDialog</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="SQLiteDatabase">
-        <a class="nav-link nav-page-link" href="SQLiteDatabase.html">SQLiteDatabase</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle SQLiteDatabase members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="SQLiteDatabase.html">SQLiteDatabase</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="SQLiteStatement">
-        <a class="nav-link nav-page-link" href="SQLiteStatement.html">SQLiteStatement</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle SQLiteStatement members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="SQLiteStatement.html">SQLiteStatement</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="TextReader">
-        <a class="nav-link nav-page-link" href="TextReader.html">TextReader</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle TextReader members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="TextReader.html">TextReader</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="TextWriter">
-        <a class="nav-link nav-page-link" href="TextWriter.html">TextWriter</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle TextWriter members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="TextWriter.html">TextWriter</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="ThemeManager">
-        <a class="nav-link nav-page-link" href="ThemeManager.html">ThemeManager</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ThemeManager members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ThemeManager.html">ThemeManager</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="Visualization">
-        <a class="nav-link nav-page-link" href="Visualization.html">Visualization</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Visualization members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="Visualization.html">Visualization</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="Worker">
-        <a class="nav-link nav-page-link" href="Worker.html">Worker</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Worker members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="Worker.html">Worker</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="WorkerGlobalScope">
-        <a class="nav-link nav-page-link" href="WorkerGlobalScope.html">WorkerGlobalScope</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle WorkerGlobalScope members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="WorkerGlobalScope.html">WorkerGlobalScope</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ZipArchive">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ZipArchive members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ZipArchive.html">ZipArchive</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ZipTask">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ZipTask members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ZipTask.html">ZipTask</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div></div><div class="nav-group"><div class="nav-title">Modules</div><div class="nav-page-tree" data-nav-root="module:Callbacks">
-        <a class="nav-link nav-page-link" href="module-Callbacks.html">Callbacks</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Callbacks members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Callbacks.html">Callbacks</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="module:Codepages">
-        <a class="nav-link nav-page-link" href="module-Codepages.html">Codepages</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Codepages members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Codepages.html">Codepages</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="module:Effects">
-        <a class="nav-link nav-page-link active" href="module-Effects.html">Effects</a>
+        <div class="nav-page-row active">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Effects members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link active" href="module-Effects.html">Effects</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><a class="nav-link" href="module-ESModules.html">ESModules</a><div class="nav-page-tree" data-nav-root="module:Flags">
-        <a class="nav-link nav-page-link" href="module-Flags.html">Flags</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Flags members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Flags.html">Flags</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="module:Helpers">
-        <a class="nav-link nav-page-link" href="module-Helpers.html">Helpers</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Helpers members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Helpers.html">Helpers</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="module:Matrix">
-        <a class="nav-link nav-page-link" href="module-Matrix.html">Matrix</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Matrix members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Matrix.html">Matrix</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><a class="nav-link" href="module-TitleFormatting.html">TitleFormatting</a><a class="nav-link" href="module-Visualizations.html">Visualizations</a><a class="nav-link" href="module-WebAssembly.html">WebAssembly</a></div>
             <div class="nav-group"><div class="nav-title">Tools</div><a class="nav-link " href="audit.html">Documentation audit</a></div>
@@ -334,7 +592,7 @@ effect.SetInput(<span class="tok-number">0</span>, img);
     </article>
         
     <article class="api-item" id="AlphaMode" data-kind="enum" data-name="alphamode">
-        <header class="api-item-header">
+        <header class="api-item-header" id="group-enums">
             <div>
                 <div class="eyebrow"><span class="kind kind-enum">enum</span></div>
                 <h2><a class="anchor" href="#AlphaMode">AlphaMode</a></h2>
@@ -372,7 +630,7 @@ effect.SetInput(<span class="tok-number">0</span>, img);
         </header>
         
         
-        <div class="description"><p>Used in <a href="module-Effects.html#Effects.Effects">Effects.Blend</a><br> For blend modes description see: <a href="https://learn.microsoft.com/en-us/windows/win32/direct2d/blend#blend-modes" target="_blank" rel="noreferrer">https://learn.microsoft.com/en-us/windows/win32/direct2d/blend#blend-modes</a></p></div>
+        <div class="description"><p>Used in <a href="module-Effects.html#Effects.Effects">Effects.Blend</a><br> See <a href="https://learn.microsoft.com/en-us/windows/win32/direct2d/blend#blend-modes" target="_blank" rel="noreferrer">Direct2D blend modes</a>.</p></div>
         
         
         
@@ -575,7 +833,7 @@ effect.SetInput(<span class="tok-number">0</span>, img);
         </header>
         
         
-        <div class="description"><p>Specifies the types of properties supported by the Direct2D property interface.<br> Used as return type of <a href="D2DEffect.html#GetPropertyType">GetPropertyType</a><br></p></div>
+        <div class="description"><p>Specifies the types of properties supported by the Direct2D property interface.<br> Used as return type of <a href="D2DEffect.html#GetPropertyType">D2DEffect.GetPropertyType</a><br></p></div>
         
         
         
@@ -943,7 +1201,7 @@ effect.SetInput(<span class="tok-number">0</span>, img);
     </article>
 
     <article class="api-item" id="Effects.Effects" data-kind="object" data-name="effects">
-        <header class="api-item-header">
+        <header class="api-item-header" id="group-objects">
             <div>
                 <div class="eyebrow"><span class="kind kind-object">object</span></div>
                 <h2><a class="anchor" href="#Effects.Effects">Effects</a></h2>
@@ -965,7 +1223,7 @@ effect.SetInput(<span class="tok-number">0</span>, img);
                     <div class="nested-properties-title">Properties</div>
                     <table>
                         <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                        <tbody><tr id="ColorMatrix.ID"><td><code>ID</code></td><td><code>string</code></td><td><p>CLSID of effect.</p></td></tr><tr id="ColorMatrix.ColorMatrix"><td><code>ColorMatrix</code></td><td><code>string</code></td><td><p>Value type: <b>Float32Array(20)</b><br> A 5x4 matrix of float values. The elements in the matrix are not bounded and are unitless. The default is the identity matrix.<br> The default value is [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0]</p></td></tr><tr id="ColorMatrix.AlphaMode"><td><code>AlphaMode</code></td><td><code>string</code></td><td><p>Value type: <b><a href="module-Effects.html#ColorMatrixAlphaMode">ColorMatrixAlphaMode</a></b><br> The alpha mode of the output.<br> The default value is <a href="module-Effects.html#ColorMatrixAlphaMode">ColorMatrixAlphaMode.Premultiplied</a></p></td></tr><tr id="ColorMatrix.ClampOutput"><td><code>ClampOutput</code></td><td><code>string</code></td><td><p>Value type: <b>BOOL</b><br> Whether the effect clamps color values to between 0 and 1 before the effect passes the values to the next effect in the graph. The effect clamps the values before it premultiplies the alpha. If you set this to TRUE the effect will clamp the values. If you set this to FALSE, the effect will not clamp the color values, but other effects and the output surface may clamp the values if they are not of high enough precision.<br> The default value is FALSE</p></td></tr></tbody>
+                        <tbody><tr id="ColorMatrix.ID"><td><code>ID</code></td><td><code>string</code></td><td><p>CLSID of effect.</p></td></tr><tr id="ColorMatrix.ColorMatrix"><td><code>ColorMatrix</code></td><td><code>string</code></td><td><p>Value type: <b>Float32Array(20)</b><br> A 5x4 matrix of float values. The elements in the matrix are not bounded and are unitless. The default is the identity matrix.<br> The default value is [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0]</p></td></tr><tr id="ColorMatrix.AlphaMode"><td><code>AlphaMode</code></td><td><code>string</code></td><td><p>Value type: <a href="module-Effects.html#ColorMatrixAlphaMode">ColorMatrixAlphaMode</a><br> The alpha mode of the output.<br> The default value is <a href="module-Effects.html#ColorMatrixAlphaMode">ColorMatrixAlphaMode.Premultiplied</a></p></td></tr><tr id="ColorMatrix.ClampOutput"><td><code>ClampOutput</code></td><td><code>string</code></td><td><p>Value type: <b>BOOL</b><br> Whether the effect clamps color values to between 0 and 1 before the effect passes the values to the next effect in the graph. The effect clamps the values before it premultiplies the alpha. If you set this to TRUE the effect will clamp the values. If you set this to FALSE, the effect will not clamp the color values, but other effects and the output surface may clamp the values if they are not of high enough precision.<br> The default value is FALSE</p></td></tr></tbody>
                     </table>
                 </div>
             </td></tr><tr id="HdrToneMap" class="property-group-main"><td><code>HdrToneMap</code></td><td><code>Object</code></td><td><p>This effect adjusts the dynamic range of an image to better suit its content to the capability of the output display.<br> For more information, see: <a href="https://learn.microsoft.com/en-us/windows/win32/direct2d/hdr-tone-map-effect" target="_blank" rel="noreferrer">https://learn.microsoft.com/en-us/windows/win32/direct2d/hdr-tone-map-effect</a></p></td></tr>
@@ -974,7 +1232,7 @@ effect.SetInput(<span class="tok-number">0</span>, img);
                     <div class="nested-properties-title">Properties</div>
                     <table>
                         <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                        <tbody><tr id="HdrToneMap.ID"><td><code>ID</code></td><td><code>string</code></td><td><p>CLSID of effect.</p></td></tr><tr id="HdrToneMap.InputMaxLuminance"><td><code>InputMaxLuminance</code></td><td><code>string</code></td><td><p>Value type: <b>FLOAT</b><br> The maximum light level (or MaxCLL) of the image, in nits.</p></td></tr><tr id="HdrToneMap.OutputMaxLuminance"><td><code>OutputMaxLuminance</code></td><td><code>string</code></td><td><p>Value type: <b>FLOAT</b><br> The MaxCLL supported by the output target, in nits—typically set to the MaxCLL of the display.</p></td></tr><tr id="HdrToneMap.DisplayMode"><td><code>DisplayMode</code></td><td><code>string</code></td><td><p>Value type: <b><a href="module-Effects.html#HdrToneMapDisplayMode">HdrToneMapDisplayMode</a></b><br> When set to HDR, the tone mapping curve is adjusted to better fit the fit the behavior of common HDR displays.<br></p></td></tr></tbody>
+                        <tbody><tr id="HdrToneMap.ID"><td><code>ID</code></td><td><code>string</code></td><td><p>CLSID of effect.</p></td></tr><tr id="HdrToneMap.InputMaxLuminance"><td><code>InputMaxLuminance</code></td><td><code>string</code></td><td><p>Value type: <b>FLOAT</b><br> The maximum light level (or MaxCLL) of the image, in nits.</p></td></tr><tr id="HdrToneMap.OutputMaxLuminance"><td><code>OutputMaxLuminance</code></td><td><code>string</code></td><td><p>Value type: <b>FLOAT</b><br> The MaxCLL supported by the output target, in nits—typically set to the MaxCLL of the display.</p></td></tr><tr id="HdrToneMap.DisplayMode"><td><code>DisplayMode</code></td><td><code>string</code></td><td><p>Value type: <a href="module-Effects.html#HdrToneMapDisplayMode">HdrToneMapDisplayMode</a><br> When set to HDR, the tone mapping curve is adjusted to better fit the fit the behavior of common HDR displays.<br></p></td></tr></tbody>
                     </table>
                 </div>
             </td></tr><tr id="WhiteLevelAdjustment" class="property-group-main"><td><code>WhiteLevelAdjustment</code></td><td><code>Object</code></td><td><p>This effect allows the white level of an image to be linearly scaled. This is especially helpful when you convert between display-referred luminance space and scene-referred luminance space, or vice versa.<br> For more information, see: <a href="https://learn.microsoft.com/en-us/windows/win32/direct2d/white-level-adjustment-effect" target="_blank" rel="noreferrer">https://learn.microsoft.com/en-us/windows/win32/direct2d/white-level-adjustment-effect</a></p></td></tr>
@@ -1010,7 +1268,7 @@ effect.SetInput(<span class="tok-number">0</span>, img);
                     <div class="nested-properties-title">Properties</div>
                     <table>
                         <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                        <tbody><tr id="Blend.ID"><td><code>ID</code></td><td><code>string</code></td><td><p>CLSID of effect.</p></td></tr><tr id="Blend.Mode"><td><code>Mode</code></td><td><code>string</code></td><td><p>Value type: <b><a href="module-Effects.html#BlendMode">BlendMode</a></b><br> The interpolation mode the effect uses to scale the image to the corresponding kernel unit length. There are six scale modes that range in quality and speed.<br> The default value is <a href="module-Effects.html#BlendMode">BlendMode.Multiply</a></p></td></tr></tbody>
+                        <tbody><tr id="Blend.ID"><td><code>ID</code></td><td><code>string</code></td><td><p>CLSID of effect.</p></td></tr><tr id="Blend.Mode"><td><code>Mode</code></td><td><code>string</code></td><td><p>Value type: <a href="module-Effects.html#BlendMode">BlendMode</a><br> The interpolation mode the effect uses to scale the image to the corresponding kernel unit length. There are six scale modes that range in quality and speed.<br> The default value is <a href="module-Effects.html#BlendMode">BlendMode.Multiply</a></p></td></tr></tbody>
                     </table>
                 </div>
             </td></tr><tr id="Composite" class="property-group-main"><td><code>Composite</code></td><td><code>Object</code></td><td><p>Use the composite effect to combine 2 or more images. This effect has 13 different composite modes. The composite effect accepts 2 or more inputs. When you specify 2 images, destination is the first input (index 0) and the source is the second input (index 1). If you specify more than 2 inputs the images are composited starting with the first input and the second and so on. This effect implements all of the modes using the blending unit of the graphics processing unit (GPU).<br> For more information, see: <a href="https://learn.microsoft.com/en-us/windows/win32/direct2d/composite" target="_blank" rel="noreferrer">https://learn.microsoft.com/en-us/windows/win32/direct2d/composite</a></p></td></tr>
@@ -1019,7 +1277,7 @@ effect.SetInput(<span class="tok-number">0</span>, img);
                     <div class="nested-properties-title">Properties</div>
                     <table>
                         <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                        <tbody><tr id="Composite.ID"><td><code>ID</code></td><td><code>string</code></td><td><p>CLSID of effect.</p></td></tr><tr id="Composite.Mode"><td><code>Mode</code></td><td><code>string</code></td><td><p>Value type: <b><a href="module-Flags.html#CompositeMode">CompositeMode</a></b><br> The mode used for the effect.<br> The default value is <a href="module-Flags.html#CompositeMode">CompositeMode.SourceOver</a></p></td></tr></tbody>
+                        <tbody><tr id="Composite.ID"><td><code>ID</code></td><td><code>string</code></td><td><p>CLSID of effect.</p></td></tr><tr id="Composite.Mode"><td><code>Mode</code></td><td><code>string</code></td><td><p>Value type: <a href="module-Flags.html#CompositeMode">CompositeMode</a><br> The mode used for the effect.<br> The default value is <a href="module-Flags.html#CompositeMode">CompositeMode.SourceOver</a></p></td></tr></tbody>
                     </table>
                 </div>
             </td></tr><tr id="CrossFade" class="property-group-main"><td><code>CrossFade</code></td><td><code>Object</code></td><td><p>This effect combines two images by adding weighted pixels from input images. It has two inputs, named Destination and Source. The cross fade formula is output = weight * Destination + (1 - weight) * Source.<br> For more information, see: <a href="https://learn.microsoft.com/en-us/windows/win32/direct2d/cross-fade-effect" target="_blank" rel="noreferrer">https://learn.microsoft.com/en-us/windows/win32/direct2d/cross-fade-effect</a></p></td></tr>
@@ -1037,7 +1295,7 @@ effect.SetInput(<span class="tok-number">0</span>, img);
                     <div class="nested-properties-title">Properties</div>
                     <table>
                         <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                        <tbody><tr id="ConvolveMatrix.ID"><td><code>ID</code></td><td><code>string</code></td><td><p>CLSID of effect.</p></td></tr><tr id="ConvolveMatrix.KernelUnitLength"><td><code>KernelUnitLength</code></td><td><code>number</code></td><td><p>Value type: <b>FLOAT</b><br> The size of one unit in the kernel. The units are in (DIPs/kernel unit), where a kernel unit is the size of the element in the convolution kernel. A value of 1 (DIP/kernel unit) corresponds to one pixel in an image at 96 DPI.<br> The default value is 1.0</p></td></tr><tr id="ConvolveMatrix.ScaleMode"><td><code>ScaleMode</code></td><td><code>number</code></td><td><p>Value type: <b><a href="module-Effects.html#ConvolveMatrixScaleMode">ConvolveMatrixScaleMode</a></b><br> The interpolation mode the effect uses to scale the image to the corresponding kernel unit length. There are six scale modes that range in quality and speed.<br> The default value is <a href="module-Effects.html#ConvolveMatrixScaleMode">ConvolveMatrixScaleMode.Linear</a></p></td></tr><tr id="ConvolveMatrix.KernelSizeX"><td><code>KernelSizeX</code></td><td><code>number</code></td><td><p>Value type: <b>UINT32</b><br> The width of the kernel matrix. The units are specified in kernel units.<br> The default value is 3</p></td></tr><tr id="ConvolveMatrix.KernelSizeY"><td><code>KernelSizeY</code></td><td><code>number</code></td><td><p>Value type: <b>UINT32</b><br> The height of the kernel matrix. The units are specified in kernel units.<br> The default value is 3</p></td></tr><tr id="ConvolveMatrix.KernelMatrix"><td><code>KernelMatrix</code></td><td><code>number</code></td><td><p>Value type: <b>Float32Array(9)</b><br> The kernel matrix to be applied to the image. The kernel elements aren't bounded and are specified as floats. The first set of KernelSizeX numbers in the FLOAT[] corresponds to the first row in the kernel. The second set of KernelSizeX numbers correspond to the second row, and so on up to KernelSizeY rows.<br> The default value is [0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0]</p></td></tr><tr id="ConvolveMatrix.Divisor"><td><code>Divisor</code></td><td><code>number</code></td><td><p>Value type: <b>FLOAT</b><br> The kernel matrix is applied to a pixel and then the result is divided by this value. 0 behaves as a value of float epsilon.<br> The default value is 1.0</p></td></tr><tr id="ConvolveMatrix.Bias"><td><code>Bias</code></td><td><code>number</code></td><td><p>Value type: <b>FLOAT</b><br> The effect applies the kernel matrix, the divisor, and then the bias is added to the result. The bias is unbounded and unitless.<br> The default value is 0.0</p></td></tr><tr id="ConvolveMatrix.KernelOffset"><td><code>KernelOffset</code></td><td><code>number</code></td><td><p>Value type: <b>Float32Array(2)</b><br> Shifts the convolution kernel from a centered position on the output pixel to a position you specify left/right and up/down. The offset is defined in kernel units. With some offsets and kernel sizes, the convolution kernel s samples won't land on a pixel image center. The pixel values for the kernel sample are computed by bilinear interpolation.<br> The default value is [0.0, 0.0]</p></td></tr><tr id="ConvolveMatrix.PreserveAlpha"><td><code>PreserveAlpha</code></td><td><code>number</code></td><td><p>Value type: <b>BOOL</b><br> Specifies whether the convolution kernel is applied to the alpha channel or only the color channels. If you set this to TRUE the convolution kernel is applied only to the color channels. If you set this to FALSE the convolution kernel is applied to all channels.<br> The default value is false.</p></td></tr><tr id="ConvolveMatrix.BorderMode"><td><code>BorderMode</code></td><td><code>number</code></td><td><p>Value type: <b><a href="module-Effects.html#BorderMode">BorderMode</a></b><br> The mode used to calculate the border of the image, soft or hard.<br> The default value is <a href="module-Effects.html#BorderMode">BorderMode.Soft</a></p></td></tr><tr id="ConvolveMatrix.ClampOutput"><td><code>ClampOutput</code></td><td><code>number</code></td><td><p>Value type: <b>BOOL</b><br> Whether the effect clamps color values to between 0 and 1 before the effect passes the values to the next effect in the graph. The effect clamps the values before it premultiplies the alpha. If you set this to TRUE the effect will clamp the values. If you set this to FALSE, the effect will not clamp the color values, but other effects and the output surface may clamp the values if they are not of high enough precision.<br> The default value is false.</p></td></tr></tbody>
+                        <tbody><tr id="ConvolveMatrix.ID"><td><code>ID</code></td><td><code>string</code></td><td><p>CLSID of effect.</p></td></tr><tr id="ConvolveMatrix.KernelUnitLength"><td><code>KernelUnitLength</code></td><td><code>number</code></td><td><p>Value type: <b>FLOAT</b><br> The size of one unit in the kernel. The units are in (DIPs/kernel unit), where a kernel unit is the size of the element in the convolution kernel. A value of 1 (DIP/kernel unit) corresponds to one pixel in an image at 96 DPI.<br> The default value is 1.0</p></td></tr><tr id="ConvolveMatrix.ScaleMode"><td><code>ScaleMode</code></td><td><code>number</code></td><td><p>Value type: <a href="module-Effects.html#ConvolveMatrixScaleMode">ConvolveMatrixScaleMode</a><br> The interpolation mode the effect uses to scale the image to the corresponding kernel unit length. There are six scale modes that range in quality and speed.<br> The default value is <a href="module-Effects.html#ConvolveMatrixScaleMode">ConvolveMatrixScaleMode.Linear</a></p></td></tr><tr id="ConvolveMatrix.KernelSizeX"><td><code>KernelSizeX</code></td><td><code>number</code></td><td><p>Value type: <b>UINT32</b><br> The width of the kernel matrix. The units are specified in kernel units.<br> The default value is 3</p></td></tr><tr id="ConvolveMatrix.KernelSizeY"><td><code>KernelSizeY</code></td><td><code>number</code></td><td><p>Value type: <b>UINT32</b><br> The height of the kernel matrix. The units are specified in kernel units.<br> The default value is 3</p></td></tr><tr id="ConvolveMatrix.KernelMatrix"><td><code>KernelMatrix</code></td><td><code>number</code></td><td><p>Value type: <b>Float32Array(9)</b><br> The kernel matrix to be applied to the image. The kernel elements aren't bounded and are specified as floats. The first set of <a href="module-Effects.html#ConvolveMatrix.KernelSizeX">KernelSizeX</a> numbers in the FLOAT[] corresponds to the first row in the kernel. The second set of <a href="module-Effects.html#ConvolveMatrix.KernelSizeX">KernelSizeX</a> numbers correspond to the second row, and so on up to <a href="module-Effects.html#ConvolveMatrix.KernelSizeY">KernelSizeY</a> rows.<br> The default value is [0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0]</p></td></tr><tr id="ConvolveMatrix.Divisor"><td><code>Divisor</code></td><td><code>number</code></td><td><p>Value type: <b>FLOAT</b><br> The kernel matrix is applied to a pixel and then the result is divided by this value. 0 behaves as a value of float epsilon.<br> The default value is 1.0</p></td></tr><tr id="ConvolveMatrix.Bias"><td><code>Bias</code></td><td><code>number</code></td><td><p>Value type: <b>FLOAT</b><br> The effect applies the kernel matrix, the divisor, and then the bias is added to the result. The bias is unbounded and unitless.<br> The default value is 0.0</p></td></tr><tr id="ConvolveMatrix.KernelOffset"><td><code>KernelOffset</code></td><td><code>number</code></td><td><p>Value type: <b>Float32Array(2)</b><br> Shifts the convolution kernel from a centered position on the output pixel to a position you specify left/right and up/down. The offset is defined in kernel units. With some offsets and kernel sizes, the convolution kernel s samples won't land on a pixel image center. The pixel values for the kernel sample are computed by bilinear interpolation.<br> The default value is [0.0, 0.0]</p></td></tr><tr id="ConvolveMatrix.PreserveAlpha"><td><code>PreserveAlpha</code></td><td><code>number</code></td><td><p>Value type: <b>BOOL</b><br> Specifies whether the convolution kernel is applied to the alpha channel or only the color channels. If you set this to TRUE the convolution kernel is applied only to the color channels. If you set this to FALSE the convolution kernel is applied to all channels.<br> The default value is false.</p></td></tr><tr id="ConvolveMatrix.BorderMode"><td><code>BorderMode</code></td><td><code>number</code></td><td><p>Value type: <a href="module-Effects.html#BorderMode">BorderMode</a><br> The mode used to calculate the border of the image, soft or hard.<br> The default value is <a href="module-Effects.html#BorderMode">BorderMode.Soft</a></p></td></tr><tr id="ConvolveMatrix.ClampOutput"><td><code>ClampOutput</code></td><td><code>number</code></td><td><p>Value type: <b>BOOL</b><br> Whether the effect clamps color values to between 0 and 1 before the effect passes the values to the next effect in the graph. The effect clamps the values before it premultiplies the alpha. If you set this to TRUE the effect will clamp the values. If you set this to FALSE, the effect will not clamp the color values, but other effects and the output surface may clamp the values if they are not of high enough precision.<br> The default value is false.</p></td></tr></tbody>
                     </table>
                 </div>
             </td></tr><tr id="DirectionalBlur" class="property-group-main"><td><code>DirectionalBlur</code></td><td><code>Object</code></td><td><p>The directional blur effect is similar to Gaussian blur, except you can skew the blur in a particular direction. You can use this effect to make an image look as if it is in motion or to emphasize an animated image.<br> For more information, see: <a href="https://learn.microsoft.com/en-us/windows/win32/direct2d/directional-blur" target="_blank" rel="noreferrer">https://learn.microsoft.com/en-us/windows/win32/direct2d/directional-blur</a></p></td></tr>
@@ -1046,7 +1304,7 @@ effect.SetInput(<span class="tok-number">0</span>, img);
                     <div class="nested-properties-title">Properties</div>
                     <table>
                         <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                        <tbody><tr id="DirectionalBlur.ID"><td><code>ID</code></td><td><code>string</code></td><td><p>CLSID of effect.</p></td></tr><tr id="DirectionalBlur.StandardDeviation"><td><code>StandardDeviation</code></td><td><code>number</code></td><td><p>Value type: <b>FLOAT</b><br> The amount of blur to be applied to the image. You can compute the blur radius of the kernel by multiplying the standard deviation by 3. The units of both the standard deviation and blur radius are DIPs. A value of 0 DIPs disables this effect.<br> The default value is 3.0</p></td></tr><tr id="DirectionalBlur.Angle"><td><code>Angle</code></td><td><code>number</code></td><td><p>Value type: <b>FLOAT</b><br> The angle of the blur relative to the x-axis, in the counterclockwise direction. The units are specified in degrees. The blur kernel is first generated using the same process as for the Gaussian blur effect. The kernel values are then transformed according to the blur angle.<br> The default value is 0.0</p></td></tr><tr id="DirectionalBlur.Optimization"><td><code>Optimization</code></td><td><code>number</code></td><td><p>Value type: <b><a href="module-Effects.html#DirectionalBlurOptimization">DirectionalBlurOptimization</a></b><br> The optimization mode. The default value is  <a href="module-Effects.html#DirectionalBlurOptimization">DirectionalBlurOptimization.Balanced</a></p></td></tr><tr id="DirectionalBlur.BorderMode"><td><code>BorderMode</code></td><td><code>number</code></td><td><p>Value type: <b><a href="module-Effects.html#BorderMode">BorderMode</a></b><br> The mode used to calculate the border of the image, soft or hard.<br> The default value is <a href="module-Effects.html#BorderMode">BorderMode.Soft</a></p></td></tr></tbody>
+                        <tbody><tr id="DirectionalBlur.ID"><td><code>ID</code></td><td><code>string</code></td><td><p>CLSID of effect.</p></td></tr><tr id="DirectionalBlur.StandardDeviation"><td><code>StandardDeviation</code></td><td><code>number</code></td><td><p>Value type: <b>FLOAT</b><br> The amount of blur to be applied to the image. You can compute the blur radius of the kernel by multiplying the standard deviation by 3. The units of both the standard deviation and blur radius are DIPs. A value of 0 DIPs disables this effect.<br> The default value is 3.0</p></td></tr><tr id="DirectionalBlur.Angle"><td><code>Angle</code></td><td><code>number</code></td><td><p>Value type: <b>FLOAT</b><br> The angle of the blur relative to the x-axis, in the counterclockwise direction. The units are specified in degrees. The blur kernel is first generated using the same process as for the Gaussian blur effect. The kernel values are then transformed according to the blur angle.<br> The default value is 0.0</p></td></tr><tr id="DirectionalBlur.Optimization"><td><code>Optimization</code></td><td><code>number</code></td><td><p>Value type: <a href="module-Effects.html#DirectionalBlurOptimization">DirectionalBlurOptimization</a><br> The optimization mode. The default value is  <a href="module-Effects.html#DirectionalBlurOptimization">DirectionalBlurOptimization.Balanced</a></p></td></tr><tr id="DirectionalBlur.BorderMode"><td><code>BorderMode</code></td><td><code>number</code></td><td><p>Value type: <a href="module-Effects.html#BorderMode">BorderMode</a><br> The mode used to calculate the border of the image, soft or hard.<br> The default value is <a href="module-Effects.html#BorderMode">BorderMode.Soft</a></p></td></tr></tbody>
                     </table>
                 </div>
             </td></tr><tr id="EdgeDetection" class="property-group-main"><td><code>EdgeDetection</code></td><td><code>Object</code></td><td><p>Filters out the content of an image, leaving lines at the edges of contrasting sections of the image.<br> For more information, see: <a href="https://learn.microsoft.com/en-us/windows/win32/direct2d/edge-detection-effect" target="_blank" rel="noreferrer">https://learn.microsoft.com/en-us/windows/win32/direct2d/edge-detection-effect</a></p></td></tr>
@@ -1055,7 +1313,7 @@ effect.SetInput(<span class="tok-number">0</span>, img);
                     <div class="nested-properties-title">Properties</div>
                     <table>
                         <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                        <tbody><tr id="EdgeDetection.ID"><td><code>ID</code></td><td><code>string</code></td><td><p>CLSID of effect.</p></td></tr><tr id="EdgeDetection.Strength"><td><code>Strength</code></td><td><code>number</code></td><td><p>Value type: <b>FLOAT</b><br> Value modulating the response of the edge detection filter. A low strength value means that weaker edges will get filtered out, while a high value means stronger edges will get filtered out. The allowed range is 0.0 to 1.0<br> The default value is 0.5</p></td></tr><tr id="EdgeDetection.BlurRadius"><td><code>BlurRadius</code></td><td><code>number</code></td><td><p>Value type: <b>FLOAT</b><br> Value specifying the amount of blur to apply. Applying blur is used to remove high frequencies and reduce phantom edges. The allowed range is 0.0 to 10.0<br> The default value is 0.0 (no blur applied).</p></td></tr><tr id="EdgeDetection.Mode"><td><code>Mode</code></td><td><code>number</code></td><td><p>Value type: <b><a href="module-Effects.html#EdgeDetectionMode">EdgeDetectionMode</a></b><br> Value which mode to use for edge detection. The default value is <a href="module-Effects.html#EdgeDetectionMode">EdgeDetectionMode.Sobel</a></p></td></tr><tr id="EdgeDetection.OverlayEdges"><td><code>OverlayEdges</code></td><td><code>number</code></td><td><p>Value type: <b>BOOL</b><br> Edge detection only applies to the RGB channels, the alpha channel is ignored for purposes of detecting edges. If is false, the output edges is fully opaque. If is true, the input opacity is preserved.<br> The default value is false.</p></td></tr><tr id="EdgeDetection.AlphaMode"><td><code>AlphaMode</code></td><td><code>number</code></td><td><p>Value type: <b><a href="module-Effects.html#AlphaMode">AlphaMode</a></b><br> Value indicating the alpha mode of the input file. If the input is not opaque, this value is used to determine whether to unpremultiply the inputs. See the About Alpha Modes section of the <a href="https://learn.microsoft.com/en-us/windows/desktop/Direct2D/supported-pixel-formats-and-alpha-modes" target="_blank" rel="noreferrer">Supported Pixel Formats and Alpha Modes</a> topic for additional information.<br> The default value is <a href="module-Effects.html#AlphaMode">AlphaMode.Premultiplied</a></p></td></tr></tbody>
+                        <tbody><tr id="EdgeDetection.ID"><td><code>ID</code></td><td><code>string</code></td><td><p>CLSID of effect.</p></td></tr><tr id="EdgeDetection.Strength"><td><code>Strength</code></td><td><code>number</code></td><td><p>Value type: <b>FLOAT</b><br> Value modulating the response of the edge detection filter. A low strength value means that weaker edges will get filtered out, while a high value means stronger edges will get filtered out. The allowed range is 0.0 to 1.0<br> The default value is 0.5</p></td></tr><tr id="EdgeDetection.BlurRadius"><td><code>BlurRadius</code></td><td><code>number</code></td><td><p>Value type: <b>FLOAT</b><br> Value specifying the amount of blur to apply. Applying blur is used to remove high frequencies and reduce phantom edges. The allowed range is 0.0 to 10.0<br> The default value is 0.0 (no blur applied).</p></td></tr><tr id="EdgeDetection.Mode"><td><code>Mode</code></td><td><code>number</code></td><td><p>Value type: <a href="module-Effects.html#EdgeDetectionMode">EdgeDetectionMode</a><br> Value which mode to use for edge detection. The default value is <a href="module-Effects.html#EdgeDetectionMode">EdgeDetectionMode.Sobel</a></p></td></tr><tr id="EdgeDetection.OverlayEdges"><td><code>OverlayEdges</code></td><td><code>number</code></td><td><p>Value type: <b>BOOL</b><br> Edge detection only applies to the RGB channels, the alpha channel is ignored for purposes of detecting edges. If is false, the output edges is fully opaque. If is true, the input opacity is preserved.<br> The default value is false.</p></td></tr><tr id="EdgeDetection.AlphaMode"><td><code>AlphaMode</code></td><td><code>number</code></td><td><p>Value type: <a href="module-Effects.html#AlphaMode">AlphaMode</a><br> Value indicating the alpha mode of the input file. If the input is not opaque, this value is used to determine whether to unpremultiply the inputs. See the About Alpha Modes section of the <a href="https://learn.microsoft.com/en-us/windows/desktop/Direct2D/supported-pixel-formats-and-alpha-modes" target="_blank" rel="noreferrer">Supported Pixel Formats and Alpha Modes</a> topic for additional information.<br> The default value is <a href="module-Effects.html#AlphaMode">AlphaMode.Premultiplied</a></p></td></tr></tbody>
                     </table>
                 </div>
             </td></tr><tr id="GaussianBlur" class="property-group-main"><td><code>GaussianBlur</code></td><td><code>Object</code></td><td><p>Use the Gaussian blur effect to create a blur based on the Gaussian function over the entire input image.<br> For more information, see: <a href="https://learn.microsoft.com/en-us/windows/win32/direct2d/gaussian-blur" target="_blank" rel="noreferrer">https://learn.microsoft.com/en-us/windows/win32/direct2d/gaussian-blur</a></p></td></tr>
@@ -1064,7 +1322,7 @@ effect.SetInput(<span class="tok-number">0</span>, img);
                     <div class="nested-properties-title">Properties</div>
                     <table>
                         <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                        <tbody><tr id="GaussianBlur.ID"><td><code>ID</code></td><td><code>string</code></td><td><p>CLSID of effect.</p></td></tr><tr id="GaussianBlur.StandardDeviation"><td><code>StandardDeviation</code></td><td><code>number</code></td><td><p>Value type: <b>FLOAT</b><br> The amount of blur to be applied to the image. You can compute the blur radius of the kernel by multiplying the standard deviation by 3.<br> The units of both the standard deviation and blur radius are DIPs. A value of zero DIPs disables this effect entirely.<br> The default value is 3.0</p></td></tr><tr id="GaussianBlur.Optimization"><td><code>Optimization</code></td><td><code>number</code></td><td><p>Value type: <b><a href="module-Effects.html#GaussianBlurOptimization">GaussianBlurOptimization</a></b><br> The optimization mode. The default value is  <a href="module-Effects.html#GaussianBlurOptimization">GaussianBlurOptimization.Balanced</a></p></td></tr><tr id="GaussianBlur.BorderMode"><td><code>BorderMode</code></td><td><code>number</code></td><td><p>Value type: <b><a href="module-Effects.html#BorderMode">BorderMode</a></b><br> The mode used to calculate the border of the image, soft or hard.<br> The default value is <a href="module-Effects.html#BorderMode">BorderMode.Soft</a></p></td></tr></tbody>
+                        <tbody><tr id="GaussianBlur.ID"><td><code>ID</code></td><td><code>string</code></td><td><p>CLSID of effect.</p></td></tr><tr id="GaussianBlur.StandardDeviation"><td><code>StandardDeviation</code></td><td><code>number</code></td><td><p>Value type: <b>FLOAT</b><br> The amount of blur to be applied to the image. You can compute the blur radius of the kernel by multiplying the standard deviation by 3.<br> The units of both the standard deviation and blur radius are DIPs. A value of zero DIPs disables this effect entirely.<br> The default value is 3.0</p></td></tr><tr id="GaussianBlur.Optimization"><td><code>Optimization</code></td><td><code>number</code></td><td><p>Value type: <a href="module-Effects.html#GaussianBlurOptimization">GaussianBlurOptimization</a><br> The optimization mode. The default value is  <a href="module-Effects.html#GaussianBlurOptimization">GaussianBlurOptimization.Balanced</a></p></td></tr><tr id="GaussianBlur.BorderMode"><td><code>BorderMode</code></td><td><code>number</code></td><td><p>Value type: <a href="module-Effects.html#BorderMode">BorderMode</a><br> The mode used to calculate the border of the image, soft or hard.<br> The default value is <a href="module-Effects.html#BorderMode">BorderMode.Soft</a></p></td></tr></tbody>
                     </table>
                 </div>
             </td></tr><tr id="Morphology" class="property-group-main"><td><code>Morphology</code></td><td><code>Object</code></td><td><p>Use the morphology effect to thin or thicken edge boundaries in an image. This effect creates a kernel that is 2 times the Width and Height values you specify. This effect centers the kernel on the pixel it is calculating and returns the maximum value in the kernel (if dilating) or minimum value in the kernel (if eroding).<br> For more information, see: <a href="https://learn.microsoft.com/en-us/windows/win32/direct2d/morphology" target="_blank" rel="noreferrer">https://learn.microsoft.com/en-us/windows/win32/direct2d/morphology</a></p></td></tr>
@@ -1073,7 +1331,7 @@ effect.SetInput(<span class="tok-number">0</span>, img);
                     <div class="nested-properties-title">Properties</div>
                     <table>
                         <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                        <tbody><tr id="Morphology.ID"><td><code>ID</code></td><td><code>string</code></td><td><p>CLSID of effect.</p></td></tr><tr id="Morphology.Mode"><td><code>Mode</code></td><td><code>number</code></td><td><p>Value type: <b><a href="module-Effects.html#MorphologyMode">MorphologyMode</a></b><br> The morphology mode. The available modes are erode (flatten) and dilate (thicken).<br> The default value is <a href="module-Effects.html#MorphologyMode">MorphologyMode.Erode</a></p></td></tr><tr id="Morphology.Width"><td><code>Width</code></td><td><code>number</code></td><td><p>Value type: <b>UINT</b><br> Size of the kernel in the X direction. The units are in DIPs. Values must be between 1 and 100 inclusive.<br> The default value is 1</p></td></tr><tr id="Morphology.Height"><td><code>Height</code></td><td><code>number</code></td><td><p>Value type: <b>UINT</b><br> Size of the kernel in the Y direction. The units are in DIPs. Values must be between 1 and 100 inclusive.<br> The default value is 1</p></td></tr></tbody>
+                        <tbody><tr id="Morphology.ID"><td><code>ID</code></td><td><code>string</code></td><td><p>CLSID of effect.</p></td></tr><tr id="Morphology.Mode"><td><code>Mode</code></td><td><code>number</code></td><td><p>Value type: <a href="module-Effects.html#MorphologyMode">MorphologyMode</a><br> The morphology mode. The available modes are erode (flatten) and dilate (thicken).<br> The default value is <a href="module-Effects.html#MorphologyMode">MorphologyMode.Erode</a></p></td></tr><tr id="Morphology.Width"><td><code>Width</code></td><td><code>number</code></td><td><p>Value type: <b>UINT</b><br> Size of the kernel in the X direction. The units are in DIPs. Values must be between 1 and 100 inclusive.<br> The default value is 1</p></td></tr><tr id="Morphology.Height"><td><code>Height</code></td><td><code>number</code></td><td><p>Value type: <b>UINT</b><br> Size of the kernel in the Y direction. The units are in DIPs. Values must be between 1 and 100 inclusive.<br> The default value is 1</p></td></tr></tbody>
                     </table>
                 </div>
             </td></tr><tr id="Emboss" class="property-group-main"><td><code>Emboss</code></td><td><code>Object</code></td><td><p>Creates a grayscale version of the image that appears as though it has been stamped into paper.<br> For more information, see: <a href="https://learn.microsoft.com/en-us/windows/win32/direct2d/emboss-effect" target="_blank" rel="noreferrer">https://learn.microsoft.com/en-us/windows/win32/direct2d/emboss-effect</a></p></td></tr>
@@ -1100,7 +1358,7 @@ effect.SetInput(<span class="tok-number">0</span>, img);
                     <div class="nested-properties-title">Properties</div>
                     <table>
                         <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                        <tbody><tr id="Shadow.ID"><td><code>ID</code></td><td><code>string</code></td><td><p>CLSID of effect.</p></td></tr><tr id="Shadow.BlurStandardDeviation"><td><code>BlurStandardDeviation</code></td><td><code>number</code></td><td><p>Value type: <b>FLOAT</b><br> The amount of blur to be applied to the alpha channel of the image. You can compute the blur radius of the kernel by multiplying the standard deviation by 3. The units of both the standard deviation and blur radius are DIPs. This property is the same as the Gaussian Blur standard deviation property.<br> The default value is 3.0</p></td></tr><tr id="Shadow.Color"><td><code>Color</code></td><td><code>number</code></td><td><p>Value type: <b>Float32Array(4)</b><br> The color of the drop shadow. This property is a Float32Array(4) defined as: [R, G, B, A] (normalized in range [0.0, 1.0]). You must specify this color in straight alpha.<br> The default value is [0.0, 0.0, 0.0, 1.0].<br></p></td></tr><tr id="Shadow.Optimization"><td><code>Optimization</code></td><td><code>number</code></td><td><p>Value type: <b><a href="module-Effects.html#ShadowOptimization">ShadowOptimization</a></b><br> The level of performance optimization. The default value is <a href="module-Effects.html#ShadowOptimization">ShadowOptimization.Balanced</a></p></td></tr></tbody>
+                        <tbody><tr id="Shadow.ID"><td><code>ID</code></td><td><code>string</code></td><td><p>CLSID of effect.</p></td></tr><tr id="Shadow.BlurStandardDeviation"><td><code>BlurStandardDeviation</code></td><td><code>number</code></td><td><p>Value type: <b>FLOAT</b><br> The amount of blur to be applied to the alpha channel of the image. You can compute the blur radius of the kernel by multiplying the standard deviation by 3. The units of both the standard deviation and blur radius are DIPs. This property is the same as the Gaussian Blur standard deviation property.<br> The default value is 3.0</p></td></tr><tr id="Shadow.Color"><td><code>Color</code></td><td><code>number</code></td><td><p>Value type: <b>Float32Array(4)</b><br> The color of the drop shadow. This property is a Float32Array(4) defined as: [R, G, B, A] (normalized in range [0.0, 1.0]). You must specify this color in straight alpha.<br> The default value is [0.0, 0.0, 0.0, 1.0].<br></p></td></tr><tr id="Shadow.Optimization"><td><code>Optimization</code></td><td><code>number</code></td><td><p>Value type: <a href="module-Effects.html#ShadowOptimization">ShadowOptimization</a><br> The level of performance optimization. The default value is <a href="module-Effects.html#ShadowOptimization">ShadowOptimization.Balanced</a></p></td></tr></tbody>
                     </table>
                 </div>
             </td></tr><tr id="Brightness" class="property-group-main"><td><code>Brightness</code></td><td><code>Object</code></td><td><p>Use the brightness effect to control the brightness of the image.<br> For more information, see: <a href="https://learn.microsoft.com/en-us/windows/win32/direct2d/brightness" target="_blank" rel="noreferrer">https://learn.microsoft.com/en-us/windows/win32/direct2d/brightness</a></p></td></tr>
@@ -1145,7 +1403,7 @@ effect.SetInput(<span class="tok-number">0</span>, img);
                     <div class="nested-properties-title">Properties</div>
                     <table>
                         <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                        <tbody><tr id="HighlightsShadows.ID"><td><code>ID</code></td><td><code>string</code></td><td><p>CLSID of effect.</p></td></tr><tr id="HighlightsShadows.Highlights"><td><code>Highlights</code></td><td><code>number</code></td><td><p>Value type: <b>FLOAT</b><br> Value indicating how much to increase or decrease highlights. The allowed range is -1.0 to 1.0<br> The default value is 0.0</p></td></tr><tr id="HighlightsShadows.Shadows"><td><code>Shadows</code></td><td><code>number</code></td><td><p>Value type: <b>FLOAT</b><br> Value indicating how much to increase or decrease shadows. The allowed range is -1.0 to 1.0<br> The default value is 0.0</p></td></tr><tr id="HighlightsShadows.Clarity"><td><code>Clarity</code></td><td><code>number</code></td><td><p>Value type: <b>FLOAT</b><br> Value indicating how much to increase or decrease clarity. The allowed range is -1.0 to 1.0<br> The default value is 0.0</p></td></tr><tr id="HighlightsShadows.InputGamma"><td><code>InputGamma</code></td><td><code>number</code></td><td><p>Value type: <b><a href="module-Effects.html#InputGamma">InputGamma</a></b><br> Value indicating the gamma of the input image.<br> The Highlights and Shadows effect works in linear gamma space, so if the input image is know to be linear, the <a href="module-Effects.html#InputGamma">InputGamma.Linear</a> value should be used to prevent sRGB to linear conversions from being performed.<br></p></td></tr><tr id="HighlightsShadows.MaskBlurRadius"><td><code>MaskBlurRadius</code></td><td><code>number</code></td><td><p>Value type: <b>FLOAT</b><br> Value controlling the size of the region used around a pixel to classify the pixel as highlight or shadow. Lower values result in more localized adjustments. The allowed range is 0.0 to 10.0<br> The default value is 1.25</p></td></tr></tbody>
+                        <tbody><tr id="HighlightsShadows.ID"><td><code>ID</code></td><td><code>string</code></td><td><p>CLSID of effect.</p></td></tr><tr id="HighlightsShadows.Highlights"><td><code>Highlights</code></td><td><code>number</code></td><td><p>Value type: <b>FLOAT</b><br> Value indicating how much to increase or decrease highlights. The allowed range is -1.0 to 1.0<br> The default value is 0.0</p></td></tr><tr id="HighlightsShadows.Shadows"><td><code>Shadows</code></td><td><code>number</code></td><td><p>Value type: <b>FLOAT</b><br> Value indicating how much to increase or decrease shadows. The allowed range is -1.0 to 1.0<br> The default value is 0.0</p></td></tr><tr id="HighlightsShadows.Clarity"><td><code>Clarity</code></td><td><code>number</code></td><td><p>Value type: <b>FLOAT</b><br> Value indicating how much to increase or decrease clarity. The allowed range is -1.0 to 1.0<br> The default value is 0.0</p></td></tr><tr id="HighlightsShadows.InputGamma"><td><code>InputGamma</code></td><td><code>number</code></td><td><p>Value type: <a href="module-Effects.html#InputGamma">InputGamma</a><br> Value indicating the gamma of the input image.<br> The Highlights and Shadows effect works in linear gamma space, so if the input image is know to be linear, the <a href="module-Effects.html#InputGamma">InputGamma.Linear</a> value should be used to prevent sRGB to linear conversions from being performed.<br></p></td></tr><tr id="HighlightsShadows.MaskBlurRadius"><td><code>MaskBlurRadius</code></td><td><code>number</code></td><td><p>Value type: <b>FLOAT</b><br> Value controlling the size of the region used around a pixel to classify the pixel as highlight or shadow. Lower values result in more localized adjustments. The allowed range is 0.0 to 10.0<br> The default value is 1.25</p></td></tr></tbody>
                     </table>
                 </div>
             </td></tr><tr id="Histogram" class="property-group-main"><td><code>Histogram</code></td><td><code>Object</code></td><td><p>Use the histogram effect to generate a histogram for the input bitmap based on the specified number of bins.<br> The effect generates a histogram for pixel values between 0 and 1. Values outside of this range are clamped to the range. The range of a particular bucket depends on the number of buckets.<br> This effect works on straight bitmap pixels. The color channels of the input bitmap are divided by the alpha channel to compute this effect. For more information, see: <a href="https://learn.microsoft.com/en-us/windows/win32/direct2d/histogram" target="_blank" rel="noreferrer">https://learn.microsoft.com/en-us/windows/win32/direct2d/histogram</a></p></td></tr>
@@ -1154,7 +1412,7 @@ effect.SetInput(<span class="tok-number">0</span>, img);
                     <div class="nested-properties-title">Properties</div>
                     <table>
                         <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                        <tbody><tr id="Histogram.ID"><td><code>ID</code></td><td><code>string</code></td><td><p>CLSID of effect.</p></td></tr><tr id="Histogram.NumBins"><td><code>NumBins</code></td><td><code>number</code></td><td><p>Value type: <b>UINT32</b><br> Specifies the number of bins used for the histogram. The range of intensity values that fall into a particular bucket depend on the number of specified buckets. The default value is 256</p></td></tr><tr id="Histogram.ChannelSelect"><td><code>ChannelSelect</code></td><td><code>number</code></td><td><p>Value type: <b><a href="module-Effects.html#ChannelSelector">ChannelSelector</a></b><br> Specifies the channel used to generate the histogram. This effect has a single data output corresponding to the specified channel. See Channel selectors for more info. The default value is <a href="module-Effects.html#ChannelSelector">ChannelSelector.R</a></p></td></tr><tr id="Histogram.HistogramOutput"><td><code>HistogramOutput</code></td><td><code>number</code></td><td><p>Value type: <b>Float32Array (output property only!)</b><br> This effect outputs a Float32Array, with the number of elements corresponding to the number of specified NumBins.<br></p></td></tr></tbody>
+                        <tbody><tr id="Histogram.ID"><td><code>ID</code></td><td><code>string</code></td><td><p>CLSID of effect.</p></td></tr><tr id="Histogram.NumBins"><td><code>NumBins</code></td><td><code>number</code></td><td><p>Value type: <b>UINT32</b><br> Specifies the number of bins used for the histogram. The range of intensity values that fall into a particular bucket depend on the number of specified buckets. The default value is 256</p></td></tr><tr id="Histogram.ChannelSelect"><td><code>ChannelSelect</code></td><td><code>number</code></td><td><p>Value type: <a href="module-Effects.html#ChannelSelector">ChannelSelector</a><br> Specifies the channel used to generate the histogram. This effect has a single data output corresponding to the specified channel. See Channel selectors for more info. The default value is <a href="module-Effects.html#ChannelSelector">ChannelSelector.R</a></p></td></tr><tr id="Histogram.HistogramOutput"><td><code>HistogramOutput</code></td><td><code>number</code></td><td><p>Value type: <b>Float32Array (output property only!)</b><br> This effect outputs a Float32Array, with the number of elements corresponding to the number of specified <a href="module-Effects.html#Histogram.NumBins">NumBins</a>.<br></p></td></tr></tbody>
                     </table>
                 </div>
             </td></tr><tr id="Invert" class="property-group-main"><td><code>Invert</code></td><td><code>Object</code></td><td><p>Inverts the colors of an image.<br> For more information, see: <a href="https://learn.microsoft.com/en-us/windows/win32/direct2d/invert-effect" target="_blank" rel="noreferrer">https://learn.microsoft.com/en-us/windows/win32/direct2d/invert-effect</a></p></td></tr>
@@ -1172,7 +1430,7 @@ effect.SetInput(<span class="tok-number">0</span>, img);
                     <div class="nested-properties-title">Properties</div>
                     <table>
                         <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                        <tbody><tr id="Sepia.ID"><td><code>ID</code></td><td><code>string</code></td><td><p>CLSID of effect.</p></td></tr><tr id="Sepia.Intensity"><td><code>Intensity</code></td><td><code>number</code></td><td><p>Value type: <b>FLOAT</b><br> Value indicating the intensity of the sepia effect. The allowed range is 0.0 to 1.0<br> The default value is 0.5</p></td></tr><tr id="Sepia.AlphaMode"><td><code>AlphaMode</code></td><td><code>number</code></td><td><p>Value type: <b><a href="module-Effects.html#AlphaMode">AlphaMode</a></b><br> enumeration value indicating the alpha mode of the input file.<br> The default value is <a href="module-Effects.html#AlphaMode">AlphaMode.Premultiplied</a></p></td></tr></tbody>
+                        <tbody><tr id="Sepia.ID"><td><code>ID</code></td><td><code>string</code></td><td><p>CLSID of effect.</p></td></tr><tr id="Sepia.Intensity"><td><code>Intensity</code></td><td><code>number</code></td><td><p>Value type: <b>FLOAT</b><br> Value indicating the intensity of the sepia effect. The allowed range is 0.0 to 1.0<br> The default value is 0.5</p></td></tr><tr id="Sepia.AlphaMode"><td><code>AlphaMode</code></td><td><code>number</code></td><td><p>Value type: <a href="module-Effects.html#AlphaMode">AlphaMode</a><br> enumeration value indicating the alpha mode of the input file.<br> The default value is <a href="module-Effects.html#AlphaMode">AlphaMode.Premultiplied</a></p></td></tr></tbody>
                     </table>
                 </div>
             </td></tr><tr id="Sharpen" class="property-group-main"><td><code>Sharpen</code></td><td><code>Object</code></td><td><p>Sharpens the image.<br> For more information, see: <a href="https://learn.microsoft.com/en-us/windows/win32/direct2d/sharpen-effect" target="_blank" rel="noreferrer">https://learn.microsoft.com/en-us/windows/win32/direct2d/sharpen-effect</a></p></td></tr>
@@ -1190,7 +1448,7 @@ effect.SetInput(<span class="tok-number">0</span>, img);
                     <div class="nested-properties-title">Properties</div>
                     <table>
                         <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                        <tbody><tr id="Straighten.ID"><td><code>ID</code></td><td><code>string</code></td><td><p>CLSID of effect.</p></td></tr><tr id="Straighten.Angle"><td><code>Angle</code></td><td><code>number</code></td><td><p>Value type: <b>FLOAT</b><br> Value that specifies how much the image should be rotated. The allowed range is -45.0 to 45.0<br> The default value is 0.0</p></td></tr><tr id="Straighten.MaintainSize"><td><code>MaintainSize</code></td><td><code>number</code></td><td><p>Value type: <b>BOOL</b><br> Value that specifies whether the image will be scaled such that the original size is maintained without any invalid regions.<br> The default value is false.</p></td></tr><tr id="Straighten.ScaleMode"><td><code>ScaleMode</code></td><td><code>number</code></td><td><p>Value type: <b><a href="module-Effects.html#StraightenScaleMode">StraightenScaleMode</a></b><br> Value indicating the scaling mode that should be used. See <a href="module-Effects.html#StraightenScaleMode">module:Effects.StraightenScaleMode</a></p></td></tr></tbody>
+                        <tbody><tr id="Straighten.ID"><td><code>ID</code></td><td><code>string</code></td><td><p>CLSID of effect.</p></td></tr><tr id="Straighten.Angle"><td><code>Angle</code></td><td><code>number</code></td><td><p>Value type: <b>FLOAT</b><br> Value that specifies how much the image should be rotated. The allowed range is -45.0 to 45.0<br> The default value is 0.0</p></td></tr><tr id="Straighten.MaintainSize"><td><code>MaintainSize</code></td><td><code>number</code></td><td><p>Value type: <b>BOOL</b><br> Value that specifies whether the image will be scaled such that the original size is maintained without any invalid regions.<br> The default value is false.</p></td></tr><tr id="Straighten.ScaleMode"><td><code>ScaleMode</code></td><td><code>number</code></td><td><p>Value type: <a href="module-Effects.html#StraightenScaleMode">StraightenScaleMode</a><br> Value indicating the scaling mode that should be used. See <a href="module-Effects.html#StraightenScaleMode">module:Effects.StraightenScaleMode</a></p></td></tr></tbody>
                     </table>
                 </div>
             </td></tr><tr id="TemperatureTint" class="property-group-main"><td><code>TemperatureTint</code></td><td><code>Object</code></td><td><p>Rotates and optionally scales an image.<br> For more information, see: <a href="https://learn.microsoft.com/en-us/windows/win32/direct2d/temperature-and-tint-effect" target="_blank" rel="noreferrer">https://learn.microsoft.com/en-us/windows/win32/direct2d/temperature-and-tint-effect</a></p></td></tr>
@@ -1226,7 +1484,7 @@ effect.SetInput(<span class="tok-number">0</span>, img);
                     <div class="nested-properties-title">Properties</div>
                     <table>
                         <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                        <tbody><tr id="Turbulence.ID"><td><code>ID</code></td><td><code>string</code></td><td><p>CLSID of effect.</p></td></tr><tr id="Turbulence.Offset"><td><code>Offset</code></td><td><code>number</code></td><td><p>Value type: <b>Float32Array(2)</b><br> The coordinates where the turbulence output is generated.<br> The algorithm used to generate the Perlin noise is position dependent, so a different offset results in a different output. This property is not bounded and the units are specified in DIPs<br> Note: The offset does not have the same effect as a translation because the noise function output is infinite and the function will wrap around the tile.<br> The default value is [0.0, 0.0]</p></td></tr><tr id="Turbulence.Size"><td><code>Size</code></td><td><code>number</code></td><td><p>Value type: <b>Float32Array(2)</b><br> The size of the turbulence output. This property is not bounded and the units are specified in DIPs<br> The default value is [0.0, 0.0]</p></td></tr><tr id="Turbulence.BaseFrequency"><td><code>BaseFrequency</code></td><td><code>number</code></td><td><p>Value type: <b>Float32Array(2)</b><br> The base frequencies in the X and Y direction. This property is a float and must be greater than 0. The units are specified in 1/DIPs.<br> A value of 1 (1/DIPs) for the base frequency results in the Perlin noise completing an entire cycle between two pixels. The ease interpolation for these pixels results in completely random pixels, since there is no correlation between the pixels.<br> A value of 0.1(1/DIPs) for the base frequency, the Perlin noise function repeats every 10 DIPs. This results in correlation between pixels and the typical turbulence effect is visible.<br> The default value is [0.01, 0.01]</p></td></tr><tr id="Turbulence.NumOctaves"><td><code>NumOctaves</code></td><td><code>number</code></td><td><p>Value type: <b>UINT32</b><br> The number of octaves for the noise function. This property is a UINT32 and must be greater than 0.<br> The default value is 1</p></td></tr><tr id="Turbulence.Seed"><td><code>Seed</code></td><td><code>number</code></td><td><p>Value type: <b>UINT32</b><br> The seed for the pseudo random generator. This property is unbounded.<br> The default value is 0</p></td></tr><tr id="Turbulence.Noise"><td><code>Noise</code></td><td><code>number</code></td><td><p>Value type: <b><a href="module-Effects.html#TurbulenceNoise">TurbulenceNoise</a></b><br> The turbulence noise mode. This property can be either fractal sum or turbulence. Indicates whether to generate a bitmap based on Fractal Noise or the Turbulence function.<br> The default value is <a href="module-Effects.html#TurbulenceNoise">TurbulenceNoise.FractalSum</a></p></td></tr><tr id="Turbulence.Stitchable"><td><code>Stitchable</code></td><td><code>number</code></td><td><p>Value type: <b>BOOL</b><br> Turns stitching on or off. The base frequency is adjusted so that output bitmap can be stitched. This is useful if you want to tile multiple copies of the turbulence effect output.<br> <b>True</b> The output bitmap can be tiled (using the tile effect) without the appearance of seams. The base frequency is adjusted so that output bitmap can be stitched.<br> <b>False</b> The base frequency is not adjusted, so seams may appear between tiles if the bitmap is tiled.<br> The default value is FALSE</p></td></tr></tbody>
+                        <tbody><tr id="Turbulence.ID"><td><code>ID</code></td><td><code>string</code></td><td><p>CLSID of effect.</p></td></tr><tr id="Turbulence.Offset"><td><code>Offset</code></td><td><code>number</code></td><td><p>Value type: <b>Float32Array(2)</b><br> The coordinates where the turbulence output is generated.<br> The algorithm used to generate the Perlin noise is position dependent, so a different offset results in a different output. This property is not bounded and the units are specified in DIPs<br> Note: The offset does not have the same effect as a translation because the noise function output is infinite and the function will wrap around the tile.<br> The default value is [0.0, 0.0]</p></td></tr><tr id="Turbulence.Size"><td><code>Size</code></td><td><code>number</code></td><td><p>Value type: <b>Float32Array(2)</b><br> The size of the turbulence output. This property is not bounded and the units are specified in DIPs<br> The default value is [0.0, 0.0]</p></td></tr><tr id="Turbulence.BaseFrequency"><td><code>BaseFrequency</code></td><td><code>number</code></td><td><p>Value type: <b>Float32Array(2)</b><br> The base frequencies in the X and Y direction. This property is a float and must be greater than 0. The units are specified in 1/DIPs.<br> A value of 1 (1/DIPs) for the base frequency results in the Perlin noise completing an entire cycle between two pixels. The ease interpolation for these pixels results in completely random pixels, since there is no correlation between the pixels.<br> A value of 0.1(1/DIPs) for the base frequency, the Perlin noise function repeats every 10 DIPs. This results in correlation between pixels and the typical turbulence effect is visible.<br> The default value is [0.01, 0.01]</p></td></tr><tr id="Turbulence.NumOctaves"><td><code>NumOctaves</code></td><td><code>number</code></td><td><p>Value type: <b>UINT32</b><br> The number of octaves for the noise function. This property is a UINT32 and must be greater than 0.<br> The default value is 1</p></td></tr><tr id="Turbulence.Seed"><td><code>Seed</code></td><td><code>number</code></td><td><p>Value type: <b>UINT32</b><br> The seed for the pseudo random generator. This property is unbounded.<br> The default value is 0</p></td></tr><tr id="Turbulence.Noise"><td><code>Noise</code></td><td><code>number</code></td><td><p>Value type: <a href="module-Effects.html#TurbulenceNoise">TurbulenceNoise</a><br> The turbulence noise mode. This property can be either fractal sum or turbulence. Indicates whether to generate a bitmap based on Fractal Noise or the Turbulence function.<br> The default value is <a href="module-Effects.html#TurbulenceNoise">TurbulenceNoise.FractalSum</a></p></td></tr><tr id="Turbulence.Stitchable"><td><code>Stitchable</code></td><td><code>number</code></td><td><p>Value type: <b>BOOL</b><br> Turns stitching on or off. The base frequency is adjusted so that output bitmap can be stitched. This is useful if you want to tile multiple copies of the turbulence effect output.<br> <b>True</b> The output bitmap can be tiled (using the tile effect) without the appearance of seams. The base frequency is adjusted so that output bitmap can be stitched.<br> <b>False</b> The base frequency is not adjusted, so seams may appear between tiles if the bitmap is tiled.<br> The default value is FALSE</p></td></tr></tbody>
                     </table>
                 </div>
             </td></tr><tr id="AffineTransform" class="property-group-main"><td><code>AffineTransform</code></td><td><code>Object</code></td><td><p>The 2D affine transform effect applies a spatial transform to an image based on a 3X2 matrix using the Direct2D matrix transform and any of six interpolation modes. You can use this effect to rotate, scale, skew, or translate an image. Or, you can combine these operations. Affine transfers preserve parallel lines and the ratio of distances between any three points in an image.<br> For more information, see: <a href="https://learn.microsoft.com/en-us/windows/win32/direct2d/2d-affine-transform" target="_blank" rel="noreferrer">https://learn.microsoft.com/en-us/windows/win32/direct2d/2d-affine-transform</a></p></td></tr>
@@ -1235,7 +1493,7 @@ effect.SetInput(<span class="tok-number">0</span>, img);
                     <div class="nested-properties-title">Properties</div>
                     <table>
                         <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                        <tbody><tr id="AffineTransform.ID"><td><code>ID</code></td><td><code>string</code></td><td><p>CLSID of effect.</p></td></tr><tr id="AffineTransform.InterpolationMode"><td><code>InterpolationMode</code></td><td><code>number</code></td><td><p>Value type: <b><a href="module-Effects.html#D2DAffinetransformInterpolationMode">D2DAffinetransformInterpolationMode</a></b><br> The interpolation mode used to scale the image. There are 6 scale modes that range in quality and speed.<br> The default value is <a href="module-Effects.html#D2DAffinetransformInterpolationMode">D2DAffinetransformInterpolationMode.Linear</a></p></td></tr><tr id="AffineTransform.BorderMode"><td><code>BorderMode</code></td><td><code>number</code></td><td><p>Value type: <b><a href="module-Effects.html#BorderMode">BorderMode</a></b><br> The mode used to calculate the border of the image, soft or hard.<br> The default value is <a href="module-Effects.html#BorderMode">BorderMode.Soft</a></p></td></tr><tr id="AffineTransform.TransformMatrix"><td><code>TransformMatrix</code></td><td><code>number</code></td><td><p>Value type: <b>Float32Array(6)</b><br> The 3x2 matrix to transform the image using the Direct2D matrix transform.<br> Default value is [1, 0, 0, 1, 0, 0]</p></td></tr><tr id="AffineTransform.Sharpness"><td><code>Sharpness</code></td><td><code>number</code></td><td><p>Value type: <b>FLOAT</b><br> In the high quality cubic interpolation mode, the sharpness level of the scaling filter as a float between 0 and 1. The values are unitless. You can use sharpness to adjust the quality of an image when you scale the image. The sharpness factor affects the shape of the kernel. The higher the sharpness factor, the smaller the kernel.<br> <b>Note</b>: This property affects only the high quality cubic interpolation mode.<br> Default value is 0.0</p></td></tr></tbody>
+                        <tbody><tr id="AffineTransform.ID"><td><code>ID</code></td><td><code>string</code></td><td><p>CLSID of effect.</p></td></tr><tr id="AffineTransform.InterpolationMode"><td><code>InterpolationMode</code></td><td><code>number</code></td><td><p>Value type: <a href="module-Effects.html#D2DAffinetransformInterpolationMode">D2DAffinetransformInterpolationMode</a><br> The interpolation mode used to scale the image. There are 6 scale modes that range in quality and speed.<br> The default value is <a href="module-Effects.html#D2DAffinetransformInterpolationMode">D2DAffinetransformInterpolationMode.Linear</a></p></td></tr><tr id="AffineTransform.BorderMode"><td><code>BorderMode</code></td><td><code>number</code></td><td><p>Value type: <a href="module-Effects.html#BorderMode">BorderMode</a><br> The mode used to calculate the border of the image, soft or hard.<br> The default value is <a href="module-Effects.html#BorderMode">BorderMode.Soft</a></p></td></tr><tr id="AffineTransform.TransformMatrix"><td><code>TransformMatrix</code></td><td><code>number</code></td><td><p>Value type: <b>Float32Array(6)</b><br> The 3x2 matrix to transform the image using the Direct2D matrix transform.<br> Default value is [1, 0, 0, 1, 0, 0]</p></td></tr><tr id="AffineTransform.Sharpness"><td><code>Sharpness</code></td><td><code>number</code></td><td><p>Value type: <b>FLOAT</b><br> In the high quality cubic interpolation mode, the sharpness level of the scaling filter as a float between 0 and 1. The values are unitless. You can use sharpness to adjust the quality of an image when you scale the image. The sharpness factor affects the shape of the kernel. The higher the sharpness factor, the smaller the kernel.<br> <b>Note</b>: This property affects only the high quality cubic interpolation mode.<br> Default value is 0.0</p></td></tr></tbody>
                     </table>
                 </div>
             </td></tr><tr id="D3DTransform" class="property-group-main"><td><code>D3DTransform</code></td><td><code>Object</code></td><td><p>Use the 3D transform effect to apply an arbitrary 4x4 transform matrix to an image. This effect applies the matrix (M) you provide to the corner vertices of the source image ([ x y z 1 ]) using this calculation: [ xr yr zr 1 ]=[ x y z 1 ]*M<br> For more information, see: <a href="https://learn.microsoft.com/en-us/windows/win32/direct2d/3d-transform" target="_blank" rel="noreferrer">https://learn.microsoft.com/en-us/windows/win32/direct2d/3d-transform</a></p></td></tr>
@@ -1244,7 +1502,7 @@ effect.SetInput(<span class="tok-number">0</span>, img);
                     <div class="nested-properties-title">Properties</div>
                     <table>
                         <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                        <tbody><tr id="D3DTransform.ID"><td><code>ID</code></td><td><code>string</code></td><td><p>CLSID of effect.</p></td></tr><tr id="D3DTransform.InterpolationMode"><td><code>InterpolationMode</code></td><td><code>number</code></td><td><p>Value type: <b><a href="module-Effects.html#D3DTransformInterpolationMode">D3DTransformInterpolationMode</a></b><br> The interpolation mode used to scale the image. There are 6 scale modes that range in quality and speed.<br> The default value is <a href="module-Effects.html#D3DTransformInterpolationMode">D3DTransformInterpolationMode.Linear</a></p></td></tr><tr id="D3DTransform.BorderMode"><td><code>BorderMode</code></td><td><code>number</code></td><td><p>Value type: <b><a href="module-Effects.html#BorderMode">BorderMode</a></b><br> The mode used to calculate the border of the image, soft or hard.<br> The default value is <a href="module-Effects.html#BorderMode">BorderMode.Soft</a></p></td></tr><tr id="D3DTransform.TransformMatrix"><td><code>TransformMatrix</code></td><td><code>number</code></td><td><p>Value type: <b>Float32Array(16)</b><br> A 4x4 transform matrix applied to the projection plane. The following matrix calculation is used to map points from one 3D coordinate system to the transformed 2D coordinate system. The individual matrix elements are not bounded and are unitless.<br> Default value is [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]</p></td></tr></tbody>
+                        <tbody><tr id="D3DTransform.ID"><td><code>ID</code></td><td><code>string</code></td><td><p>CLSID of effect.</p></td></tr><tr id="D3DTransform.InterpolationMode"><td><code>InterpolationMode</code></td><td><code>number</code></td><td><p>Value type: <a href="module-Effects.html#D3DTransformInterpolationMode">D3DTransformInterpolationMode</a><br> The interpolation mode used to scale the image. There are 6 scale modes that range in quality and speed.<br> The default value is <a href="module-Effects.html#D3DTransformInterpolationMode">D3DTransformInterpolationMode.Linear</a></p></td></tr><tr id="D3DTransform.BorderMode"><td><code>BorderMode</code></td><td><code>number</code></td><td><p>Value type: <a href="module-Effects.html#BorderMode">BorderMode</a><br> The mode used to calculate the border of the image, soft or hard.<br> The default value is <a href="module-Effects.html#BorderMode">BorderMode.Soft</a></p></td></tr><tr id="D3DTransform.TransformMatrix"><td><code>TransformMatrix</code></td><td><code>number</code></td><td><p>Value type: <b>Float32Array(16)</b><br> A 4x4 transform matrix applied to the projection plane. The following matrix calculation is used to map points from one 3D coordinate system to the transformed 2D coordinate system. The individual matrix elements are not bounded and are unitless.<br> Default value is [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]</p></td></tr></tbody>
                     </table>
                 </div>
             </td></tr><tr id="D3DPerspectiveTransform" class="property-group-main"><td><code>D3DPerspectiveTransform</code></td><td><code>Object</code></td><td><p>Use the 3D perspective transform effect to rotate the image in 3 dimensions as if viewed from a distance.<br> The 3D perspective transform is more convenient than the <a href="module-Effects.html#D3DTransform">3D transform effect</a>, but only exposes a subset of the functionality. You can compute a full 3D transformation matrix and apply a more arbitrary transform matrix to an image using the <a href="module-Effects.html#D3DTransform">3D transform effect</a><br> For more information, see: <a href="https://learn.microsoft.com/en-us/windows/win32/direct2d/3d-perspective-transform" target="_blank" rel="noreferrer">https://learn.microsoft.com/en-us/windows/win32/direct2d/3d-perspective-transform</a></p></td></tr>
@@ -1253,7 +1511,7 @@ effect.SetInput(<span class="tok-number">0</span>, img);
                     <div class="nested-properties-title">Properties</div>
                     <table>
                         <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                        <tbody><tr id="D3DPerspectiveTransform.ID"><td><code>ID</code></td><td><code>string</code></td><td><p>CLSID of effect.</p></td></tr><tr id="D3DPerspectiveTransform.InterpolationMode"><td><code>InterpolationMode</code></td><td><code>number</code></td><td><p>Value type: <b><a href="module-Effects.html#D3DPerspectiveTransformInterpolationMode">D3DPerspectiveTransformInterpolationMode</a></b><br> The interpolation mode the effect uses on the image. There are 5 scale modes that range in quality and speed.<br> The default value is <a href="module-Effects.html#D3DPerspectiveTransformInterpolationMode">D3DPerspectiveTransformInterpolationMode.Linear</a></p></td></tr><tr id="D3DPerspectiveTransform.BorderMode"><td><code>BorderMode</code></td><td><code>number</code></td><td><p>Value type: <b><a href="module-Effects.html#BorderMode">BorderMode</a></b><br> The mode used to calculate the border of the image, soft or hard.<br> The default value is <a href="module-Effects.html#BorderMode">BorderMode.Soft</a></p></td></tr><tr id="D3DPerspectiveTransform.Depth"><td><code>Depth</code></td><td><code>number</code></td><td><p>Value type: <b>FLOAT</b><br> The distance from the PerspectiveOrigin to the projection plane. The value specified in DIPs and must be greater than 0.<br> Default value is 1000.0</p></td></tr><tr id="D3DPerspectiveTransform.PerspectiveOrigin"><td><code>PerspectiveOrigin</code></td><td><code>number</code></td><td><p>Value type: <b>Float32Array(2)</b><br> The X and Y location of the viewer in the 3D scene. This property is a D2D1_VECTOR_2F defined as: (point X, point Y). The units are in DIPs. You set the Z value with the Depth property.<br> Default value is [0.0, 0.0]</p></td></tr><tr id="D3DPerspectiveTransform.LocalOffset"><td><code>LocalOffset</code></td><td><code>number</code></td><td><p>Value type: <b>Float32Array(3)</b><br> A translation the effect performs before it rotates the projection plane.<br> Default value is [0.0, 0.0, 0.0]</p></td></tr><tr id="D3DPerspectiveTransform.GlobalOffset"><td><code>GlobalOffset</code></td><td><code>number</code></td><td><p>Value type: <b>Float32Array(3)</b><br> A translation the effect performs after it rotates the projection plane.<br> Default value is [0.0, 0.0, 0.0]</p></td></tr><tr id="D3DPerspectiveTransform.RotationOrigin"><td><code>RotationOrigin</code></td><td><code>number</code></td><td><p>Value type: <b>FLOAT</b><br> The center point of the rotation the effect performs.<br> Default value is [0.0, 0.0, 0.0]</p></td></tr><tr id="D3DPerspectiveTransform.Rotation"><td><code>Rotation</code></td><td><code>number</code></td><td><p>Value type: <b>FLOAT</b><br> The angles of rotation for each axis. Default value is [0.0, 0.0, 0.0]</p></td></tr></tbody>
+                        <tbody><tr id="D3DPerspectiveTransform.ID"><td><code>ID</code></td><td><code>string</code></td><td><p>CLSID of effect.</p></td></tr><tr id="D3DPerspectiveTransform.InterpolationMode"><td><code>InterpolationMode</code></td><td><code>number</code></td><td><p>Value type: <a href="module-Effects.html#D3DPerspectiveTransformInterpolationMode">D3DPerspectiveTransformInterpolationMode</a><br> The interpolation mode the effect uses on the image. There are 5 scale modes that range in quality and speed.<br> The default value is <a href="module-Effects.html#D3DPerspectiveTransformInterpolationMode">D3DPerspectiveTransformInterpolationMode.Linear</a></p></td></tr><tr id="D3DPerspectiveTransform.BorderMode"><td><code>BorderMode</code></td><td><code>number</code></td><td><p>Value type: <a href="module-Effects.html#BorderMode">BorderMode</a><br> The mode used to calculate the border of the image, soft or hard.<br> The default value is <a href="module-Effects.html#BorderMode">BorderMode.Soft</a></p></td></tr><tr id="D3DPerspectiveTransform.Depth"><td><code>Depth</code></td><td><code>number</code></td><td><p>Value type: <b>FLOAT</b><br> The distance from the <a href="module-Effects.html#D3DPerspectiveTransform.PerspectiveOrigin">PerspectiveOrigin</a> to the projection plane. The value specified in DIPs and must be greater than 0.<br> Default value is 1000.0</p></td></tr><tr id="D3DPerspectiveTransform.PerspectiveOrigin"><td><code>PerspectiveOrigin</code></td><td><code>number</code></td><td><p>Value type: <b>Float32Array(2)</b><br> The X and Y location of the viewer in the 3D scene. This property is a <b>D2D1_VECTOR_2F</b> defined as: (point X, point Y). The units are in DIPs. You set the Z value with the Depth property.<br> Default value is [0.0, 0.0]</p></td></tr><tr id="D3DPerspectiveTransform.LocalOffset"><td><code>LocalOffset</code></td><td><code>number</code></td><td><p>Value type: <b>Float32Array(3)</b><br> A translation the effect performs before it rotates the projection plane.<br> Default value is [0.0, 0.0, 0.0]</p></td></tr><tr id="D3DPerspectiveTransform.GlobalOffset"><td><code>GlobalOffset</code></td><td><code>number</code></td><td><p>Value type: <b>Float32Array(3)</b><br> A translation the effect performs after it rotates the projection plane.<br> Default value is [0.0, 0.0, 0.0]</p></td></tr><tr id="D3DPerspectiveTransform.RotationOrigin"><td><code>RotationOrigin</code></td><td><code>number</code></td><td><p>Value type: <b>FLOAT</b><br> The center point of the rotation the effect performs.<br> Default value is [0.0, 0.0, 0.0]</p></td></tr><tr id="D3DPerspectiveTransform.Rotation"><td><code>Rotation</code></td><td><code>number</code></td><td><p>Value type: <b>FLOAT</b><br> The angles of rotation for each axis. Default value is [0.0, 0.0, 0.0]</p></td></tr></tbody>
                     </table>
                 </div>
             </td></tr><tr id="Atlas" class="property-group-main"><td><code>Atlas</code></td><td><code>Object</code></td><td><p>You can use this effect to output a portion of an image but retain the region outside of the portion for use in subsequent operations.<br> The atlas effect is useful if you want to load a large image made up of many smaller images, such as various frames of a sprite.<br> For more information, see: <a href="https://learn.microsoft.com/en-us/windows/win32/direct2d/atlas" target="_blank" rel="noreferrer">https://learn.microsoft.com/en-us/windows/win32/direct2d/atlas</a></p></td></tr>
@@ -1262,7 +1520,7 @@ effect.SetInput(<span class="tok-number">0</span>, img);
                     <div class="nested-properties-title">Properties</div>
                     <table>
                         <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                        <tbody><tr id="Atlas.ID"><td><code>ID</code></td><td><code>string</code></td><td><p>CLSID of effect.</p></td></tr><tr id="Atlas.InputRect"><td><code>InputRect</code></td><td><code>number</code></td><td><p>Value type: <b>Float32Array(4)</b><br> The portion of the image passed to the next effect.<br> Default value is [-FLT_MAX, -FLT_MAX, FLT_MAX, FLT_MAX].</p></td></tr><tr id="Atlas.InputPaddingRect"><td><code>InputPaddingRect</code></td><td><code>number</code></td><td><p>Value type: <b>Float32Array(4)</b><br> The maximum size sampled for the output rectangle.<br> Default value is [-FLT_MAX, -FLT_MAX, FLT_MAX, FLT_MAX].</p></td></tr></tbody>
+                        <tbody><tr id="Atlas.ID"><td><code>ID</code></td><td><code>string</code></td><td><p>CLSID of effect.</p></td></tr><tr id="Atlas.InputRect"><td><code>InputRect</code></td><td><code>number</code></td><td><p>Value type: <b>Float32Array(4)</b><br> The portion of the image passed to the next effect.<br> Default value is [-<b>FLT_MAX</b>, -<b>FLT_MAX</b>, <b>FLT_MAX</b>, <b>FLT_MAX</b>].</p></td></tr><tr id="Atlas.InputPaddingRect"><td><code>InputPaddingRect</code></td><td><code>number</code></td><td><p>Value type: <b>Float32Array(4)</b><br> The maximum size sampled for the output rectangle.<br> Default value is [-<b>FLT_MAX</b>, -<b>FLT_MAX</b>, <b>FLT_MAX</b>, <b>FLT_MAX</b>].</p></td></tr></tbody>
                     </table>
                 </div>
             </td></tr><tr id="Border" class="property-group-main"><td><code>Border</code></td><td><code>Object</code></td><td><p>Use the border effect to extend an image from the edges. You can use this effect to repeat the pixels from the edges of the image, wrap the pixels from the opposite end of the image, or mirror the pixels across the bitmap border to extend the bitmap region.<br> For more information, see: <a href="https://learn.microsoft.com/en-us/windows/win32/direct2d/border" target="_blank" rel="noreferrer">https://learn.microsoft.com/en-us/windows/win32/direct2d/border</a></p></td></tr>
@@ -1271,7 +1529,7 @@ effect.SetInput(<span class="tok-number">0</span>, img);
                     <div class="nested-properties-title">Properties</div>
                     <table>
                         <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                        <tbody><tr id="Border.ID"><td><code>ID</code></td><td><code>string</code></td><td><p>CLSID of effect.</p></td></tr><tr id="Border.EdgeModeX"><td><code>EdgeModeX</code></td><td><code>number</code></td><td><p>Value type: <b><a href="module-Effects.html#BorderEdgeMode">BorderEdgeMode</a></b><br> The edge mode in the X direction for the effect. You can set this to clamp, wrap, or mirror.<br> The default value is <a href="module-Effects.html#BorderEdgeMode">BorderEdgeMode.Clamp</a></p></td></tr><tr id="Border.EdgeModeY"><td><code>EdgeModeY</code></td><td><code>number</code></td><td><p>Value type: <b><a href="module-Effects.html#BorderEdgeMode">BorderEdgeMode</a></b><br> The edge mode in the Y direction for the effect. You can set this to clamp, wrap, or mirror.<br> The default value is <a href="module-Effects.html#BorderEdgeMode">BorderEdgeMode.Clamp</a></p></td></tr></tbody>
+                        <tbody><tr id="Border.ID"><td><code>ID</code></td><td><code>string</code></td><td><p>CLSID of effect.</p></td></tr><tr id="Border.EdgeModeX"><td><code>EdgeModeX</code></td><td><code>number</code></td><td><p>Value type: <a href="module-Effects.html#BorderEdgeMode">BorderEdgeMode</a><br> The edge mode in the X direction for the effect. You can set this to clamp, wrap, or mirror.<br> The default value is <a href="module-Effects.html#BorderEdgeMode">BorderEdgeMode.Clamp</a></p></td></tr><tr id="Border.EdgeModeY"><td><code>EdgeModeY</code></td><td><code>number</code></td><td><p>Value type: <a href="module-Effects.html#BorderEdgeMode">BorderEdgeMode</a><br> The edge mode in the Y direction for the effect. You can set this to clamp, wrap, or mirror.<br> The default value is <a href="module-Effects.html#BorderEdgeMode">BorderEdgeMode.Clamp</a></p></td></tr></tbody>
                     </table>
                 </div>
             </td></tr><tr id="Crop" class="property-group-main"><td><code>Crop</code></td><td><code>Object</code></td><td><p>Use the crop effect to output a specified region of an image.<br> For more information, see: <a href="https://learn.microsoft.com/en-us/windows/win32/direct2d/crop" target="_blank" rel="noreferrer">https://learn.microsoft.com/en-us/windows/win32/direct2d/crop</a></p></td></tr>
@@ -1280,7 +1538,7 @@ effect.SetInput(<span class="tok-number">0</span>, img);
                     <div class="nested-properties-title">Properties</div>
                     <table>
                         <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                        <tbody><tr id="Crop.ID"><td><code>ID</code></td><td><code>string</code></td><td><p>CLSID of effect.</p></td></tr><tr id="Crop.Rect"><td><code>Rect</code></td><td><code>number</code></td><td><p>Value type: <b>Float32Array(4)</b><br> The region to be cropped specified as a vector in the form (left, top, right, bottom).<br> The default value is [-FLT_MAX, -FLT_MAX, FLT_MAX, FLT_MAX]</p></td></tr><tr id="Crop.BorderMode"><td><code>BorderMode</code></td><td><code>number</code></td><td><p>Value type: <b><a href="module-Effects.html#BorderMode">BorderMode</a></b><br> The mode used to calculate the border of the image, soft or hard.<br> The default value is <a href="module-Effects.html#BorderMode">BorderMode.Soft</a></p></td></tr></tbody>
+                        <tbody><tr id="Crop.ID"><td><code>ID</code></td><td><code>string</code></td><td><p>CLSID of effect.</p></td></tr><tr id="Crop.Rect"><td><code>Rect</code></td><td><code>number</code></td><td><p>Value type: <b>Float32Array(4)</b><br> The region to be cropped specified as a vector in the form (left, top, right, bottom).<br> The default value is [-<b>FLT_MAX</b>, -<b>FLT_MAX</b>, <b>FLT_MAX</b>, <b>FLT_MAX</b>]</p></td></tr><tr id="Crop.BorderMode"><td><code>BorderMode</code></td><td><code>number</code></td><td><p>Value type: <a href="module-Effects.html#BorderMode">BorderMode</a><br> The mode used to calculate the border of the image, soft or hard.<br> The default value is <a href="module-Effects.html#BorderMode">BorderMode.Soft</a></p></td></tr></tbody>
                     </table>
                 </div>
             </td></tr><tr id="Scale" class="property-group-main"><td><code>Scale</code></td><td><code>Object</code></td><td><p>Use this effect to scale an image up or down.<br> For more information, see: <a href="https://learn.microsoft.com/en-us/windows/win32/direct2d/high-quality-scale" target="_blank" rel="noreferrer">https://learn.microsoft.com/en-us/windows/win32/direct2d/high-quality-scale</a></p></td></tr>
@@ -1289,7 +1547,7 @@ effect.SetInput(<span class="tok-number">0</span>, img);
                     <div class="nested-properties-title">Properties</div>
                     <table>
                         <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                        <tbody><tr id="Scale.ID"><td><code>ID</code></td><td><code>string</code></td><td><p>CLSID of effect.</p></td></tr><tr id="Scale.Scale"><td><code>Scale</code></td><td><code>number</code></td><td><p>Value type: <b>Float32Array(2)</b><br> The scale amount in the X and Y direction as a ratio of the output size to the input size.<br> This property an array defined as: (X scale, Y scale). The scale amounts are FLOAT, unitless, and must be positive or 0.<br> The default value is [1.0, 1.0].</p></td></tr><tr id="Scale.CenterPoint"><td><code>CenterPoint</code></td><td><code>number</code></td><td><p>Value type: <b>Float32Array(2)</b><br> The image scaling center point. This property is an array defined as: (point X, point Y).<br> Use the center point property to scale around a point other than the upper-left corner.<br> The default value is [0.0, 0.0].</p></td></tr><tr id="Scale.InterpolationMode"><td><code>InterpolationMode</code></td><td><code>number</code></td><td><p>Value type: <b><a href="module-Effects.html#ScaleInterpolationMode">ScaleInterpolationMode</a></b><br> The interpolation mode the effect uses to scale the image. There are 6 scale modes that range in quality and speed. See Interpolation modes for more info.<br> The default value is <a href="module-Effects.html#ScaleInterpolationMode">ScaleInterpolationMode.Linear</a></p></td></tr><tr id="Scale.BorderMode"><td><code>BorderMode</code></td><td><code>number</code></td><td><p>Value type: <b><a href="module-Effects.html#BorderMode">BorderMode</a></b><br> The mode used to calculate the border of the image, soft or hard.<br> The default value is <a href="module-Effects.html#BorderMode">BorderMode.Soft</a></p></td></tr></tbody>
+                        <tbody><tr id="Scale.ID"><td><code>ID</code></td><td><code>string</code></td><td><p>CLSID of effect.</p></td></tr><tr id="Scale.Scale"><td><code>Scale</code></td><td><code>number</code></td><td><p>Value type: <b>Float32Array(2)</b><br> The scale amount in the X and Y direction as a ratio of the output size to the input size.<br> This property an array defined as: (X scale, Y scale). The scale amounts are FLOAT, unitless, and must be positive or 0.<br> The default value is [1.0, 1.0].</p></td></tr><tr id="Scale.CenterPoint"><td><code>CenterPoint</code></td><td><code>number</code></td><td><p>Value type: <b>Float32Array(2)</b><br> The image scaling center point. This property is an array defined as: (point X, point Y).<br> Use the center point property to scale around a point other than the upper-left corner.<br> The default value is [0.0, 0.0].</p></td></tr><tr id="Scale.InterpolationMode"><td><code>InterpolationMode</code></td><td><code>number</code></td><td><p>Value type: <a href="module-Effects.html#ScaleInterpolationMode">ScaleInterpolationMode</a><br> The interpolation mode the effect uses to scale the image. There are 6 scale modes that range in quality and speed. See Interpolation modes for more info.<br> The default value is <a href="module-Effects.html#ScaleInterpolationMode">ScaleInterpolationMode.Linear</a></p></td></tr><tr id="Scale.BorderMode"><td><code>BorderMode</code></td><td><code>number</code></td><td><p>Value type: <a href="module-Effects.html#BorderMode">BorderMode</a><br> The mode used to calculate the border of the image, soft or hard.<br> The default value is <a href="module-Effects.html#BorderMode">BorderMode.Soft</a></p></td></tr></tbody>
                     </table>
                 </div>
             </td></tr><tr id="Tile" class="property-group-main"><td><code>Tile</code></td><td><code>Object</code></td><td><p>Use the tile effect to repeat the specified region of the image.<br> For more information, see: <a href="https://learn.microsoft.com/en-us/windows/win32/direct2d/tile" target="_blank" rel="noreferrer">https://learn.microsoft.com/en-us/windows/win32/direct2d/tile</a></p></td></tr>
@@ -1414,7 +1672,7 @@ window.SetInterval(() =&gt; {
         </section>
         
         
-    </article></main>
-    <script src="assets/search-data.js"></script><script src="assets/app.js"></script>
+    </article><footer class="page-footer"><a href="index.html">JSplitter API</a><a href="#top">Back to top ↑</a></footer></main>
+    <script src="assets/app.js"></script>
 </body>
 </html>

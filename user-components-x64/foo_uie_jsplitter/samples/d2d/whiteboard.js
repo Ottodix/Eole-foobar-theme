@@ -102,7 +102,7 @@ function on_key_down(vkey)
 			break;
 		case 0x52:
 			memg = memBmp.GetGraphics();
-			memg.FillSolidRect(0, 0, ww, wh, 0xFFFFFFFF);
+			memg.Clear(0xFFFFFFFF);
 			memBmp.ReleaseGraphics(memg);
 			showGettingStart = true;
 			break;

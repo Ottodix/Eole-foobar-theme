@@ -29,7 +29,7 @@
  *
  * <b>To run:</b> select <b>Script → File</b> in a JSplitter panel and choose
  * <b>samples/wasm/WebAssembly Image Filters.js</b>. Do not move this file
- * separately from its Worker or WASM dependencies. The script is ready to run
+ * separately from its {@link Worker} or WASM dependencies. The script is ready to run
  * from the distributed samples directory; no build step or additional runtime
  * is necessary. A panel of roughly <b>650 × 350</b> pixels works well.
  *
@@ -44,16 +44,16 @@
  * <li>The panel obtains an image and extracts RGBA pixels using
  * {@link GdiBitmap#GetPixelData GdiBitmap.GetPixelData}, then transfers their buffer to a
  * file-backed {@link Worker} via {@link Worker#postMessage Worker.postMessage}.</li>
- * <li>The Worker reads <b>album_art_filters.wasm</b> with
+ * <li>The {@link Worker} reads <b>album_art_filters.wasm</b> with
  * {@link utils.ReadBinaryFile}, then constructs its <b>WebAssembly.Module</b>
  * and <b>WebAssembly.Instance</b> once.</li>
- * <li>The Worker copies image pixels into the module's exported
+ * <li>The {@link Worker} copies image pixels into the module's exported
  * <b>WebAssembly.Memory</b>. The native <b>filter</b> function reads that
  * region and writes processed RGBA pixels into another region.</li>
  * <li>The output is copied out of WASM memory and sent back to the panel,
  * which creates an image via {@link gdi.CreateImageFromPixelData}.</li>
  * <li>Changing the mode or threshold reuses the existing instance and source
- * pixels in the Worker. Only small parameters need to be sent again.</li>
+ * pixels in the {@link Worker}. Only small parameters need to be sent again.</li>
  * </ol>
  *
  * <h2>Memory and data exchange</h2>
@@ -63,7 +63,7 @@
  * two aligned RGBA buffers. It grows the memory when required and recreates
  * typed-array views after growth. To transfer the result back, it first copies
  * the output into a separate JavaScript <b>Uint8Array</b>, leaving WASM memory
- * owned by the Worker.
+ * owned by the {@link Worker}.
  *
  * <h2>Included files</h2>
  * <ul>
@@ -97,8 +97,8 @@
  *   -o album_art_filters.wasm source/album_art_filters.c
  * ```
  *
- * On Windows, enter the command on a single line, removing the backslashes used for line continuation. The command writes <b>album_art_filters.wasm</b> next to the Worker script. The <b>-nostdlib</b> and <b>--no-entry</b> options avoid a C runtime entry point; the linker exports the <b>filter</b> function, linear memory and <b>__heap_base</b> needed by the Worker.
- * This is a build-time step outside JSplitter. The panel and Worker simply load the already-built module.
+ * On Windows, enter the command on a single line, removing the backslashes used for line continuation. The command writes <b>album_art_filters.wasm</b> next to the {@link Worker} script. The <b>-nostdlib</b> and <b>--no-entry</b> options avoid a C runtime entry point; the linker exports the <b>filter</b> function, linear memory and <b>__heap_base</b> needed by the {@link Worker}.
+ * This is a build-time step outside JSplitter. The panel and {@link Worker} simply load the already-built module.
  *
  * @module WebAssembly
  * @sourceFile ../../component/samples/wasm/WebAssembly Image Filters.js

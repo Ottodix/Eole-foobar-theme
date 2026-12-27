@@ -112,7 +112,7 @@ function setBlue(colour, b) {
 }
 
 /**
- * Helper function for {@link GdiGraphics#DrawString DrawString} and {@link GdiGraphics#MeasureString MeasureString}
+ * Helper function for {@link GdiGraphics#DrawString GdiGraphics.DrawString} and {@link GdiGraphics#MeasureString GdiGraphics.MeasureString}
  * @memberof module:Helpers
  * @param {number} h_align
  * @param {number} v_align
@@ -136,7 +136,7 @@ function pos2vol(pos) {
 }
 
 /**
- * Inverse function of pos2vol()
+ * Inverse function of {@link module:Helpers.pos2vol pos2vol}
  * @memberof module:Helpers
  * @param {float} volume
  * @return {float}

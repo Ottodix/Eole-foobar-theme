@@ -326,9 +326,13 @@ function releaseDrawingResources() {
     LABEL_FONT = null;
     META_FONT = null;
 
-    // Visualization instances own backend-specific bitmap/history caches.
-    // Drop them together with script drawing resources before DrawMode changes.
+    // Stop analysis before dropping the backend-specific renderers.
+    // Their native subscriptions may outlive the JS references until GC.
     for (const tile of tiles) {
+        if (tile.visual) tile.visual.Active = false;
+        if (tile.visuals) {
+            for (const visual of tile.visuals) visual.Active = false;
+        }
         tile.visual = null;
         tile.visuals = null;
     }
@@ -700,6 +704,7 @@ function on_mouse_lbtn_up(x, y) {
 
 function on_script_unload() {
     if (paintTimer) clearInterval(paintTimer);
+    releaseDrawingResources();
     vis.UpdateIntervalMs = INITIAL_ENGINE_INTERVAL;
 }
 

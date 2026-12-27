@@ -3,12 +3,12 @@ include('docs/Flags.js');
 
 function on_mouse_lbtn_down(x, y) {
     let _context = fb.CreateContextMenuManager();
-    let _basemenu = window.CreatePopupMenu();
-    let _child = window.CreatePopupMenu();
 
     // start index at 1, NOT 0
-    _basemenu.AppendMenuItem(MF_STRING, 1, 'item1');
-    _basemenu.AppendMenuItem(MF_STRING, 2, 'item2');
+    let _basemenu = window.CreatePopupMenu()
+        .AppendMenuItem(MF_STRING, 1, 'item1')
+        .AppendMenuItem(MF_STRING, 2, 'item2');
+    let _child = window.CreatePopupMenu();
     if (fb.GetNowPlaying()) {
         _child.AppendTo(_basemenu, MF_STRING, 'Now Playing');
     }

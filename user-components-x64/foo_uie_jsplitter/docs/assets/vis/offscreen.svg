@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="306" viewBox="0 0 1200 306" role="img" aria-labelledby="title desc">
+  <title id="title">Where offscreen passes read the image</title>
+  <desc id="desc">A warp pass reads the feedback background before the source is drawn. A frame pass reads the image after the source and any queued bitmap, before post.</desc>
+  <defs>
+    <marker id="mainArrow" markerWidth="8" markerHeight="8" refX="6.4" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#c4d2e2"/>
+    </marker>
+    <marker id="historyArrow" markerWidth="8" markerHeight="8" refX="6.4" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#b4a9e8"/>
+    </marker>
+    <style>
+      .node { stroke-width: 1.5; }
+      .node-title { font: 600 23px 'Segoe UI', Arial, sans-serif; fill: #f5f7fc; text-anchor: middle; }
+      .node-subtitle { font: 500 19px 'Segoe UI', Arial, sans-serif; fill: #e6eef6; text-anchor: middle; }
+      .small-label { font: 500 17px 'Segoe UI', Arial, sans-serif; fill: #aabbd0; }
+      .history-label { font: 500 17px 'Segoe UI', Arial, sans-serif; fill: #c5b9f2; }
+      .main-line { stroke: #c4d2e2; stroke-width: 3; fill: none; stroke-linejoin: round; marker-end: url(#mainArrow); }
+      .history-line { stroke: #b4a9e8; stroke-width: 3; fill: none; stroke-linejoin: round; marker-end: url(#historyArrow); }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="1198" height="304" rx="18" fill="#191f2b" stroke="#354054" stroke-width="2"/>
+  <g aria-hidden="true">
+    <text class="small-label" x="36" y="47" letter-spacing="1.6">OFFSCREEN PASS INPUTS</text>
+    <rect class="node" x="36" y="69" width="246" height="86" rx="12" fill="#545476" stroke="#8885b0"/>
+    <text class="node-title" x="159" y="105">Warp</text>
+    <text class="node-subtitle" x="159" y="133">from feedback</text>
+    <rect class="node" x="330" y="69" width="246" height="86" rx="12" fill="#29596b" stroke="#4d8293"/>
+    <text class="node-title" x="453" y="105">Draw source</text>
+    <text class="node-subtitle" x="453" y="133">shader or geometry</text>
+    <path class="main-line" d="M282 112 H322"/>
+    <rect class="node" x="624" y="69" width="246" height="86" rx="12" fill="#31465d" stroke="#566a84"/>
+    <text class="node-title" x="747" y="105">Queued bitmap</text>
+    <text class="node-subtitle" x="747" y="133">full steps only</text>
+    <path class="main-line" d="M576 112 H616"/>
+    <rect class="node" x="918" y="69" width="246" height="86" rx="12" fill="#325568" stroke="#608396"/>
+    <text class="node-title" x="1041" y="105">Frame</text>
+    <text class="node-subtitle" x="1041" y="133">before post</text>
+    <path class="main-line" d="M870 112 H910"/>
+    <path class="main-line" d="M159 155 V211"/>
+    <path class="main-line" d="M1041 155 V211"/>
+    <rect class="node" x="36" y="219" width="246" height="56" rx="12" fill="#19313e" stroke="#4d8293"/>
+    <text class="node-title" x="159" y="254">input: &quot;warp&quot;</text>
+    <rect class="node" x="918" y="219" width="246" height="56" rx="12" fill="#19313e" stroke="#4d8293"/>
+    <text class="node-title" x="1041" y="254">input: &quot;frame&quot;</text>
+  </g>
+</svg>

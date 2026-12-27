@@ -1,21 +1,15 @@
 ﻿'use strict';
-//29/10/24
 window.DefineScript('Last.fm Bio', {author:'marc2003 & regorxxx'});
 include(fb.ComponentPath + 'samples\\complete\\js\\lodash.min.js');
 include(fb.ComponentPath + 'samples\\complete\\js\\helpers.js');
 include(fb.ComponentPath + 'samples\\complete\\js\\panel.js');
-include(fb.ComponentPath + 'samples\\complete\\js\\lastfm.js');
+include(fb.ComponentPath + 'samples\\complete\\js\\lastfm_web.js');
 include(fb.ComponentPath + 'samples\\complete\\js\\text.js');
 
 let panel = new _panel();
-let lastfm = new _lastfm();
 let text = new _text('lastfm_bio', LM, TM, 0, 0);
 
 panel.item_focus_change();
-
-function on_download_file_done(path, success, error_text) {
-	text.download_file_done(path, success, error_text);
-}
 
 function on_size() {
 	panel.size();

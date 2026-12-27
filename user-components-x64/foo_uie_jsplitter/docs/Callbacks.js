@@ -17,7 +17,7 @@
 function on_always_on_top_changed(state) { }
 
 /**
- * Note: in order to use this callback, use {@link window.DlgCode}(DLGC_WANTCHARS).<br>
+ * To receive this callback, include {@link module:Flags.DLGC_WANTCHARS DLGC_WANTCHARS} in {@link window.DlgCode}.<br>
  * See {@link module:Flags.DLGC_WANTCHARS DLGC_WANTCHARS}
  *
  * @memberof module:Callbacks
@@ -26,8 +26,9 @@ function on_always_on_top_changed(state) { }
 function on_char(code) { }
 
 /**
- * Called when colours are changed via default UI/columns UI preferences.<br>
- * Note: use {@link window.GetColourCUI} / {@link window.GetColourDUI} to get new colours.
+ * Called when the host interface reports a colour change. Read {@link window.IsDark}
+ * here to update a cached palette. To use the current interface colours, call
+ * {@link window.GetColourDUI} for Default UI or {@link window.GetColourCUI} for Columns UI.
  * 
  * @memberof module:Callbacks
  */
@@ -120,7 +121,8 @@ function on_focus(is_focused) { }
 function on_font_changed() { }
 
 /**
- * Called when thread created by {@link utils.GetAlbumArtAsync} or {@link utils.GetAlbumArtAsyncV2} is done.
+ * Called when {@link utils.GetAlbumArtAsync} completes.<br>
+ * If the panel script is unloaded before delivery, the result is discarded.
  *
  * @memberof module:Callbacks
  * @param {FbMetadbHandle} handle
@@ -151,7 +153,7 @@ function on_ime_start() { }
 /**
  * Called when the temporary text currently being composed by an Input Method Editor (IME) changes.<br>
  * <br>
- * The supplied text is a live preview, not committed input. It can grow, shrink, be replaced,
+ * The supplied <b>text</b> is a live preview, not committed input. It can grow, shrink, be replaced,
  * become empty, or be cancelled entirely before {@link module:Callbacks.on_ime_end on_ime_end}.
  * Do not append it permanently to your text buffer; committed characters are delivered through
  * {@link module:Callbacks.on_char on_char}.
@@ -196,7 +198,7 @@ function on_item_played(handle) { }
 
 /**
  * Requires "Grab focus" enabled in the Configuration window.<br>
- * In order to use arrow keys, use {@link window.DlgCode}(DLGC_WANTARROWS) (see {@link module:Flags.DLGC_WANTARROWS DLGC_WANTARROWS}).<br>
+ * To receive arrow keys, include {@link module:Flags.DLGC_WANTARROWS DLGC_WANTARROWS} in {@link window.DlgCode}.<br>
  * <br>
  * Note: keyboard shortcuts defined in the main preferences are always executed first
  * and are not passed to the callback.
@@ -208,7 +210,7 @@ function on_key_down(vkey) { }
 
 /**
  * Requires "Grab focus" enabled in the Configuration window.<br>
- * In order to use arrow keys, use {@link window.DlgCode}(DLGC_WANTARROWS) (see {@link module:Flags.DLGC_WANTARROWS DLGC_WANTARROWS}).
+ * To receive arrow keys, include {@link module:Flags.DLGC_WANTARROWS DLGC_WANTARROWS} in {@link window.DlgCode}.
  *
  * @memberof module:Callbacks
  * @param {number} vkey Virtual Key Code (for example {@link module:Flags.VK_LEFT VK_LEFT}), refer to {@link http://msdn.microsoft.com/en-us/library/ms927178.aspx}
@@ -234,7 +236,8 @@ function on_library_items_changed(handle_list) { }
 function on_library_items_removed(handle_list) { }
 
 /**
- * Called when thread created by {@link gdi.LoadImageAsync} is done.
+ * Called when {@link gdi.LoadImageAsync} or {@link d2d.LoadImageAsync} completes.<br>
+ * If the panel script is unloaded before delivery, the result is discarded.
  *
  * @memberof module:Callbacks
  * @param {number} cookie the return value from the {@link gdi.LoadImageAsync} call
@@ -246,7 +249,7 @@ function on_load_image_done(cookie, image, image_path) { }
 
 /**
  * On the main menu>File>Spider Monkey Panel, there are 10 menu items and whichever number
- * is selected is sent as the "index" to this callback. <br>
+ * is selected is sent as the <b>index</b> to this callback. <br>
  * Being main menu items now means you can bind them to global keyboard shortcuts, standard toolbar buttons, panel stack splitter
  * buttons, etc.<br>
  * Remember to think carefully about where you use this code as you probably only
@@ -413,22 +416,22 @@ function on_mouse_wheel(step) { }
 function on_mouse_wheel_h(step) { }
 
 /**
- * Called in other panels after {@link window.NotifyOthers} is executed.<br>
- * This callback belongs to the legacy {@link window.NotifyOthers NotifyOthers} compatibility path. New code that needs asynchronous structured-clone messaging between panels and/or Workers should prefer {@link BroadcastChannel}.<br>
- * <br>
- * <b>!!! Beware !!!</b><br>
- * 1. Data from <b>info</b> argument is only accessible inside {@link module:Callbacks.on_notify_data on_notify_data} callback:
- *    if stored and accessed outside of the callback it will throw JS error.<br>
- *    This also applies to the data produced from that <b>info</b>: e.g. storing {@link FbMetadbHandle#Path info.Path} directly (if <b>info</b> is {@link FbMetadbHandle}).<br>
- * 2. If you want to store the data from <b>info</b> you have to perform a deep copy:<br>
- *    - <b>String(info)</b> for strings.<br>
- *    - <b>JSON.parse(JSON.stringify(info))</b> for serializable objects.<br>
- *    - <b>new ObjectType(info)</b> for objects that have an approppriate constructor available, e.g. {@link GdiBitmap} or {@link FbMetadbHandleList}.<br>
- * 3. <b>info</b> argument is shared between panels, so it should NOT be modified in any way.
+ * Called synchronously when another panel invokes {@link window.NotifyOthers}.
+ * <div class="doc-note warning">
+ *     <b>Shared data in existing scripts</b><br>
+ *     Do not modify <b>info</b>. It is shared between panels and is valid only during this callback.
+ *     To retain a value, copy it before returning. This also applies to properties such as {@link FbMetadbHandle#Path FbMetadbHandle.Path}.<br>
+ *     Use <b>String(info)</b> for strings, <b>JSON.parse(JSON.stringify(info))</b> for JSON data or a copy constructor for supported objects such as {@link GdiBitmap} and {@link FbMetadbHandleList}.
+ * </div>
  *
  * @memberof module:Callbacks
- * @param {string} name
- * @param {*} info
+ * @deprecated A future release of JSplitter will remove this callback along with {@link window.NotifyOthers}. Migrate receivers to {@link BroadcastChannel#onmessage BroadcastChannel.onmessage}.
+ * @param {string} name Notification name.
+ * @param {*} info Data shared with the sending panel and other receivers.
+ * @example
+ * // Receive notifications in another panel using the same channel name.
+ * const channel = new BroadcastChannel('titleChanged');
+ * channel.onmessage = event => console.log(event.data.title);
  */
 function on_notify_data(name, info) { }
 
@@ -441,12 +444,27 @@ function on_notify_data(name, info) { }
 function on_output_device_changed() { }
 
 /**
- * Called when window is ready to draw.
+ * Called once per paint operation for both GDI and Direct2D. Coordinates are in panel client pixels.<br>
+ * By default the callback receives five arguments describing the graphics context and the bounding
+ * rectangle of the update. Set {@link window.UseUpdateRegion} to <b>true</b> to receive the sixth argument, <b>rects</b>.<br>
+ * Windows can merge or split requests from {@link window.RepaintRect}. The rectangles are sorted
+ * from top to bottom and left to right and do not overlap. A rectangular update, including a full
+ * repaint, has one entry. An empty update has none. When the region is unavailable or the panel
+ * supplies a background to pseudo-transparent children, the list falls back to the bounds.<br>
+ * Direct2D uses a bounding clip for script drawing. When skipping content between rectangles,
+ * keep your background and translucent drawing inside the updated areas. Use separate fills or
+ * a matching {@link D2DGraphics#PushClip D2DGraphics.PushClip} and {@link D2DGraphics#PopClip D2DGraphics.PopClip} pair for each rectangle. Use {@link window.Repaint} for a full repaint.
  *
  * @memberof module:Callbacks
- * @param {GdiGraphics} gr
+ * @param {D2DGraphics|GdiGraphics} gr Current graphics context.
+ * @param {number} x Left edge of the bounding rectangle.
+ * @param {number} y Top edge of the bounding rectangle.
+ * @param {number} width Width of the bounding rectangle.
+ * @param {number} height Height of the bounding rectangle.
+ * @param {Object[]} [rects] Array of rectangles with integer <b>x</b>, <b>y</b>, <b>width</b> and <b>height</b> fields.
+ * @sourceFile ../../component/samples/basic/Paint Rectangles.js
  */
-function on_paint(gr) { }
+function on_paint(gr, x, y, width, height, rects) { }
 
 /**
  * Called when "playback follow cursor" state is changed.
@@ -635,7 +653,7 @@ function on_selection_changed() { }
 
 /**
  * Called when panel is resized.<br>
- * Note: width and height arguments have the same values as {@link window.Width} and {@link window.Height}.<br>
+ * Note: <b>width</b> and <b>height</b> arguments have the same values as {@link window.Width} and {@link window.Height}.<br>
  * <b>IMPORTANT</b>: do NOT call {@link window.Repaint} from this callback!
  *
  * @memberof module:Callbacks
@@ -643,6 +661,17 @@ function on_selection_changed() { }
  * @param {number} height
  */
 function on_size(width, height) { }
+
+/**
+ * Called when effective panel visibility changes, including visibility changes of parent windows.
+ * The argument matches {@link window.IsVisible}. Minimizing the main window alone does not change this state.
+ * Read {@link window.IsVisible} to obtain initial visibility; this callback reports subsequent changes only.
+ * Rapid visibility changes may be coalesced.
+ *
+ * @memberof module:Callbacks
+ * @param {boolean} is_visible
+ */
+function on_visibility_changed(is_visible) { }
 
 /**
  * @memberof module:Callbacks

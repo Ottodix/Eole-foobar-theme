@@ -1,197 +1,33 @@
-﻿// MilkDrop 0132 — explosive stereo dots through a motion-vector lattice
-//
-// The preset has no enabled custom waves or shapes. Its visible layers are the
-// opaque 64 x 48 motion-vector lattice, the additive built-in mode-5 waveform
-// rendered as thick dots, the mesh/custom feedback pass and legacy gamma.
-// TARGET_FPS controls history updates and repaint.
+﻿// MilkDrop 0132 — thick Mode 5 stereo dots and blue motion vectors.
+// Insert the lattice before bilinear history filtering. Save full-strength
+// dots at 30 Hz and animate the trails between saved frames.
 
-// Loaded by Shader - MilkDrop ALL.js. The factory has no panel/timer side effects.
 MilkDropPresets["0132"] = function (TARGET_FPS) {
-
     const updateIntervalMs = 17; // Audio analysis interval, independent of render FPS.
 
     const source = {
         leftChannel: 0,
         rightChannel: 1,
         durationMs: 40,
-        points: 1024,
+        points: 576,
         relativeBandAnalysis: true
     };
 
-    const shader = `
-Texture2D<float> LeftPCM : register(t0);
-Texture2D<float> RightPCM : register(t1);
-Texture2D<float> RelativeBands : register(t2);
-
+    const constants = `
 cbuffer VisConstants : register(b0) {
     float2 viewportSize;
     float time;
     float pointCount;
-    float frameStep; // 60-Hz units, matched to feedback history cadence.
-};
-
-struct VS_OUTPUT {
-    float4 clipSpacePos : SV_POSITION;
-    float4 sceneSpacePos : SCENE_POS;
-};
-
-float2 WavePoint(float left, float leftAhead, float right,
-                 float rightAhead, float2 size, float2 rotation) {
-    float x = right * leftAhead + left * rightAhead;
-    float y = right * right - leftAhead * leftAhead;
-    float2 rotated = float2(
-        x * rotation.x - y * rotation.y,
-        x * rotation.y + y * rotation.x);
-    return 0.5 * size + 0.5 * min(size.x, size.y)
-        * float2(rotated.x, -rotated.y);
-}
-
-float DotCoverage(float2 p, float2 dotPosition, float2 size) {
-    float coverage = all(abs(p - dotPosition) <= 0.55) ? 1.0 : 0.0;
-    if (size.x >= 512.0) {
-        coverage += all(abs(p - (dotPosition + float2(1.0, 0.0))) <= 0.55)
-            ? 1.0 : 0.0;
-        coverage += all(abs(p - (dotPosition + float2(1.0, 1.0))) <= 0.55)
-            ? 1.0 : 0.0;
-        coverage += all(abs(p - (dotPosition + float2(0.0, 1.0))) <= 0.55)
-            ? 1.0 : 0.0;
-    }
-    return coverage;
-}
-
-float2 SmoothPoint(float2 below, float2 current,
-                   float2 above, float2 above2) {
-    return (-0.15 * below + 1.15 * current +
-            1.15 * above - 0.15 * above2) * 0.5;
-}
-
-float4 main(VS_OUTPUT input) : SV_Target {
-    float2 size = max(viewportSize, float2(1.0, 1.0));
-    float2 p = input.sceneSpacePos.xy;
-
-    float rotationSine;
-    float rotationCosine;
-    sincos(time * 0.3, rotationSine, rotationCosine);
-    float2 rotation = float2(rotationCosine, rotationSine);
-
-    int count = (int)pointCount;
-    int usable = min(count, 576);
-    int vertexCount = min(480, usable - 32);
-    float coverage = 0.0;
-    if (vertexCount >= 3) {
-        // MilkDrop applies its .75 one-pole smoothing to all 576 waveform
-        // samples before mode 5. A 32-slot delay reproduces the i/i+32 pairs
-        // without recomputing the recurrence for every rendered vertex.
-        const float waveScale = 1.462;
-        const float smoothing = 0.75;
-        int sourceStart = max(count - usable, 0);
-        float leftDelay[32];
-        float rightDelay[32];
-        float leftFiltered = clamp(LeftPCM.Load(
-            int3(sourceStart, 0, 0)).r, -1.0, 1.0) * waveScale;
-        float rightFiltered = clamp(RightPCM.Load(
-            int3(sourceStart, 0, 0)).r, -1.0, 1.0) * waveScale;
-        leftDelay[0] = leftFiltered;
-        rightDelay[0] = rightFiltered;
-
-        float2 below = 0.0;
-        float2 current = 0.0;
-        float2 above = 0.0;
-        int builtPoints = 0;
-
-        // FXC emits identical DXBC with fastopt, while spending less time on
-        // speculative optimisation of the 512-sample smoothing recurrence.
-        [fastopt]
-        for (int sample = 1; sample < 512; ++sample) {
-            float leftRaw = clamp(LeftPCM.Load(
-                int3(sourceStart + sample, 0, 0)).r, -1.0, 1.0);
-            float rightRaw = clamp(RightPCM.Load(
-                int3(sourceStart + sample, 0, 0)).r, -1.0, 1.0);
-            leftFiltered = leftRaw * waveScale * (1.0 - smoothing) +
-                           leftFiltered * smoothing;
-            rightFiltered = rightRaw * waveScale * (1.0 - smoothing) +
-                            rightFiltered * smoothing;
-
-            int slot = sample & 31;
-            if (sample < 32) {
-                leftDelay[slot] = leftFiltered;
-                rightDelay[slot] = rightFiltered;
-                continue;
-            }
-
-            int vertex = sample - 32;
-            if (vertex >= vertexCount) break;
-            float2 dotPosition = WavePoint(leftDelay[slot], leftFiltered,
-                rightDelay[slot], rightFiltered, size, rotation);
-            leftDelay[slot] = leftFiltered;
-            rightDelay[slot] = rightFiltered;
-
-            if (builtPoints == 0) {
-                below = dotPosition;
-                current = dotPosition;
-            } else if (builtPoints == 1) {
-                above = dotPosition;
-            } else {
-                coverage += DotCoverage(p, current, size);
-                coverage += DotCoverage(p,
-                    SmoothPoint(below, current, above, dotPosition), size);
-                below = current;
-                current = above;
-                above = dotPosition;
-            }
-            ++builtPoints;
-        }
-
-        coverage += DotCoverage(p, current, size);
-        coverage += DotCoverage(p,
-            SmoothPoint(below, current, above, above), size);
-        coverage += DotCoverage(p, above, size);
-    }
-
-    float3 presetColor = float3(0.7, 0.3, 0.0);
-    float colorMaximum = max(max(presetColor.r, presetColor.g), presetColor.b);
-    if (colorMaximum > 0.01) presetColor /= colorMaximum;
-
-    float relativeVolume = (
-        RelativeBands.Load(int3(0, 0, 0)).r +
-        RelativeBands.Load(int3(1, 0, 0)).r +
-        RelativeBands.Load(int3(2, 0, 0)).r) * 0.333;
-    // MilkDrop's mode-5 switch attenuates only these four exact legacy
-    // texture widths. Auto-exact textures of any other width retain 1.0.
-    float textureAlpha = 1.0;
-    if (abs(size.x - 256.0) < 0.5) textureAlpha = 0.07;
-    else if (abs(size.x - 512.0) < 0.5) textureAlpha = 0.09;
-    else if (abs(size.x - 1024.0) < 0.5) textureAlpha = 0.11;
-    else if (abs(size.x - 2048.0) < 0.5) textureAlpha = 0.13;
-    float waveAlpha = saturate(
-        textureAlpha * (relativeVolume - 0.750) / (0.950 - 0.750));
-    if (waveAlpha < 0.004) waveAlpha = 0.0;
-    // Modern DrawWave rounds the vertex's RGBA after the visibility test.
-    waveAlpha = floor(waveAlpha * 255.0 + 0.5) / 255.0;
-    presetColor = floor(saturate(presetColor) * 255.0 + 0.5) / 255.0;
-
-    // Additive drawing is represented by premultiplied RGB with zero alpha.
-    float3 additiveWave = presetColor.rgb * coverage * waveAlpha *
-                          (frameStep * 0.5);
-    return float4(additiveWave, 0.0);
-}`;
-
-    const warpShader = `
-Texture2D Previous : register(t0);
-SamplerState PreviousSampler : register(s0);
-
-cbuffer FeedbackConstants : register(b0) {
-    float2 viewportSize;
-    float time;
     float frameStep;
 };
-
-struct VS_OUTPUT {
-    float4 clipSpacePos : SV_POSITION;
-    float4 sceneSpacePos : SCENE_POS;
-    float4 texelSpacePos : TEXEL_POS;
-};
-
+`;
+    const layout = `
+// One entry per Mode 5 vertex, with its smoothed midpoint in zw.
+static const uint STYLE = 480;
+static const uint BINS = 481;
+static const uint GRID = 64;
+`;
+    const lattice = `
 float SegmentDistance(float2 p, float2 a, float2 b) {
     float2 ab = b - a;
     float along = saturate(dot(p - a, ab) / max(dot(ab, ab), 1e-5));
@@ -217,42 +53,16 @@ float MotionVectorCoverage(float2 pixelCenter, float2 size) {
     float2 end = start + float2(1.0, size.y / size.x);
     return SegmentDistance(pixelCenter, start, end) <= 0.55 ? 1.0 : 0.0;
 }
-
-int WrapIndex(int value, int size) {
-    if (value < 0) return value + size;
-    if (value >= size) return value - size;
-    return value;
-}
-
-float3 HistoryTexel(int2 pixel, int2 dimensions) {
-    pixel.x = WrapIndex(pixel.x, dimensions.x);
-    pixel.y = WrapIndex(pixel.y, dimensions.y);
-    float3 history = Previous.Load(int3(pixel, 0)).rgb;
-    float coverage = MotionVectorCoverage(float2(pixel) + 0.5,
-                                          float2(dimensions));
-    return lerp(history, float3(0.2, 0.3, 1.0), coverage);
-}
-
-float3 HistoryWrap(float2 uv, float2 size) {
-    int2 dimensions = max(int2(size), int2(1, 1));
-    float2 texel = uv * size - 0.5;
-    int2 base = int2(floor(texel));
-    float2 fraction = frac(texel);
-    float3 top = lerp(HistoryTexel(base, dimensions),
-                      HistoryTexel(base + int2(1, 0), dimensions),
-                      fraction.x);
-    float3 bottom = lerp(HistoryTexel(base + int2(0, 1), dimensions),
-                         HistoryTexel(base + int2(1, 1), dimensions),
-                         fraction.x);
-    return lerp(top, bottom, fraction.y);
-}
-
-float2 WarpVertexUV(float2 uvOriginal, float2 size, float step30) {
+`;
+    const meshOffset = 993;
+    const meshShader = `
+static const uint MESH = ${meshOffset}u;
+float2 WarpVertexUV(float2 uvOriginal, float2 size) {
     float2 aspect = min(float2(1.0, 1.0),
                         float2(size.x / size.y, size.y / size.x));
     float2 vertexPos = float2(2.0 * uvOriginal.x - 1.0,
                               1.0 - 2.0 * uvOriginal.y);
-    float zoomStep = pow(0.99990, step30);
+    float zoomStep = 0.99990;
 
     float2 uv = float2(
         0.5 + vertexPos.x * aspect.x * 0.5 / zoomStep,
@@ -265,7 +75,7 @@ float2 WarpVertexUV(float2 uvOriginal, float2 size, float step30) {
         10.54 + 3.0 * cos(warpTime * 1.233 +  3.0),
         11.49 + 4.0 * cos(warpTime * 0.933 +  5.0));
     const float warpScaleInverse = 1.0;
-    float warpAmount = 0.01000 * 0.0035 * step30;
+    float warpAmount = 0.01000 * 0.0035;
     float uDelta = sin(warpTime * 0.333 + warpScaleInverse *
         (vertexPos.x * factors.x - vertexPos.y * factors.w));
     uDelta += cos(warpTime * 0.753 - warpScaleInverse *
@@ -279,96 +89,319 @@ float2 WarpVertexUV(float2 uvOriginal, float2 size, float step30) {
     return 0.5 + (uv - 0.5) / aspect;
 }
 
-float2 MeshUV(float2 uvOriginal, float2 size, float step30) {
-    const float2 grid = float2(48.0, 36.0);
-    float2 scaled = saturate(uvOriginal) * grid;
-    float2 cell = min(floor(scaled), grid - 1.0);
-    float2 f = scaled - cell;
-    float2 corner00 = cell / grid;
-    float2 corner10 = (cell + float2(1.0, 0.0)) / grid;
-    float2 corner01 = (cell + float2(0.0, 1.0)) / grid;
-    float2 corner11 = (cell + float2(1.0, 1.0)) / grid;
 
-    float2 result;
-    if (f.x + f.y <= 1.0) {
-        float2 a = WarpVertexUV(corner00, size, step30);
-        float2 b = WarpVertexUV(corner10, size, step30);
-        float2 c = WarpVertexUV(corner01, size, step30);
-        result = (1.0 - f.x - f.y) * a + f.x * b + f.y * c;
-    } else {
-        float2 a = WarpVertexUV(corner10, size, step30);
-        float2 b = WarpVertexUV(corner01, size, step30);
-        float2 c = WarpVertexUV(corner11, size, step30);
-        result = (1.0 - f.y) * a + (1.0 - f.x) * b +
-                 (f.x + f.y - 1.0) * c;
+float2 GridPoint(uint k, float2 size, float step30) {
+    float2 uv = float2(k % 49u, k / 49u) / float2(48, 36);
+    return WarpVertexUV(uv,size);
+}
+`;
+    const compute = constants + layout + `
+Texture2D<float4> Previous : register(t3);
+Texture2D<float> LeftPCM : register(t0);
+Texture2D<float> RightPCM : register(t1);
+Texture2D<float> RelativeBands : register(t2);
+RWStructuredBuffer<float4> Wave : register(u0);
+groupshared float2 pcm[512];
+groupshared float2 positions[480];
+groupshared uint masks[2048];
+groupshared float alpha;
+
+float2 WavePoint(float left, float leftAhead, float right,
+                 float rightAhead, float2 size, float2 rotation) {
+    float x = right * leftAhead + left * rightAhead;
+    float y = right * right - leftAhead * leftAhead;
+    float2 rotated = float2(
+        x * rotation.x - y * rotation.y,
+        x * rotation.y + y * rotation.x);
+    return 0.5 * size + 0.5 * min(size.x, size.y)
+        * float2(rotated.x, -rotated.y);
+}
+
+float2 SmoothPoint(float2 below, float2 current,
+                   float2 above, float2 above2) {
+    return (-0.15 * below + 1.15 * current +
+            1.15 * above - 0.15 * above2) * 0.5;
+}
+
+float4 DotStyle(float2 size) {
+    float3 presetColor = float3(0.7, 0.3, 0.0);
+    float colorMaximum = max(max(presetColor.r, presetColor.g), presetColor.b);
+    if (colorMaximum > 0.01) presetColor /= colorMaximum;
+
+    float relativeVolume = (
+        RelativeBands.Load(int3(0, 0, 0)).r +
+        RelativeBands.Load(int3(1, 0, 0)).r +
+        RelativeBands.Load(int3(2, 0, 0)).r) * 0.333;
+    // MilkDrop's mode-5 switch attenuates only these four exact legacy
+    // texture widths. Auto-exact textures of any other width retain 1.0.
+    float textureAlpha = 1.0;
+    if (abs(size.x - 256.0) < 0.5) textureAlpha = 0.07;
+    else if (abs(size.x - 512.0) < 0.5) textureAlpha = 0.09;
+    else if (abs(size.x - 1024.0) < 0.5) textureAlpha = 0.11;
+    else if (abs(size.x - 2048.0) < 0.5) textureAlpha = 0.13;
+    float waveAlpha = saturate(
+        textureAlpha * (relativeVolume - 0.750) / (0.950 - 0.750));
+    if (waveAlpha < 0.004) waveAlpha = 0.0;
+    // Modern DrawWave rounds the vertex's RGBA after the visibility test.
+    waveAlpha = floor(waveAlpha * 255.0 + 0.5) / 255.0;
+    presetColor = floor(saturate(presetColor) * 255.0 + 0.5) / 255.0;
+
+    return float4(presetColor, waveAlpha);
+}
+
+// Each bit covers one pair. Mark the two dot footprints independently,
+// never the empty space along the chord between them.
+void MarkDot(float2 p, uint i, float2 size) {
+    float extent = size.x >= 512.0 ? 1.0 : 0.0;
+    if (any(p < -0.06 - extent) || any(p > size + 0.06)) return;
+    uint2 lo = (uint2)clamp((p - 0.56) * GRID / size, 0, 63);
+    uint2 hi = (uint2)clamp((p + 0.56 + extent) * GRID / size, 0, 63);
+    uint word = i >> 5, flag = 1u << (i & 31u);
+    [loop] for (uint x=lo.x; x<=hi.x; ++x)
+        InterlockedOr(masks[16*x + word], flag);
+    [loop] for (uint y=lo.y; y<=hi.y; ++y)
+        InterlockedOr(masks[16*(GRID+y) + word], flag);
+}
+
+` + meshShader + `
+[numthreads(512,1,1)]
+void main(uint i : SV_GroupIndex) {
+    uint gridW, gridH;
+    Previous.GetDimensions(gridW,gridH);
+    float2 gridSize = max(float2(gridW,gridH),1.0);
+    [loop] for(uint gIndex=i; gIndex<49u*37u; gIndex+=512u)
+        Wave[MESH+gIndex] = float4(GridPoint(gIndex,gridSize,max(frameStep*.5,.0001)),0,1);
+
+    // Dispatch starts with a cleared UAV. Empty masks suppress the geometry.
+    if (frameStep < 2.0 || pointCount < 35.0) return;
+    float2 size = max(viewportSize, float2(1,1));
+    uint n = min(480u, (uint)pointCount - 32u);
+    if (i == 0u) {
+        float4 style = DotStyle(size);
+        Wave[STYLE] = style;
+        alpha = style.a;
     }
-    return result;
+
+    // The vectorscope supplies the newest 576 samples. Mode 5 uses the
+    // first 480 of these and their partners 32 samples ahead.
+    if (i < n + 32u) {
+        pcm[i] = clamp(float2(LeftPCM.Load(int3(i,0,0)).r,
+                              RightPCM.Load(int3(i,0,0)).r), -1.0, 1.0) * 1.462;
+    }
+    masks[4*i]=0; masks[4*i+1]=0; masks[4*i+2]=0; masks[4*i+3]=0;
+    GroupMemoryBarrierWithGroupSync();
+
+    if (i == 0u && alpha > 0.0) {
+        const float smoothing = 0.75;
+        float2 filtered = pcm[0];
+        [loop] for (uint j=1u; j<n+32u; ++j) {
+            filtered = pcm[j] * (1.0 - smoothing) + filtered * smoothing;
+            pcm[j] = filtered;
+        }
+    }
+    GroupMemoryBarrierWithGroupSync();
+
+    if (i < n && alpha > 0.0) {
+        float sn, cs;
+        sincos(time * 0.3, sn, cs);
+        float2 a = pcm[i], b = pcm[i+32];
+        positions[i] = WavePoint(a.x,b.x,a.y,b.y,size,float2(cs,sn));
+    }
+    GroupMemoryBarrierWithGroupSync();
+
+    if (i < n && alpha > 0.0) {
+        float2 p = positions[i];
+        float2 mid = float2(-2.0,-2.0); // Last vertex has no midpoint.
+        MarkDot(p,i,size);
+        if (i+1u < n) {
+            mid = SmoothPoint(positions[i==0u ? 0u : i-1u],p,
+                              positions[i+1u],positions[min(i+2u,n-1u)]);
+            MarkDot(mid,i,size);
+        }
+        Wave[i] = float4(p,mid);
+    }
+    GroupMemoryBarrierWithGroupSync();
+    uint k = 4*i;
+    Wave[BINS+i] = asfloat(uint4(masks[k],masks[k+1],masks[k+2],masks[k+3]));
+}`;
+
+    const tile = layout + `
+StructuredBuffer<float4> Wave : register(t3);
+struct Tile {
+    float4 position : SV_POSITION;
+    nointerpolation uint4 m0 : TEXCOORD0;
+    nointerpolation uint4 m1 : TEXCOORD1;
+    nointerpolation uint4 m2 : TEXCOORD2;
+    nointerpolation uint4 m3 : TEXCOORD3;
+};
+`;
+    const vertex = tile + `
+Tile main(uint id : SV_VertexID, uint instanceId : SV_InstanceID) {
+    uint x = instanceId % GRID, y = instanceId / GRID;
+    uint col = BINS + x*4, row = BINS + (GRID+y)*4;
+    Tile t = (Tile)0;
+    t.m0 = asuint(Wave[col])   & asuint(Wave[row]);
+    t.m1 = asuint(Wave[col+1]) & asuint(Wave[row+1]);
+    t.m2 = asuint(Wave[col+2]) & asuint(Wave[row+2]);
+    t.m3 = asuint(Wave[col+3]) & asuint(Wave[row+3]);
+    float2 uv = (float2(x,y) + float2(id&1,id>>1)) / GRID;
+    t.position = float4(uv * float2(2,-2) + float2(-1,1), 0, 1);
+    if (!any(t.m0|t.m1|t.m2|t.m3))
+        t.position = float4(2,2,0,1);
+    return t;
+}`;
+
+    const pixel = constants + tile + `
+float DotCoverage(float2 p, float2 dotPosition, float2 size) {
+    float coverage = all(abs(p - dotPosition) <= 0.55) ? 1.0 : 0.0;
+    if (size.x >= 512.0) {
+        coverage += all(abs(p - (dotPosition + float2(1.0, 0.0))) <= 0.55)
+            ? 1.0 : 0.0;
+        coverage += all(abs(p - (dotPosition + float2(1.0, 1.0))) <= 0.55)
+            ? 1.0 : 0.0;
+        coverage += all(abs(p - (dotPosition + float2(0.0, 1.0))) <= 0.55)
+            ? 1.0 : 0.0;
+    }
+    return coverage;
+}
+// Count overlaps before blending, preserving the original additive sum
+// and the 0.55 px half-width even when many dots share one pixel.
+uint CountWord(float2 p, uint bits, uint baseIndex) {
+    uint count = 0u;
+    [loop] while (bits != 0u) {
+        uint j = baseIndex + firstbitlow(bits);
+        float4 pair = Wave[j];
+        count += (uint)DotCoverage(p,pair.xy,viewportSize);
+        count += (uint)DotCoverage(p,pair.zw,viewportSize);
+        bits &= bits - 1u;
+    }
+    return count;
+}
+uint CountBlock(float2 p, uint4 mask, uint baseIndex) {
+    [branch] if (!any(mask)) return 0u;
+    return CountWord(p,mask.x,baseIndex) + CountWord(p,mask.y,baseIndex+32u)
+         + CountWord(p,mask.z,baseIndex+64u) + CountWord(p,mask.w,baseIndex+96u);
+}
+float4 main(Tile t) : SV_Target {
+    float2 p = t.position.xy;
+    uint count = CountBlock(p,t.m0,0u) + CountBlock(p,t.m1,128u)
+               + CountBlock(p,t.m2,256u) + CountBlock(p,t.m3,384u);
+    float4 style = Wave[STYLE];
+    return float4(style.rgb * float(count) * style.a, 0.0);
+}`;
+
+    // Keep the visible frame clean. Save a separate copy with the vectors
+    // for the following warp. Alpha stores the exact binary coverage.
+    const fieldShader = lattice + `
+Texture2D<float4> Frame : register(t0);
+cbuffer ImageConstants : register(b0) {
+    float2 viewportSize;
+    float time;
+    float frameStep;
+};
+float4 main(float4 pos : SV_POSITION) : SV_Target {
+    float mask = MotionVectorCoverage(pos.xy,viewportSize);
+    float3 rgb = Frame.Load(int3(int2(pos.xy),0)).rgb;
+    return float4(lerp(rgb,float3(.2,.3,1.0),mask),mask);
+}`;
+    const warpShader = `
+Texture2D<float4> Prepared : register(t4);
+SamplerState LinearFilter : register(s0);
+StructuredBuffer<float4> Wave : register(t3);
+Texture2D Previous : register(t0);
+
+cbuffer FeedbackConstants : register(b0) {
+    float2 viewportSize;
+    float time;
+    float frameStep;
+};
+
+struct VS_OUTPUT {
+    float4 clipSpacePos : SV_POSITION;
+    float4 sceneSpacePos : SCENE_POS;
+    float4 texelSpacePos : TEXEL_POS;
+};
+
+int WrapIndex(int value, int size) {
+    if (value < 0) return value + size;
+    if (value >= size) return value - size;
+    return value;
 }
 
-// Recover sub-code decay in UNORM8 history at arbitrary frame rates.
-// Thresholds are in the post-decay value space. Preserve the quantization
-// floor of the native 30-Hz operation; correct only the additional stall band.
-float3 DitherDecay(float3 value, float retention, float subtraction,
-                   float nativeRetention, float nativeSubtraction, float2 pixel) {
-    if (frameStep >= 2.0) return value;
-    const float halfCode = .5 / 255.0;
-    float loss = max(1.0-retention,0.0);
-    float nativeLoss = max(1.0-nativeRetention,0.0);
-    float ceiling = loss > 1e-7
-        ? max(0.0,(halfCode*retention-subtraction)/max(loss,1e-7))
-        : (subtraction < halfCode ? 1.0 : 0.0);
-    float nativeFloor = nativeLoss > 1e-7
-        ? max(0.0,(halfCode*nativeRetention-nativeSubtraction)/max(nativeLoss,1e-7))
-        : (nativeSubtraction < halfCode ? 1.0 : 0.0);
-    if (ceiling <= nativeFloor) return value;
-    float3 aboveNative = nativeFloor > 0
-        ? smoothstep(nativeFloor,nativeFloor+1.0/255.0,value) : 1.0;
-    float3 vulnerable = aboveNative * (1.0-smoothstep(
-        ceiling,ceiling+max(ceiling*.35,1.0/255.0),value));
-    float tick = floor(time*(60.0/max(frameStep,.001)));
-    float3 noise = frac(sin(float3(
-        dot(floor(pixel),float2(12.9898,78.233))+tick*19.193,
-        dot(floor(pixel),float2(39.346,11.135))+tick*47.853,
-        dot(floor(pixel),float2(73.156,52.235))+tick*83.155))*43758.5453);
-    return value+(noise-.5)*vulnerable/255.0;
+float3 HistoryTexel(int2 pixel, int2 dimensions) {
+    pixel.x = WrapIndex(pixel.x, dimensions.x);
+    pixel.y = WrapIndex(pixel.y, dimensions.y);
+    float3 history = Previous.Load(int3(pixel, 0)).rgb;
+    float coverage = Prepared.Load(int3(pixel,0)).a;
+    return lerp(history, float3(0.2,0.3,1.0),coverage);
 }
 
+float3 HistoryWrap(float2 uv, float2 size) {
+    int2 dimensions = max(int2(size), int2(1, 1));
+    float2 texel = frac(uv) * size - 0.5;
+    int2 base = int2(floor(texel));
+    float2 fraction = frac(texel);
+    float3 top = lerp(HistoryTexel(base, dimensions),
+                      HistoryTexel(base + int2(1, 0), dimensions),
+                      fraction.x);
+    float3 bottom = lerp(HistoryTexel(base + int2(0, 1), dimensions),
+                         HistoryTexel(base + int2(1, 1), dimensions),
+                         fraction.x);
+    return lerp(top, bottom, fraction.y);
+}
+
+` + meshShader + `
+
+float2 MeshAt(uint v, float2 size, float step30) {
+    float4 data = Wave[MESH+v];
+    [branch] if (data.w == 0.0) return GridPoint(v,size,step30);
+    return data.xy;
+}
+float2 MeshUV(float2 uv, float2 size, float step30) {
+    float2 scaled = saturate(uv) * float2(48,36);
+    float2 cell = min(floor(scaled),float2(47,35));
+    float2 f = scaled - cell;
+    uint v = (uint)cell.x + (uint)cell.y * 49u;
+    bool lower = f.x + f.y <= 1.0;
+    float3 w = lower ? float3(1.0-f.x-f.y,f.x,f.y)
+                     : float3(1.0-f.y,1.0-f.x,f.x+f.y-1.0);
+    float2 a = MeshAt(lower ? v : v+1u,size,step30);
+    float2 b = MeshAt(lower ? v+1u : v+49u,size,step30);
+    float2 c = MeshAt(lower ? v+49u : v+50u,size,step30);
+    return w.x*a + w.y*b + w.z*c;
+}
 float4 main(VS_OUTPUT input) : SV_Target {
     float2 size = max(viewportSize, float2(1.0, 1.0));
-    float step30 = max(frameStep * 0.5, 0.0005);
     float2 uvOriginal = input.sceneSpacePos.xy / size;
     float2 texelUv = input.texelSpacePos.xy;
-    float2 meshUv = MeshUV(uvOriginal, size, step30);
-    float2 uv = texelUv + (meshUv - uvOriginal);
-
-    // sampler_main is bilinear-wrap. The custom shader finds the mesh-motion
-    // direction, samples three pixels along it and keeps the brightest trail.
+    float2 uv = texelUv + (MeshUV(uvOriginal,size,1.0) - uvOriginal);
     float2 delta = uv - texelUv;
-    float deltaLength = length(delta);
-    float2 direction = deltaLength > 1e-8 ? delta / deltaLength : 0.0;
-    float2 onePixel = direction / size * step30;
-    // Keep a single compiled copy of the manual bilinear history sampler.
-    // Five written-out calls made FXC inline the complete path five times.
-    float2 historyUv[5] = {
-        uv, uv - onePixel, uv + onePixel,
-        uv + onePixel * 2.0, uv + onePixel * 3.0
-    };
-    float3 historySample[5];
-    [fastopt]
-    for (int sample = 0; sample < 5; ++sample)
-        historySample[sample] = HistoryWrap(historyUv[sample], size);
-    float3 result = historySample[0];
-    result = max(result, historySample[1] *
-                         pow(0.90, step30));
-    result = max(result, historySample[2] *
-                         pow(0.97, step30));
-    result = max(result, historySample[3] *
-                         pow(0.97, step30));
-    result = max(result, historySample[4] *
-                         pow(0.90, step30));
-    result *= pow(0.92, step30);
-    result=DitherDecay(result,pow(.92,step30),0,.92,0,input.sceneSpacePos.xy);
-    return float4(saturate(result), 1.0);
+    float len = length(delta);
+    float2 v = len > 1e-8 ? (delta / len) / size : 0.0;
+
+    // Keep the full five samples on every draw. Only saved steps feed
+    // back into the nonlinear maximum, so previews need no dithering.
+    float2 p = frac(uv)*size;
+    float3 result = 0.0;
+    // Leave 3 pixels for the longest ray and 0.5 for its bilinear footprint.
+    // At a seam, wrap the four texels individually as in 0.7.823.
+    [branch] if (all(min(p,size-p)>3.52)) {
+        result = Prepared.SampleLevel(LinearFilter,frac(uv),0).rgb;
+        result = max(result,Prepared.SampleLevel(LinearFilter,frac(uv-v),0).rgb*.90);
+        result = max(result,Prepared.SampleLevel(LinearFilter,frac(uv+v),0).rgb*.97);
+        result = max(result,Prepared.SampleLevel(LinearFilter,frac(uv+2.0*v),0).rgb*.97);
+        result = max(result,Prepared.SampleLevel(LinearFilter,frac(uv+3.0*v),0).rgb*.90);
+    } else {
+        [loop] for (int tap = -1; tap <= 3; ++tap) {
+            float weight = tap == 0 ? 1.0 : (tap == -1 || tap == 3 ? 0.90 : 0.97);
+            result = max(result, HistoryWrap(uv + float(tap)*v,size) * weight);
+        }
+    }
+    result *= 0.92;
+    if (frameStep < 2.0)
+        result = lerp(Previous.Load(int3(int2(input.clipSpacePos.xy),0)).rgb,
+                      result, frameStep * 0.5);
+    return float4(saturate(result),1.0);
 }`;
 
     const compShader = `
@@ -393,15 +426,20 @@ float4 main(PSInput input) : SV_Target {
     return float4(saturate(result * 1.7), 1.0);
 }`;
 
-    // Return the source settings and the ordinary CreateAsync renderer.
     return {
         name: "0132",
         sourceId: 5, // VisSourceType.Vectorscope
         source,
         updateIntervalMs,
         renderer: {
-            shader,
-            feedback: warpShader,
+            compute: { shader: compute, count: meshOffset + 49 * 37, groups: 1 },
+            geometry: [{
+                vertex, pixel, topology: 'triangle-strip', vertexCount: 4, instanceCount: 64 * 64
+            }],
+            passes: [{ shader: fieldShader, input: "frame" }],
+            feedbackIntervalMs: 1000 / 30,
+            feedbackPreview: true,
+            feedback: { shader: warpShader, inputs: [0] },
             post: compShader
         }
     };

@@ -23,6 +23,8 @@ float4 _c17; // .x = bass_smooth, .y = mid_smooth, .z = treb_smooth, .w = vol_sm
 float4 _c18; // .x = vis_intensity, .y = vis_shift, .z = vis_version; .w = FFT Hz reference
 float4 _c19; // .x = colshift_hue, .y = colshift_saturation, .z = colshift_brightness; .w = unused
 float4 _c20; // .x = gamma_adj, .y = echo_alpha, .z = echo_inv_zoom, .w = echo_orient
+float4 _c21; // .xy = game controller left stick, .zw = right stick (-1..1, +y = up)
+float4 _c22; // .x = left trigger, .y = right trigger (0..1); .z = controller connected (0/1); .w = button bitmask
 float4 _qa;  // q vars bank 1 [q1-q4]
 float4 _qb;  // q vars bank 2 [q5-q8]
 float4 _qc;  // q vars bank 3 [q9-q12]
@@ -191,6 +193,17 @@ float4x3 rot_rand4;
 #define echo_alpha_param _c20.y
 #define echo_inv_zoom _c20.z
 #define echo_orient_param _c20.w
+#define pad_lstick _c21.xy
+#define pad_rstick _c21.zw
+#define pad_lx _c21.x
+#define pad_ly _c21.y
+#define pad_rx _c21.z
+#define pad_ry _c21.w
+#define pad_triggers _c22.xy
+#define pad_lt _c22.x
+#define pad_rt _c22.y
+#define pad_connected _c22.z
+#define pad_buttons _c22.w
 
 #define GetMain(uv) (tex2D(sampler_main, uv).xyz)
 #define GetPixel(uv) (tex2D(sampler_main, uv).xyz)
@@ -205,6 +218,9 @@ float4x3 rot_rand4;
 #define GetWaveLeft(p) (tex2D(sampler_wave, float2(saturate((p)), 0.25)).x)
 #define GetWaveRight(p) (tex2D(sampler_wave, float2(saturate((p)), 0.75)).x)
 #define GetWave(p) ((GetWaveLeft(p) + GetWaveRight(p)) * 0.5)
+
+// Bits: 0 = A, 1 = B, 2 = X, 3 = Y, 4 = LB, 5 = RB, 6 = LS, 7 = RS, 8 = View, 9 = Menu, 10 = Up, 11 = Down, 12 = Left, 13 = Right.
+#define GetPadButton(n) (fmod(floor(pad_buttons / exp2(n)), 2.0))
 
 #define lum(x) (dot(x, float3(0.32, 0.49, 0.29)))
 float3 shiftHSV(float3 c)

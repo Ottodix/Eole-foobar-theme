@@ -110,7 +110,7 @@ class ButtonObject {
      */
     State = undefined; // (boolean) (read, write)
     /**
-     * Assigns click handler function. See also global callback 'on_button_click'
+     * Assigns click handler function. See also global callback {@link module:Callbacks.on_button_click on_button_click}
      * @type {function()}
      * @example
      * let b = window.CreateButton(100, 100, "1.png", null);

@@ -3,6 +3,8 @@
  * <div class="doc-note warning"><b>Direct2D 1.1 or later is required.</b><br>
  * Minimum OS requirements: Windows 8+ or Windows 7 Service Pack 1 with the Platform Update for Windows 7 installed.<br></div>
  *
+ * Resource factories such as {@link d2d.Font Font}, {@link d2d.Brush Brush}, {@link d2d.StrokeStyle StrokeStyle}, {@link d2d.TextLayout TextLayout} and {@link d2d.CreateImage CreateImage} throw on creation failure.
+ * {@link d2d.Image Image}, {@link d2d.LoadSVG LoadSVG} and {@link d2d.Effect Effect} return null for ordinary load/creation failures (invalid arguments or unavailable resources can still throw).
  * @namespace
  * @worker
  */
@@ -10,21 +12,21 @@ let d2d = {
 
     /**
      * Creates a drawing brush of the specified type. The meaning of the brush's input parameters depends on its type.<br>
-     * For type == {@link module:Flags.BrushType BrushType.Solid}:<br>
-     * - param1: brush colour in ARGB<br>
-     * For type == {@link module:Flags.BrushType BrushType.LinearGradient}:<br>
-     * - param1: start point coords of linear gradient in form of Array(2) (for ex.: [0, 0])<br>
-     * - param2: end point coords of linear gradient in form of Array(2) (for ex.: [100, 0])<br>
-     * - param3: gradient stops specified as an array with alternating position and color values for each stop (for ex.: [0.0, 0xFF000000, 0.5, 0xFFFF0000, 1.0, 0xFFFFFFFF])<br>
-     * - param4: wrap mode responsible for how the gradient is repeated when drawing. See {@link module:Flags.BrushWrapMode BrushWrapMode}. Default is {@link module:Flags.BrushWrapMode BrushWrapMode.Tile}<br>
-     * For type == {@link module:Flags.BrushType BrushType.RadialGradient}:<br>
-     * - param1: center point coords of radial gradient in form of Array(2) (for ex.: [50, 50])<br>
-     * - param2: radius values for X and Y axes in form of Array(2) (for ex.: [50, 50])<br>
-     * - param3: gradient stops specified as an array with alternating position and color values for each stop (for ex.: [0.0, 0xFF000000, 0.5, 0xFFFF0000, 1.0, 0xFFFFFFFF])<br>
-     * - param4: wrap mode responsible for how the gradient is repeated when drawing. See {@link module:Flags.BrushWrapMode BrushWrapMode}. Default is {@link module:Flags.BrushWrapMode BrushWrapMode.Tile}<br>
-     * For type == {@link module:Flags.BrushType BrushType.Bitmap}:<br>
-     * - param1: {@link D2DBitmap D2DBitmap} object used for drawing by brush<br>
-     * - param2: wrap mode responsible for how the image is repeated when drawing. See {@link module:Flags.BrushWrapMode BrushWrapMode}
+     * For <b>type</b> == {@link module:Flags.BrushType BrushType.Solid}:<br>
+     * - <b>param1</b>: brush colour in ARGB<br>
+     * For <b>type</b> == {@link module:Flags.BrushType BrushType.LinearGradient}:<br>
+     * - <b>param1</b>: start point coords of linear gradient in form of Array(2) (for ex.: [0, 0])<br>
+     * - <b>param2</b>: end point coords of linear gradient in form of Array(2) (for ex.: [100, 0])<br>
+     * - <b>param3</b>: gradient stops specified as an array with alternating position and color values for each stop (for ex.: [0.0, 0xFF000000, 0.5, 0xFFFF0000, 1.0, 0xFFFFFFFF])<br>
+     * - <b>param4</b>: wrap mode responsible for how the gradient is repeated when drawing. See {@link module:Flags.BrushWrapMode BrushWrapMode}. Default is {@link module:Flags.BrushWrapMode BrushWrapMode.Tile}<br>
+     * For <b>type</b> == {@link module:Flags.BrushType BrushType.RadialGradient}:<br>
+     * - <b>param1</b>: center point coords of radial gradient in form of Array(2) (for ex.: [50, 50])<br>
+     * - <b>param2</b>: radius values for X and Y axes in form of Array(2) (for ex.: [50, 50])<br>
+     * - <b>param3</b>: gradient stops specified as an array with alternating position and color values for each stop (for ex.: [0.0, 0xFF000000, 0.5, 0xFFFF0000, 1.0, 0xFFFFFFFF])<br>
+     * - <b>param4</b>: wrap mode responsible for how the gradient is repeated when drawing. See {@link module:Flags.BrushWrapMode BrushWrapMode}. Default is {@link module:Flags.BrushWrapMode BrushWrapMode.Tile}<br>
+     * For <b>type</b> == {@link module:Flags.BrushType BrushType.Bitmap}:<br>
+     * - <b>param1</b>: {@link D2DBitmap D2DBitmap} object used for drawing by brush<br>
+     * - <b>param2</b>: wrap mode responsible for how the image is repeated when drawing. See {@link module:Flags.BrushWrapMode BrushWrapMode}
      * 
      * @param {BrushType} type
      * @param {*} param1
@@ -33,7 +35,7 @@ let d2d = {
      * @param {*=} [param4=undefined]
      * @return {D2DBrush} Brush object used in Draw/Fill methods
      * 
-     * @throws {Error} If the Direct2D host is unavailable, Direct2D resources have not been initialized, or the brush parameters are invalid.
+     * @throws {Error} If the Direct2D host is unavailable, resources have not been initialized, brush parameters are invalid, or brush creation fails.
      * @sourceFile ../../component/samples/basic/Brushes.js
      * @worker
      */
@@ -42,11 +44,11 @@ let d2d = {
     /**
      * Creates a reusable Direct2D stroke style for line and outline drawing.<br>
      * The style controls start/end/dash caps, line joins, miter limit, dash pattern and dash offset.<br>
-     * Performance note: create commonly used styles once and reuse them from {@link module:Callbacks.on_paint on_paint}.<br><div class="doc-note"><b>Dotted strokes:</b> when <b>dashCap</b> is omitted, {@link DashStyle.Dot DashStyle.Dot}, {@link DashStyle.DashDot DashStyle.DashDot} and {@link DashStyle.DashDotDot DashStyle.DashDotDot} automatically use {@link CapStyle.Round CapStyle.Round}. Setting <b>dashStyle</b> to {@link DashStyle.Dot DashStyle.Dot} in {@link d2d.StrokeStyle StrokeStyle} therefore matches the {@link DashStyle.Dot DashStyle.Dot} drawing-method shorthand. An explicitly supplied <b>dashCap</b> is preserved, including {@link CapStyle.Flat CapStyle.Flat}. See {@link https://learn.microsoft.com/en-us/windows/win32/api/d2d1/ne-d2d1-d2d1_dash_style Microsoft: D2D1_DASH_STYLE} and {@link https://learn.microsoft.com/en-us/windows/win32/api/d2d1/ne-d2d1-d2d1_cap_style Microsoft: D2D1_CAP_STYLE}.</div>
+     * Performance note: create commonly used styles once and reuse them from {@link module:Callbacks.on_paint on_paint}.<br><div class="doc-note"><b>Dotted strokes:</b> when {@link D2DStrokeStyleOptions.dashCap dashCap} is omitted, {@link DashStyle.Dot DashStyle.Dot}, {@link DashStyle.DashDot DashStyle.DashDot} and {@link DashStyle.DashDotDot DashStyle.DashDotDot} automatically use {@link CapStyle.Round CapStyle.Round}. Setting {@link D2DStrokeStyleOptions.dashStyle dashStyle} to {@link DashStyle.Dot DashStyle.Dot} in {@link d2d.StrokeStyle StrokeStyle} therefore matches the {@link DashStyle.Dot DashStyle.Dot} drawing-method shorthand. An explicitly supplied {@link D2DStrokeStyleOptions.dashCap dashCap} is preserved, including {@link CapStyle.Flat CapStyle.Flat}. See {@link https://learn.microsoft.com/en-us/windows/win32/api/d2d1/ne-d2d1-d2d1_dash_style Microsoft: D2D1_DASH_STYLE} and {@link https://learn.microsoft.com/en-us/windows/win32/api/d2d1/ne-d2d1-d2d1_cap_style Microsoft: D2D1_CAP_STYLE}.</div>
      *
      * @param {D2DStrokeStyleOptions=} [options={}] Stroke appearance options. Omitted properties use the defaults documented by {@link D2DStrokeStyleOptions D2DStrokeStyleOptions}.
      * @return {D2DStrokeStyle}
-     * @throws {Error} If the Direct2D host is unavailable, Direct2D resources have not been initialized, or the stroke-style options are invalid.
+     * @throws {Error} If the Direct2D host is unavailable, resources have not been initialized, the options are invalid, or Direct2D cannot create the stroke style.
      * @sourceFile ../../component/samples/d2d/StrokeStyle.js
      * @worker
      */
@@ -56,7 +58,7 @@ let d2d = {
      * @param {number} w
      * @param {number} h
      * @return {D2DBitmap}
-     * @throws {Error} If the Direct2D host is unavailable or Direct2D resources have not been initialized.
+     * @throws {Error} If the Direct2D host is unavailable, resources have not been initialized, or bitmap creation fails.
      * @worker
      */
     CreateImage: function (w, h) { }, // (D2DBitmap)
@@ -73,9 +75,9 @@ let d2d = {
      *   "rgba32"  32bpp RGBA<br>
      *   "bgr24"   24bpp BGR<br>
      *   "rgb24"   24bpp RGB<br>
-     * @returns {D2DBitmap} null if was an error (for example pixelData array length is not suitable for the specified parameters)
+     * @returns {D2DBitmap} The created bitmap; never null for a failed creation.
      * 
-     * @throws {Error} If the Direct2D host is unavailable, Direct2D resources have not been initialized, or <b>data</b> is not a non-empty <b>Uint8Array</b>.
+     * @throws {Error} If the Direct2D host is unavailable, resources have not been initialized, <b>pixelData</b> is not a non-empty Uint8Array, the pixel data/format is invalid, or bitmap creation fails.
      * @sourceFile ../../component/samples/basic/CreateImageFromPixelData.js
      * @worker
      */
@@ -90,11 +92,31 @@ let d2d = {
      * @param {string} name
      * @param {number} size_px See {@link module:Helpers.Point2Pixel Point2Pixel} function for conversions
      * @param {number=} [style=0] See {@link module:Flags.FontStyle FontStyle} flags
-     * @return {?D2DFont} null, if font is not present.
-     * @throws {Error} If the Direct2D host is unavailable or Direct2D resources have not been initialized.
+     * @return {D2DFont} The created font; creation failures are exceptions, not null.
+     * @throws {Error} If the Direct2D host is unavailable, resources have not been initialized, or font creation fails.
      * @worker
      */
     Font: function (name, size_px, style) { }, // (D2DFont) [, style]
+
+    /**
+     * Creates a persistent DirectWrite text layout. The layout keeps its own text and formatting;
+     * the source {@link D2DFont} can be released after creation. Create once, then reuse from {@link module:Callbacks.on_paint on_paint}.
+     * Set {@link D2DTextLayout#MaxWidth D2DTextLayout.MaxWidth} when the panel is resized rather than calling {@link d2d.TextLayout TextLayout} repeatedly.
+     * Measurement and hit-test coordinates are local to the layout origin (0, 0).
+     *
+     * Text positions and {@link D2DTextLayout#Length D2DTextLayout.Length} are UTF-16 code-unit offsets, not Unicode code-point indices.
+     * Layouts work in panels and Workers but cannot be cloned or transferred between them.
+     *
+     * @param {string} text Text to lay out, including any newline characters.
+     * @param {D2DFont} font Source font; its original settings are not mutated.
+     * @param {number} width Non-negative layout width.
+     * @param {number} height Non-negative maximum layout height.
+     * @return {D2DTextLayout} Reusable native DirectWrite layout.
+     * @throws {Error} If the Direct2D host is unavailable, Direct2D resources have not been initialized, the font or dimensions are invalid, or DirectWrite cannot create the layout.
+     * @sourceFile ../../component/samples/d2d/TextLayout.js
+     * @worker
+     */
+    TextLayout: function (text, font, width, height) { },
 
     /**
      * Load image from file.<br>
@@ -151,7 +173,7 @@ let d2d = {
      * Relative filesystem paths are resolved as described in {@link utils.ReadTextFile}. Raw SVG/XML strings are used as-is.
      *
      * @param {string} path_or_xml string containing SVG file path or raw XML
-     * @param {number=} [max_width=0] If specified rasterizes with width = max_width and height according to the proportions, otherwise uses "width" and "height" attributes in SVG header if exist
+     * @param {number=} [max_width=0] If specified rasterizes with width = <b>max_width</b> and height according to the proportions, otherwise uses "width" and "height" attributes in SVG header if exist
      * @return {?D2DBitmap} Rasterized bitmap, null in case of error
      * 
      * @throws {Error} If the Direct2D host is unavailable or Direct2D resources have not been initialized.
@@ -172,8 +194,8 @@ let d2d = {
     /**
      * Creates Direct2D effect.<br>
      * @param {string} CLSID CLSID of Direct2D effect. See {@link module:Effects Effects} for effects' CLSID.
-     * @return {D2DEffect}
-     * @throws {Error} If the Direct2D host is unavailable or Direct2D resources have not been initialized.
+     * @return {?D2DEffect} The created effect, or null when Direct2D cannot create the requested effect.
+     * @throws {Error} If the Direct2D host is unavailable, resources have not been initialized, or the <b>CLSID</b> argument cannot be parsed.
      * @worker
      */
     Effect: function (CLSID) { },
@@ -189,14 +211,14 @@ let d2d = {
      * @param {string} [target="ps_4_0"] A string that specifies the shader target or set of shader features to compile against.<br>
      * The shader target can be shader model 2, shader model 3, shader model 4, or shader model 5.<br>
      * For full target list see {@link https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/specifying-compiler-targets}<br>
-     * Default value: "ps_4_0".
+     * Default value: "<b>ps_4_0</b>".
      * @param {D2DCompileFlags} [flags=0x8008] Affects compiler flags. {@link module:Flags.D2DCompileFlags D2DCompileFlags}<br>
      * For flags values see: {@link https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/d3dcompile-constants}<br>
-     * <b>Default value</b>: D3DCOMPILE_OPTIMIZATION_LEVEL3 | D3DCOMPILE_PACK_MATRIX_ROW_MAJOR<br>
-     * <b>Example for debug build</b>: D3DCOMPILE_DEBUG | D3DCOMPILE_SKIP_OPTIMIZATION | D3DCOMPILE_ALL_RESOURCES_BOUND | D3DCOMPILE_PACK_MATRIX_ROW_MAJOR
+     * <b>Default value</b>: {@link module:Flags.D2DCompileFlags.D3DCOMPILE_OPTIMIZATION_LEVEL3 D3DCOMPILE_OPTIMIZATION_LEVEL3} | {@link module:Flags.D2DCompileFlags.D3DCOMPILE_PACK_MATRIX_ROW_MAJOR D3DCOMPILE_PACK_MATRIX_ROW_MAJOR}<br>
+     * <b>Example for debug build</b>: {@link module:Flags.D2DCompileFlags.D3DCOMPILE_DEBUG D3DCOMPILE_DEBUG} | {@link module:Flags.D2DCompileFlags.D3DCOMPILE_SKIP_OPTIMIZATION D3DCOMPILE_SKIP_OPTIMIZATION} | {@link module:Flags.D2DCompileFlags.D3DCOMPILE_ALL_RESOURCES_BOUND D3DCOMPILE_ALL_RESOURCES_BOUND} | {@link module:Flags.D2DCompileFlags.D3DCOMPILE_PACK_MATRIX_ROW_MAJOR D3DCOMPILE_PACK_MATRIX_ROW_MAJOR}
      * @return {D2DCompileInfo} Result of compiling shader source. HLSL compiler failures return a nonempty {@link D2DCompileInfo#Error D2DCompileInfo.Error} field; inspect it before using {@link D2DCompileInfo#Code D2DCompileInfo.Code}.
      * @throws {Error} If the Direct2D host is unavailable or Direct2D resources have not been initialized.
-     * @see d2d.CompileAsync
+     * @see {@link d2d.CompileAsync}
      * @example
      * include(`${fb.ComponentPath}\\docs\\Effects.js`);
      * 
@@ -245,27 +267,27 @@ let d2d = {
 
     /**
      * Compiles HLSL <b>asynchronously</b> on JSplitter's shared background
-     * thread pool, without blocking the panel or Worker JavaScript thread.
+     * thread pool, without blocking the panel or {@link Worker} JavaScript thread.
      * Arguments and defaults are identical to {@link d2d.Compile Compile}.
      * Returns a Promise resolving to {@link D2DCompileInfo} with a
-     * <b>Uint8Array Code</b> and <b>string Error</b>.
+     * <b>Uint8Array</b> in {@link D2DCompileInfo#Code D2DCompileInfo.Code} and a string in {@link D2DCompileInfo#Error D2DCompileInfo.Error}.
      * An HLSL compilation error <b>resolves</b> with a nonempty {@link D2DCompileInfo#Error D2DCompileInfo.Error},
-     * just like synchronous Compile(); setup or task failures <b>reject</b>
+     * as with {@link d2d.Compile Compile}. Setup or task failures <b>reject</b>
      * the Promise. This differs from {@link vis.CreateAsync}, whose shader
      * compilation failures reject its Promise.
      *
      * The produced DXBC can be reused in {@link vis.CreateAsync} or in a
-     * Direct2D CustomShader effect. Explicit {@link d2d.CompileAsync CompileAsync} calls compile
+     * Direct2D {@link module:Effects.Effects.CustomShader CustomShader} effect. Explicit {@link d2d.CompileAsync CompileAsync} calls compile
      * on every call and do not use the automatic shader cache exposed by
-     * {@link vis.ShaderCacheStats}; that cache is for {@link vis.CreateAsync CreateAsync} HLSL stages.
-     * The method also works inside a Worker when Direct2D is available there.
+     * {@link vis.ShaderCacheStats}. Passing the resulting DXBC to {@link vis.CreateAsync CreateAsync} uses that cache.
+     * The method also works inside a {@link Worker} when Direct2D is available there.
      * @param {string} source Shader source code (ASCII HLSL code).
      * @param {string} [entryPoint="main"] HLSL entry point.
      * @param {string} [target="ps_4_0"] Compiler target/profile. See {@link https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/specifying-compiler-targets}.
      * @param {D2DCompileFlags} [flags=0x8008] D3DCompile flags, as for {@link d2d.Compile Compile}. See {@link module:Flags.D2DCompileFlags D2DCompileFlags}.
      * @returns {Promise<D2DCompileInfo>} Promise resolving to compiled bytecode or a compiler error.
-     * @see d2d.Compile
-     * @see vis.CreateAsync
+     * @see {@link d2d.Compile}
+     * @see {@link vis.CreateAsync}
      * @example
      * // HLSL stored in shaderSource; safe to run while the panel paints.
      * async function prepareShader() {

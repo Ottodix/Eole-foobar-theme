@@ -283,7 +283,7 @@ class HtmlNode {
     /**
      * First child node.<br>
      * <b>Important</b>: this can be a text node or comment, not necessarily an element.<br>
-     * Whitespace-only text nodes are preserved. Use JSON.stringify(node.textContent) while debugging if you need to see line breaks, tabs, and spaces explicitly.
+     * Whitespace-only text nodes are preserved. Pass {@link HtmlNode#textContent HtmlNode.textContent} to <b>JSON.stringify</b> while debugging if you need to see line breaks, tabs, and spaces explicitly.
      *
      * Use {@link HtmlNode#children children}[0] or {@link HtmlNode#querySelector querySelector}
      * when you need an element.

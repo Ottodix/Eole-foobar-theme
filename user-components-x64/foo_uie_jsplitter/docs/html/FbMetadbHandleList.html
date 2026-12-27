@@ -4,229 +4,487 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>FbMetadbHandleList — JSplitter API</title>
+    <script>try { var mode = localStorage.getItem('jsplitter-docgen-theme'); if (mode === 'dark' || mode === 'light') document.documentElement.dataset.theme = mode; } catch (_) {}</script>
     <link rel="stylesheet" href="assets/style.css">
+    <script defer src="assets/search-data.js"></script>
+    <script src="assets/sidebar.js"></script>
+    <noscript><style>.search-box { display: none; }</style></noscript>
 </head>
-<body>
+<body id="top">
     <aside class="sidebar">
-        <a class="brand" href="index.html">JSplitter API</a>
+        <div class="brand-row">
+            <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#08776f"/><path d="M7 14v4m4.5-9v14M16 6v20m4.5-15v10M25 14v4" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>JSplitter <span>API</span></a>
+            <button class="theme" type="button" hidden aria-label="Change color theme"></button>
+            <button class="menu-toggle" type="button" hidden aria-label="Navigation" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h16M2 10h16M2 16h16"/></svg></button>
+        </div>
         <div class="search-box">
-            <input id="doc-search" type="search" placeholder="Search API" autocomplete="off">
+            <svg class="search-icon" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5"/></svg>
+            <input id="doc-search" type="search" placeholder="Search API" aria-label="Search API" aria-controls="search-results" autocomplete="off" spellcheck="false"><kbd hidden>/</kbd>
             <div id="search-results" class="search-results" hidden></div>
         </div>
-        <nav class="nav-groups">
+        <nav class="nav-groups" aria-label="API navigation">
             <div class="nav-page-tree" data-nav-root="__globals__">
-        <a class="nav-link nav-page-link" href="globals.html">Globals</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Globals members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="globals.html">Globals</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div>
             <div class="nav-group"><div class="nav-title">Namespaces</div><div class="nav-page-tree" data-nav-root="console">
-        <a class="nav-link nav-page-link" href="console.html">console</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle console members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="console.html">console</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="d2d">
-        <a class="nav-link nav-page-link" href="d2d.html">d2d</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle d2d members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="d2d.html">d2d</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="fb">
-        <a class="nav-link nav-page-link" href="fb.html">fb</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle fb members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="fb.html">fb</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="gdi">
-        <a class="nav-link nav-page-link" href="gdi.html">gdi</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle gdi members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="gdi.html">gdi</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="http">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle http members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="http.html">http</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="performance">
-        <a class="nav-link nav-page-link" href="performance.html">performance</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle performance members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="performance.html">performance</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="plman">
-        <a class="nav-link nav-page-link" href="plman.html">plman</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle plman members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="plman.html">plman</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="utils">
-        <a class="nav-link nav-page-link" href="utils.html">utils</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle utils members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="utils.html">utils</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="vis">
-        <a class="nav-link nav-page-link" href="vis.html">vis</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle vis members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="vis.html">vis</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="window">
-        <a class="nav-link nav-page-link" href="window.html">window</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle window members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="window.html">window</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="zip">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle zip members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="zip.html">zip</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div></div><div class="nav-group"><div class="nav-title">Classes</div><div class="nav-page-tree" data-nav-root="ActiveXObject">
-        <a class="nav-link nav-page-link" href="ActiveXObject.html">ActiveXObject</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ActiveXObject members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ActiveXObject.html">ActiveXObject</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="BinaryReader">
-        <a class="nav-link nav-page-link" href="BinaryReader.html">BinaryReader</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle BinaryReader members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="BinaryReader.html">BinaryReader</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="BinaryWriter">
-        <a class="nav-link nav-page-link" href="BinaryWriter.html">BinaryWriter</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle BinaryWriter members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="BinaryWriter.html">BinaryWriter</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="BroadcastChannel">
-        <a class="nav-link nav-page-link" href="BroadcastChannel.html">BroadcastChannel</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle BroadcastChannel members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="BroadcastChannel.html">BroadcastChannel</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="ButtonObject">
-        <a class="nav-link nav-page-link" href="ButtonObject.html">ButtonObject</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ButtonObject members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ButtonObject.html">ButtonObject</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="ContextMenuManager">
-        <a class="nav-link nav-page-link" href="ContextMenuManager.html">ContextMenuManager</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ContextMenuManager members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ContextMenuManager.html">ContextMenuManager</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="D2DBitmap">
-        <a class="nav-link nav-page-link" href="D2DBitmap.html">D2DBitmap</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DBitmap members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DBitmap.html">D2DBitmap</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="D2DBrush">
-        <a class="nav-link nav-page-link" href="D2DBrush.html">D2DBrush</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DBrush members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DBrush.html">D2DBrush</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="D2DCompileInfo">
-        <a class="nav-link nav-page-link" href="D2DCompileInfo.html">D2DCompileInfo</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DCompileInfo members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DCompileInfo.html">D2DCompileInfo</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="D2DEffect">
-        <a class="nav-link nav-page-link" href="D2DEffect.html">D2DEffect</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DEffect members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DEffect.html">D2DEffect</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="D2DFont">
-        <a class="nav-link nav-page-link" href="D2DFont.html">D2DFont</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DFont members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DFont.html">D2DFont</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="D2DGraphics">
-        <a class="nav-link nav-page-link" href="D2DGraphics.html">D2DGraphics</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DGraphics members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DGraphics.html">D2DGraphics</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="D2DStrokeStyle">
-        <a class="nav-link nav-page-link" href="D2DStrokeStyle.html">D2DStrokeStyle</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DStrokeStyle members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DStrokeStyle.html">D2DStrokeStyle</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DTextLayout">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DTextLayout members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DTextLayout.html">D2DTextLayout</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="DriveInfo">
-        <a class="nav-link nav-page-link" href="DriveInfo.html">DriveInfo</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle DriveInfo members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="DriveInfo.html">DriveInfo</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="DropTargetAction">
-        <a class="nav-link nav-page-link" href="DropTargetAction.html">DropTargetAction</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle DropTargetAction members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="DropTargetAction.html">DropTargetAction</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="Enumerator">
-        <a class="nav-link nav-page-link" href="Enumerator.html">Enumerator</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Enumerator members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="Enumerator.html">Enumerator</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="ErrorEvent">
-        <a class="nav-link nav-page-link" href="ErrorEvent.html">ErrorEvent</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ErrorEvent members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ErrorEvent.html">ErrorEvent</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="Event">
-        <a class="nav-link nav-page-link" href="Event.html">Event</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Event members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="Event.html">Event</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="EventTarget">
-        <a class="nav-link nav-page-link" href="EventTarget.html">EventTarget</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle EventTarget members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="EventTarget.html">EventTarget</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbAudioChunk">
-        <a class="nav-link nav-page-link" href="FbAudioChunk.html">FbAudioChunk</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbAudioChunk members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbAudioChunk.html">FbAudioChunk</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbFileInfo">
-        <a class="nav-link nav-page-link" href="FbFileInfo.html">FbFileInfo</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbFileInfo members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbFileInfo.html">FbFileInfo</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbMetadbHandle">
-        <a class="nav-link nav-page-link" href="FbMetadbHandle.html">FbMetadbHandle</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbMetadbHandle members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbMetadbHandle.html">FbMetadbHandle</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbMetadbHandleList">
-        <a class="nav-link nav-page-link active" href="FbMetadbHandleList.html">FbMetadbHandleList</a>
+        <div class="nav-page-row active">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbMetadbHandleList members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link active" href="FbMetadbHandleList.html">FbMetadbHandleList</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbPlaybackQueueItem">
-        <a class="nav-link nav-page-link" href="FbPlaybackQueueItem.html">FbPlaybackQueueItem</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbPlaybackQueueItem members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbPlaybackQueueItem.html">FbPlaybackQueueItem</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbPlayingItemLocation">
-        <a class="nav-link nav-page-link" href="FbPlayingItemLocation.html">FbPlayingItemLocation</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbPlayingItemLocation members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbPlayingItemLocation.html">FbPlayingItemLocation</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbPlaylistRecycler">
-        <a class="nav-link nav-page-link" href="FbPlaylistRecycler.html">FbPlaylistRecycler</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbPlaylistRecycler members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbPlaylistRecycler.html">FbPlaylistRecycler</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbProfiler">
-        <a class="nav-link nav-page-link" href="FbProfiler.html">FbProfiler</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbProfiler members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbProfiler.html">FbProfiler</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbTitleFormat">
-        <a class="nav-link nav-page-link" href="FbTitleFormat.html">FbTitleFormat</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbTitleFormat members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbTitleFormat.html">FbTitleFormat</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbTooltip">
-        <a class="nav-link nav-page-link" href="FbTooltip.html">FbTooltip</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbTooltip members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbTooltip.html">FbTooltip</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbUiSelectionHolder">
-        <a class="nav-link nav-page-link" href="FbUiSelectionHolder.html">FbUiSelectionHolder</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbUiSelectionHolder members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbUiSelectionHolder.html">FbUiSelectionHolder</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbWindow">
-        <a class="nav-link nav-page-link" href="FbWindow.html">FbWindow</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbWindow members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbWindow.html">FbWindow</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="GdiBitmap">
-        <a class="nav-link nav-page-link" href="GdiBitmap.html">GdiBitmap</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiBitmap members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiBitmap.html">GdiBitmap</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="GdiBrush">
-        <a class="nav-link nav-page-link" href="GdiBrush.html">GdiBrush</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiBrush members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiBrush.html">GdiBrush</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="GdiFont">
-        <a class="nav-link nav-page-link" href="GdiFont.html">GdiFont</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiFont members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiFont.html">GdiFont</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="GdiGraphics">
-        <a class="nav-link nav-page-link" href="GdiGraphics.html">GdiGraphics</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiGraphics members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiGraphics.html">GdiGraphics</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="GdiRawBitmap">
-        <a class="nav-link nav-page-link" href="GdiRawBitmap.html">GdiRawBitmap</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiRawBitmap members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiRawBitmap.html">GdiRawBitmap</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="HtmlDocument">
-        <a class="nav-link nav-page-link" href="HtmlDocument.html">HtmlDocument</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle HtmlDocument members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="HtmlDocument.html">HtmlDocument</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="HtmlNode">
-        <a class="nav-link nav-page-link" href="HtmlNode.html">HtmlNode</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle HtmlNode members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="HtmlNode.html">HtmlNode</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HttpTask">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle HttpTask members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="HttpTask.html">HttpTask</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="MainMenuManager">
-        <a class="nav-link nav-page-link" href="MainMenuManager.html">MainMenuManager</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle MainMenuManager members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="MainMenuManager.html">MainMenuManager</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="MenuObject">
-        <a class="nav-link nav-page-link" href="MenuObject.html">MenuObject</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle MenuObject members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="MenuObject.html">MenuObject</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="MessageEvent">
-        <a class="nav-link nav-page-link" href="MessageEvent.html">MessageEvent</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle MessageEvent members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="MessageEvent.html">MessageEvent</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="PanelObject">
-        <a class="nav-link nav-page-link" href="PanelObject.html">PanelObject</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle PanelObject members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="PanelObject.html">PanelObject</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="PerformanceObserver">
-        <a class="nav-link nav-page-link" href="PerformanceObserver.html">PerformanceObserver</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle PerformanceObserver members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="PerformanceObserver.html">PerformanceObserver</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="PerformanceObserverEntryList">
-        <a class="nav-link nav-page-link" href="PerformanceObserverEntryList.html">PerformanceObserverEntryList</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle PerformanceObserverEntryList members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="PerformanceObserverEntryList.html">PerformanceObserverEntryList</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="PromiseRejectionEvent">
-        <a class="nav-link nav-page-link" href="PromiseRejectionEvent.html">PromiseRejectionEvent</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle PromiseRejectionEvent members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="PromiseRejectionEvent.html">PromiseRejectionEvent</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="RunResult">
-        <a class="nav-link nav-page-link" href="RunResult.html">RunResult</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle RunResult members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="RunResult.html">RunResult</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="ScriptDialog">
-        <a class="nav-link nav-page-link" href="ScriptDialog.html">ScriptDialog</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ScriptDialog members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ScriptDialog.html">ScriptDialog</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="SQLiteDatabase">
-        <a class="nav-link nav-page-link" href="SQLiteDatabase.html">SQLiteDatabase</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle SQLiteDatabase members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="SQLiteDatabase.html">SQLiteDatabase</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="SQLiteStatement">
-        <a class="nav-link nav-page-link" href="SQLiteStatement.html">SQLiteStatement</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle SQLiteStatement members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="SQLiteStatement.html">SQLiteStatement</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="TextReader">
-        <a class="nav-link nav-page-link" href="TextReader.html">TextReader</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle TextReader members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="TextReader.html">TextReader</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="TextWriter">
-        <a class="nav-link nav-page-link" href="TextWriter.html">TextWriter</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle TextWriter members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="TextWriter.html">TextWriter</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="ThemeManager">
-        <a class="nav-link nav-page-link" href="ThemeManager.html">ThemeManager</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ThemeManager members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ThemeManager.html">ThemeManager</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="Visualization">
-        <a class="nav-link nav-page-link" href="Visualization.html">Visualization</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Visualization members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="Visualization.html">Visualization</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="Worker">
-        <a class="nav-link nav-page-link" href="Worker.html">Worker</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Worker members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="Worker.html">Worker</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="WorkerGlobalScope">
-        <a class="nav-link nav-page-link" href="WorkerGlobalScope.html">WorkerGlobalScope</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle WorkerGlobalScope members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="WorkerGlobalScope.html">WorkerGlobalScope</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ZipArchive">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ZipArchive members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ZipArchive.html">ZipArchive</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ZipTask">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ZipTask members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ZipTask.html">ZipTask</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div></div><div class="nav-group"><div class="nav-title">Modules</div><div class="nav-page-tree" data-nav-root="module:Callbacks">
-        <a class="nav-link nav-page-link" href="module-Callbacks.html">Callbacks</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Callbacks members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Callbacks.html">Callbacks</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="module:Codepages">
-        <a class="nav-link nav-page-link" href="module-Codepages.html">Codepages</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Codepages members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Codepages.html">Codepages</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="module:Effects">
-        <a class="nav-link nav-page-link" href="module-Effects.html">Effects</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Effects members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Effects.html">Effects</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><a class="nav-link" href="module-ESModules.html">ESModules</a><div class="nav-page-tree" data-nav-root="module:Flags">
-        <a class="nav-link nav-page-link" href="module-Flags.html">Flags</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Flags members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Flags.html">Flags</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="module:Helpers">
-        <a class="nav-link nav-page-link" href="module-Helpers.html">Helpers</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Helpers members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Helpers.html">Helpers</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="module:Matrix">
-        <a class="nav-link nav-page-link" href="module-Matrix.html">Matrix</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Matrix members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Matrix.html">Matrix</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><a class="nav-link" href="module-TitleFormatting.html">TitleFormatting</a><a class="nav-link" href="module-Visualizations.html">Visualizations</a><a class="nav-link" href="module-WebAssembly.html">WebAssembly</a></div>
             <div class="nav-group"><div class="nav-title">Tools</div><a class="nav-link " href="audit.html">Documentation audit</a></div>
@@ -244,13 +502,13 @@
         </header>
         <pre class="signature"><code>FbMetadbHandleList(arg)</code></pre>
         
-        <div class="description"><p>Handle list elements can be accessed with array accessor, e.g. handle_list[i]</p></div>
+        <div class="description"><p>Access tracks by index, starting at zero. Methods that add, remove or reorder tracks and the three set operations return the same list for method chaining. Use <a href="FbMetadbHandleList.html#Clone">Clone</a> first to keep the original list unchanged.</p></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
             <div class="table-wrap"><table class="params-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr><td><code>arg</code><span class="mini-flag">optional</span></td><td><code><a class="type-link" href="FbMetadbHandleList.html#FbMetadbHandleList">FbMetadbHandleList</a> | <a class="type-link" href="FbMetadbHandle.html#FbMetadbHandle">FbMetadbHandle</a> | Array&lt;<a class="type-link" href="FbMetadbHandle.html#FbMetadbHandle">FbMetadbHandle</a>&gt; | null | undefined</code></td><td></td></tr></tbody>
+                <tbody><tr><td><code>arg</code><span class="mini-flag">optional</span></td><td><code><a class="type-link" href="FbMetadbHandleList.html#FbMetadbHandleList">FbMetadbHandleList</a> |<wbr> <a class="type-link" href="FbMetadbHandle.html#FbMetadbHandle">FbMetadbHandle</a> |<wbr> Array&lt;<a class="type-link" href="FbMetadbHandle.html#FbMetadbHandle">FbMetadbHandle</a>&gt; |<wbr> null |<wbr> undefined</code></td><td></td></tr></tbody>
             </table></div>
         </section>
         
@@ -259,17 +517,23 @@
         
         
         
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code><span class="tok-keyword">const</span> tracks = fb.GetLibraryItems();
+<span class="tok-keyword">const</span> byPath = tracks.Clone().OrderByPath().Reverse();
+<span class="tok-comment">// byPath is the reordered copy. tracks retains its original order.</span></code></pre>
+        </section>
         
         
     </article>
         
     <article class="api-item" id="Count" data-kind="property" data-name="count">
-        <header class="api-item-header">
+        <header class="api-item-header" id="group-properties">
             <div>
                 <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag">readonly</span></div>
                 <h2><a class="anchor" href="#Count">Count</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/foobar2000.js:273</div>
+            <div class="source-location">jsdoc/objects/foobar2000.js:279</div>
         </header>
         <pre class="signature"><code>Count: number</code></pre>
         
@@ -291,12 +555,12 @@ console.log(handle_list.Count);</code></pre>
     </article>
 
     <article class="api-item" id="Add" data-kind="method" data-name="add">
-        <header class="api-item-header">
+        <header class="api-item-header" id="group-methods">
             <div>
-                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability chainable" title="Returns the same instance for method chaining.">CHAINABLE</span></div>
                 <h2><a class="anchor" href="#Add">Add</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/foobar2000.js:284</div>
+            <div class="source-location">jsdoc/objects/foobar2000.js:290</div>
         </header>
         <pre class="signature"><code>Add(handle)</code></pre>
         
@@ -314,7 +578,7 @@ console.log(handle_list.Count);</code></pre>
         
         <section class="member-section compact-section">
             <h3>Returns</h3>
-            <div><code>number</code></div>
+            <div><code><a class="type-link" href="FbMetadbHandleList.html#FbMetadbHandleList">FbMetadbHandleList</a></code> — <p>The same instance for method chaining.</p></div>
         </section>
         
         
@@ -330,14 +594,14 @@ console.log(handle_list.Count);</code></pre>
     <article class="api-item" id="AddRange" data-kind="method" data-name="addrange">
         <header class="api-item-header">
             <div>
-                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability chainable" title="Returns the same instance for method chaining.">CHAINABLE</span></div>
                 <h2><a class="anchor" href="#AddRange">AddRange</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/foobar2000.js:294</div>
+            <div class="source-location">jsdoc/objects/foobar2000.js:301</div>
         </header>
         <pre class="signature"><code>AddRange(handle_list)</code></pre>
         
-        <div class="description"></div>
+        <div class="description"><p>Appends the items from the supplied list. The list may be appended to itself; the original items are appended once.</p></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
@@ -349,6 +613,10 @@ console.log(handle_list.Count);</code></pre>
         
         
         
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="FbMetadbHandleList.html#FbMetadbHandleList">FbMetadbHandleList</a></code> — <p>The same instance for method chaining.</p></div>
+        </section>
         
         
         
@@ -366,7 +634,7 @@ console.log(handle_list.Count);</code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#AttachImage">AttachImage</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/foobar2000.js:303</div>
+            <div class="source-location">jsdoc/objects/foobar2000.js:314</div>
         </header>
         <pre class="signature"><code>AttachImage(image_path, art_id)</code></pre>
         
@@ -415,7 +683,7 @@ handle_list.AttachImage(img_path, AlbumArtId.front);</code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#AttachImage2">AttachImage2</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/foobar2000.js:334</div>
+            <div class="source-location">jsdoc/objects/foobar2000.js:345</div>
         </header>
         <pre class="signature"><code>AttachImage2(image, art_id, codec, quality)</code></pre>
         
@@ -425,7 +693,7 @@ handle_list.AttachImage(img_path, AlbumArtId.front);</code></pre>
             <h3>Parameters</h3>
             <div class="table-wrap"><table class="params-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr><td><code>image</code></td><td><code><a class="type-link" href="GdiBitmap.html#GdiBitmap">GdiBitmap</a></code></td><td><p>(or <a href="D2DBitmap.html#D2DBitmap">D2DBitmap</a> if <a href="window.html#DrawMode">window.DrawMode</a> == 1). Image to attach</p></td></tr><tr><td><code>art_id = AlbumArtId.front</code><span class="mini-flag">optional</span></td><td><code><a class="type-link" href="module-Flags.html#AlbumArtId">AlbumArtId</a></code></td><td><p>See <a href="module-Flags.html#AlbumArtId">AlbumArtId</a></p></td></tr><tr><td><code>codec = AttachImage2Codec.Jpeg</code><span class="mini-flag">optional</span></td><td><code><a class="type-link" href="module-Flags.html#AttachImage2Codec">AttachImage2Codec</a></code></td><td><p>See <a href="module-Flags.html#AttachImage2Codec">AttachImage2Codec</a></p></td></tr><tr><td><code>quality = 70.0</code><span class="mini-flag">optional</span></td><td><code><a class="type-link" href="globals.html#float">float</a></code></td><td><p><b>NOTE</b>: For WebP quality 100 means lossless WebP; values below 100 use lossy WebP. For PNG quality is ignored because PNG codec is always lossless.</p></td></tr></tbody>
+                <tbody><tr><td><code>image</code></td><td><code><a class="type-link" href="GdiBitmap.html#GdiBitmap">GdiBitmap</a></code></td><td><p>(or <a href="D2DBitmap.html#D2DBitmap">D2DBitmap</a> if <a href="window.html#DrawMode">window.DrawMode</a> == 1). Image to attach</p></td></tr><tr><td><code>art_id = AlbumArtId.front</code><span class="mini-flag">optional</span></td><td><code><a class="type-link" href="module-Flags.html#AlbumArtId">AlbumArtId</a></code></td><td><p>See <a href="module-Flags.html#AlbumArtId">AlbumArtId</a></p></td></tr><tr><td><code>codec = AttachImage2Codec.Jpeg</code><span class="mini-flag">optional</span></td><td><code><a class="type-link" href="module-Flags.html#AttachImage2Codec">AttachImage2Codec</a></code></td><td><p>See <a href="module-Flags.html#AttachImage2Codec">AttachImage2Codec</a></p></td></tr><tr><td><code>quality = 70.0</code><span class="mini-flag">optional</span></td><td><code><a class="type-link" href="globals.html#float">float</a></code></td><td><p><b>NOTE</b>: For WebP <b>quality</b> 100 means lossless WebP; values below 100 use lossy WebP. For PNG <b>quality</b> is ignored because PNG codec is always lossless.</p></td></tr></tbody>
             </table></div>
         </section>
         
@@ -446,7 +714,7 @@ handle_list.AttachImage(img_path, AlbumArtId.front);</code></pre>
 <span class="tok-keyword">if</span> (handle_list.Count &gt; <span class="tok-number">0</span>) {
    <span class="tok-keyword">const</span> img = gdi.Image(<span class="tok-string">&quot;C:\\path\\to\\image.jpg&quot;</span>);
    handle_list.AttachImage2(img, AlbumArtId.front, AttachImage2Codec.WebP, <span class="tok-number">60</span>);
-}</code></pre><pre class="example"><code>* include(<span class="tok-string">`${fb.ComponentPath}docs\\Flags.js`</span>);
+}</code></pre><pre class="example"><code>include(<span class="tok-string">`${fb.ComponentPath}docs\\Flags.js`</span>);
 
 <span class="tok-comment">// since there is no handle method, do this for a single item</span>
 <span class="tok-keyword">const</span> handle_list = <span class="tok-keyword">new</span> FbMetadbHandleList(fb.GetFocusItem());
@@ -463,7 +731,7 @@ handle_list.AttachImage2(img, AlbumArtId.front, AttachImage2Codec.WebP, <span cl
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#BSearch">BSearch</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/foobar2000.js:365</div>
+            <div class="source-location">jsdoc/objects/foobar2000.js:376</div>
         </header>
         <pre class="signature"><code>BSearch(handle)</code></pre>
         
@@ -496,7 +764,7 @@ handle_list.AttachImage2(img, AlbumArtId.front, AttachImage2Codec.WebP, <span cl
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#CalcTotalDuration">CalcTotalDuration</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/foobar2000.js:374</div>
+            <div class="source-location">jsdoc/objects/foobar2000.js:385</div>
         </header>
         <pre class="signature"><code>CalcTotalDuration()</code></pre>
         
@@ -522,7 +790,7 @@ handle_list.AttachImage2(img, AlbumArtId.front, AttachImage2Codec.WebP, <span cl
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#CalcTotalSize">CalcTotalSize</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/foobar2000.js:380</div>
+            <div class="source-location">jsdoc/objects/foobar2000.js:391</div>
         </header>
         <pre class="signature"><code>CalcTotalSize()</code></pre>
         
@@ -548,7 +816,7 @@ handle_list.AttachImage2(img, AlbumArtId.front, AttachImage2Codec.WebP, <span cl
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#Clone">Clone</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/foobar2000.js:386</div>
+            <div class="source-location">jsdoc/objects/foobar2000.js:397</div>
         </header>
         <pre class="signature"><code>Clone()</code></pre>
         
@@ -559,7 +827,7 @@ handle_list.AttachImage2(img, AlbumArtId.front, AttachImage2Codec.WebP, <span cl
         
         <section class="member-section compact-section">
             <h3>Returns</h3>
-            <div><code><a class="type-link" href="FbMetadbHandleList.html#FbMetadbHandleList">FbMetadbHandleList</a></code></div>
+            <div><code><a class="type-link" href="FbMetadbHandleList.html#FbMetadbHandleList">FbMetadbHandleList</a></code> — <p>A new list containing the same handles in the same order.</p></div>
         </section>
         
         
@@ -578,7 +846,7 @@ handle_list.AttachImage2(img, AlbumArtId.front, AttachImage2Codec.WebP, <span cl
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#Convert">Convert</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/foobar2000.js:395</div>
+            <div class="source-location">jsdoc/objects/foobar2000.js:406</div>
         </header>
         <pre class="signature"><code>Convert()</code></pre>
         
@@ -611,7 +879,7 @@ handle_list.AttachImage2(img, AlbumArtId.front, AttachImage2Codec.WebP, <span cl
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#Find">Find</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/foobar2000.js:411</div>
+            <div class="source-location">jsdoc/objects/foobar2000.js:422</div>
         </header>
         <pre class="signature"><code>Find(handle)</code></pre>
         
@@ -644,7 +912,7 @@ handle_list.AttachImage2(img, AlbumArtId.front, AttachImage2Codec.WebP, <span cl
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#GetLibraryRelativePaths">GetLibraryRelativePaths</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/foobar2000.js:420</div>
+            <div class="source-location">jsdoc/objects/foobar2000.js:431</div>
         </header>
         <pre class="signature"><code>GetLibraryRelativePaths()</code></pre>
         
@@ -676,11 +944,11 @@ handle_list.OrderByRelativePath();
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#GetOtherInfo">GetOtherInfo</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/foobar2000.js:436</div>
+            <div class="source-location">jsdoc/objects/foobar2000.js:447</div>
         </header>
         <pre class="signature"><code>GetOtherInfo()</code></pre>
         
-        <div class="description"><p>Provides all the information viewable on the Details tab in the main Properties dialog. This can be technical/location info as well as database fields from 3rd party components if present.<br> This returns a JSON object in string form so you need to use JSON.parse on the result.<br></p></div>
+        <div class="description"><p>Provides all the information viewable on the Details tab in the main Properties dialog. This can be technical/location info as well as database fields from 3rd party components if present.<br> This returns a JSON object in string form so you need to use <b>JSON.parse</b> on the result.<br> When called from a <a href="Worker.html#Worker">Worker</a>, property providers that require the main thread are invoked there; thread-safe providers run in the <a href="Worker.html#Worker">Worker</a>. The call is synchronous from the script's perspective.</p></div>
         
         
         
@@ -705,10 +973,10 @@ console.log(str);</code></pre>
     <article class="api-item" id="Insert" data-kind="method" data-name="insert">
         <header class="api-item-header">
             <div>
-                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability chainable" title="Returns the same instance for method chaining.">CHAINABLE</span></div>
                 <h2><a class="anchor" href="#Insert">Insert</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/foobar2000.js:450</div>
+            <div class="source-location">jsdoc/objects/foobar2000.js:462</div>
         </header>
         <pre class="signature"><code>Insert(index, handle)</code></pre>
         
@@ -724,6 +992,10 @@ console.log(str);</code></pre>
         
         
         
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="FbMetadbHandleList.html#FbMetadbHandleList">FbMetadbHandleList</a></code> — <p>The same instance for method chaining.</p></div>
+        </section>
         
         
         
@@ -739,14 +1011,14 @@ handle_list.Insert(handle_list.Count, fb.GetNowPlaying());</code></pre>
     <article class="api-item" id="InsertRange" data-kind="method" data-name="insertrange">
         <header class="api-item-header">
             <div>
-                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability chainable" title="Returns the same instance for method chaining.">CHAINABLE</span></div>
                 <h2><a class="anchor" href="#InsertRange">InsertRange</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/foobar2000.js:461</div>
+            <div class="source-location">jsdoc/objects/foobar2000.js:475</div>
         </header>
         <pre class="signature"><code>InsertRange(index, handle_list)</code></pre>
         
-        <div class="description"></div>
+        <div class="description"><p>Inserts the items from the supplied list. Self-insertion is supported: the source items are taken from the list before insertion.</p></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
@@ -758,6 +1030,10 @@ handle_list.Insert(handle_list.Count, fb.GetNowPlaying());</code></pre>
         
         
         
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="FbMetadbHandleList.html#FbMetadbHandleList">FbMetadbHandleList</a></code> — <p>The same instance for method chaining.</p></div>
+        </section>
         
         
         
@@ -768,14 +1044,14 @@ handle_list.Insert(handle_list.Count, fb.GetNowPlaying());</code></pre>
     <article class="api-item" id="MakeDifference" data-kind="method" data-name="makedifference">
         <header class="api-item-header">
             <div>
-                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability chainable" title="Returns the same instance for method chaining.">CHAINABLE</span></div>
                 <h2><a class="anchor" href="#MakeDifference">MakeDifference</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/foobar2000.js:468</div>
+            <div class="source-location">jsdoc/objects/foobar2000.js:486</div>
         </header>
         <pre class="signature"><code>MakeDifference(handle_list)</code></pre>
         
-        <div class="description"><p>Note: sort with <a href="FbMetadbHandleList.html#Sort">Sort</a> before using.</p></div>
+        <div class="description"><p>Both the current list and the argument must be sorted with <a href="FbMetadbHandleList.html#Sort">Sort</a> before calling this method. An unsorted input causes a JavaScript exception and leaves the current list unchanged.</p></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
@@ -787,18 +1063,17 @@ handle_list.Insert(handle_list.Count, fb.GetNowPlaying());</code></pre>
         
         
         
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="FbMetadbHandleList.html#FbMetadbHandleList">FbMetadbHandleList</a></code> — <p>The same instance for method chaining.</p></div>
+        </section>
         
         
         
         <section class="member-section">
             <h3>Example</h3>
-            <pre class="example"><code><span class="tok-keyword">let</span> one = plman.GetPlaylistItems(<span class="tok-number">0</span>);
-one.Sort();
-
-<span class="tok-keyword">let</span> two = plman.GetPlaylistItems(<span class="tok-number">1</span>);
-two.Sort();
-
-one.MakeDifference(two);
+            <pre class="example"><code><span class="tok-keyword">const</span> two = plman.GetPlaylistItems(<span class="tok-number">1</span>).Sort();
+<span class="tok-keyword">const</span> one = plman.GetPlaylistItems(<span class="tok-number">0</span>).Sort().MakeDifference(two);
 <span class="tok-comment">// &quot;one&quot; now only contains handles that were unique to &quot;one&quot;.</span>
 <span class="tok-comment">// Anything that also existed in &quot;two&quot; will have been removed.</span></code></pre>
         </section>
@@ -809,14 +1084,14 @@ one.MakeDifference(two);
     <article class="api-item" id="MakeIntersection" data-kind="method" data-name="makeintersection">
         <header class="api-item-header">
             <div>
-                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability chainable" title="Returns the same instance for method chaining.">CHAINABLE</span></div>
                 <h2><a class="anchor" href="#MakeIntersection">MakeIntersection</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/foobar2000.js:487</div>
+            <div class="source-location">jsdoc/objects/foobar2000.js:502</div>
         </header>
         <pre class="signature"><code>MakeIntersection(handle_list)</code></pre>
         
-        <div class="description"><p>Note: sort with <a href="FbMetadbHandleList.html#Sort">Sort</a> before using.</p></div>
+        <div class="description"><p>Both the current list and the argument must be sorted with <a href="FbMetadbHandleList.html#Sort">Sort</a> before calling this method. An unsorted input causes a JavaScript exception and leaves the current list unchanged.</p></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
@@ -828,18 +1103,17 @@ one.MakeDifference(two);
         
         
         
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="FbMetadbHandleList.html#FbMetadbHandleList">FbMetadbHandleList</a></code> — <p>The same instance for method chaining.</p></div>
+        </section>
         
         
         
         <section class="member-section">
             <h3>Example</h3>
-            <pre class="example"><code><span class="tok-keyword">let</span> one = plman.GetPlaylistItems(<span class="tok-number">0</span>);
-one.Sort();
-
-<span class="tok-keyword">let</span> two = plman.GetPlaylistItems(<span class="tok-number">1</span>);
-two.Sort();
-
-one.MakeIntersection(two);
+            <pre class="example"><code><span class="tok-keyword">const</span> two = plman.GetPlaylistItems(<span class="tok-number">1</span>).Sort();
+<span class="tok-keyword">const</span> one = plman.GetPlaylistItems(<span class="tok-number">0</span>).Sort().MakeIntersection(two);
 <span class="tok-comment">// &quot;one&quot; now only contains handles that were in BOTH &quot;one&quot; AND &quot;two&quot;</span></code></pre>
         </section>
         
@@ -849,14 +1123,14 @@ one.MakeIntersection(two);
     <article class="api-item" id="MakeUnion" data-kind="method" data-name="makeunion">
         <header class="api-item-header">
             <div>
-                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability chainable" title="Returns the same instance for method chaining.">CHAINABLE</span></div>
                 <h2><a class="anchor" href="#MakeUnion">MakeUnion</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/foobar2000.js:505</div>
+            <div class="source-location">jsdoc/objects/foobar2000.js:517</div>
         </header>
         <pre class="signature"><code>MakeUnion(handle_list)</code></pre>
         
-        <div class="description"><p>Note: sort with <a href="FbMetadbHandleList.html#Sort">Sort</a> before using.</p></div>
+        <div class="description"><p>Both the current list and the argument must be sorted with <a href="FbMetadbHandleList.html#Sort">Sort</a> before calling this method. An unsorted input causes a JavaScript exception and leaves the current list unchanged.</p></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
@@ -868,18 +1142,17 @@ one.MakeIntersection(two);
         
         
         
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="FbMetadbHandleList.html#FbMetadbHandleList">FbMetadbHandleList</a></code> — <p>The same instance for method chaining.</p></div>
+        </section>
         
         
         
         <section class="member-section">
             <h3>Example</h3>
-            <pre class="example"><code><span class="tok-keyword">let</span> one = plman.GetPlaylistItems(<span class="tok-number">0</span>);
-one.Sort();
-
-<span class="tok-keyword">let</span> two = plman.GetPlaylistItems(<span class="tok-number">1</span>);
-two.Sort();
-
-one.MakeUnion(two);
+            <pre class="example"><code><span class="tok-keyword">const</span> two = plman.GetPlaylistItems(<span class="tok-number">1</span>).Sort();
+<span class="tok-keyword">const</span> one = plman.GetPlaylistItems(<span class="tok-number">0</span>).Sort().MakeUnion(two);
 <span class="tok-comment">// &quot;one&quot; now contains all handles from &quot;one&quot; AND &quot;two&quot; with any duplicates removed</span></code></pre>
         </section>
         
@@ -892,7 +1165,7 @@ one.MakeUnion(two);
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#OptimiseFileLayout">OptimiseFileLayout</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/foobar2000.js:523</div>
+            <div class="source-location">jsdoc/objects/foobar2000.js:532</div>
         </header>
         <pre class="signature"><code>OptimiseFileLayout(minimise)</code></pre>
         
@@ -918,10 +1191,10 @@ one.MakeUnion(two);
     <article class="api-item" id="OrderByFormat" data-kind="method" data-name="orderbyformat">
         <header class="api-item-header">
             <div>
-                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability chainable" title="Returns the same instance for method chaining.">CHAINABLE</span></div>
                 <h2><a class="anchor" href="#OrderByFormat">OrderByFormat</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/foobar2000.js:533</div>
+            <div class="source-location">jsdoc/objects/foobar2000.js:542</div>
         </header>
         <pre class="signature"><code>OrderByFormat(tfo, direction)</code></pre>
         
@@ -937,6 +1210,10 @@ one.MakeUnion(two);
         
         
         
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="FbMetadbHandleList.html#FbMetadbHandleList">FbMetadbHandleList</a></code> — <p>The same instance for method chaining.</p></div>
+        </section>
         
         
         
@@ -953,18 +1230,22 @@ handle_list.OrderByFormat(tfo, <span class="tok-number">1</span>);</code></pre>
     <article class="api-item" id="OrderByPath" data-kind="method" data-name="orderbypath">
         <header class="api-item-header">
             <div>
-                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability chainable" title="Returns the same instance for method chaining.">CHAINABLE</span></div>
                 <h2><a class="anchor" href="#OrderByPath">OrderByPath</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/foobar2000.js:545</div>
+            <div class="source-location">jsdoc/objects/foobar2000.js:556</div>
         </header>
         <pre class="signature"><code>OrderByPath()</code></pre>
         
-        <div class="description"><p>Note: this method should only be used on a handle list containing items that are monitored as part of the Media Library.</p></div>
+        <div class="description"><p>Sorts tracks by path. Use this method for tracks monitored by the Media Library.</p></div>
         
         
         
         
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="FbMetadbHandleList.html#FbMetadbHandleList">FbMetadbHandleList</a></code> — <p>The same instance for method chaining.</p></div>
+        </section>
         
         
         
@@ -975,18 +1256,22 @@ handle_list.OrderByFormat(tfo, <span class="tok-number">1</span>);</code></pre>
     <article class="api-item" id="OrderByRelativePath" data-kind="method" data-name="orderbyrelativepath">
         <header class="api-item-header">
             <div>
-                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span><span class="flag capability chainable" title="Returns the same instance for method chaining.">CHAINABLE</span></div>
                 <h2><a class="anchor" href="#OrderByRelativePath">OrderByRelativePath</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/foobar2000.js:553</div>
+            <div class="source-location">jsdoc/objects/foobar2000.js:566</div>
         </header>
         <pre class="signature"><code>OrderByRelativePath()</code></pre>
         
-        <div class="description"></div>
+        <div class="description"><p>Sorts the list in place by Media Library-relative paths, preserving all handles and their multiplicities.</p></div>
         
         
         
         
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="FbMetadbHandleList.html#FbMetadbHandleList">FbMetadbHandleList</a></code> — <p>The same instance for method chaining.</p></div>
+        </section>
         
         
         
@@ -1000,7 +1285,7 @@ handle_list.OrderByFormat(tfo, <span class="tok-number">1</span>);</code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#RefreshStats">RefreshStats</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/foobar2000.js:560</div>
+            <div class="source-location">jsdoc/objects/foobar2000.js:577</div>
         </header>
         <pre class="signature"><code>RefreshStats()</code></pre>
         
@@ -1019,10 +1304,10 @@ handle_list.OrderByFormat(tfo, <span class="tok-number">1</span>);</code></pre>
     <article class="api-item" id="Remove" data-kind="method" data-name="remove">
         <header class="api-item-header">
             <div>
-                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability chainable" title="Returns the same instance for method chaining.">CHAINABLE</span></div>
                 <h2><a class="anchor" href="#Remove">Remove</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/foobar2000.js:567</div>
+            <div class="source-location">jsdoc/objects/foobar2000.js:584</div>
         </header>
         <pre class="signature"><code>Remove(handle)</code></pre>
         
@@ -1038,6 +1323,10 @@ handle_list.OrderByFormat(tfo, <span class="tok-number">1</span>);</code></pre>
         
         
         
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="FbMetadbHandleList.html#FbMetadbHandleList">FbMetadbHandleList</a></code> — <p>The same instance for method chaining.</p></div>
+        </section>
         
         
         
@@ -1048,10 +1337,10 @@ handle_list.OrderByFormat(tfo, <span class="tok-number">1</span>);</code></pre>
     <article class="api-item" id="RemoveAll" data-kind="method" data-name="removeall">
         <header class="api-item-header">
             <div>
-                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability chainable" title="Returns the same instance for method chaining.">CHAINABLE</span></div>
                 <h2><a class="anchor" href="#RemoveAll">RemoveAll</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/foobar2000.js:573</div>
+            <div class="source-location">jsdoc/objects/foobar2000.js:592</div>
         </header>
         <pre class="signature"><code>RemoveAll()</code></pre>
         
@@ -1060,6 +1349,10 @@ handle_list.OrderByFormat(tfo, <span class="tok-number">1</span>);</code></pre>
         
         
         
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="FbMetadbHandleList.html#FbMetadbHandleList">FbMetadbHandleList</a></code> — <p>The same instance for method chaining.</p></div>
+        </section>
         
         
         
@@ -1073,7 +1366,7 @@ handle_list.OrderByFormat(tfo, <span class="tok-number">1</span>);</code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#RemoveAttachedImage">RemoveAttachedImage</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/foobar2000.js:579</div>
+            <div class="source-location">jsdoc/objects/foobar2000.js:600</div>
         </header>
         <pre class="signature"><code>RemoveAttachedImage(art_id)</code></pre>
         
@@ -1102,7 +1395,7 @@ handle_list.OrderByFormat(tfo, <span class="tok-number">1</span>);</code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#RemoveAttachedImages">RemoveAttachedImages</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/foobar2000.js:588</div>
+            <div class="source-location">jsdoc/objects/foobar2000.js:609</div>
         </header>
         <pre class="signature"><code>RemoveAttachedImages()</code></pre>
         
@@ -1122,10 +1415,10 @@ handle_list.OrderByFormat(tfo, <span class="tok-number">1</span>);</code></pre>
     <article class="api-item" id="RemoveById" data-kind="method" data-name="removebyid">
         <header class="api-item-header">
             <div>
-                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability chainable" title="Returns the same instance for method chaining.">CHAINABLE</span></div>
                 <h2><a class="anchor" href="#RemoveById">RemoveById</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/foobar2000.js:597</div>
+            <div class="source-location">jsdoc/objects/foobar2000.js:618</div>
         </header>
         <pre class="signature"><code>RemoveById(idx)</code></pre>
         
@@ -1141,6 +1434,10 @@ handle_list.OrderByFormat(tfo, <span class="tok-number">1</span>);</code></pre>
         
         
         
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="FbMetadbHandleList.html#FbMetadbHandleList">FbMetadbHandleList</a></code> — <p>The same instance for method chaining.</p></div>
+        </section>
         
         
         
@@ -1155,14 +1452,14 @@ handle_list.OrderByFormat(tfo, <span class="tok-number">1</span>);</code></pre>
     <article class="api-item" id="RemoveRange" data-kind="method" data-name="removerange">
         <header class="api-item-header">
             <div>
-                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability chainable" title="Returns the same instance for method chaining.">CHAINABLE</span></div>
                 <h2><a class="anchor" href="#RemoveRange">RemoveRange</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/foobar2000.js:606</div>
+            <div class="source-location">jsdoc/objects/foobar2000.js:629</div>
         </header>
         <pre class="signature"><code>RemoveRange(from, num)</code></pre>
         
-        <div class="description"></div>
+        <div class="description"><p>Removes up to <b>num</b> items starting at the zero-based index <b>from</b>. If <b>from</b> is outside the list or <b>num</b> is zero, nothing is removed. If <b>num</b> exceeds the remaining item count, the range is truncated at the end of the list.</p></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
@@ -1174,6 +1471,10 @@ handle_list.OrderByFormat(tfo, <span class="tok-number">1</span>);</code></pre>
         
         
         
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="FbMetadbHandleList.html#FbMetadbHandleList">FbMetadbHandleList</a></code> — <p>The same instance for method chaining.</p></div>
+        </section>
         
         
         
@@ -1188,10 +1489,10 @@ handle_list.OrderByFormat(tfo, <span class="tok-number">1</span>);</code></pre>
     <article class="api-item" id="Reverse" data-kind="method" data-name="reverse">
         <header class="api-item-header">
             <div>
-                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability chainable" title="Returns the same instance for method chaining.">CHAINABLE</span></div>
                 <h2><a class="anchor" href="#Reverse">Reverse</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/foobar2000.js:616</div>
+            <div class="source-location">jsdoc/objects/foobar2000.js:643</div>
         </header>
         <pre class="signature"><code>Reverse()</code></pre>
         
@@ -1200,6 +1501,10 @@ handle_list.OrderByFormat(tfo, <span class="tok-number">1</span>);</code></pre>
         
         
         
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="FbMetadbHandleList.html#FbMetadbHandleList">FbMetadbHandleList</a></code> — <p>The same instance for method chaining.</p></div>
+        </section>
         
         
         
@@ -1213,7 +1518,7 @@ handle_list.OrderByFormat(tfo, <span class="tok-number">1</span>);</code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#SaveAs">SaveAs</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/foobar2000.js:628</div>
+            <div class="source-location">jsdoc/objects/foobar2000.js:659</div>
         </header>
         <pre class="signature"><code>SaveAs(path)</code></pre>
         
@@ -1240,10 +1545,10 @@ handle_list.OrderByFormat(tfo, <span class="tok-number">1</span>);</code></pre>
     <article class="api-item" id="Shuffle" data-kind="method" data-name="shuffle">
         <header class="api-item-header">
             <div>
-                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability chainable" title="Returns the same instance for method chaining.">CHAINABLE</span></div>
                 <h2><a class="anchor" href="#Shuffle">Shuffle</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/foobar2000.js:622</div>
+            <div class="source-location">jsdoc/objects/foobar2000.js:651</div>
         </header>
         <pre class="signature"><code>Shuffle()</code></pre>
         
@@ -1252,6 +1557,10 @@ handle_list.OrderByFormat(tfo, <span class="tok-number">1</span>);</code></pre>
         
         
         
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="FbMetadbHandleList.html#FbMetadbHandleList">FbMetadbHandleList</a></code> — <p>The same instance for method chaining.</p></div>
+        </section>
         
         
         
@@ -1262,18 +1571,22 @@ handle_list.OrderByFormat(tfo, <span class="tok-number">1</span>);</code></pre>
     <article class="api-item" id="Sort" data-kind="method" data-name="sort">
         <header class="api-item-header">
             <div>
-                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability chainable" title="Returns the same instance for method chaining.">CHAINABLE</span></div>
                 <h2><a class="anchor" href="#Sort">Sort</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/foobar2000.js:639</div>
+            <div class="source-location">jsdoc/objects/foobar2000.js:670</div>
         </header>
         <pre class="signature"><code>Sort()</code></pre>
         
-        <div class="description"><p>Remove duplicates and optimise for other handle list operations</p></div>
+        <div class="description"><p>Sorts the list by handle and removes duplicates. Use this order for set operations and <a href="FbMetadbHandleList.html#BSearch">BSearch</a>.</p></div>
         
         
         
         
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="FbMetadbHandleList.html#FbMetadbHandleList">FbMetadbHandleList</a></code> — <p>The same instance for method chaining.</p></div>
+        </section>
         
         
         
@@ -1287,7 +1600,7 @@ handle_list.OrderByFormat(tfo, <span class="tok-number">1</span>);</code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#UpdateFileInfoFromJSON">UpdateFileInfoFromJSON</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/foobar2000.js:647</div>
+            <div class="source-location">jsdoc/objects/foobar2000.js:680</div>
         </header>
         <pre class="signature"><code>UpdateFileInfoFromJSON(str)</code></pre>
         
@@ -1327,7 +1640,7 @@ handles.UpdateFileInfoFromJSON(JSON.stringify(arr));</code></pre>
         </section>
         
         
-    </article></main>
-    <script src="assets/search-data.js"></script><script src="assets/app.js"></script>
+    </article><footer class="page-footer"><a href="index.html">JSplitter API</a><a href="#top">Back to top ↑</a></footer></main>
+    <script src="assets/app.js"></script>
 </body>
 </html>

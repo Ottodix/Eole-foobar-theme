@@ -7,7 +7,7 @@
 /**
  * Native modal script window created by {@link utils.ShowScriptDialog}.
  *
- * <p>A script dialog is a native Windows window containing a JSplitter panel. Its script can use the usual panel API, including drawing, input callbacks, timers and Workers.</p>
+ * <p>A script dialog is a native Windows window containing a JSplitter panel. Its script can use the usual panel API, including drawing, input callbacks, timers, {@link http} and Workers.</p>
  *
  * <p>While the dialog is open, user input to its owner window is blocked. Other panel scripts continue to run, receive callbacks and repaint.</p>
  *
@@ -50,17 +50,17 @@
  *
  * <h3>Opening a dialog</h3>
  *
- * <p>Width and height specify the client area in pixels, excluding the window frame and title bar.</p>
- * <p>By default the window is centered over the main foobar2000 window (or the top-level window containing the calling panel if different). The optional x and y arguments are screen-pixel coordinates of the outer window's upper-left corner. Omit either coordinate to center on that axis.</p>
+ * <p>The <b>width</b> and <b>height</b> arguments specify the client area in pixels, excluding the window frame and title bar.</p>
+ * <p>By default the window is centered over the main foobar2000 window (or the top-level window containing the calling panel if different). The optional <b>x</b> and <b>y</b> arguments are screen-pixel coordinates of the outer window's upper-left corner. Omit either coordinate to center on that axis.</p>
  *
  * <h3>Accessing the dialog</h3>
  *
- * <p>The calling panel receives a {@link ScriptDialog} object from <b>ShowScriptDialog</b>. Inside the dialog script, use {@link window.Dialog}. Both objects provide <b>postMessage</b>, <b>onmessage</b> and <b>close</b>.</p>
- * <p>The calling panel uses <b>closed</b> to receive the result when the window closes. The dialog uses <b>data</b> to read its initial data. This data is a separate copy of the value passed to <b>ShowScriptDialog</b> and is available as soon as the dialog script starts. In an ordinary panel, <b>window.Dialog</b> is null.</p>
+ * <p>The calling panel receives a {@link ScriptDialog} object from {@link utils.ShowScriptDialog ShowScriptDialog}. Inside the dialog script, use {@link window.Dialog}. Both objects provide {@link ScriptDialog#postMessage postMessage}, {@link ScriptDialog#onmessage onmessage} and {@link ScriptDialog#close close}.</p>
+ * <p>The calling panel uses {@link ScriptDialog#closed closed} to receive the result when the window closes. The dialog uses {@link ScriptDialog#data data} to read its initial data. This data is a separate copy of the value passed to {@link utils.ShowScriptDialog ShowScriptDialog} and is available as soon as the dialog script starts. In an ordinary panel, {@link window.Dialog} is null.</p>
  *
  * <h3>Applying settings while the dialog is open</h3>
  *
- * <p>Use <b>postMessage</b> to apply settings without closing the dialog, and <b>close</b> to return the final settings.</p>
+ * <p>Use {@link ScriptDialog#postMessage postMessage} to apply settings without closing the dialog, and {@link ScriptDialog#close close} to return the final settings.</p>
  *
  * ```js
  * // CALLING PANEL
@@ -102,26 +102,26 @@
  *
  * <h3>Messages and structured clone</h3>
  *
- * <p>The calling panel and the dialog can exchange messages privately using <b>postMessage</b> and <b>onmessage</b>. As with {@link BroadcastChannel}, each message is copied when sent and delivered asynchronously.</p>
- * <p>The receiver gets a {@link MessageEvent} with the payload in <b>event.data</b>. Its <b>direction</b> is <b>dialog</b>. The callback's <b>this</b>, <b>event.target</b> and <b>event.currentTarget</b> refer to the receiving ScriptDialog object during the callback.</p>
- * <p>Messages are delivered in the order they were sent in each direction. You can send messages immediately after calling <b>ShowScriptDialog</b>; they will be delivered after the dialog script has initialized. Set <b>onmessage</b> before expecting any messages, since messages delivered without a handler are discarded.</p>
+ * <p>The calling panel and the dialog can exchange messages privately using {@link ScriptDialog#postMessage postMessage} and {@link ScriptDialog#onmessage onmessage}. As with {@link BroadcastChannel}, each message is copied when sent and delivered asynchronously.</p>
+ * <p>The receiver gets a {@link MessageEvent} with the payload in {@link MessageEvent#data MessageEvent.data}. The value of {@link MessageEvent#direction MessageEvent.direction} is <b>dialog</b>. The callback's <b>this</b>, {@link Event#target Event.target} and {@link Event#currentTarget Event.currentTarget} refer to the receiving {@link ScriptDialog} object during the callback.</p>
+ * <p>Messages are delivered in the order they were sent in each direction. You can send messages immediately after calling {@link utils.ShowScriptDialog ShowScriptDialog}; they will be delivered after the dialog script has initialized. Set {@link ScriptDialog#onmessage onmessage} before expecting any messages, since messages delivered without a handler are discarded.</p>
  * <p>Initial data, messages and return values can contain structured-clone values such as objects, arrays, maps, sets and typed arrays. Functions cannot be copied. Supported JSplitter objects can also be copied using the same rules as {@link Worker}. Transfer lists are not supported.</p>
- * <p>A dialog starts in GDI mode. D2D bitmaps and brushes cannot be passed as initial data. Send them using <b>postMessage</b> after the receiving panel has enabled Direct2D (<b>window.DrawMode = 1</b>).</p>
- * <p>If a value cannot be serialized, <b>postMessage</b> throws an exception. If a message cannot be reconstructed, it is discarded and an error is logged to the console. Exceptions in <b>onmessage</b> are also logged to the console. Neither of these receiving-side errors stops the script. There is no separate <b>onmessageerror</b> handler.</p>
+ * <p>A dialog starts in GDI mode. D2D bitmaps and brushes cannot be passed as initial data. Send them using {@link ScriptDialog#postMessage postMessage} after the receiving panel has enabled Direct2D (set {@link window.DrawMode} to <b>1</b>).</p>
+ * <p>If a value cannot be serialized, {@link ScriptDialog#postMessage postMessage} throws an exception. If a message cannot be reconstructed, it is discarded and an error is logged to the console. Exceptions in {@link ScriptDialog#onmessage onmessage} are also logged to the console. Neither of these receiving-side errors stops the script. There is no separate <b>onmessageerror</b> handler.</p>
  *
  * <h3>Closing a dialog</h3>
  *
- * <p><b>ShowScriptDialog</b> returns immediately. The window opens asynchronously, so the calling script can set up its message handler and <b>closed</b> Promise without waiting for the window to close.</p>
- * <p>Either panel can request closure using <b>close()</b>. The current callback can finish normally. Only the dialog itself can return a result, using <b>window.Dialog.close(result)</b>.</p>
- * <p>The <b>closed</b> Promise resolves after the dialog has closed, with the returned result or undefined if no result was supplied. Messages sent by the dialog before a normal close are delivered to the calling panel before <b>closed</b> resolves. If the dialog cannot be created or its script fails, <b>closed</b> rejects. Invalid arguments may throw directly from <b>ShowScriptDialog</b>.</p>
- * <p>You can close a dialog before its window opens. Repeated calls to <b>close</b> are harmless, but <b>postMessage</b> throws once closing has been requested. Messages still waiting to be delivered to the dialog are discarded.</p>
+ * <p>{@link utils.ShowScriptDialog ShowScriptDialog} returns immediately. The window opens asynchronously, so the calling script can set up its message handler and {@link ScriptDialog#closed closed} Promise without waiting for the window to close.</p>
+ * <p>Either panel can request closure using {@link ScriptDialog#close close}. The current callback can finish normally. Only the dialog itself can return a result, using {@link ScriptDialog#close close} on {@link window.Dialog} with <b>result</b>.</p>
+ * <p>The {@link ScriptDialog#closed closed} Promise resolves after the dialog has closed, with the returned result or undefined if no result was supplied. Messages sent by the dialog before a normal close are delivered to the calling panel before {@link ScriptDialog#closed closed} resolves. If the dialog cannot be created or its script fails, {@link ScriptDialog#closed closed} rejects. Invalid arguments may throw directly from {@link utils.ShowScriptDialog ShowScriptDialog}.</p>
+ * <p>You can close a dialog before its window opens. Repeated calls to {@link ScriptDialog#close close} are harmless, but {@link ScriptDialog#postMessage postMessage} throws once closing has been requested. Messages still waiting to be delivered to the dialog are discarded.</p>
  * <p>The dialog also closes if its calling panel is unloaded or reloaded, or if the dialog script calls {@link window.Reload}. Its timers, Workers and other script resources are released automatically.</p>
  *
  * <h3>Editing and debugging a dialog</h3>
  *
  * <p>A dialog is configured by the calling script, so the full JSplitter panel menu is not available. Custom context menus created with {@link window.CreatePopupMenu} work as usual.</p>
  * <p>Hold <b>Shift+Win</b> and right-click inside the dialog to access <b>Reload</b> and <b>Edit panel script...</b>. Use <b>Apply</b> in the editor to test changes without closing the window. Changes to a file script are saved to its file. Changes to an in-memory script last only until the dialog closes and do not modify the calling script.</p>
- * <p>Both the Reload command in the context menu and the Apply button in the script editor restart the dialog script without closing the dialog window. The window retains its position and size, and the calling panel keeps its ScriptDialog object. Its <b>closed</b> Promise remains pending.</p>
+ * <p>Both the Reload command in the context menu and the Apply button in the script editor restart the dialog script without closing the dialog window. The window retains its position and size, and the calling panel keeps its {@link ScriptDialog} object. Its {@link ScriptDialog#closed closed} Promise remains pending.</p>
  * <p>The restarted script receives a new copy of the original initial data. Its previous timers and Workers are released, and pending messages are discarded.</p>
  * <p>If the restarted script fails, the window stays open so you can correct the code and apply it again. The calling panel cannot send messages to the failed script until it runs successfully. A request to close the dialog while its editor is open takes effect after the editor closes.</p>
  * <p>Unlike Reload from the menu, calling {@link window.Reload} in the dialog script closes the dialog.</p>
@@ -140,11 +140,11 @@
  * }
  * ```
  *
- * <p>You can open native pickers and HTML dialogs from a script dialog. Pass <b>window.ID</b> as the owner where required.</p>
+ * <p>You can open native pickers and HTML dialogs from a script dialog. Pass {@link window.ID} as the owner where required.</p>
  *
  * <h3>Current scope</h3>
  *
- * <p>Only one script dialog can be opening or open at a time. Calling <b>ShowScriptDialog</b> again before it closes throws an exception. Modeless windows are not supported.</p>
+ * <p>Only one script dialog can be opening or open at a time. Calling {@link utils.ShowScriptDialog ShowScriptDialog} again before it closes throws an exception. Modeless windows are not supported.</p>
  *
  * <h3>Sample</h3>
  * <p>Load <b>Script Dialog.js</b> into an ordinary panel and open Settings. The separate child script changes the preview's text size, accent and detail visibility. Apply sends settings without closing the window and receives an acknowledgment; OK returns the final value, and Cancel discards unsubmitted changes.</p>
@@ -153,11 +153,11 @@
  * @hideconstructor
  * @sourceFile ../../component/samples/basic/Script Dialog.js
  * @sourceFile ../../component/samples/basic/script_dialog/Settings.js
- * @see utils.ShowScriptDialog
- * @see window.Dialog
- * @see BroadcastChannel
- * @see Worker
- * @see MessageEvent
+ * @see {@link utils.ShowScriptDialog}
+ * @see {@link window.Dialog}
+ * @see {@link BroadcastChannel}
+ * @see {@link Worker}
+ * @see {@link MessageEvent}
  */
 function ScriptDialog() {
     /**
@@ -167,14 +167,14 @@ function ScriptDialog() {
     this.onmessage = null;
 
     /**
-     * A copy of the initial data supplied to <b>ShowScriptDialog</b>. Available only inside the dialog through <b>window.Dialog</b>. Apply and Reload from the debug menu restore a copy of the original value.
+     * A copy of the initial data supplied to {@link utils.ShowScriptDialog ShowScriptDialog}. Available only inside the dialog through {@link window.Dialog}. Apply and Reload from the debug menu restore a copy of the original value.
      * @type {*}
      * @readonly
      */
     this.data = undefined;
 
     /**
-     * Promise available on the calling panel's ScriptDialog object.
+     * Promise available on the calling panel's {@link ScriptDialog} object.
      * Resolves after the dialog closes, with its returned result or undefined. Rejects on creation or fatal script errors. Apply and Reload from the debug menu do not settle the Promise, even if the restarted script fails.
      * @type {Promise}
      * @readonly
@@ -189,8 +189,8 @@ function ScriptDialog() {
     this.postMessage = function (data) {};
 
     /**
-     * Close the dialog asynchronously. When called inside the dialog, the optional result is copied and returned through the calling panel's <b>closed</b> Promise. When called by the calling panel, the argument is ignored.
-     * @param {*} [result] Result to return from inside the dialog. Omit to resolve <b>closed</b> with undefined.
+     * Close the dialog asynchronously. When called inside the dialog, the optional <b>result</b> is copied and returned through the calling panel's {@link ScriptDialog#closed closed} Promise. When called by the calling panel, the argument is ignored.
+     * @param {*} [result] Result to return from inside the dialog. Omit to resolve {@link ScriptDialog#closed closed} with undefined.
      * @throws {Error} If the child result cannot be cloned.
      */
     this.close = function (result) {};
@@ -203,14 +203,14 @@ function ScriptDialog() {
  * @param {string} title Native window title.
  * @param {number} width Client width in pixels (integer from 1 to 32767).
  * @param {number} height Client height in pixels (integer from 1 to 32767).
- * @param {*} [data] Initial structured-clone value, available through window.Dialog.data inside the <b>source</b> script.
+ * @param {*} [data] Initial structured-clone value, available through {@link ScriptDialog#data ScriptDialog.data} on {@link window.Dialog} inside the <b>source</b> script.
  * @param {boolean} [resizable=false] Allow resizing the native window.
  * @param {number} [x] Screen x coordinate of the outer window. If omitted, null or undefined, the dialog is centered horizontally over the main foobar2000 window (or the calling panel's top-level window if different).
  * @param {number} [y] Screen y coordinate of the outer window. If omitted, null or undefined, the dialog is centered vertically over the main foobar2000 window (or the calling panel's top-level window if different).
  * @returns {ScriptDialog} Dialog object for the calling panel.
  * @throws {Error} If a script dialog is already open or pending, the input is invalid, the source file cannot be resolved, or initial data cannot be cloned.
  * @sourceFile ../../component/samples/basic/Script Dialog.js
- * @see ScriptDialog
+ * @see {@link ScriptDialog}
  */
 function ShowScriptDialog(source, title, width, height, data, resizable, x, y) {}
 
@@ -219,6 +219,6 @@ function ShowScriptDialog(source, title, width, height, data, resizable, x, y) {
  * @memberof window
  * @type {?ScriptDialog}
  * @readonly
- * @see ScriptDialog
+ * @see {@link ScriptDialog}
  */
 const Dialog = null;

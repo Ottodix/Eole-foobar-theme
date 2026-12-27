@@ -1,0 +1,945 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Matrix.js — JSplitter source example</title>
+    <script>try { var mode = localStorage.getItem('jsplitter-docgen-theme'); if (mode === 'dark' || mode === 'light') document.documentElement.dataset.theme = mode; } catch (_) {}</script>
+    <link rel="stylesheet" href="assets/style.css">
+    <script defer src="assets/search-data.js"></script>
+    <script src="assets/sidebar.js"></script>
+    <noscript><style>.search-box { display: none; }</style></noscript>
+</head>
+<body id="top">
+    <aside class="sidebar">
+        <div class="brand-row">
+            <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#08776f"/><path d="M7 14v4m4.5-9v14M16 6v20m4.5-15v10M25 14v4" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>JSplitter <span>API</span></a>
+            <button class="theme" type="button" hidden aria-label="Change color theme"></button>
+            <button class="menu-toggle" type="button" hidden aria-label="Navigation" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h16M2 10h16M2 16h16"/></svg></button>
+        </div>
+        <div class="search-box">
+            <svg class="search-icon" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5"/></svg>
+            <input id="doc-search" type="search" placeholder="Search API" aria-label="Search API" aria-controls="search-results" autocomplete="off" spellcheck="false"><kbd hidden>/</kbd>
+            <div id="search-results" class="search-results" hidden></div>
+        </div>
+        <nav class="nav-groups" aria-label="API navigation">
+            <div class="nav-page-tree" data-nav-root="__globals__">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Globals members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="globals.html">Globals</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div>
+            <div class="nav-group"><div class="nav-title">Namespaces</div><div class="nav-page-tree" data-nav-root="console">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle console members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="console.html">console</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="d2d">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle d2d members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="d2d.html">d2d</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="fb">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle fb members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="fb.html">fb</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="gdi">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle gdi members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="gdi.html">gdi</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="http">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle http members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="http.html">http</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="performance">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle performance members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="performance.html">performance</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="plman">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle plman members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="plman.html">plman</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="utils">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle utils members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="utils.html">utils</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="vis">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle vis members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="vis.html">vis</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="window">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle window members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="window.html">window</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="zip">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle zip members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="zip.html">zip</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div></div><div class="nav-group"><div class="nav-title">Classes</div><div class="nav-page-tree" data-nav-root="ActiveXObject">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ActiveXObject members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ActiveXObject.html">ActiveXObject</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BinaryReader">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle BinaryReader members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="BinaryReader.html">BinaryReader</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BinaryWriter">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle BinaryWriter members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="BinaryWriter.html">BinaryWriter</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BroadcastChannel">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle BroadcastChannel members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="BroadcastChannel.html">BroadcastChannel</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ButtonObject">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ButtonObject members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ButtonObject.html">ButtonObject</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ContextMenuManager">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ContextMenuManager members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ContextMenuManager.html">ContextMenuManager</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DBitmap">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DBitmap members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DBitmap.html">D2DBitmap</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DBrush">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DBrush members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DBrush.html">D2DBrush</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DCompileInfo">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DCompileInfo members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DCompileInfo.html">D2DCompileInfo</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DEffect">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DEffect members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DEffect.html">D2DEffect</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DFont">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DFont members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DFont.html">D2DFont</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DGraphics">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DGraphics members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DGraphics.html">D2DGraphics</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DStrokeStyle">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DStrokeStyle members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DStrokeStyle.html">D2DStrokeStyle</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DTextLayout">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DTextLayout members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DTextLayout.html">D2DTextLayout</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="DriveInfo">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle DriveInfo members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="DriveInfo.html">DriveInfo</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="DropTargetAction">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle DropTargetAction members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="DropTargetAction.html">DropTargetAction</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Enumerator">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Enumerator members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="Enumerator.html">Enumerator</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ErrorEvent">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ErrorEvent members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ErrorEvent.html">ErrorEvent</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Event">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Event members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="Event.html">Event</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="EventTarget">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle EventTarget members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="EventTarget.html">EventTarget</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbAudioChunk">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbAudioChunk members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbAudioChunk.html">FbAudioChunk</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbFileInfo">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbFileInfo members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbFileInfo.html">FbFileInfo</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbMetadbHandle">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbMetadbHandle members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbMetadbHandle.html">FbMetadbHandle</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbMetadbHandleList">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbMetadbHandleList members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbMetadbHandleList.html">FbMetadbHandleList</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlaybackQueueItem">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbPlaybackQueueItem members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbPlaybackQueueItem.html">FbPlaybackQueueItem</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlayingItemLocation">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbPlayingItemLocation members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbPlayingItemLocation.html">FbPlayingItemLocation</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlaylistRecycler">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbPlaylistRecycler members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbPlaylistRecycler.html">FbPlaylistRecycler</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbProfiler">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbProfiler members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbProfiler.html">FbProfiler</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbTitleFormat">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbTitleFormat members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbTitleFormat.html">FbTitleFormat</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbTooltip">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbTooltip members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbTooltip.html">FbTooltip</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbUiSelectionHolder">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbUiSelectionHolder members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbUiSelectionHolder.html">FbUiSelectionHolder</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbWindow">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbWindow members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbWindow.html">FbWindow</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiBitmap">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiBitmap members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiBitmap.html">GdiBitmap</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiBrush">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiBrush members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiBrush.html">GdiBrush</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiFont">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiFont members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiFont.html">GdiFont</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiGraphics">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiGraphics members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiGraphics.html">GdiGraphics</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiRawBitmap">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiRawBitmap members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiRawBitmap.html">GdiRawBitmap</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HtmlDocument">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle HtmlDocument members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="HtmlDocument.html">HtmlDocument</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HtmlNode">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle HtmlNode members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="HtmlNode.html">HtmlNode</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HttpTask">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle HttpTask members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="HttpTask.html">HttpTask</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MainMenuManager">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle MainMenuManager members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="MainMenuManager.html">MainMenuManager</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MenuObject">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle MenuObject members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="MenuObject.html">MenuObject</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MessageEvent">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle MessageEvent members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="MessageEvent.html">MessageEvent</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PanelObject">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle PanelObject members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="PanelObject.html">PanelObject</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PerformanceObserver">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle PerformanceObserver members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="PerformanceObserver.html">PerformanceObserver</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PerformanceObserverEntryList">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle PerformanceObserverEntryList members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="PerformanceObserverEntryList.html">PerformanceObserverEntryList</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PromiseRejectionEvent">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle PromiseRejectionEvent members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="PromiseRejectionEvent.html">PromiseRejectionEvent</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="RunResult">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle RunResult members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="RunResult.html">RunResult</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ScriptDialog">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ScriptDialog members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ScriptDialog.html">ScriptDialog</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="SQLiteDatabase">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle SQLiteDatabase members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="SQLiteDatabase.html">SQLiteDatabase</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="SQLiteStatement">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle SQLiteStatement members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="SQLiteStatement.html">SQLiteStatement</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="TextReader">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle TextReader members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="TextReader.html">TextReader</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="TextWriter">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle TextWriter members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="TextWriter.html">TextWriter</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ThemeManager">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ThemeManager members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ThemeManager.html">ThemeManager</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Visualization">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Visualization members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="Visualization.html">Visualization</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Worker">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Worker members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="Worker.html">Worker</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="WorkerGlobalScope">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle WorkerGlobalScope members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="WorkerGlobalScope.html">WorkerGlobalScope</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ZipArchive">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ZipArchive members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ZipArchive.html">ZipArchive</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ZipTask">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ZipTask members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ZipTask.html">ZipTask</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div></div><div class="nav-group"><div class="nav-title">Modules</div><div class="nav-page-tree" data-nav-root="module:Callbacks">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Callbacks members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Callbacks.html">Callbacks</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Codepages">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Codepages members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Codepages.html">Codepages</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Effects">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Effects members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Effects.html">Effects</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><a class="nav-link" href="module-ESModules.html">ESModules</a><div class="nav-page-tree" data-nav-root="module:Flags">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Flags members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Flags.html">Flags</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Helpers">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Helpers members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Helpers.html">Helpers</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Matrix">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Matrix members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Matrix.html">Matrix</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><a class="nav-link" href="module-TitleFormatting.html">TitleFormatting</a><a class="nav-link" href="module-Visualizations.html">Visualizations</a><a class="nav-link" href="module-WebAssembly.html">WebAssembly</a></div>
+            <div class="nav-group"><div class="nav-title">Tools</div><a class="nav-link " href="audit.html">Documentation audit</a></div>
+        </nav></aside>
+    <main class="content">
+        <div class="page-top"><a href="index.html">Documentation</a><span>/</span><b>Source example</b></div>
+        <header class="source-header">
+            <div class="eyebrow">Example source</div>
+            <h1>docs/Matrix.js</h1>
+            <div class="source-references"><b>Referenced by:</b><a href="D2DBrush.html#GetTransform">D2DBrush#GetTransform</a><a href="D2DBrush.html#SetTransform">D2DBrush#SetTransform</a><a href="D2DBrush.html#ApplyTransform">D2DBrush#ApplyTransform</a><a href="D2DGraphics.html#GetTransform">D2DGraphics#GetTransform</a><a href="D2DGraphics.html#SetTransform">D2DGraphics#SetTransform</a><a href="D2DGraphics.html#ApplyTransform">D2DGraphics#ApplyTransform</a><a href="GdiBrush.html#GetTransform">GdiBrush#GetTransform</a><a href="GdiBrush.html#SetTransform">GdiBrush#SetTransform</a><a href="GdiBrush.html#ApplyTransform">GdiBrush#ApplyTransform</a><a href="GdiGraphics.html#GetTransform">GdiGraphics#GetTransform</a><a href="GdiGraphics.html#SetTransform">GdiGraphics#SetTransform</a><a href="GdiGraphics.html#ApplyTransform">GdiGraphics#ApplyTransform</a></div>
+        </header>
+        <pre class="source-code" data-language="js"><code><span class="tok-comment">/**
+ * Matrix helpers&lt;br&gt;
+ * @module Matrix
+*/</span>
+
+<span class="tok-comment">/**
+ * Matrix class to provide helper functions for transforming the image in 3 dimensions.&lt;br&gt;
+ * For more information, see: {@link https://learn.microsoft.com/en-us/windows/win32/api/d2d1helper/nl-d2d1helper-matrix3x2f}&lt;br&gt;
+ * May be used for {@link D2DGraphics#SetTransform D2DGraphics.SetTransform}, {@link D2DGraphics#ApplyTransform D2DGraphics.ApplyTransform} or {@link module:Effects.Effects Effects.AffineTransform}&lt;br&gt;
+ * @memberof module:Matrix
+ * @class
+ * @hideconstructor
+ */</span>
+<span class="tok-keyword">class</span> Matrix3x2 {
+
+    <span class="tok-comment">/**
+     * Generates identity matrix.
+     * @method
+     * @return {Float32Array}
+     */</span>
+    <span class="tok-keyword">static</span> Identity() {
+        <span class="tok-keyword">return</span> <span class="tok-keyword">new</span> Float32Array([
+            <span class="tok-number">1</span>, <span class="tok-number">0</span>,
+            <span class="tok-number">0</span>, <span class="tok-number">1</span>,
+            <span class="tok-number">0</span>, <span class="tok-number">0</span>
+        ]);
+    }
+
+    <span class="tok-comment">/**
+     * Creates a translation transformation that has the specified x and y displacements.
+     * @method
+     * @param {float} dx
+     * @param {float} dy
+     * @return {Float32Array}
+     */</span>
+    <span class="tok-keyword">static</span> Translation(dx, dy) {
+        <span class="tok-keyword">return</span> <span class="tok-keyword">new</span> Float32Array([
+            <span class="tok-number">1</span>, <span class="tok-number">0</span>,
+            <span class="tok-number">0</span>, <span class="tok-number">1</span>,
+            dx, dy
+        ]);
+    }
+
+    <span class="tok-comment">/**
+     * Creates a scale transformation that has the specified scale factors and center point.
+     * @method
+     * @param {float} sx
+     * @param {float} sy
+     * @param {float} centerX
+     * @param {float} centerY
+     * @return {Float32Array}
+     */</span>
+    <span class="tok-keyword">static</span> Scale(sx, sy, centerX, centerY) {
+        <span class="tok-keyword">return</span> <span class="tok-keyword">new</span> Float32Array([
+            sx, <span class="tok-number">0</span>,
+            <span class="tok-number">0</span>, sy,
+            centerX - sx * centerX, centerY - sy * centerY
+        ]);
+    }
+
+    <span class="tok-comment">/**
+     * Creates a rotation transformation that has the specified angle and center point.
+     * @method
+     * @param {float} angle
+     * @param {float} centerX
+     * @param {float} centerY
+     * @return {Float32Array}
+     */</span>
+    <span class="tok-keyword">static</span> Rotation(angle, centerX, centerY) {
+        <span class="tok-keyword">const</span> angleInRadian = angle * (Math.PI / <span class="tok-number">180</span>);
+        <span class="tok-keyword">const</span> sinAngle = Math.sin(angleInRadian);
+        <span class="tok-keyword">const</span> cosAngle = Math.cos(angleInRadian);
+        <span class="tok-keyword">return</span> <span class="tok-keyword">new</span> Float32Array([
+            cosAngle, sinAngle,
+            -sinAngle, cosAngle,
+            centerX - centerX * cosAngle + centerY * sinAngle, centerY - centerX * sinAngle - centerY * cosAngle
+        ]);
+    }
+
+    <span class="tok-comment">/**
+     * Creates a skew transformation that has the specified x-axis and y-axis values and center point.
+     * @method
+     * @param {float} degreeX
+     * @return {Float32Array}
+     */</span>
+    <span class="tok-keyword">static</span> Skew(angleX, angleY, centerX, centerY) {
+        <span class="tok-keyword">const</span> angleXInRadian = angleX * (Math.PI / <span class="tok-number">180</span>);
+        <span class="tok-keyword">const</span> angleYInRadian = angleY * (Math.PI / <span class="tok-number">180</span>);
+        <span class="tok-keyword">const</span> tanAngleX = Math.tan(angleXInRadian);
+        <span class="tok-keyword">const</span> tanAngleY = Math.tan(angleYInRadian);
+        <span class="tok-keyword">return</span> <span class="tok-keyword">new</span> Float32Array([
+            <span class="tok-number">1</span>, tanAngleY,
+            tanAngleX, <span class="tok-number">1</span>,
+            -centerY * tanAngleX, -centerX * tanAngleY
+        ]);
+    }
+
+    <span class="tok-comment">/**
+     * Returns determinant for specified matrix.
+     * @method
+     * @param {Float32Array} m
+     * @return {float}
+     */</span>
+    <span class="tok-keyword">static</span> Determinant(m) {
+        <span class="tok-keyword">return</span> m[<span class="tok-number">0</span>] * m[<span class="tok-number">3</span>] - m[<span class="tok-number">1</span>] * m[<span class="tok-number">2</span>];
+    }
+
+    <span class="tok-comment">/**
+     * Returns product of two or more matrices.
+     * @method
+     * @param {Array&lt;Float32Array&gt;} matrices
+     * @return {Float32Array}
+     */</span>
+    <span class="tok-keyword">static</span> Multiply(...matrices) {
+        <span class="tok-keyword">if</span> (matrices.length &lt; <span class="tok-number">2</span>) {
+            <span class="tok-keyword">throw</span> <span class="tok-keyword">new</span> Error(<span class="tok-string">&#39;At least two matrices are required for multiplication&#39;</span>);
+        }
+        <span class="tok-keyword">for</span> (<span class="tok-keyword">const</span> m <span class="tok-keyword">of</span> matrices) {
+            <span class="tok-keyword">if</span> (!(m <span class="tok-keyword">instanceof</span> Float32Array) || m.length !== <span class="tok-number">6</span>) {
+                <span class="tok-keyword">throw</span> <span class="tok-keyword">new</span> Error(<span class="tok-string">&#39;Each matrix must be a Float32Array of 6 numbers&#39;</span>);
+            }
+        }
+
+        <span class="tok-keyword">function</span> mul(a, b) {
+            <span class="tok-keyword">return</span> <span class="tok-keyword">new</span> Float32Array([
+                a[<span class="tok-number">0</span>] * b[<span class="tok-number">0</span>] + a[<span class="tok-number">1</span>] * b[<span class="tok-number">2</span>],
+                a[<span class="tok-number">0</span>] * b[<span class="tok-number">1</span>] + a[<span class="tok-number">1</span>] * b[<span class="tok-number">3</span>],
+
+                a[<span class="tok-number">2</span>] * b[<span class="tok-number">0</span>] + a[<span class="tok-number">3</span>] * b[<span class="tok-number">2</span>],
+                a[<span class="tok-number">2</span>] * b[<span class="tok-number">1</span>] + a[<span class="tok-number">3</span>] * b[<span class="tok-number">3</span>],
+
+                a[<span class="tok-number">4</span>] * b[<span class="tok-number">0</span>] + a[<span class="tok-number">5</span>] * b[<span class="tok-number">2</span>] + b[<span class="tok-number">4</span>],
+                a[<span class="tok-number">4</span>] * b[<span class="tok-number">1</span>] + a[<span class="tok-number">5</span>] * b[<span class="tok-number">3</span>] + b[<span class="tok-number">5</span>]
+            ]);
+        }
+
+        <span class="tok-keyword">let</span> result = matrices[<span class="tok-number">0</span>];
+        <span class="tok-keyword">for</span> (<span class="tok-keyword">let</span> i = <span class="tok-number">1</span>; i &lt; matrices.length; i++) {
+            result = mul(result, matrices[i]);
+        }
+        <span class="tok-keyword">return</span> result;
+    }
+
+    <span class="tok-comment">/**
+     * Uses this matrix m to transform the specified point and returns the result.
+     * @method
+     * @param {Array&lt;Float32Array&gt;} matrices
+     * @return {Object(x, y)}
+     */</span>
+    <span class="tok-keyword">static</span> TransformPoint(pointX, pointY, m) {
+        <span class="tok-keyword">return</span> { 
+            x: pointX * m[<span class="tok-number">0</span>] + pointY * m[<span class="tok-number">2</span>] + m[<span class="tok-number">4</span>],
+            y: pointX * m[<span class="tok-number">1</span>] + pointY * m[<span class="tok-number">3</span>] + m[<span class="tok-number">5</span>]
+        };
+    }
+}
+
+<span class="tok-comment">/**
+ * Matrix class to provide helper functions for transforming the image in 3 dimensions.&lt;br&gt;
+ * For more information, see: {@link https://learn.microsoft.com/en-us/windows/win32/api/d2d1_1helper/nl-d2d1_1helper-matrix4x4f}&lt;br&gt;
+ * May be used for {@link module:Effects.Effects Effects.D3DTransform}&lt;br&gt;
+ * @memberof module:Matrix
+ * @class
+ * @hideconstructor
+ */</span>
+<span class="tok-keyword">class</span> Matrix4x4 {
+
+    <span class="tok-comment">/**
+     * Generates identity matrix.
+     * @method
+     * @return {Float32Array}
+     */</span>
+    <span class="tok-keyword">static</span> Identity() {
+        <span class="tok-keyword">return</span> <span class="tok-keyword">new</span> Float32Array([
+            <span class="tok-number">1</span>, <span class="tok-number">0</span>, <span class="tok-number">0</span>, <span class="tok-number">0</span>,
+            <span class="tok-number">0</span>, <span class="tok-number">1</span>, <span class="tok-number">0</span>, <span class="tok-number">0</span>,
+            <span class="tok-number">0</span>, <span class="tok-number">0</span>, <span class="tok-number">1</span>, <span class="tok-number">0</span>,
+            <span class="tok-number">0</span>, <span class="tok-number">0</span>, <span class="tok-number">0</span>, <span class="tok-number">1</span>
+        ]);
+    }
+
+    <span class="tok-comment">/**
+     * Generates a transform matrix that translates the projection plane in the X, Y, or Z direction.
+     * @method
+     * @param {float} x
+     * @param {float} y
+     * @param {float} z
+     * @return {Float32Array}
+     */</span>
+    <span class="tok-keyword">static</span> Translation(x, y, z) {
+        <span class="tok-keyword">return</span> <span class="tok-keyword">new</span> Float32Array([
+            <span class="tok-number">1</span>, <span class="tok-number">0</span>, <span class="tok-number">0</span>, <span class="tok-number">0</span>,
+            <span class="tok-number">0</span>, <span class="tok-number">1</span>, <span class="tok-number">0</span>, <span class="tok-number">0</span>,
+            <span class="tok-number">0</span>, <span class="tok-number">0</span>, <span class="tok-number">1</span>, <span class="tok-number">0</span>,
+            x, y, z, <span class="tok-number">1</span>
+        ]);
+    }
+
+    <span class="tok-comment">/**
+     * Generates a transform matrix that scales the projection plane in the X, Y, and/or Z direction.
+     * @method
+     * @param {float} x
+     * @param {float} y
+     * @param {float} z
+     * @return {Float32Array}
+     */</span>
+    <span class="tok-keyword">static</span> Scale(sx, sy, sz) {
+        <span class="tok-keyword">return</span> <span class="tok-keyword">new</span> Float32Array([
+            sx, <span class="tok-number">0</span>, <span class="tok-number">0</span>, <span class="tok-number">0</span>,
+            <span class="tok-number">0</span>, sy, <span class="tok-number">0</span>, <span class="tok-number">0</span>,
+            <span class="tok-number">0</span>, <span class="tok-number">0</span>, sz, <span class="tok-number">0</span>,
+            <span class="tok-number">0</span>, <span class="tok-number">0</span>, <span class="tok-number">0</span>, <span class="tok-number">1</span>
+        ]);
+    }
+
+    <span class="tok-comment">/**
+     * Generates a transform matrix that rotates the projection plane about the X axis.
+     * @method
+     * @param {float} degreeX
+     * @return {Float32Array}
+     */</span>
+    <span class="tok-keyword">static</span> RotationX(degreeX) {
+        <span class="tok-keyword">const</span> angleInRadian = degreeX * (Math.PI / <span class="tok-number">180</span>);
+        <span class="tok-keyword">const</span> sinAngle = Math.sin(angleInRadian);
+        <span class="tok-keyword">const</span> cosAngle = Math.cos(angleInRadian);
+        <span class="tok-keyword">return</span> <span class="tok-keyword">new</span> Float32Array([
+            <span class="tok-number">1</span>, <span class="tok-number">0</span>, <span class="tok-number">0</span>, <span class="tok-number">0</span>,
+            <span class="tok-number">0</span>, cosAngle, sinAngle, <span class="tok-number">0</span>,
+            <span class="tok-number">0</span>, -sinAngle, cosAngle, <span class="tok-number">0</span>,
+            <span class="tok-number">0</span>, <span class="tok-number">0</span>, <span class="tok-number">0</span>, <span class="tok-number">1</span>
+        ]);
+    }
+
+    <span class="tok-comment">/**
+     * Generates a transform matrix that rotates the projection plane about the Y axis.
+     * @method
+     * @param {float} degreeY
+     * @return {Float32Array}
+     */</span>
+    <span class="tok-keyword">static</span> RotationY(degreeY) {
+        <span class="tok-keyword">const</span> angleInRadian = degreeY * (Math.PI / <span class="tok-number">180</span>);
+        <span class="tok-keyword">const</span> sinAngle = Math.sin(angleInRadian);
+        <span class="tok-keyword">const</span> cosAngle = Math.cos(angleInRadian);
+        <span class="tok-keyword">return</span> <span class="tok-keyword">new</span> Float32Array([
+            cosAngle, <span class="tok-number">0</span>, -sinAngle, <span class="tok-number">0</span>,
+            <span class="tok-number">0</span>, <span class="tok-number">1</span>, <span class="tok-number">0</span>, <span class="tok-number">0</span>,
+            sinAngle, <span class="tok-number">0</span>, cosAngle, <span class="tok-number">0</span>,
+            <span class="tok-number">0</span>, <span class="tok-number">0</span>, <span class="tok-number">0</span>, <span class="tok-number">1</span>
+        ]);
+    }
+
+    <span class="tok-comment">/**
+     * Generates a transform matrix that rotates the projection plane about the Z axis.
+     * @method
+     * @param {float} degreeZ
+     * @return {Float32Array}
+     */</span>
+    <span class="tok-keyword">static</span> RotationZ(degreeZ) {
+        <span class="tok-keyword">const</span> angleInRadian = degreeZ * (Math.PI / <span class="tok-number">180</span>);
+        <span class="tok-keyword">const</span> sinAngle = Math.sin(angleInRadian);
+        <span class="tok-keyword">const</span> cosAngle = Math.cos(angleInRadian);
+        <span class="tok-keyword">return</span> <span class="tok-keyword">new</span> Float32Array([
+            cosAngle, sinAngle, <span class="tok-number">0</span>, <span class="tok-number">0</span>,
+            -sinAngle, cosAngle, <span class="tok-number">0</span>, <span class="tok-number">0</span>,
+            <span class="tok-number">0</span>, <span class="tok-number">0</span>, <span class="tok-number">1</span>, <span class="tok-number">0</span>,
+            <span class="tok-number">0</span>, <span class="tok-number">0</span>, <span class="tok-number">0</span>, <span class="tok-number">1</span>
+        ]);
+    }
+
+    <span class="tok-comment">/**
+     * Generates a transform matrix that skews the projection plane in the X direction.
+     * @method
+     * @param {float} degreeX
+     * @return {Float32Array}
+     */</span>
+    <span class="tok-keyword">static</span> SkewX(degreeX) {
+        <span class="tok-keyword">const</span> angleInRadian = degreeX * (Math.PI / <span class="tok-number">180</span>);
+        <span class="tok-keyword">const</span> tanAngle = Math.tan(angleInRadian);
+        <span class="tok-keyword">return</span> <span class="tok-keyword">new</span> Float32Array([
+            <span class="tok-number">1</span>, <span class="tok-number">0</span>, <span class="tok-number">0</span>, <span class="tok-number">0</span>,
+            tanAngle, <span class="tok-number">1</span>, <span class="tok-number">0</span>, <span class="tok-number">0</span>,
+            <span class="tok-number">0</span>, <span class="tok-number">0</span>, <span class="tok-number">1</span>, <span class="tok-number">0</span>,
+            <span class="tok-number">0</span>, <span class="tok-number">0</span>, <span class="tok-number">0</span>, <span class="tok-number">1</span>
+        ]);
+    }
+
+    <span class="tok-comment">/**
+     * Generates a transform matrix that skews the projection plane in the Y direction.
+     * @method
+     * @param {float} degreeY
+     * @return {Float32Array}
+     */</span>
+    <span class="tok-keyword">static</span> SkewY(degreeY) {
+        <span class="tok-keyword">const</span> angleInRadian = degreeY * (Math.PI / <span class="tok-number">180</span>);
+        <span class="tok-keyword">const</span> tanAngle = Math.tan(angleInRadian);
+        <span class="tok-keyword">return</span> <span class="tok-keyword">new</span> Float32Array([
+            <span class="tok-number">1</span>, tanAngle, <span class="tok-number">0</span>, <span class="tok-number">0</span>,
+            <span class="tok-number">0</span>, <span class="tok-number">1</span>, <span class="tok-number">0</span>, <span class="tok-number">0</span>,
+            <span class="tok-number">0</span>, <span class="tok-number">0</span>, <span class="tok-number">1</span>, <span class="tok-number">0</span>,
+            <span class="tok-number">0</span>, <span class="tok-number">0</span>, <span class="tok-number">0</span>, <span class="tok-number">1</span>
+        ]);
+    }
+
+    <span class="tok-comment">/**
+     * A perspective transformation with a depth value.
+     * @method
+     * @param {float} depth
+     * @return {Float32Array}
+     */</span>
+    <span class="tok-keyword">static</span> PerspectiveProjection(depth)
+    {
+        <span class="tok-keyword">let</span> proj = <span class="tok-number">0</span>;
+
+        <span class="tok-keyword">if</span> (depth &gt; <span class="tok-number">0</span>)
+        {
+            proj = -<span class="tok-number">1</span>/depth;
+        }
+
+        <span class="tok-keyword">return</span> <span class="tok-keyword">new</span> Float32Array([
+            <span class="tok-number">1</span>, <span class="tok-number">0</span>, <span class="tok-number">0</span>, <span class="tok-number">0</span>,
+            <span class="tok-number">0</span>, <span class="tok-number">1</span>, <span class="tok-number">0</span>, <span class="tok-number">0</span>,
+            <span class="tok-number">0</span>, <span class="tok-number">0</span>, <span class="tok-number">1</span>, proj,
+            <span class="tok-number">0</span>, <span class="tok-number">0</span>, <span class="tok-number">0</span>, <span class="tok-number">1</span>
+        ]);
+    }
+
+    <span class="tok-comment">/**
+     * Rotates the projection plane about the axis you specify.
+     * @method
+     * @param {float} x
+     * @param {float} y
+     * @param {float} z
+     * @param {float} degree
+     * @return {Float32Array}
+     */</span>
+    <span class="tok-keyword">static</span> RotationArbitraryAxis(x, y, z, degree)
+    {
+        <span class="tok-comment">// Normalize the vector represented by x, y, and z</span>
+        <span class="tok-keyword">const</span> magnitude = Math.sqrt(x*x + y*y + z*z);
+        x /= magnitude;
+        y /= magnitude;
+        z /= magnitude;
+
+        <span class="tok-keyword">const</span> angleInRadian = degree * (Math.PI / <span class="tok-number">180</span>);
+        <span class="tok-keyword">const</span> sinAngle = Math.sin(angleInRadian);
+        <span class="tok-keyword">const</span> cosAngle = Math.cos(angleInRadian);
+
+        <span class="tok-keyword">const</span> oneMinusCosAngle = <span class="tok-number">1</span> - cosAngle;
+
+        <span class="tok-keyword">return</span> <span class="tok-keyword">new</span> Float32Array([
+            <span class="tok-number">1</span>             + oneMinusCosAngle * (x * x - <span class="tok-number">1</span>),
+            z  * sinAngle + oneMinusCosAngle *  x * y,
+            -y * sinAngle + oneMinusCosAngle *  x * z,
+            <span class="tok-number">0</span>,
+
+            -z * sinAngle + oneMinusCosAngle *  y * x,
+            <span class="tok-number">1</span>             + oneMinusCosAngle * (y * y - <span class="tok-number">1</span>),
+            x  * sinAngle + oneMinusCosAngle *  y * z,
+            <span class="tok-number">0</span>,
+
+            y  * sinAngle + oneMinusCosAngle *  z * x,
+            -x * sinAngle + oneMinusCosAngle *  z * y,
+            <span class="tok-number">1</span>             + oneMinusCosAngle * (z * z - <span class="tok-number">1</span>),
+            <span class="tok-number">0</span>,
+
+            <span class="tok-number">0</span>, <span class="tok-number">0</span>, <span class="tok-number">0</span>, <span class="tok-number">1</span>
+        ]);
+    }
+
+    <span class="tok-comment">/**
+     * Returns product of two or more matrices.
+     * @method
+     * @param {Array&lt;Float32Array&gt;} matrices
+     * @return {Float32Array}
+     */</span>
+    <span class="tok-keyword">static</span> Multiply(...matrices) {
+        <span class="tok-keyword">if</span> (matrices.length &lt; <span class="tok-number">2</span>) {
+            <span class="tok-keyword">throw</span> <span class="tok-keyword">new</span> Error(<span class="tok-string">&#39;At least two matrices are required for multiplication&#39;</span>);
+        }
+        <span class="tok-keyword">for</span> (<span class="tok-keyword">const</span> m <span class="tok-keyword">of</span> matrices) {
+            <span class="tok-keyword">if</span> (!(m <span class="tok-keyword">instanceof</span> Float32Array) || m.length !== <span class="tok-number">16</span>) {
+                <span class="tok-keyword">throw</span> <span class="tok-keyword">new</span> Error(<span class="tok-string">&#39;Each matrix must be a Float32Array of 16 numbers&#39;</span>);
+            }
+        }
+
+        <span class="tok-keyword">function</span> mul(a, b) {
+            <span class="tok-keyword">return</span> <span class="tok-keyword">new</span> Float32Array([
+                a[<span class="tok-number">0</span>] * b[<span class="tok-number">0</span>] + a[<span class="tok-number">1</span>] * b[<span class="tok-number">4</span>] + a[<span class="tok-number">2</span>] * b[<span class="tok-number">8</span>] + a[<span class="tok-number">3</span>] * b[<span class="tok-number">12</span>], 
+                a[<span class="tok-number">0</span>] * b[<span class="tok-number">1</span>] + a[<span class="tok-number">1</span>] * b[<span class="tok-number">5</span>] + a[<span class="tok-number">2</span>] * b[<span class="tok-number">9</span>] + a[<span class="tok-number">3</span>] * b[<span class="tok-number">13</span>], 
+                a[<span class="tok-number">0</span>] * b[<span class="tok-number">2</span>] + a[<span class="tok-number">1</span>] * b[<span class="tok-number">6</span>] + a[<span class="tok-number">2</span>] * b[<span class="tok-number">10</span>] + a[<span class="tok-number">3</span>] * b[<span class="tok-number">14</span>], 
+                a[<span class="tok-number">0</span>] * b[<span class="tok-number">3</span>] + a[<span class="tok-number">1</span>] * b[<span class="tok-number">7</span>] + a[<span class="tok-number">2</span>] * b[<span class="tok-number">11</span>] + a[<span class="tok-number">3</span>] * b[<span class="tok-number">15</span>],
+
+                a[<span class="tok-number">4</span>] * b[<span class="tok-number">0</span>] + a[<span class="tok-number">5</span>] * b[<span class="tok-number">4</span>] + a[<span class="tok-number">6</span>] * b[<span class="tok-number">8</span>] + a[<span class="tok-number">7</span>] * b[<span class="tok-number">12</span>], 
+                a[<span class="tok-number">4</span>] * b[<span class="tok-number">1</span>] + a[<span class="tok-number">5</span>] * b[<span class="tok-number">5</span>] + a[<span class="tok-number">6</span>] * b[<span class="tok-number">9</span>] + a[<span class="tok-number">7</span>] * b[<span class="tok-number">13</span>], 
+                a[<span class="tok-number">4</span>] * b[<span class="tok-number">2</span>] + a[<span class="tok-number">5</span>] * b[<span class="tok-number">6</span>] + a[<span class="tok-number">6</span>] * b[<span class="tok-number">10</span>] + a[<span class="tok-number">7</span>] * b[<span class="tok-number">14</span>], 
+                a[<span class="tok-number">4</span>] * b[<span class="tok-number">3</span>] + a[<span class="tok-number">5</span>] * b[<span class="tok-number">7</span>] + a[<span class="tok-number">6</span>] * b[<span class="tok-number">11</span>] + a[<span class="tok-number">7</span>] * b[<span class="tok-number">15</span>],
+
+                a[<span class="tok-number">8</span>] * b[<span class="tok-number">0</span>] + a[<span class="tok-number">9</span>] * b[<span class="tok-number">4</span>] + a[<span class="tok-number">10</span>] * b[<span class="tok-number">8</span>] + a[<span class="tok-number">11</span>] * b[<span class="tok-number">12</span>], 
+                a[<span class="tok-number">8</span>] * b[<span class="tok-number">1</span>] + a[<span class="tok-number">9</span>] * b[<span class="tok-number">5</span>] + a[<span class="tok-number">10</span>] * b[<span class="tok-number">9</span>] + a[<span class="tok-number">11</span>] * b[<span class="tok-number">13</span>], 
+                a[<span class="tok-number">8</span>] * b[<span class="tok-number">2</span>] + a[<span class="tok-number">9</span>] * b[<span class="tok-number">6</span>] + a[<span class="tok-number">10</span>] * b[<span class="tok-number">10</span>] + a[<span class="tok-number">11</span>] * b[<span class="tok-number">14</span>],
+                a[<span class="tok-number">8</span>] * b[<span class="tok-number">3</span>] + a[<span class="tok-number">9</span>] * b[<span class="tok-number">7</span>] + a[<span class="tok-number">10</span>] * b[<span class="tok-number">11</span>] + a[<span class="tok-number">11</span>] * b[<span class="tok-number">15</span>],
+
+                a[<span class="tok-number">12</span>] * b[<span class="tok-number">0</span>] + a[<span class="tok-number">13</span>] * b[<span class="tok-number">4</span>] + a[<span class="tok-number">14</span>] * b[<span class="tok-number">8</span>] + a[<span class="tok-number">15</span>] * b[<span class="tok-number">12</span>], 
+                a[<span class="tok-number">12</span>] * b[<span class="tok-number">1</span>] + a[<span class="tok-number">13</span>] * b[<span class="tok-number">5</span>] + a[<span class="tok-number">14</span>] * b[<span class="tok-number">9</span>] + a[<span class="tok-number">15</span>] * b[<span class="tok-number">13</span>], 
+                a[<span class="tok-number">12</span>] * b[<span class="tok-number">2</span>] + a[<span class="tok-number">13</span>] * b[<span class="tok-number">6</span>] + a[<span class="tok-number">14</span>] * b[<span class="tok-number">10</span>] + a[<span class="tok-number">15</span>] * b[<span class="tok-number">14</span>],
+                a[<span class="tok-number">12</span>] * b[<span class="tok-number">3</span>] + a[<span class="tok-number">13</span>] * b[<span class="tok-number">7</span>] + a[<span class="tok-number">14</span>] * b[<span class="tok-number">11</span>] + a[<span class="tok-number">15</span>] * b[<span class="tok-number">15</span>]
+            ]);            
+            <span class="tok-comment">// const result = new Float32Array(16);</span>
+            <span class="tok-comment">// for (let i = 0; i &lt; 4; i++) {</span>
+            <span class="tok-comment">//     for (let j = 0; j &lt; 4; j++) {</span>
+            <span class="tok-comment">//         let sum = 0;</span>
+            <span class="tok-comment">//         for (let k = 0; k &lt; 4; k++) {</span>
+            <span class="tok-comment">//             sum += a[i * 4 + k] * b[k * 4 + j];</span>
+            <span class="tok-comment">//         }</span>
+            <span class="tok-comment">//         result[i * 4 + j] = sum;</span>
+            <span class="tok-comment">//     }</span>
+            <span class="tok-comment">// }</span>
+            <span class="tok-comment">// return result;</span>
+        }
+
+        <span class="tok-keyword">let</span> result = matrices[<span class="tok-number">0</span>];
+        <span class="tok-keyword">for</span> (<span class="tok-keyword">let</span> i = <span class="tok-number">1</span>; i &lt; matrices.length; i++) {
+            result = mul(result, matrices[i]);
+        }
+        <span class="tok-keyword">return</span> result;
+    }
+
+    <span class="tok-comment">/**
+     * Returns determinant for specified matrix.
+     * @method
+     * @param {Float32Array} m
+     * @return {float}
+     */</span>
+    <span class="tok-keyword">static</span> Determinant(m)
+    {
+        <span class="tok-keyword">const</span> minor1 = m[<span class="tok-number">12</span>] * (m[<span class="tok-number">1</span>] * (m[<span class="tok-number">6</span>] * m[<span class="tok-number">11</span>] - m[<span class="tok-number">10</span>] * m[<span class="tok-number">7</span>]) - m[<span class="tok-number">2</span>] * (m[<span class="tok-number">5</span>] * m[<span class="tok-number">11</span>] - m[<span class="tok-number">7</span>] * m[<span class="tok-number">9</span>]) + m[<span class="tok-number">3</span>] * (m[<span class="tok-number">5</span>] * m[<span class="tok-number">10</span>] - m[<span class="tok-number">6</span>] * m[<span class="tok-number">9</span>]));
+        <span class="tok-keyword">const</span> minor2 = m[<span class="tok-number">13</span>] * (m[<span class="tok-number">0</span>] * (m[<span class="tok-number">4</span>] * m[<span class="tok-number">11</span>] - m[<span class="tok-number">8</span>] * m[<span class="tok-number">7</span>]) - m[<span class="tok-number">2</span>] * (m[<span class="tok-number">4</span>] * m[<span class="tok-number">11</span>] - m[<span class="tok-number">7</span>] * m[<span class="tok-number">8</span>]) + m[<span class="tok-number">3</span>] * (m[<span class="tok-number">4</span>] * m[<span class="tok-number">10</span>] - m[<span class="tok-number">6</span>] * m[<span class="tok-number">8</span>]));
+        <span class="tok-keyword">const</span> minor3 = m[<span class="tok-number">14</span>] * (m[<span class="tok-number">0</span>] * (m[<span class="tok-number">5</span>] * m[<span class="tok-number">11</span>] - m[<span class="tok-number">9</span>] * m[<span class="tok-number">7</span>]) - m[<span class="tok-number">1</span>] * (m[<span class="tok-number">4</span>] * m[<span class="tok-number">11</span>] - m[<span class="tok-number">7</span>] * m[<span class="tok-number">8</span>]) + m[<span class="tok-number">3</span>] * (m[<span class="tok-number">4</span>] * m[<span class="tok-number">9</span>] - m[<span class="tok-number">5</span>] * m[<span class="tok-number">8</span>]));
+        <span class="tok-keyword">const</span> minor4 = m[<span class="tok-number">15</span>] * (m[<span class="tok-number">0</span>] * (m[<span class="tok-number">5</span>] * m[<span class="tok-number">10</span>] - m[<span class="tok-number">9</span>] * m[<span class="tok-number">6</span>]) - m[<span class="tok-number">1</span>] * (m[<span class="tok-number">4</span>] * m[<span class="tok-number">10</span>] - m[<span class="tok-number">6</span>] * m[<span class="tok-number">8</span>]) + m[<span class="tok-number">2</span>] * (m[<span class="tok-number">4</span>] * m[<span class="tok-number">9</span>] - m[<span class="tok-number">5</span>] * m[<span class="tok-number">8</span>]));
+
+        <span class="tok-keyword">return</span> minor1 - minor2 + minor3 - minor4;
+    }
+}
+</code></pre><footer class="page-footer"><a href="index.html">JSplitter API</a><a href="#top">Back to top ↑</a></footer></main>
+    <script src="assets/app.js"></script>
+</body>
+</html>
