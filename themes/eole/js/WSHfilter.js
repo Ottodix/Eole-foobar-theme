@@ -5170,7 +5170,7 @@ function on_char(code) {
         if(g_filterbox.inputbox.edit) {
             //g_filterbox.on_char(code);
         } else {
-            if(brw.list.Count > 0) {
+            if(brw.list && brw.list.Count > 0) {
                 brw.tt_x = ((brw.w) / 2) - (((cList.search_string.length*13)+(10*2)) / 2);
                 brw.tt_y = brw.y + Math.floor((brw.h / 2) - 30);
                 brw.tt_w = ((cList.search_string.length*13)+(10*2));
