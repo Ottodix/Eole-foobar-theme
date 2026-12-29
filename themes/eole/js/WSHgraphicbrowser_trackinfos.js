@@ -7327,6 +7327,8 @@ function on_colours_changed() {
 
 function on_script_unload() {
     stopGraphicBrowserProgressTimer();
+    for(var t = 0; t < get_albums_timer.length; t++) clearTimeout(get_albums_timer[t]);
+    get_albums_timer = [];
     //brw.resetTimer();
 }
 
