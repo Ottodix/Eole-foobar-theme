@@ -2014,7 +2014,7 @@ oBrowser = function(name) {
 		this.groups.splice(0, this.groups.length);
 		this.rows.splice(0, this.rows.length);
         var tf = properties.tf_groupkey;
-        var rawList = total > 0 ? tf.EvalWithMetadbs(this.list) : [];
+        var rawList = total > 0 && typeof tf.EvalWithMetadbs === "function" ? tf.EvalWithMetadbs(this.list) : null;
         var str_filter = process_string(filter_text);
         var hasFilter = str_filter.length > 0;
         var showHeaders = properties.showGroupHeaders;
@@ -2024,7 +2024,7 @@ oBrowser = function(name) {
         var buildHeaderRows = showHeaders && !autocollapse;
         var currentGroup = null;
 		for(var i = 0; i < total; i++) {
-            var raw = rawList[i];
+            var raw = rawList ? rawList[i] : tf.EvalWithMetadb(this.list[i]);
             if(raw.indexOf('\n') !== -1 || raw.indexOf('\r') !== -1) {
                 raw = raw.replace(/\r?\n/gm, ' ');
             }
@@ -3976,9 +3976,7 @@ oBrowser = function(name) {
             return;
         };
         if(!g_first_populate_done) {
-            Update_Required_function = "";
-            brw.populate(true,2);
-			if(properties.DropInplaylist) pman.populate(exclude_active = false, reset_scroll = true);
+            runInitialPopulate();
         }
 
         var repaint_1 = false;
@@ -4873,57 +4871,26 @@ oBrowser = function(name) {
             // 1st search on cached groupkey strings when unfiltered, avoiding per-track EvalWithMetadb
             var format_str = "";
             var gtot = this.groups.length;
-            if (gtot > 0 && filter_text.length === 0) {
-                var needFallback = false;
-                var startGroup = 0;
-                if (gstart > 0) {
-                    for (var sgi = 0; sgi < gtot; sgi++) {
-                        if (this.groups[sgi].start + this.groups[sgi].count > gstart) {
-                            startGroup = sgi;
+            if (gtot > 0 && filter_text.length === 0 && gstart === 0) {
+                for (var gi = 0; gi < gtot; gi++) {
+                    var grp = this.groups[gi];
+                    var gk = grp.groupkey;
+                    if (gk.length >= len) {
+                        if (gk.substring(0, len).toUpperCase() == cList.search_string) {
+                            pid = grp.start;
                             break;
                         }
-                    }
-                }
-                for (var gi = startGroup; gi < gtot; gi++) {
-                    var gk = this.groups[gi].groupkey;
-                    if (gk.length < len) needFallback = true;
-                    format_str = gk.substring(0, len).toUpperCase();
-                    if (format_str == cList.search_string) {
-                        pid = Math.max(this.groups[gi].start, gstart);
-                        break;
-                    };
-                };
-                if (pid < 0 && startGroup > 0) {
-                    for (var gi = 0; gi < startGroup; gi++) {
-                        var gk = this.groups[gi].groupkey;
-                        if (gk.length < len) needFallback = true;
-                        format_str = gk.substring(0, len).toUpperCase();
-                        if (format_str == cList.search_string) {
-                            pid = this.groups[gi].start;
-                            break;
-                        };
-                    };
-                };
-                if (pid < 0 && needFallback) {
-                    var tot = this.list.Count;
-                    for (var i = gstart; i < tot; i++) {
-                        groupkey = properties.tf_groupkey.EvalWithMetadb(this.list[i]);
-                        format_str = groupkey.substring(0, len).toUpperCase();
-                        if (format_str == cList.search_string) {
-                            pid = i;
-                            break;
-                        };
-                    };
-                    if (pid < 0) {
-                        for (var i = 0; i < gstart; i++) {
-                            groupkey = properties.tf_groupkey.EvalWithMetadb(this.list[i]);
-                            format_str = groupkey.substring(0, len).toUpperCase();
-                            if (format_str == cList.search_string) {
-                                pid = i;
+                    } else if (cList.search_string.substring(0, gk.length) == gk.toUpperCase()) {
+                        var tend = grp.start + grp.count;
+                        for (var ti = grp.start; ti < tend; ti++) {
+                            groupkey = properties.tf_groupkey.EvalWithMetadb(this.list[ti]);
+                            if (groupkey.substring(0, len).toUpperCase() == cList.search_string) {
+                                pid = ti;
                                 break;
-                            };
-                        };
-                    };
+                            }
+                        }
+                        if (pid >= 0) break;
+                    }
                 };
             } else {
                 var tot = this.list.Count;
@@ -5082,6 +5049,7 @@ var g_rbtn_click = false;
 var g_total_duration_text = "";
 var g_first_populate_done = false;
 var g_first_populate_launched = false;
+var g_pending_playback_new_track = false;
 //
 var repaintforced = false;
 var launch_time = fb.CreateProfiler("launch_time");
@@ -5144,11 +5112,19 @@ function set_update_function(string){
     }
 }
 
+function runInitialPopulate() {
+	Update_Required_function = "";
+	brw.populate(true,2);
+	if(properties.DropInplaylist) pman.populate(exclude_active = false, reset_scroll = true);
+	if(g_pending_playback_new_track && fb.IsPlaying && window.IsVisible) {
+		g_pending_playback_new_track = false;
+		on_playback_new_track(fb.GetNowPlaying());
+	}
+}
+
 function on_paint(gr) {
 	if(!g_first_populate_done) {
-		Update_Required_function = "";
-		brw.populate(true,2);
-		if(properties.DropInplaylist) pman.populate(exclude_active = false, reset_scroll = true);
+		runInitialPopulate();
 	} else if(Update_Required_function!="") {
 		eval(Update_Required_function);
 		Update_Required_function = "";
@@ -6330,6 +6306,7 @@ function on_char(code) {
 
 //=================================================// Playback Callbacks
 function on_playback_stop(reason) {
+	g_pending_playback_new_track = false;
 	stopSmoothProgressTimer();
 	g_elapsed_seconds = null;
 	g_progress_seconds = null;
@@ -6389,6 +6366,7 @@ function on_playback_new_track(metadb) {
 		playing_track_playcount = TF.play_count.Eval();
 	} catch(e){}
 	if(window.IsVisible){
+		g_pending_playback_new_track = false;
 		g_metadb = metadb;
 		g_radio_title = "loading live tag ...";
 		g_radio_artist = "";
@@ -6420,6 +6398,7 @@ function on_playback_new_track(metadb) {
 		
 		brw.repaint();
 	} else {
+		g_pending_playback_new_track = true;
 		set_update_function("on_playback_new_track(fb.GetNowPlaying())");
 		g_total_seconds = null;
 		g_time_remaining = null;

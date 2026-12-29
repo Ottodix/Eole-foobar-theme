@@ -568,6 +568,13 @@ function saveFilterState(){
 
 // START
 
+function calcListDuration(list) {
+	if (typeof list.CalcTotalDuration === "function") return list.CalcTotalDuration();
+	var total = 0;
+	for (var idx = 0; idx < list.Count; idx++) total += list[idx].Length;
+	return total;
+}
+
 playlistInfo = function(){
 	this.selected_count = 0;
 	this.refresh_needed = 0;
@@ -581,7 +588,7 @@ playlistInfo = function(){
 			return;
 		}
 		if (this.playlist_name!=globalProperties.playing_playlist && this.playlist_name!=globalProperties.selection_playlist && this.playlist_name!=globalProperties.filter_playlist) {
-			this.totalTime = this.plist_items.CalcTotalDuration();
+			this.totalTime = calcListDuration(this.plist_items);
 			this.setTexts();
 			this.plist_items = undefined;
 			return;
@@ -596,7 +603,7 @@ playlistInfo = function(){
 		this.artists = "";
 		this.albums = "";
 		this.dates = "";
-		this.totalTime = this.plist_items.CalcTotalDuration();
+		this.totalTime = calcListDuration(this.plist_items);
 
 		all_metas = TF.genre_artist_album_date.EvalWithMetadb(this.plist_items[0]).split(" ^^ ");
 
@@ -712,7 +719,7 @@ playlistInfo = function(){
 			this.populate();
 		} else {
 			if(this.selected_count>1){
-				this.selected_time = selected_items.CalcTotalDuration();
+				this.selected_time = calcListDuration(selected_items);
 			}
 			this.setTexts();
 			selected_items = undefined;
