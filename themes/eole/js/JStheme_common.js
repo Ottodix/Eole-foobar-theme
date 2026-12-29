@@ -1672,6 +1672,15 @@ oGenreCache = function () {
 		this.onFinish();
 	}
 }
+function applyGenreCacheFromJson(info) {
+	var parsed = JSON_parse(info);
+	if (!parsed || !Array.isArray(parsed.genreList)) return;
+	if (typeof g_genre_cache === "undefined" || !g_genre_cache || typeof g_genre_cache.isEmpty !== "function") {
+		g_genre_cache = new oGenreCache();
+	}
+	g_genre_cache.genreList = parsed.genreList;
+	g_genre_cache.initialized = !!parsed.initialized;
+}
 var_cache = function(){
 	this.vars = {};
 	this.set = function(name,value){
@@ -1749,8 +1758,6 @@ function sortNumber(a,b) {
 function createGenrePopupMenu(firstFile, checked_item, genrePopupMenu){
 	var checked_item = typeof checked_item !== 'undefined' ? checked_item : -1;
 	var genrePopupMenu = typeof genrePopupMenu !== 'undefined' ? genrePopupMenu : window.CreatePopupMenu();
-	if(checked_item >= 1000 && checked_item < 2001) var checked_name=g_genre_cache.genreList[checked_item-1000][0];
-	else checked_name="#";
     //var genrePopupMenu = window.CreatePopupMenu(); //Custom Entries
 
 	//Append first song path
@@ -1760,6 +1767,11 @@ function createGenrePopupMenu(firstFile, checked_item, genrePopupMenu){
 	} catch (e) {
 		g_genre_cache = new oGenreCache();
 		g_genre_cache.build_from_library();
+	}
+	var checked_name = "#";
+	if(checked_item >= 1000 && checked_item < 2001) {
+		var checked_entry = g_genre_cache.genreList[checked_item-1000];
+		if(checked_entry) checked_name = checked_entry[0];
 	}
 	if(firstFile){
 		var firstFileGenre = globalProperties.tf_genre.EvalWithMetadb(firstFile);

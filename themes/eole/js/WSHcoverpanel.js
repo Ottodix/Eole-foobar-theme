@@ -944,7 +944,7 @@ function on_notify_data(name, info) {
 			window.Reload();
 		break;
 		case "hereIsGenreList":
-			g_genre_cache=JSON_parse(info);
+			applyGenreCacheFromJson(info);
 		break;
 		case "MainPanelState":
 			panelstate.MainPanel=info;

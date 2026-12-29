@@ -2739,11 +2739,7 @@ function on_notify_data(name, info) {
 			}
 		break;
 		case "hereIsGenreList":
-			var parsedGenreCache = JSON_parse(info);
-			if(parsedGenreCache && Array.isArray(parsedGenreCache.genreList)) {
-				g_genre_cache.genreList = parsedGenreCache.genreList;
-				g_genre_cache.initialized = !!parsedGenreCache.initialized;
-			}
+			applyGenreCacheFromJson(info);
 		break;
 		case "giveMeGenreList":
 			if(!g_genre_cache.isEmpty()){
