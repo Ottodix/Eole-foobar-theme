@@ -40,22 +40,35 @@
 				document.title = parsed_args[0];
 				window.div_text.innerText = parsed_args[1];
 				if (parsed_args[5] == 'center') window.div_text.style.textAlign = "center";
-				var labelInnerHtml = window.btn_ok.innerHTML;
-				window.btn_ok.innerHTML = labelInnerHtml.replace(/Yes/g, parsed_args[2]);
-				var labelInnerHtml = window.btn_cancel.innerHTML;
-				window.btn_cancel.innerHTML = labelInnerHtml.replace(/No/g, parsed_args[3]);
+				window.btn_ok.innerHTML = parsed_args[2];
+				window.btn_cancel.innerHTML = parsed_args[3];
 				callback = parsed_args[6];
 			}
 
-			var window_w = 558;
-			var window_h = 425;
-			window_h = Math.max(44 + window.div_text.offsetHeight + window.btn_cnt.offsetHeight, 279);
+			// Size like config.html: measure 1em from the live caption font and measure the real window chrome.
+			var em_div = document.createElement('div');
+			em_div.style.cssText = 'height:1em; width:0; padding:0; margin:0; border:0;';
+			document.body.appendChild(em_div);
+			var em = Math.max(em_div.offsetHeight, 13.6);
+			document.body.removeChild(em_div);
+			var window_w = Math.min(Math.round(41 * em), screen.availWidth);
+			window.resizeTo(window_w, 100);
+			var window_h = Math.max(
+				100 - (document.documentElement.clientHeight || document.body.clientHeight)
+					+ window.div_text.offsetHeight + window.btn_cnt.offsetHeight,
+				Math.round(12 * em)
+			);
 			if (window_w < window_h + 50) {
-				window_w += 50;
+				window_w = Math.min(window_w + 50, screen.availWidth);
 
 				window.resizeTo(window_w, window_h);
-				window_h = Math.max(44 + window.div_text.offsetHeight + window.btn_cnt.offsetHeight, 279);
+				window_h = Math.max(
+					100 - (document.documentElement.clientHeight || document.body.clientHeight)
+						+ window.div_text.offsetHeight + window.btn_cnt.offsetHeight,
+					Math.round(12 * em)
+				);
 			}
+			window_h = Math.min(window_h, screen.availHeight);
 
 			var left = (screen.width - window_w) / 2;
 			var top = (screen.height - window_h) / 2;
