@@ -732,6 +732,7 @@ var mini_restore_pending = false;
 var mini_restore_fullscreen_pending = false;
 var mini_return_maximized = false;
 var mini_position_timer = false;
+var mini_drag = { active: false, down: false, start_x: 0, start_y: 0, left: 0, top: 0, right: 0, bottom: 0 };
 var fullscreen_exit_restore_pending = false;
 var startup_restore_started = false;
 
@@ -842,6 +843,7 @@ var needs_top_border = false;
 try { needs_top_border = utils.SystemInfo.Build < 22000; } catch (e) {}
 function toggleLayoutMode(new_layout_state, main_window_state, resuming_from_max){
 	layout_transition = true;
+	mini_drag.active = false;
 	new_layout_state = typeof new_layout_state !== 'undefined' ? new_layout_state : 1-layout_state.value;
 	main_window_state = typeof main_window_state !== 'undefined' ? main_window_state : 0;
 
@@ -904,6 +906,7 @@ function toggleLayoutMode(new_layout_state, main_window_state, resuming_from_max
 			startMiniPositionWatch();
 		}, 100);
 		adapt_buttons_to_layout();
+		SetPseudoCaption();
 		setMaxButton();
 	} else {
 		saveMiniRect(true);
@@ -934,6 +937,7 @@ function toggleLayoutMode(new_layout_state, main_window_state, resuming_from_max
 		}, 100);
 		adapt_buttons_to_layout();
 		set_main_btns_visibility();
+		SetPseudoCaption();
 		var return_fullscreen = getFullscreenResumeState() != 0;
 		var return_maximized = mini_return_maximized || window.GetProperty("Mini mode return maximized", false);
 		mini_return_maximized = false;
@@ -1191,6 +1195,7 @@ function on_size(w, h) {
     }
 }
 function SetPseudoCaption(){
+	mini_drag.left = mini_drag.top = mini_drag.right = mini_drag.bottom = 0;
 	if(layout_state.isEqual(0)) {
 		if(!compact_titlebar.isActive()){
 			var topleft_btns_w = topleft_btns.getWidth();
@@ -1205,9 +1210,14 @@ function SetPseudoCaption(){
 			}
 		}
 	} else {
+		// Mini uses script-controlled dragging to avoid Windows snapping while moving.
+		g_uihacks.SetPseudoCaption(0, 0, 0, 0);
 		var window_btns_w = window_btns.getWidth();
 		var topleft_btns_w = topleft_btns.getWidth();
-		g_uihacks.SetPseudoCaption(topleft_btns_w, titlePx(8), ww - window_btns_w - topleft_btns_w, titlePx(28));
+		mini_drag.left = topleft_btns_w;
+		mini_drag.top = titlePx(8);
+		mini_drag.right = ww - window_btns_w;
+		mini_drag.bottom = titlePx(8) + titlePx(28);
 	}
 }
 function on_paint(gr) {
@@ -1283,6 +1293,16 @@ function on_playback_stop(reason) {
 }
 
 function on_mouse_move(x,y,m){
+	if(mini_drag.active){
+		if(!(m & 0x0001)){
+			mini_drag.active = false;
+		} else {
+			var dx = x - mini_drag.start_x;
+			var dy = y - mini_drag.start_y;
+			if(dx !== 0 || dy !== 0) fb.Window.Move(fb.Window.X + dx, fb.Window.Y + dy, fb.Window.Width, fb.Window.Height);
+			return;
+		}
+	}
 	if(g_cursor.x==x && g_cursor.y==y) return;
 	g_cursor.onMouse("move", x, y, m);
     g_searchbox.on_mouse("move", x, y);
@@ -1304,12 +1324,27 @@ function on_mouse_leave() {
 
 function on_mouse_lbtn_down(x,y){
     EoleDpiDiagnostics.clicked(x, y);
+	if(layout_state.isEqual(1) && mini_drag.right > mini_drag.left && x >= mini_drag.left && x < mini_drag.right && y >= mini_drag.top && y < mini_drag.bottom){
+		mini_drag.active = true;
+		mini_drag.down = true;
+		mini_drag.start_x = x;
+		mini_drag.start_y = y;
+		return;
+	}
+	mini_drag.down = false;
 	//if(g_cursor.x!=x || g_cursor.y!=y) on_mouse_move(x,y);
 	g_searchbox.on_mouse("lbtn_down", x, y);
 	all_btns.on_mouse("lbtn_down",x, y);
 }
 
 function on_mouse_lbtn_up(x,y){
+	if(mini_drag.down){
+		var moved = mini_drag.active;
+		mini_drag.active = false;
+		mini_drag.down = false;
+		if(moved) saveMiniRect(true);
+		return;
+	}
 	g_searchbox.on_mouse("lbtn_up", x, y);
 	all_btns.on_mouse("lbtn_up",x, y);
 }
