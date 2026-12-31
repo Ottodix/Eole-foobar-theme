@@ -519,10 +519,11 @@ function saveFilterState(){
 	window.NotifyOthers("save_filter_state",properties.savedFilterState);
 }
 function setMaxButton(){
-	if(g_uihacks.getMainWindowState()==WindowState.Normal) buttons.Max.H_img = images.max_icon;
-	else buttons.Max.H_img = images.maxon_icon;
-	buttons.Max.N_img = buttons.Max.H_img;
-	buttons.Max.D_img = buttons.Max.H_img;	
+	var icon = (g_uihacks.getFullscreenState() || g_uihacks.getMainWindowState()!=WindowState.Normal) ? images.maxon_icon : images.max_icon;
+	if(buttons.Max.H_img === icon && buttons.Max.N_img === icon && buttons.Max.D_img === icon) return;
+	buttons.Max.H_img = icon;
+	buttons.Max.N_img = icon;
+	buttons.Max.D_img = icon;
 }
 
 function build_buttons(){
@@ -659,7 +660,7 @@ function build_buttons(){
 				Lightswitch(true,!previous_darkvalue);
 			}, images.lightswitch_img,images.lightswitch_img,-1, false, false, true),
 			Fullscreen: new JSButton(-titlePx(112), btn.top_m, btn.width_small_btns, btn.height, "", "fullscreen", "Fullscreen", function () {
-				g_uihacks.toggleFullscreen();
+				toggleFullscreenMode();
 			}, false,false,images.fullscreen_img,images.fullscreen_img,-1, false, false, true),
 			ShowSearch: new JSButton(-titlePx(150), btn.top_m, btn.width_small_btns, btn.height, "", "search", "Show search input", function () {
 				toggleSearch();
@@ -712,6 +713,10 @@ function maximizeMainWindow(){
 		toggleLayoutMode();get_colors();g_searchbox.adapt_look_to_layout();
 		return true;
 	}
+	if(g_uihacks.getFullscreenState()){
+		exitFullscreenMode();
+		return false;
+	}
 	if(g_uihacks.getMainWindowState()==WindowState.Normal)
 		g_uihacks.setMainWindowState(WindowState.Maximized);
 	else
@@ -724,22 +729,87 @@ function toggleSearch(new_search_state){
 }
 var layout_transition = false;
 var mini_restore_pending = false;
+var mini_restore_fullscreen_pending = false;
 var mini_return_maximized = false;
 var mini_position_timer = false;
+var fullscreen_exit_restore_pending = false;
+var startup_restore_started = false;
 
 function saveFullRect(){
-	properties.fullMode_savedx = fb.Window.X;
-	properties.fullMode_savedy = fb.Window.Y;
-	properties.fullMode_savedwidth = fb.Window.Width;
-	properties.fullMode_savedheight = fb.Window.Height;
-	window.SetProperty("Full mode saved x", properties.fullMode_savedx);
-	window.SetProperty("Full mode saved y", properties.fullMode_savedy);
-	window.SetProperty("Full mode saved width", properties.fullMode_savedwidth);
-	window.SetProperty("Full mode saved height", properties.fullMode_savedheight);
+	if(fullscreen_exit_restore_pending || g_uihacks.getFullscreenState() || g_uihacks.getMainWindowState()!=WindowState.Normal) return;
+	var x = fb.Window.X, y = fb.Window.Y, w = fb.Window.Width, h = fb.Window.Height;
+	if(!(w > 0 && h > 0)) return;
+	if(properties.fullMode_savedx === x && properties.fullMode_savedy === y && properties.fullMode_savedwidth === w && properties.fullMode_savedheight === h) return;
+	properties.fullMode_savedx = x;
+	properties.fullMode_savedy = y;
+	properties.fullMode_savedwidth = w;
+	properties.fullMode_savedheight = h;
+	window.SetProperty("Full mode saved x", x);
+	window.SetProperty("Full mode saved y", y);
+	window.SetProperty("Full mode saved width", w);
+	window.SetProperty("Full mode saved height", h);
 }
 function getFullRect(){
 	if(properties.fullMode_savedx === -999999 || properties.fullMode_savedy === -999999 || properties.fullMode_savedwidth <= 0 || properties.fullMode_savedheight <= 0) return null;
 	return {x: properties.fullMode_savedx, y: properties.fullMode_savedy, w: properties.fullMode_savedwidth, h: properties.fullMode_savedheight};
+}
+function getFullscreenResumeState(){
+	var value = window.GetProperty("GLOBAL fullscreen resume", 0);
+	if(value === true) return window.GetProperty("GLOBAL fullscreen resume maximized", false) ? 2 : 1;
+	if(value === false) return 0;
+	value = Number(value);
+	return value === 1 || value === 2 ? value : 0;
+}
+function enterFullscreenMode(){
+	var state = g_uihacks.getMainWindowState();
+	if(state == WindowState.Normal) saveFullRect();
+	window.SetProperty("GLOBAL fullscreen resume", state == WindowState.Maximized ? 2 : 1);
+	g_uihacks.setFullscreenState(true);
+}
+function restoreWindowedRectAfterFullscreen(attempt){
+	attempt = attempt || 0;
+	if(!fullscreen_exit_restore_pending) return;
+	if(layout_state.isEqual(1)){ fullscreen_exit_restore_pending = false; return; }
+	if(g_uihacks.getFullscreenState() || g_uihacks.getMainWindowState()!=WindowState.Normal){
+		if(g_uihacks.getFullscreenState()){
+			if(attempt < 40) setTimeout(function(){ restoreWindowedRectAfterFullscreen(attempt + 1); }, 50);
+			else fullscreen_exit_restore_pending = false;
+			return;
+		}
+		g_uihacks.setMainWindowState(WindowState.Normal);
+		if(attempt < 40) setTimeout(function(){ restoreWindowedRectAfterFullscreen(attempt + 1); }, 50);
+		else fullscreen_exit_restore_pending = false;
+		return;
+	}
+	var rect = getFullRect();
+	if(rect) fb.Window.Move(rect.x, rect.y, rect.w, rect.h);
+	fullscreen_exit_restore_pending = false;
+}
+function exitFullscreenMode(){
+	var restore_windowed = getFullscreenResumeState() == 1;
+	window.SetProperty("GLOBAL fullscreen resume", 0);
+	if(restore_windowed && !fullscreen_exit_restore_pending){
+		fullscreen_exit_restore_pending = true;
+		restoreWindowedRectAfterFullscreen(0);
+	}
+	g_uihacks.setFullscreenState(false);
+}
+function toggleFullscreenMode(){
+	if(g_uihacks.getFullscreenState()) exitFullscreenMode();
+	else enterFullscreenMode();
+}
+function restoreFullscreenFromStartup(attempt){
+	attempt = attempt || 0;
+	if(layout_state.isEqual(1) || g_uihacks.getFullscreenState()) return;
+	var resume_state = getFullscreenResumeState();
+	if(!resume_state) return;
+	var saved_maximized = resume_state == 2;
+	if(saved_maximized && g_uihacks.getMainWindowState() != WindowState.Maximized){
+		g_uihacks.setMainWindowState(WindowState.Maximized);
+		if(attempt < 40) setTimeout(function(){ restoreFullscreenFromStartup(attempt + 1); }, 50);
+		return;
+	}
+	g_uihacks.setFullscreenState(true);
 }
 function saveMiniRect(force){
 	if(!force && (!layout_state.isEqual(1) || layout_transition)) return;
@@ -778,7 +848,21 @@ function toggleLayoutMode(new_layout_state, main_window_state, resuming_from_max
 	if(new_layout_state == 1) {
 		var state = g_uihacks.getMainWindowState();
 		var fullscreen = g_uihacks.getFullscreenState();
-		if(state != WindowState.Normal && !fullscreen){
+		if(fullscreen){
+			mini_return_maximized = getFullscreenResumeState() == 2;
+			mini_restore_pending = true;
+			fullscreen_exit_restore_pending = false;
+			window.SetProperty("Mini mode return maximized", mini_return_maximized);
+			g_uihacks.setFullscreenState(false);
+			if(!mini_return_maximized){
+				var full_rect = getFullRect();
+				if(full_rect) fb.Window.Move(full_rect.x, full_rect.y, full_rect.w, full_rect.h);
+			}
+			g_uihacks.setMainWindowState(WindowState.Normal);
+			return;
+		}
+		if(state != WindowState.Normal){
+			window.SetProperty("GLOBAL fullscreen resume", 0);
 			mini_return_maximized = state == WindowState.Maximized;
 			mini_restore_pending = true;
 			window.SetProperty("Mini mode return maximized", mini_return_maximized);
@@ -787,6 +871,7 @@ function toggleLayoutMode(new_layout_state, main_window_state, resuming_from_max
 		}
 		if(!fullscreen && state == WindowState.Normal){
 			if(!resuming_from_max){
+				window.SetProperty("GLOBAL fullscreen resume", 0);
 				mini_return_maximized = false;
 				window.SetProperty("Mini mode return maximized", false);
 			}
@@ -849,12 +934,16 @@ function toggleLayoutMode(new_layout_state, main_window_state, resuming_from_max
 		}, 100);
 		adapt_buttons_to_layout();
 		set_main_btns_visibility();
+		var return_fullscreen = getFullscreenResumeState() != 0;
 		var return_maximized = mini_return_maximized || window.GetProperty("Mini mode return maximized", false);
 		mini_return_maximized = false;
 		window.SetProperty("Mini mode return maximized", false);
 		if(return_maximized){
+			if(return_fullscreen) mini_restore_fullscreen_pending = true;
 			g_uihacks.setMainWindowState(WindowState.Maximized);
 			setMaxButton();
+		} else if(return_fullscreen){
+			enterFullscreenMode();
 		}
 	}
 }
@@ -1066,8 +1155,17 @@ function on_size(w, h) {
     wh = typeof h === 'number' ? h : window.Height;
 	var fullscreen =  g_uihacks.getFullscreenState();
 	var mainWindowState =  g_uihacks.getMainWindowState();
+	if(mini_restore_fullscreen_pending && !fullscreen && mainWindowState==WindowState.Maximized && layout_state.isEqual(0)){
+		mini_restore_fullscreen_pending = false;
+		setTimeout(function(){
+			if(!mini_restore_pending && layout_state.isEqual(0) && !g_uihacks.getFullscreenState() && g_uihacks.getMainWindowState()==WindowState.Maximized){
+				enterFullscreenMode();
+			}
+		}, 0);
+	}
 	if(mini_restore_pending){
-		if(!fullscreen && mainWindowState==0){
+		if(!fullscreen){
+			if(mainWindowState!=0){ g_uihacks.setMainWindowState(WindowState.Normal); return; }
 			mini_restore_pending = false;
 			if(layout_state.isEqual(0)) setTimeout(function(){ toggleLayoutMode(1, 0, true); }, 0);
 			else RefreshLayout();
@@ -1076,7 +1174,7 @@ function on_size(w, h) {
 		return;
 	}
 	if(layout_state.isEqual(0)){
-		if(!layout_transition && !fullscreen && mainWindowState==0) properties.fullMode_savedwidth=ww;
+		if(!layout_transition && !fullscreen && mainWindowState==0 && !fullscreen_exit_restore_pending && !getFullscreenResumeState()) saveFullRect();
 		set_main_btns_visibility();
 	} else {
 		if(!layout_transition && mainWindowState==2){
@@ -1113,6 +1211,12 @@ function SetPseudoCaption(){
 	}
 }
 function on_paint(gr) {
+	setMaxButton();
+	if(!startup_restore_started && layout_state.isEqual(0) && ww > 0 && window.Width > 0 && fb.Window.Width > 0){
+		startup_restore_started = true;
+		restoreFullscreenFromStartup(0);
+		setMaxButton();
+	}
 	gr.SetTextRenderingHint(globalProperties.TextRendering);
 
 	gr.FillSolidRect(0, 0, ww, wh, colors.normal_bg);
@@ -1297,7 +1401,7 @@ function on_mouse_rbtn_up(x, y){
 				get_colors();g_searchbox.adapt_look_to_layout();
                 break;
             case (idx == 5):
-				g_uihacks.toggleFullscreen();
+				toggleFullscreenMode();
                 break;
             case (idx == 6):
 				toggleLayoutMode(1);get_colors();g_searchbox.adapt_look_to_layout();
@@ -2297,7 +2401,7 @@ function draw_main_menu(x,y){
 		on_notify_data("wallpaperBlur",false);
         break;
 	case (idx == 4009):
-		g_uihacks.toggleFullscreen();
+		toggleFullscreenMode();
 		break;
 	case (idx == 4010):
 		toggleLayoutMode(1);get_colors();g_searchbox.adapt_look_to_layout();
@@ -2529,7 +2633,7 @@ function on_key_down(vkey) {
 	g_searchbox.on_key("down", vkey);
 	switch (vkey) {
 	case VK_ESCAPE:
-		if(g_uihacks.getFullscreenState()) g_uihacks.toggleFullscreen();
+		if(g_uihacks.getFullscreenState()) toggleFullscreenMode();
 		break;
 	};
 }
@@ -2550,6 +2654,9 @@ function on_notify_data(name, info) {
 		break;
 		case "toggleLayoutMode":
 			toggleLayoutMode();get_colors();g_searchbox.adapt_look_to_layout();
+		break;
+		case "eole_fullscreen_state":
+			if(!info) exitFullscreenMode();
 		break;
 		case "enableResizableBorders":
 			globalProperties.enableResizableBorders = info;

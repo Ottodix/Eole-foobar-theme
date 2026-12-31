@@ -984,8 +984,11 @@ oUIHacks = function () {
         else fb.Window.SetPseudoCaption(x, y, w, h, false);
     };
     this.getFullscreenState = function () { return fb.Window.Fullscreen; };
-    this.setFullscreenState = function (value) { fb.Window.Fullscreen = value; };
-    this.toggleFullscreen = function () { fb.Window.Fullscreen = !fb.Window.Fullscreen; };
+    this.setFullscreenState = function (value) {
+        fb.Window.Fullscreen = value;
+        window.NotifyOthers("eole_fullscreen_state", value);
+    };
+    this.toggleFullscreen = function () { this.setFullscreenState(!fb.Window.Fullscreen); };
     this.getMainWindowState = function () {
         return fb.Window.IsMinimized ? WindowState.Minimized : fb.Window.IsMaximized ? WindowState.Maximized : WindowState.Normal;
     };
