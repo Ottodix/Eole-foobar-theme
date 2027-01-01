@@ -670,7 +670,7 @@ function build_buttons(){
 				draw_main_menu(0, titlePx(28));
 			}, false,false,((compact_titlebar.isEqual(2) && layout_state.isEqual(0))?images.global_settings_big_img:images.global_settings_img),((compact_titlebar.isEqual(2) && layout_state.isEqual(0))?images.global_settings_big_img:images.global_settings_img),-1, false, false, false, titleFonts.normal),
 			Close: new JSButton(-titlePx(45), 0, titlePx(45), titlePx(29), "", "close", "", false, function () {
-				fb.Exit();
+				fb.Window.Close();
 			},false,images.close_icon,images.close_icon_hover,-1,false,RGB(232,17,35),true),
 			Max: new JSButton(-titlePx(90), 0, titlePx(45), titlePx(29), "", "max", "Maximize / Main player", false, function () {
 				if(maximizeMainWindow()) this.changeState(ButtonStates.normal);
