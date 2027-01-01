@@ -381,10 +381,10 @@ class Settings {
 			panelPage: 'display',
 			serverPage: 'download',
 			displaySaveFolders: false,
-			version: `v${window.ScriptInfo.Version}`
+			version: `v${my_utils.version}`
 		}));
 		dialogWindow = $.jsonParse(dialogWindow);
-		dialogWindow.version = `v${window.ScriptInfo.Version}`;
+		dialogWindow.version = `v${my_utils.version}`;
 		dialogWindow = JSON.stringify(dialogWindow);
 		if (!panel.id.numServersChecked) panel.checkNumServers();
 		if (popUpBox.isHtmlDialogSupported()) popUpBox.config(JSON.stringify(ppt), JSON.stringify(cfg), dialogWindow, ok_callback, this.lang.ix, $.folder(cfg.photoRecycler));
