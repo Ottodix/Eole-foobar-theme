@@ -53,8 +53,9 @@
 			document.body.removeChild(em_div);
 			var window_w = Math.min(Math.round(41 * em), screen.availWidth);
 			window.resizeTo(window_w, 100);
+			var window_frame_h = 100 - (document.documentElement.clientHeight || document.body.clientHeight);
 			var window_h = Math.max(
-				100 - (document.documentElement.clientHeight || document.body.clientHeight)
+				window_frame_h
 					+ window.div_text.offsetHeight + window.btn_cnt.offsetHeight,
 				Math.round(12 * em)
 			);
@@ -63,7 +64,7 @@
 
 				window.resizeTo(window_w, window_h);
 				window_h = Math.max(
-					100 - (document.documentElement.clientHeight || document.body.clientHeight)
+					window_frame_h
 						+ window.div_text.offsetHeight + window.btn_cnt.offsetHeight,
 					Math.round(12 * em)
 				);
