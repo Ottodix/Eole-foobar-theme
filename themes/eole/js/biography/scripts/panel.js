@@ -603,7 +603,7 @@ class Panel {
 		let textHeight2;
 		
 		const textHeight1 = Math.round(gr.MeasureString(str, font, 10, 0, this.w - 20, 1000, StringFormat(1, 1)).Height);
-		const version = `  ${window.ScriptInfo.Name}: v${window.ScriptInfo.Version}`;
+		const version = `  ${window.ScriptInfo.Name}: v${my_utils.version}`;
 		const versionHeight = gr.CalcTextHeight(version, ui.font.small);
 		const txtSp = this.h * 0.37;
 		
