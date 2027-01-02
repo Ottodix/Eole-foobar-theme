@@ -1,5 +1,5 @@
 ﻿/**
- * JSplitter provides global Title Formatting fields for its statistics database and foobar2000 directories. These fields are available wherever foobar2000 evaluates global display fields, including formatting through {@link fb.TitleFormat} and {@link FbTitleFormat#EvalWithMetadb EvalWithMetadb}.
+ * JSplitter provides global Title Formatting fields for its statistics database and foobar2000 directories. These fields are available wherever foobar2000 evaluates global display fields, including formatting through {@link fb.TitleFormat} and {@link FbTitleFormat#EvalWithMetadb FbTitleFormat.EvalWithMetadb}.
  *
  * <h2>Statistics fields</h2>
  *
@@ -8,15 +8,15 @@
  * <table>
  * <thead><tr><th>Field</th><th>Value</th><th>Setter</th></tr></thead>
  * <tbody>
- * <tr id="jsplitter_playcount"><td><b>%jsplitter_playcount%</b></td><td>Play count stored by the script.</td><td>{@link FbMetadbHandle#SetPlaycount SetPlaycount}</td></tr>
- * <tr id="jsplitter_loved"><td><b>%jsplitter_loved%</b></td><td>Loved value stored by the script.</td><td>{@link FbMetadbHandle#SetLoved SetLoved}</td></tr>
- * <tr id="jsplitter_first_played"><td><b>%jsplitter_first_played%</b></td><td>First-played string stored by the script.</td><td>{@link FbMetadbHandle#SetFirstPlayed SetFirstPlayed}</td></tr>
- * <tr id="jsplitter_last_played"><td><b>%jsplitter_last_played%</b></td><td>Last-played string stored by the script.</td><td>{@link FbMetadbHandle#SetLastPlayed SetLastPlayed}</td></tr>
- * <tr id="jsplitter_rating"><td><b>%jsplitter_rating%</b></td><td>Rating value stored by the script.</td><td>{@link FbMetadbHandle#SetRating SetRating}</td></tr>
+ * <tr id="jsplitter_playcount"><td><b>%jsplitter_playcount%</b></td><td>Play count stored by the script.</td><td>{@link FbMetadbHandle#SetPlaycount FbMetadbHandle.SetPlaycount}</td></tr>
+ * <tr id="jsplitter_loved"><td><b>%jsplitter_loved%</b></td><td>Loved value stored by the script.</td><td>{@link FbMetadbHandle#SetLoved FbMetadbHandle.SetLoved}</td></tr>
+ * <tr id="jsplitter_first_played"><td><b>%jsplitter_first_played%</b></td><td>First-played string stored by the script.</td><td>{@link FbMetadbHandle#SetFirstPlayed FbMetadbHandle.SetFirstPlayed}</td></tr>
+ * <tr id="jsplitter_last_played"><td><b>%jsplitter_last_played%</b></td><td>Last-played string stored by the script.</td><td>{@link FbMetadbHandle#SetLastPlayed FbMetadbHandle.SetLastPlayed}</td></tr>
+ * <tr id="jsplitter_rating"><td><b>%jsplitter_rating%</b></td><td>Rating value stored by the script.</td><td>{@link FbMetadbHandle#SetRating FbMetadbHandle.SetRating}</td></tr>
  * </tbody>
  * </table>
  *
- * Numeric fields are absent when their stored value is <b>0</b>; string fields are absent when empty. {@link FbMetadbHandle#ClearStats ClearStats} clears all five values. No fixed rating scale or date-string format is imposed by these fields.
+ * Numeric fields are absent when their stored value is <b>0</b>; string fields are absent when empty. {@link FbMetadbHandle#ClearStats FbMetadbHandle.ClearStats} clears all five values. No fixed rating scale or date-string format is imposed by these fields.
  *
  * <h2>Directory fields</h2>
  *
@@ -33,7 +33,7 @@
  *
  * <h2>Using fields in JavaScript</h2>
  *
- * Evaluate Title Formatting through {@link fb.TitleFormat}; the field names are not JavaScript variables. {@link FbTitleFormat#Eval Eval} with <b>true</b> also evaluates the expression when playback is stopped:
+ * Evaluate Title Formatting through {@link fb.TitleFormat}; the field names are not JavaScript variables. {@link FbTitleFormat#Eval FbTitleFormat.Eval} with <b>true</b> also evaluates the expression when playback is stopped:
  *
  * ```js
  * const profile = fb.TitleFormat('%jsplitter_fb2k_profile%').Eval(true);

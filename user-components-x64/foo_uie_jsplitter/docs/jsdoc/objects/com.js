@@ -10,7 +10,7 @@
 function ActiveXObject(name) {
 
     /**
-     * Creates an {@link ActiveXObject ActiveXObject} that contains an object of type (VT_ARRAY|SOME_TYPE).
+     * Creates an {@link ActiveXObject ActiveXObject} that contains an object of type (<b>VT_ARRAY</b>|<b>SOME_TYPE</b>).
      *
      * @static
      * 

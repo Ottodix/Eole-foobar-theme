@@ -4,229 +4,487 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>D2DGraphics — JSplitter API</title>
+    <script>try { var mode = localStorage.getItem('jsplitter-docgen-theme'); if (mode === 'dark' || mode === 'light') document.documentElement.dataset.theme = mode; } catch (_) {}</script>
     <link rel="stylesheet" href="assets/style.css">
+    <script defer src="assets/search-data.js"></script>
+    <script src="assets/sidebar.js"></script>
+    <noscript><style>.search-box { display: none; }</style></noscript>
 </head>
-<body>
+<body id="top">
     <aside class="sidebar">
-        <a class="brand" href="index.html">JSplitter API</a>
+        <div class="brand-row">
+            <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#08776f"/><path d="M7 14v4m4.5-9v14M16 6v20m4.5-15v10M25 14v4" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>JSplitter <span>API</span></a>
+            <button class="theme" type="button" hidden aria-label="Change color theme"></button>
+            <button class="menu-toggle" type="button" hidden aria-label="Navigation" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h16M2 10h16M2 16h16"/></svg></button>
+        </div>
         <div class="search-box">
-            <input id="doc-search" type="search" placeholder="Search API" autocomplete="off">
+            <svg class="search-icon" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5"/></svg>
+            <input id="doc-search" type="search" placeholder="Search API" aria-label="Search API" aria-controls="search-results" autocomplete="off" spellcheck="false"><kbd hidden>/</kbd>
             <div id="search-results" class="search-results" hidden></div>
         </div>
-        <nav class="nav-groups">
+        <nav class="nav-groups" aria-label="API navigation">
             <div class="nav-page-tree" data-nav-root="__globals__">
-        <a class="nav-link nav-page-link" href="globals.html">Globals</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Globals members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="globals.html">Globals</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div>
             <div class="nav-group"><div class="nav-title">Namespaces</div><div class="nav-page-tree" data-nav-root="console">
-        <a class="nav-link nav-page-link" href="console.html">console</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle console members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="console.html">console</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="d2d">
-        <a class="nav-link nav-page-link" href="d2d.html">d2d</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle d2d members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="d2d.html">d2d</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="fb">
-        <a class="nav-link nav-page-link" href="fb.html">fb</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle fb members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="fb.html">fb</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="gdi">
-        <a class="nav-link nav-page-link" href="gdi.html">gdi</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle gdi members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="gdi.html">gdi</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="http">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle http members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="http.html">http</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="performance">
-        <a class="nav-link nav-page-link" href="performance.html">performance</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle performance members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="performance.html">performance</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="plman">
-        <a class="nav-link nav-page-link" href="plman.html">plman</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle plman members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="plman.html">plman</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="utils">
-        <a class="nav-link nav-page-link" href="utils.html">utils</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle utils members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="utils.html">utils</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="vis">
-        <a class="nav-link nav-page-link" href="vis.html">vis</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle vis members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="vis.html">vis</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="window">
-        <a class="nav-link nav-page-link" href="window.html">window</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle window members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="window.html">window</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="zip">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle zip members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="zip.html">zip</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div></div><div class="nav-group"><div class="nav-title">Classes</div><div class="nav-page-tree" data-nav-root="ActiveXObject">
-        <a class="nav-link nav-page-link" href="ActiveXObject.html">ActiveXObject</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ActiveXObject members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ActiveXObject.html">ActiveXObject</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="BinaryReader">
-        <a class="nav-link nav-page-link" href="BinaryReader.html">BinaryReader</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle BinaryReader members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="BinaryReader.html">BinaryReader</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="BinaryWriter">
-        <a class="nav-link nav-page-link" href="BinaryWriter.html">BinaryWriter</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle BinaryWriter members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="BinaryWriter.html">BinaryWriter</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="BroadcastChannel">
-        <a class="nav-link nav-page-link" href="BroadcastChannel.html">BroadcastChannel</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle BroadcastChannel members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="BroadcastChannel.html">BroadcastChannel</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="ButtonObject">
-        <a class="nav-link nav-page-link" href="ButtonObject.html">ButtonObject</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ButtonObject members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ButtonObject.html">ButtonObject</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="ContextMenuManager">
-        <a class="nav-link nav-page-link" href="ContextMenuManager.html">ContextMenuManager</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ContextMenuManager members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ContextMenuManager.html">ContextMenuManager</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="D2DBitmap">
-        <a class="nav-link nav-page-link" href="D2DBitmap.html">D2DBitmap</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DBitmap members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DBitmap.html">D2DBitmap</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="D2DBrush">
-        <a class="nav-link nav-page-link" href="D2DBrush.html">D2DBrush</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DBrush members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DBrush.html">D2DBrush</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="D2DCompileInfo">
-        <a class="nav-link nav-page-link" href="D2DCompileInfo.html">D2DCompileInfo</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DCompileInfo members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DCompileInfo.html">D2DCompileInfo</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="D2DEffect">
-        <a class="nav-link nav-page-link" href="D2DEffect.html">D2DEffect</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DEffect members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DEffect.html">D2DEffect</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="D2DFont">
-        <a class="nav-link nav-page-link" href="D2DFont.html">D2DFont</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DFont members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DFont.html">D2DFont</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="D2DGraphics">
-        <a class="nav-link nav-page-link active" href="D2DGraphics.html">D2DGraphics</a>
+        <div class="nav-page-row active">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DGraphics members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link active" href="D2DGraphics.html">D2DGraphics</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="D2DStrokeStyle">
-        <a class="nav-link nav-page-link" href="D2DStrokeStyle.html">D2DStrokeStyle</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DStrokeStyle members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DStrokeStyle.html">D2DStrokeStyle</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DTextLayout">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DTextLayout members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DTextLayout.html">D2DTextLayout</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="DriveInfo">
-        <a class="nav-link nav-page-link" href="DriveInfo.html">DriveInfo</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle DriveInfo members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="DriveInfo.html">DriveInfo</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="DropTargetAction">
-        <a class="nav-link nav-page-link" href="DropTargetAction.html">DropTargetAction</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle DropTargetAction members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="DropTargetAction.html">DropTargetAction</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="Enumerator">
-        <a class="nav-link nav-page-link" href="Enumerator.html">Enumerator</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Enumerator members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="Enumerator.html">Enumerator</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="ErrorEvent">
-        <a class="nav-link nav-page-link" href="ErrorEvent.html">ErrorEvent</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ErrorEvent members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ErrorEvent.html">ErrorEvent</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="Event">
-        <a class="nav-link nav-page-link" href="Event.html">Event</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Event members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="Event.html">Event</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="EventTarget">
-        <a class="nav-link nav-page-link" href="EventTarget.html">EventTarget</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle EventTarget members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="EventTarget.html">EventTarget</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbAudioChunk">
-        <a class="nav-link nav-page-link" href="FbAudioChunk.html">FbAudioChunk</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbAudioChunk members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbAudioChunk.html">FbAudioChunk</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbFileInfo">
-        <a class="nav-link nav-page-link" href="FbFileInfo.html">FbFileInfo</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbFileInfo members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbFileInfo.html">FbFileInfo</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbMetadbHandle">
-        <a class="nav-link nav-page-link" href="FbMetadbHandle.html">FbMetadbHandle</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbMetadbHandle members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbMetadbHandle.html">FbMetadbHandle</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbMetadbHandleList">
-        <a class="nav-link nav-page-link" href="FbMetadbHandleList.html">FbMetadbHandleList</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbMetadbHandleList members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbMetadbHandleList.html">FbMetadbHandleList</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbPlaybackQueueItem">
-        <a class="nav-link nav-page-link" href="FbPlaybackQueueItem.html">FbPlaybackQueueItem</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbPlaybackQueueItem members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbPlaybackQueueItem.html">FbPlaybackQueueItem</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbPlayingItemLocation">
-        <a class="nav-link nav-page-link" href="FbPlayingItemLocation.html">FbPlayingItemLocation</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbPlayingItemLocation members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbPlayingItemLocation.html">FbPlayingItemLocation</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbPlaylistRecycler">
-        <a class="nav-link nav-page-link" href="FbPlaylistRecycler.html">FbPlaylistRecycler</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbPlaylistRecycler members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbPlaylistRecycler.html">FbPlaylistRecycler</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbProfiler">
-        <a class="nav-link nav-page-link" href="FbProfiler.html">FbProfiler</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbProfiler members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbProfiler.html">FbProfiler</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbTitleFormat">
-        <a class="nav-link nav-page-link" href="FbTitleFormat.html">FbTitleFormat</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbTitleFormat members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbTitleFormat.html">FbTitleFormat</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbTooltip">
-        <a class="nav-link nav-page-link" href="FbTooltip.html">FbTooltip</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbTooltip members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbTooltip.html">FbTooltip</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbUiSelectionHolder">
-        <a class="nav-link nav-page-link" href="FbUiSelectionHolder.html">FbUiSelectionHolder</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbUiSelectionHolder members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbUiSelectionHolder.html">FbUiSelectionHolder</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbWindow">
-        <a class="nav-link nav-page-link" href="FbWindow.html">FbWindow</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbWindow members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbWindow.html">FbWindow</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="GdiBitmap">
-        <a class="nav-link nav-page-link" href="GdiBitmap.html">GdiBitmap</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiBitmap members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiBitmap.html">GdiBitmap</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="GdiBrush">
-        <a class="nav-link nav-page-link" href="GdiBrush.html">GdiBrush</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiBrush members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiBrush.html">GdiBrush</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="GdiFont">
-        <a class="nav-link nav-page-link" href="GdiFont.html">GdiFont</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiFont members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiFont.html">GdiFont</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="GdiGraphics">
-        <a class="nav-link nav-page-link" href="GdiGraphics.html">GdiGraphics</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiGraphics members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiGraphics.html">GdiGraphics</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="GdiRawBitmap">
-        <a class="nav-link nav-page-link" href="GdiRawBitmap.html">GdiRawBitmap</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiRawBitmap members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiRawBitmap.html">GdiRawBitmap</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="HtmlDocument">
-        <a class="nav-link nav-page-link" href="HtmlDocument.html">HtmlDocument</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle HtmlDocument members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="HtmlDocument.html">HtmlDocument</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="HtmlNode">
-        <a class="nav-link nav-page-link" href="HtmlNode.html">HtmlNode</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle HtmlNode members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="HtmlNode.html">HtmlNode</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HttpTask">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle HttpTask members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="HttpTask.html">HttpTask</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="MainMenuManager">
-        <a class="nav-link nav-page-link" href="MainMenuManager.html">MainMenuManager</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle MainMenuManager members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="MainMenuManager.html">MainMenuManager</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="MenuObject">
-        <a class="nav-link nav-page-link" href="MenuObject.html">MenuObject</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle MenuObject members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="MenuObject.html">MenuObject</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="MessageEvent">
-        <a class="nav-link nav-page-link" href="MessageEvent.html">MessageEvent</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle MessageEvent members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="MessageEvent.html">MessageEvent</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="PanelObject">
-        <a class="nav-link nav-page-link" href="PanelObject.html">PanelObject</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle PanelObject members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="PanelObject.html">PanelObject</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="PerformanceObserver">
-        <a class="nav-link nav-page-link" href="PerformanceObserver.html">PerformanceObserver</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle PerformanceObserver members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="PerformanceObserver.html">PerformanceObserver</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="PerformanceObserverEntryList">
-        <a class="nav-link nav-page-link" href="PerformanceObserverEntryList.html">PerformanceObserverEntryList</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle PerformanceObserverEntryList members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="PerformanceObserverEntryList.html">PerformanceObserverEntryList</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="PromiseRejectionEvent">
-        <a class="nav-link nav-page-link" href="PromiseRejectionEvent.html">PromiseRejectionEvent</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle PromiseRejectionEvent members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="PromiseRejectionEvent.html">PromiseRejectionEvent</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="RunResult">
-        <a class="nav-link nav-page-link" href="RunResult.html">RunResult</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle RunResult members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="RunResult.html">RunResult</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="ScriptDialog">
-        <a class="nav-link nav-page-link" href="ScriptDialog.html">ScriptDialog</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ScriptDialog members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ScriptDialog.html">ScriptDialog</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="SQLiteDatabase">
-        <a class="nav-link nav-page-link" href="SQLiteDatabase.html">SQLiteDatabase</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle SQLiteDatabase members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="SQLiteDatabase.html">SQLiteDatabase</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="SQLiteStatement">
-        <a class="nav-link nav-page-link" href="SQLiteStatement.html">SQLiteStatement</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle SQLiteStatement members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="SQLiteStatement.html">SQLiteStatement</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="TextReader">
-        <a class="nav-link nav-page-link" href="TextReader.html">TextReader</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle TextReader members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="TextReader.html">TextReader</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="TextWriter">
-        <a class="nav-link nav-page-link" href="TextWriter.html">TextWriter</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle TextWriter members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="TextWriter.html">TextWriter</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="ThemeManager">
-        <a class="nav-link nav-page-link" href="ThemeManager.html">ThemeManager</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ThemeManager members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ThemeManager.html">ThemeManager</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="Visualization">
-        <a class="nav-link nav-page-link" href="Visualization.html">Visualization</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Visualization members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="Visualization.html">Visualization</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="Worker">
-        <a class="nav-link nav-page-link" href="Worker.html">Worker</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Worker members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="Worker.html">Worker</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="WorkerGlobalScope">
-        <a class="nav-link nav-page-link" href="WorkerGlobalScope.html">WorkerGlobalScope</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle WorkerGlobalScope members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="WorkerGlobalScope.html">WorkerGlobalScope</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ZipArchive">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ZipArchive members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ZipArchive.html">ZipArchive</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ZipTask">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ZipTask members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ZipTask.html">ZipTask</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div></div><div class="nav-group"><div class="nav-title">Modules</div><div class="nav-page-tree" data-nav-root="module:Callbacks">
-        <a class="nav-link nav-page-link" href="module-Callbacks.html">Callbacks</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Callbacks members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Callbacks.html">Callbacks</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="module:Codepages">
-        <a class="nav-link nav-page-link" href="module-Codepages.html">Codepages</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Codepages members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Codepages.html">Codepages</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="module:Effects">
-        <a class="nav-link nav-page-link" href="module-Effects.html">Effects</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Effects members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Effects.html">Effects</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><a class="nav-link" href="module-ESModules.html">ESModules</a><div class="nav-page-tree" data-nav-root="module:Flags">
-        <a class="nav-link nav-page-link" href="module-Flags.html">Flags</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Flags members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Flags.html">Flags</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="module:Helpers">
-        <a class="nav-link nav-page-link" href="module-Helpers.html">Helpers</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Helpers members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Helpers.html">Helpers</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="module:Matrix">
-        <a class="nav-link nav-page-link" href="module-Matrix.html">Matrix</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Matrix members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Matrix.html">Matrix</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><a class="nav-link" href="module-TitleFormatting.html">TitleFormatting</a><a class="nav-link" href="module-Visualizations.html">Visualizations</a><a class="nav-link" href="module-WebAssembly.html">WebAssembly</a></div>
             <div class="nav-group"><div class="nav-title">Tools</div><a class="nav-link " href="audit.html">Documentation audit</a></div>
@@ -240,14 +498,14 @@
                 <div class="eyebrow"><span class="kind kind-class">class</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#D2DGraphics">D2DGraphics</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:790</div>
+            <div class="source-location">jsdoc/objects/d2d.js:1066</div>
         </header>
         
         
-        <div class="description"><p>Typically used inside <a href="module-Callbacks.html#on_paint">on_paint</a>.<br> Use on_paint(dgr) for <a href="D2DGraphics.html#D2DGraphics">D2DGraphics</a> members hints in auto-completion list.<br></p>
+        <div class="description"><p>Typically used inside <a href="module-Callbacks.html#on_paint">on_paint</a>.<br> Name the graphics parameter <b>dgr</b> in <a href="module-Callbacks.html#on_paint">on_paint</a> to see <a href="D2DGraphics.html#D2DGraphics">D2DGraphics</a> members in the autocomplete list.<br></p>
 <div class="doc-note warning"><b>Direct2D 1.1 or later is required.</b><br>
 Minimum OS requirements: Windows 8+ or Windows 7 Service Pack 1 with the Platform Update for Windows 7 installed.<br></div>
-<p>Note: there are many different ways to get colours: <a href="window.html#GetColourDUI">window.GetColourDUI</a>/<a href="window.html#GetColourCUI">window.GetColourCUI</a>, RGB function from Helpers.js, <a href="utils.html#ColourPicker">utils.ColourPicker</a> and etc.</p></div>
+<p>Note: there are many different ways to get colours: <a href="window.html#GetColourDUI">window.GetColourDUI</a>/<a href="window.html#GetColourCUI">window.GetColourCUI</a>, <a href="module-Helpers.html#RGB">RGB</a> function from <a href="module-Helpers.html#Helpers">Helpers.js</a>, <a href="utils.html#ColourPicker">utils.ColourPicker</a> and etc.</p></div>
         
         
         
@@ -260,12 +518,12 @@ Minimum OS requirements: Windows 8+ or Windows 7 Service Pack 1 with the Platfor
     </article>
         
     <article class="api-item" id="MeasureStringInfo" data-kind="class" data-name="measurestringinfo">
-        <header class="api-item-header">
+        <header class="api-item-header" id="group-classes">
             <div>
                 <div class="eyebrow"><span class="kind kind-class">class</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability cloneable" title="Instances can be sent through postMessage() using structured clone.">CLONEABLE</span></div>
                 <h2><a class="anchor" href="#MeasureStringInfo">MeasureStringInfo</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:1257</div>
+            <div class="source-location">jsdoc/objects/d2d.js:1575</div>
         </header>
         
         
@@ -306,7 +564,7 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
                 <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag">readonly</span></div>
                 <h2><a class="anchor" href="#Chars">Chars</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:1283</div>
+            <div class="source-location">jsdoc/objects/d2d.js:1601</div>
         </header>
         <pre class="signature"><code>Chars: number</code></pre>
         
@@ -328,7 +586,7 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
                 <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag">readonly</span></div>
                 <h2><a class="anchor" href="#Height">Height</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:1290</div>
+            <div class="source-location">jsdoc/objects/d2d.js:1608</div>
         </header>
         <pre class="signature"><code>Height: <a class="type-link" href="globals.html#float">float</a></code></pre>
         
@@ -345,12 +603,12 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
     </article>
 
     <article class="api-item" id="D2DGraphics.Height" data-kind="property" data-name="height">
-        <header class="api-item-header">
+        <header class="api-item-header" id="group-properties">
             <div>
                 <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag">readonly</span></div>
                 <h2><a class="anchor" href="#D2DGraphics.Height">Height</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:1351</div>
+            <div class="source-location">jsdoc/objects/d2d.js:1669</div>
         </header>
         <pre class="signature"><code>Height: number = 480</code></pre>
         
@@ -372,7 +630,7 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
                 <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag">readonly</span></div>
                 <h2><a class="anchor" href="#Lines">Lines</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:1297</div>
+            <div class="source-location">jsdoc/objects/d2d.js:1615</div>
         </header>
         <pre class="signature"><code>Lines: number</code></pre>
         
@@ -394,7 +652,7 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
                 <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag">readonly</span></div>
                 <h2><a class="anchor" href="#Width">Width</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:1318</div>
+            <div class="source-location">jsdoc/objects/d2d.js:1636</div>
         </header>
         <pre class="signature"><code>Width: <a class="type-link" href="globals.html#float">float</a></code></pre>
         
@@ -416,7 +674,7 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
                 <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag">readonly</span></div>
                 <h2><a class="anchor" href="#D2DGraphics.Width">Width</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:1344</div>
+            <div class="source-location">jsdoc/objects/d2d.js:1662</div>
         </header>
         <pre class="signature"><code>Width: number = 640</code></pre>
         
@@ -438,7 +696,7 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
                 <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag">readonly</span></div>
                 <h2><a class="anchor" href="#X">X</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:1304</div>
+            <div class="source-location">jsdoc/objects/d2d.js:1622</div>
         </header>
         <pre class="signature"><code>X: <a class="type-link" href="globals.html#float">float</a></code></pre>
         
@@ -460,7 +718,7 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
                 <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag">readonly</span></div>
                 <h2><a class="anchor" href="#Y">Y</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:1311</div>
+            <div class="source-location">jsdoc/objects/d2d.js:1629</div>
         </header>
         <pre class="signature"><code>Y: <a class="type-link" href="globals.html#float">float</a></code></pre>
         
@@ -477,12 +735,12 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
     </article>
 
     <article class="api-item" id="AlphaBlend" data-kind="method" data-name="alphablend">
-        <header class="api-item-header">
+        <header class="api-item-header" id="group-methods">
             <div>
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#AlphaBlend">AlphaBlend</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:1056</div>
+            <div class="source-location">jsdoc/objects/d2d.js:1374</div>
         </header>
         <pre class="signature"><code>AlphaBlend(img, dstX, dstY, dstW, dstH, srcX, srcY, srcW, srcH, alpha)</code></pre>
         
@@ -511,11 +769,11 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#ApplyTransform">ApplyTransform</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:1247</div>
+            <div class="source-location">jsdoc/objects/d2d.js:1565</div>
         </header>
         <pre class="signature"><code>ApplyTransform(matrix)</code></pre>
         
-        <div class="description"><p>Applies specified transformation matrix of 3x2 size to the current <a href="D2DGraphics.html#D2DGraphics">D2DGraphics</a> matrix.<br> Matrix3x2 helper class from the component/docs/Matrix.js will be useful</p></div>
+        <div class="description"><p>Applies specified transformation matrix of 3x2 size to the current <a href="D2DGraphics.html#D2DGraphics">D2DGraphics</a> matrix.<br> <a href="module-Matrix.html#Matrix3x2">Matrix3x2</a> helper class from the <a href="module-Matrix.html#Matrix">component/docs/Matrix.js</a> will be useful</p></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
@@ -544,7 +802,7 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#CalcTextHeight">CalcTextHeight</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:805</div>
+            <div class="source-location">jsdoc/objects/d2d.js:1081</div>
         </header>
         <pre class="signature"><code>CalcTextHeight(str, font)</code></pre>
         
@@ -577,12 +835,12 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#CalcTextWidth">CalcTextWidth</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:816</div>
+            <div class="source-location">jsdoc/objects/d2d.js:1092</div>
         </header>
         <pre class="signature"><code>CalcTextWidth(str, font, use_exact)</code></pre>
         
         <div class="description"><p>Calculates text width for <a href="D2DGraphics.html#DrawText">DrawText</a>.</p>
-<p>Note: When the str contains a kerning pair that is found in the specified font, the return value will be larger than the actual drawn width of the text. If accurate values are required, set use_exact to true.</p></div>
+<p>Note: When the <b>str</b> contains a kerning pair that is found in the specified font, the return value will be larger than the actual drawn width of the text. If accurate values are required, set <b>use_exact</b> to true.</p></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
@@ -605,13 +863,58 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
         
     </article>
 
+    <article class="api-item" id="Clear" data-kind="method" data-name="clear">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#Clear">Clear</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/d2d.js:1107</div>
+        </header>
+        <pre class="signature"><code>Clear(colour)</code></pre>
+        
+        <div class="description"><p>Replaces the pixels in the current drawing area with a single colour. On a bitmap with an alpha channel, <a href="D2DGraphics.html#Clear">Clear</a> erases previous drawing to transparent black. A transparent <a href="D2DGraphics.html#FillSolidRect">FillSolidRect</a> leaves the existing pixels unchanged.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>colour = 0x00000000</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>ARGB colour.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code><span class="tok-comment">// Redraw a reusable transparent layer.</span>
+<span class="tok-keyword">function</span> redraw(layer, x) {
+    <span class="tok-keyword">const</span> gr = layer.GetGraphics();
+    <span class="tok-keyword">try</span> {
+        gr.Clear();
+        gr.FillSolidRect(x, <span class="tok-number">0</span>, <span class="tok-number">16</span>, <span class="tok-number">16</span>, <span class="tok-number">0x80ff8000</span>);
+    } <span class="tok-keyword">finally</span> {
+        layer.ReleaseGraphics(gr);
+    }
+}
+<span class="tok-keyword">const</span> layer = d2d.CreateImage(<span class="tok-number">64</span>, <span class="tok-number">16</span>);
+redraw(layer, <span class="tok-number">0</span>);
+redraw(layer, <span class="tok-number">32</span>);</code></pre>
+        </section>
+        
+        
+    </article>
+
     <article class="api-item" id="DrawEffect" data-kind="method" data-name="draweffect">
         <header class="api-item-header">
             <div>
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#DrawEffect">DrawEffect</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:831</div>
+            <div class="source-location">jsdoc/objects/d2d.js:1131</div>
         </header>
         <pre class="signature"><code>DrawEffect(effect, dstX, dstY, srcX, srcY, srcW, srcH, compositionMode)</code></pre>
         
@@ -640,7 +943,7 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#DrawEllipse">DrawEllipse</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:844</div>
+            <div class="source-location">jsdoc/objects/d2d.js:1144</div>
         </header>
         <pre class="signature"><code>DrawEllipse(x, y, w, h, line_width, colour_or_brush, strokeStyle)</code></pre>
         
@@ -650,7 +953,7 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
             <h3>Parameters</h3>
             <div class="table-wrap"><table class="params-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr><td><code>x</code></td><td><code>number</code></td><td></td></tr><tr><td><code>y</code></td><td><code>number</code></td><td></td></tr><tr><td><code>w</code></td><td><code>number</code></td><td></td></tr><tr><td><code>h</code></td><td><code>number</code></td><td></td></tr><tr><td><code>line_width</code></td><td><code>number</code></td><td></td></tr><tr><td><code>colour_or_brush</code></td><td><code>*</code></td><td><p>colour ARGB or <a href="D2DBrush.html#D2DBrush">D2DBrush</a> object</p></td></tr><tr><td><code>strokeStyle = DashStyle.Solid</code><span class="mini-flag">optional</span></td><td><code>(<a class="type-link" href="module-Flags.html#DashStyle">DashStyle</a>|<a class="type-link" href="D2DStrokeStyle.html#D2DStrokeStyle">D2DStrokeStyle</a>)</code></td><td><p><a href="module-Flags.html#DashStyle">DashStyle</a> shorthand or reusable <a href="D2DStrokeStyle.html#D2DStrokeStyle">D2DStrokeStyle</a></p></td></tr></tbody>
+                <tbody><tr><td><code>x</code></td><td><code>number</code></td><td></td></tr><tr><td><code>y</code></td><td><code>number</code></td><td></td></tr><tr><td><code>w</code></td><td><code>number</code></td><td></td></tr><tr><td><code>h</code></td><td><code>number</code></td><td></td></tr><tr><td><code>line_width</code></td><td><code>number</code></td><td></td></tr><tr><td><code>colour_or_brush</code></td><td><code>*</code></td><td><p>colour ARGB or <a href="D2DBrush.html#D2DBrush">D2DBrush</a> object</p></td></tr><tr><td><code>strokeStyle = DashStyle.Solid</code><span class="mini-flag">optional</span></td><td><code>(<a class="type-link" href="module-Flags.html#DashStyle">DashStyle</a>|<wbr><a class="type-link" href="D2DStrokeStyle.html#D2DStrokeStyle">D2DStrokeStyle</a>)</code></td><td><p><a href="module-Flags.html#DashStyle">DashStyle</a> shorthand or reusable <a href="D2DStrokeStyle.html#D2DStrokeStyle">D2DStrokeStyle</a></p></td></tr></tbody>
             </table></div>
         </section>
         
@@ -673,7 +976,7 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#DrawImage">DrawImage</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:857</div>
+            <div class="source-location">jsdoc/objects/d2d.js:1157</div>
         </header>
         <pre class="signature"><code>DrawImage(img, dstX, dstY, dstW, dstH, srcX, srcY, srcW, srcH, angle, alpha)</code></pre>
         
@@ -702,7 +1005,7 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#DrawLine">DrawLine</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:889</div>
+            <div class="source-location">jsdoc/objects/d2d.js:1189</div>
         </header>
         <pre class="signature"><code>DrawLine(x1, y1, x2, y2, line_width, colour_or_brush, strokeStyle, startCap, endCap)</code></pre>
         
@@ -712,7 +1015,7 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
             <h3>Parameters</h3>
             <div class="table-wrap"><table class="params-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr><td><code>x1</code></td><td><code>number</code></td><td></td></tr><tr><td><code>y1</code></td><td><code>number</code></td><td></td></tr><tr><td><code>x2</code></td><td><code>number</code></td><td></td></tr><tr><td><code>y2</code></td><td><code>number</code></td><td></td></tr><tr><td><code>line_width</code></td><td><code>number</code></td><td></td></tr><tr><td><code>colour_or_brush</code></td><td><code>*</code></td><td><p>colour ARGB or <a href="D2DBrush.html#D2DBrush">D2DBrush</a> object</p></td></tr><tr><td><code>strokeStyle = DashStyle.Solid</code><span class="mini-flag">optional</span></td><td><code>(<a class="type-link" href="module-Flags.html#DashStyle">DashStyle</a>|<a class="type-link" href="D2DStrokeStyle.html#D2DStrokeStyle">D2DStrokeStyle</a>)</code></td><td><p><a href="module-Flags.html#DashStyle">DashStyle</a> shorthand or reusable <a href="D2DStrokeStyle.html#D2DStrokeStyle">D2DStrokeStyle</a></p></td></tr><tr><td><code>startCap = CapStyle.Flat</code><span class="mini-flag">optional</span></td><td><code><a class="type-link" href="module-Flags.html#CapStyle">CapStyle</a></code></td><td><p>Legacy start cap used only when strokeStyle is a <a href="module-Flags.html#DashStyle">DashStyle</a> value. A <a href="D2DStrokeStyle.html#D2DStrokeStyle">D2DStrokeStyle</a> carries its own caps.</p></td></tr><tr><td><code>endCap = CapStyle.Flat</code><span class="mini-flag">optional</span></td><td><code><a class="type-link" href="module-Flags.html#CapStyle">CapStyle</a></code></td><td><p>Legacy end cap used only when strokeStyle is a <a href="module-Flags.html#DashStyle">DashStyle</a> value. A <a href="D2DStrokeStyle.html#D2DStrokeStyle">D2DStrokeStyle</a> carries its own caps.</p></td></tr></tbody>
+                <tbody><tr><td><code>x1</code></td><td><code>number</code></td><td></td></tr><tr><td><code>y1</code></td><td><code>number</code></td><td></td></tr><tr><td><code>x2</code></td><td><code>number</code></td><td></td></tr><tr><td><code>y2</code></td><td><code>number</code></td><td></td></tr><tr><td><code>line_width</code></td><td><code>number</code></td><td></td></tr><tr><td><code>colour_or_brush</code></td><td><code>*</code></td><td><p>colour ARGB or <a href="D2DBrush.html#D2DBrush">D2DBrush</a> object</p></td></tr><tr><td><code>strokeStyle = DashStyle.Solid</code><span class="mini-flag">optional</span></td><td><code>(<a class="type-link" href="module-Flags.html#DashStyle">DashStyle</a>|<wbr><a class="type-link" href="D2DStrokeStyle.html#D2DStrokeStyle">D2DStrokeStyle</a>)</code></td><td><p><a href="module-Flags.html#DashStyle">DashStyle</a> shorthand or reusable <a href="D2DStrokeStyle.html#D2DStrokeStyle">D2DStrokeStyle</a></p></td></tr><tr><td><code>startCap = CapStyle.Flat</code><span class="mini-flag">optional</span></td><td><code><a class="type-link" href="module-Flags.html#CapStyle">CapStyle</a></code></td><td><p>Legacy start cap used only when <b>strokeStyle</b> is a <a href="module-Flags.html#DashStyle">DashStyle</a> value. A <a href="D2DStrokeStyle.html#D2DStrokeStyle">D2DStrokeStyle</a> carries its own caps.</p></td></tr><tr><td><code>endCap = CapStyle.Flat</code><span class="mini-flag">optional</span></td><td><code><a class="type-link" href="module-Flags.html#CapStyle">CapStyle</a></code></td><td><p>Legacy end cap used only when <b>strokeStyle</b> is a <a href="module-Flags.html#DashStyle">DashStyle</a> value. A <a href="D2DStrokeStyle.html#D2DStrokeStyle">D2DStrokeStyle</a> carries its own caps.</p></td></tr></tbody>
             </table></div>
         </section>
         
@@ -735,7 +1038,7 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#DrawLines">DrawLines</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:904</div>
+            <div class="source-location">jsdoc/objects/d2d.js:1204</div>
         </header>
         <pre class="signature"><code>DrawLines(colour_or_brush, line_width, points, strokeStyle)</code></pre>
         
@@ -745,7 +1048,7 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
             <h3>Parameters</h3>
             <div class="table-wrap"><table class="params-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr><td><code>colour_or_brush</code></td><td><code>*</code></td><td><p>colour ARGB or <a href="D2DBrush.html#D2DBrush">D2DBrush</a> object</p></td></tr><tr><td><code>line_width</code></td><td><code>number</code></td><td></td></tr><tr><td><code>points</code></td><td><code>Array&lt;number&gt;</code></td><td><p>array of connected points [x1, y1, x2, y2, ...]</p></td></tr><tr><td><code>strokeStyle = DashStyle.Solid</code><span class="mini-flag">optional</span></td><td><code>(<a class="type-link" href="module-Flags.html#DashStyle">DashStyle</a>|<a class="type-link" href="D2DStrokeStyle.html#D2DStrokeStyle">D2DStrokeStyle</a>)</code></td><td><p><a href="module-Flags.html#DashStyle">DashStyle</a> shorthand or reusable <a href="D2DStrokeStyle.html#D2DStrokeStyle">D2DStrokeStyle</a></p></td></tr></tbody>
+                <tbody><tr><td><code>colour_or_brush</code></td><td><code>*</code></td><td><p>colour ARGB or <a href="D2DBrush.html#D2DBrush">D2DBrush</a> object</p></td></tr><tr><td><code>line_width</code></td><td><code>number</code></td><td></td></tr><tr><td><code>points</code></td><td><code>Array&lt;number&gt;</code></td><td><p>Flat array of numeric coordinate pairs [x1, y1, x2, y2, ...]. The array length must be even; do not pass nested arrays such as [[x1, y1], [x2, y2]].</p></td></tr><tr><td><code>strokeStyle = DashStyle.Solid</code><span class="mini-flag">optional</span></td><td><code>(<a class="type-link" href="module-Flags.html#DashStyle">DashStyle</a>|<wbr><a class="type-link" href="D2DStrokeStyle.html#D2DStrokeStyle">D2DStrokeStyle</a>)</code></td><td><p><a href="module-Flags.html#DashStyle">DashStyle</a> shorthand or reusable <a href="D2DStrokeStyle.html#D2DStrokeStyle">D2DStrokeStyle</a></p></td></tr></tbody>
             </table></div>
         </section>
         
@@ -768,7 +1071,7 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#DrawPolygon">DrawPolygon</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:916</div>
+            <div class="source-location">jsdoc/objects/d2d.js:1216</div>
         </header>
         <pre class="signature"><code>DrawPolygon(colour_or_brush, line_width, points, strokeStyle)</code></pre>
         
@@ -778,7 +1081,7 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
             <h3>Parameters</h3>
             <div class="table-wrap"><table class="params-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr><td><code>colour_or_brush</code></td><td><code>*</code></td><td><p>colour ARGB or <a href="D2DBrush.html#D2DBrush">D2DBrush</a> object</p></td></tr><tr><td><code>line_width</code></td><td><code>number</code></td><td></td></tr><tr><td><code>points</code></td><td><code>Array&lt;number&gt;</code></td><td><p>array of connected points [x1, y1, x2, y2, ...]</p></td></tr><tr><td><code>strokeStyle = DashStyle.Solid</code><span class="mini-flag">optional</span></td><td><code>(<a class="type-link" href="module-Flags.html#DashStyle">DashStyle</a>|<a class="type-link" href="D2DStrokeStyle.html#D2DStrokeStyle">D2DStrokeStyle</a>)</code></td><td><p><a href="module-Flags.html#DashStyle">DashStyle</a> shorthand or reusable <a href="D2DStrokeStyle.html#D2DStrokeStyle">D2DStrokeStyle</a></p></td></tr></tbody>
+                <tbody><tr><td><code>colour_or_brush</code></td><td><code>*</code></td><td><p>colour ARGB or <a href="D2DBrush.html#D2DBrush">D2DBrush</a> object</p></td></tr><tr><td><code>line_width</code></td><td><code>number</code></td><td></td></tr><tr><td><code>points</code></td><td><code>Array&lt;number&gt;</code></td><td><p>Flat array of numeric coordinate pairs [x1, y1, x2, y2, ...]. The array length must be even; do not pass nested arrays such as [[x1, y1], [x2, y2]].</p></td></tr><tr><td><code>strokeStyle = DashStyle.Solid</code><span class="mini-flag">optional</span></td><td><code>(<a class="type-link" href="module-Flags.html#DashStyle">DashStyle</a>|<wbr><a class="type-link" href="D2DStrokeStyle.html#D2DStrokeStyle">D2DStrokeStyle</a>)</code></td><td><p><a href="module-Flags.html#DashStyle">DashStyle</a> shorthand or reusable <a href="D2DStrokeStyle.html#D2DStrokeStyle">D2DStrokeStyle</a></p></td></tr></tbody>
             </table></div>
         </section>
         
@@ -801,7 +1104,7 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#DrawRect">DrawRect</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:943</div>
+            <div class="source-location">jsdoc/objects/d2d.js:1259</div>
         </header>
         <pre class="signature"><code>DrawRect(x, y, w, h, line_width, colour_or_brush, strokeStyle)</code></pre>
         
@@ -811,7 +1114,7 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
             <h3>Parameters</h3>
             <div class="table-wrap"><table class="params-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr><td><code>x</code></td><td><code>number</code></td><td></td></tr><tr><td><code>y</code></td><td><code>number</code></td><td></td></tr><tr><td><code>w</code></td><td><code>number</code></td><td></td></tr><tr><td><code>h</code></td><td><code>number</code></td><td></td></tr><tr><td><code>line_width</code></td><td><code>number</code></td><td></td></tr><tr><td><code>colour_or_brush</code></td><td><code>*</code></td><td><p>colour ARGB or <a href="D2DBrush.html#D2DBrush">D2DBrush</a> object</p></td></tr><tr><td><code>strokeStyle = DashStyle.Solid</code><span class="mini-flag">optional</span></td><td><code>(<a class="type-link" href="module-Flags.html#DashStyle">DashStyle</a>|<a class="type-link" href="D2DStrokeStyle.html#D2DStrokeStyle">D2DStrokeStyle</a>)</code></td><td><p><a href="module-Flags.html#DashStyle">DashStyle</a> shorthand or reusable <a href="D2DStrokeStyle.html#D2DStrokeStyle">D2DStrokeStyle</a></p></td></tr></tbody>
+                <tbody><tr><td><code>x</code></td><td><code>number</code></td><td></td></tr><tr><td><code>y</code></td><td><code>number</code></td><td></td></tr><tr><td><code>w</code></td><td><code>number</code></td><td></td></tr><tr><td><code>h</code></td><td><code>number</code></td><td></td></tr><tr><td><code>line_width</code></td><td><code>number</code></td><td></td></tr><tr><td><code>colour_or_brush</code></td><td><code>*</code></td><td><p>colour ARGB or <a href="D2DBrush.html#D2DBrush">D2DBrush</a> object</p></td></tr><tr><td><code>strokeStyle = DashStyle.Solid</code><span class="mini-flag">optional</span></td><td><code>(<a class="type-link" href="module-Flags.html#DashStyle">DashStyle</a>|<wbr><a class="type-link" href="D2DStrokeStyle.html#D2DStrokeStyle">D2DStrokeStyle</a>)</code></td><td><p><a href="module-Flags.html#DashStyle">DashStyle</a> shorthand or reusable <a href="D2DStrokeStyle.html#D2DStrokeStyle">D2DStrokeStyle</a></p></td></tr></tbody>
             </table></div>
         </section>
         
@@ -834,7 +1137,7 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#DrawRoundRect">DrawRoundRect</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:956</div>
+            <div class="source-location">jsdoc/objects/d2d.js:1272</div>
         </header>
         <pre class="signature"><code>DrawRoundRect(x, y, w, h, arc_width, arc_height, line_width, colour_or_brush, strokeStyle)</code></pre>
         
@@ -844,7 +1147,7 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
             <h3>Parameters</h3>
             <div class="table-wrap"><table class="params-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr><td><code>x</code></td><td><code>number</code></td><td></td></tr><tr><td><code>y</code></td><td><code>number</code></td><td></td></tr><tr><td><code>w</code></td><td><code>number</code></td><td></td></tr><tr><td><code>h</code></td><td><code>number</code></td><td></td></tr><tr><td><code>arc_width</code></td><td><code>number</code></td><td></td></tr><tr><td><code>arc_height</code></td><td><code>number</code></td><td></td></tr><tr><td><code>line_width</code></td><td><code>number</code></td><td></td></tr><tr><td><code>colour_or_brush</code></td><td><code>*</code></td><td><p>colour ARGB or <a href="D2DBrush.html#D2DBrush">D2DBrush</a> object</p></td></tr><tr><td><code>strokeStyle = DashStyle.Solid</code><span class="mini-flag">optional</span></td><td><code>(<a class="type-link" href="module-Flags.html#DashStyle">DashStyle</a>|<a class="type-link" href="D2DStrokeStyle.html#D2DStrokeStyle">D2DStrokeStyle</a>)</code></td><td><p><a href="module-Flags.html#DashStyle">DashStyle</a> shorthand or reusable <a href="D2DStrokeStyle.html#D2DStrokeStyle">D2DStrokeStyle</a></p></td></tr></tbody>
+                <tbody><tr><td><code>x</code></td><td><code>number</code></td><td></td></tr><tr><td><code>y</code></td><td><code>number</code></td><td></td></tr><tr><td><code>w</code></td><td><code>number</code></td><td></td></tr><tr><td><code>h</code></td><td><code>number</code></td><td></td></tr><tr><td><code>arc_width</code></td><td><code>number</code></td><td></td></tr><tr><td><code>arc_height</code></td><td><code>number</code></td><td></td></tr><tr><td><code>line_width</code></td><td><code>number</code></td><td></td></tr><tr><td><code>colour_or_brush</code></td><td><code>*</code></td><td><p>colour ARGB or <a href="D2DBrush.html#D2DBrush">D2DBrush</a> object</p></td></tr><tr><td><code>strokeStyle = DashStyle.Solid</code><span class="mini-flag">optional</span></td><td><code>(<a class="type-link" href="module-Flags.html#DashStyle">DashStyle</a>|<wbr><a class="type-link" href="D2DStrokeStyle.html#D2DStrokeStyle">D2DStrokeStyle</a>)</code></td><td><p><a href="module-Flags.html#DashStyle">DashStyle</a> shorthand or reusable <a href="D2DStrokeStyle.html#D2DStrokeStyle">D2DStrokeStyle</a></p></td></tr></tbody>
             </table></div>
         </section>
         
@@ -867,7 +1170,7 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#DrawString">DrawString</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:928</div>
+            <div class="source-location">jsdoc/objects/d2d.js:1244</div>
         </header>
         <pre class="signature"><code>DrawString(str, font, colour_or_brush, x, y, w, h, flags)</code></pre>
         
@@ -896,7 +1199,7 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#DrawStrokedText">DrawStrokedText</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:1113</div>
+            <div class="source-location">jsdoc/objects/d2d.js:1431</div>
         </header>
         <pre class="signature"><code>DrawStrokedText(str, font, strokeColor, strokeWidth, fillColor, x, y, w, h)</code></pre>
         
@@ -925,7 +1228,7 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#DrawText">DrawText</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:1088</div>
+            <div class="source-location">jsdoc/objects/d2d.js:1406</div>
         </header>
         <pre class="signature"><code>DrawText(str, font, colour_or_brush, x, y, w, h, format)</code></pre>
         
@@ -948,13 +1251,50 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
         
     </article>
 
+    <article class="api-item" id="DrawTextLayout" data-kind="method" data-name="drawtextlayout">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#DrawTextLayout">DrawTextLayout</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/d2d.js:1228</div>
+        </header>
+        <pre class="signature"><code>DrawTextLayout(layout, x, y, colour_or_brush)</code></pre>
+        
+        <div class="description"><p>Draws a persistent <a href="D2DTextLayout.html#D2DTextLayout">D2DTextLayout</a> at the specified origin (<b>x</b>, <b>y</b>) using the supplied ARGB colour or <a href="D2DBrush.html#D2DBrush">D2DBrush</a>. The same layout can be drawn many times or after <a href="D2DTextLayout.html#MaxWidth">D2DTextLayout.MaxWidth</a> changes without rebuilding its source text. Hit-test coordinates are relative to this drawing origin.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>layout</code></td><td><code><a class="type-link" href="D2DTextLayout.html#D2DTextLayout">D2DTextLayout</a></code></td><td><p>Previously created DirectWrite layout.</p></td></tr><tr><td><code>x</code></td><td><code>number</code></td><td></td></tr><tr><td><code>y</code></td><td><code>number</code></td><td></td></tr><tr><td><code>colour_or_brush</code></td><td><code>(number|<wbr><a class="type-link" href="D2DBrush.html#D2DBrush">D2DBrush</a>)</code></td><td><p>ARGB colour or Direct2D brush.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the layout/brush is invalid or the drawing operation fails.</p></div>
+        </section>
+        
+        
+        
+        
+        <section class="member-section">
+            <h3>Example source</h3>
+            <div class="source-links"><a class="source-link" href="source-samples-d2d-TextLayout.js.html"><span>samples/d2d/TextLayout.js</span><small>open source</small></a></div>
+        </section>
+    </article>
+
     <article class="api-item" id="EstimateLineWrap" data-kind="method" data-name="estimatelinewrap">
         <header class="api-item-header">
             <div>
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#EstimateLineWrap">EstimateLineWrap</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:971</div>
+            <div class="source-location">jsdoc/objects/d2d.js:1287</div>
         </header>
         <pre class="signature"><code>EstimateLineWrap(str, font, max_width)</code></pre>
         
@@ -972,11 +1312,20 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
         
         <section class="member-section compact-section">
             <h3>Returns</h3>
-            <div><code>Array&lt;Array&gt;</code> — <p>index | meaning <br> [0] text line 1 <br> [1] width of text line 1 (in pixel) <br> [2] text line 2 <br> [3] width of text line 2 (in pixel) <br> ... <br> [2n + 2] text line n <br> [2n + 3] width of text line n (px)</p></div>
+            <div><code>Array&lt;(string|number)&gt;</code> — <p>A flat array of alternating line text and measured width in pixels: [text1, width1, text2, width2, ...]. For the nth line (1-based), text is at index 2 * (n - 1) and width at index 2 * (n - 1) + 1.</p></div>
         </section>
         
         
         
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code><span class="tok-keyword">const</span> lines = gr.EstimateLineWrap(<span class="tok-string">&quot;Some text to wrap&quot;</span>, font, <span class="tok-number">150</span>);
+<span class="tok-keyword">for</span> (<span class="tok-keyword">let</span> i = <span class="tok-number">0</span>; i &lt; lines.length; i += <span class="tok-number">2</span>) {
+    <span class="tok-keyword">const</span> text = lines[i];
+    <span class="tok-keyword">const</span> width = lines[i + <span class="tok-number">1</span>];
+    console.log(text, width);
+}</code></pre>
+        </section>
         
         
     </article>
@@ -987,7 +1336,7 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#FillEllipse">FillEllipse</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:988</div>
+            <div class="source-location">jsdoc/objects/d2d.js:1303</div>
         </header>
         <pre class="signature"><code>FillEllipse(x, y, w, h, colour_or_brush)</code></pre>
         
@@ -1016,7 +1365,7 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#FillGradRect">FillGradRect</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:998</div>
+            <div class="source-location">jsdoc/objects/d2d.js:1313</div>
         </header>
         <pre class="signature"><code>FillGradRect(x, y, w, h, angle, colour1, colour2, focus)</code></pre>
         
@@ -1045,7 +1394,7 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#FillGradRectV2">FillGradRectV2</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:1011</div>
+            <div class="source-location">jsdoc/objects/d2d.js:1326</div>
         </header>
         <pre class="signature"><code>FillGradRectV2(x, y, w, h, angle, stops)</code></pre>
         
@@ -1078,7 +1427,7 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#FillPolygon">FillPolygon</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:1026</div>
+            <div class="source-location">jsdoc/objects/d2d.js:1341</div>
         </header>
         <pre class="signature"><code>FillPolygon(colour_or_brush, fillmode, points)</code></pre>
         
@@ -1088,7 +1437,7 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
             <h3>Parameters</h3>
             <div class="table-wrap"><table class="params-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr><td><code>colour_or_brush</code></td><td><code>*</code></td><td><p>colour ARGB or <a href="D2DBrush.html#D2DBrush">D2DBrush</a> object</p></td></tr><tr><td><code>fillmode</code></td><td><code>number</code></td><td><p>0 alternate, 1 winding.</p></td></tr><tr><td><code>points</code></td><td><code>Array&lt;Array&lt;number&gt;&gt;</code></td><td></td></tr></tbody>
+                <tbody><tr><td><code>colour_or_brush</code></td><td><code>*</code></td><td><p>colour ARGB or <a href="D2DBrush.html#D2DBrush">D2DBrush</a> object</p></td></tr><tr><td><code>fillmode</code></td><td><code>number</code></td><td><p>0 alternate, 1 winding.</p></td></tr><tr><td><code>points</code></td><td><code>Array&lt;number&gt;</code></td><td><p>Flat array of numeric coordinate pairs [x1, y1, x2, y2, ...]. The array length must be even; do not pass nested arrays such as [[x1, y1], [x2, y2]].</p></td></tr></tbody>
             </table></div>
         </section>
         
@@ -1097,6 +1446,11 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
         
         
         
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code><span class="tok-keyword">const</span> points = [<span class="tok-number">10</span>, <span class="tok-number">10</span>, <span class="tok-number">100</span>, <span class="tok-number">10</span>, <span class="tok-number">55</span>, <span class="tok-number">80</span>];
+gr.FillPolygon(<span class="tok-number">0xFF336699</span>, <span class="tok-number">0</span>, points);</code></pre>
+        </section>
         
         
     </article>
@@ -1107,7 +1461,7 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#FillRoundRect">FillRoundRect</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:1034</div>
+            <div class="source-location">jsdoc/objects/d2d.js:1352</div>
         </header>
         <pre class="signature"><code>FillRoundRect(x, y, w, h, arc_width, arc_height, colour_or_brush)</code></pre>
         
@@ -1136,7 +1490,7 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#FillSolidRect">FillSolidRect</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:1046</div>
+            <div class="source-location">jsdoc/objects/d2d.js:1364</div>
         </header>
         <pre class="signature"><code>FillSolidRect(x, y, w, h, colour_or_brush)</code></pre>
         
@@ -1165,7 +1519,7 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#GdiAlphaBlend">GdiAlphaBlend</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:1071</div>
+            <div class="source-location">jsdoc/objects/d2d.js:1389</div>
         </header>
         <pre class="signature"><code>GdiAlphaBlend(img, dstX, dstY, dstW, dstH, srcX, srcY, srcW, srcH, alpha)</code></pre>
         
@@ -1194,7 +1548,7 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#GdiDrawBitmap">GdiDrawBitmap</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:873</div>
+            <div class="source-location">jsdoc/objects/d2d.js:1173</div>
         </header>
         <pre class="signature"><code>GdiDrawBitmap(img, dstX, dstY, dstW, dstH, srcX, srcY, srcW, srcH)</code></pre>
         
@@ -1223,11 +1577,11 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#GetTransform">GetTransform</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:1221</div>
+            <div class="source-location">jsdoc/objects/d2d.js:1539</div>
         </header>
         <pre class="signature"><code>GetTransform()</code></pre>
         
-        <div class="description"><p>Gets <a href="D2DGraphics.html#D2DGraphics">D2DGraphics</a> current transformation matrix of 3x2 size (Float32Array(6))<br> Matrix3x2 helper class from the component/docs/Matrix.js will be useful</p></div>
+        <div class="description"><p>Gets <a href="D2DGraphics.html#D2DGraphics">D2DGraphics</a> current transformation matrix of 3x2 size (Float32Array(6))<br> <a href="module-Matrix.html#Matrix3x2">Matrix3x2</a> helper class from the <a href="module-Matrix.html#Matrix">component/docs/Matrix.js</a> will be useful</p></div>
         
         
         
@@ -1253,7 +1607,7 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#MeasureString">MeasureString</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:1127</div>
+            <div class="source-location">jsdoc/objects/d2d.js:1445</div>
         </header>
         <pre class="signature"><code>MeasureString(str, font, x, y, w, h, flags)</code></pre>
         
@@ -1286,7 +1640,7 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#PopClip">PopClip</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:1156</div>
+            <div class="source-location">jsdoc/objects/d2d.js:1474</div>
         </header>
         <pre class="signature"><code>PopClip()</code></pre>
         
@@ -1308,7 +1662,7 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#PopTransform">PopTransform</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:1215</div>
+            <div class="source-location">jsdoc/objects/d2d.js:1533</div>
         </header>
         <pre class="signature"><code>PopTransform()</code></pre>
         
@@ -1330,7 +1684,7 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#PushClip">PushClip</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:1142</div>
+            <div class="source-location">jsdoc/objects/d2d.js:1460</div>
         </header>
         <pre class="signature"><code>PushClip(x, y, width, height)</code></pre>
         
@@ -1359,7 +1713,7 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#PushTransform">PushTransform</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:1209</div>
+            <div class="source-location">jsdoc/objects/d2d.js:1527</div>
         </header>
         <pre class="signature"><code>PushTransform()</code></pre>
         
@@ -1381,7 +1735,7 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#ResetTransform">ResetTransform</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:1241</div>
+            <div class="source-location">jsdoc/objects/d2d.js:1559</div>
         </header>
         <pre class="signature"><code>ResetTransform()</code></pre>
         
@@ -1403,7 +1757,7 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#Rotate">Rotate</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:1174</div>
+            <div class="source-location">jsdoc/objects/d2d.js:1492</div>
         </header>
         <pre class="signature"><code>Rotate(angle, cx, cy)</code></pre>
         
@@ -1432,7 +1786,7 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#Scale">Scale</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:1185</div>
+            <div class="source-location">jsdoc/objects/d2d.js:1503</div>
         </header>
         <pre class="signature"><code>Scale(sz, sy, cx, cy)</code></pre>
         
@@ -1442,7 +1796,7 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
             <h3>Parameters</h3>
             <div class="table-wrap"><table class="params-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr><td><code>sx</code></td><td><code><a class="type-link" href="globals.html#float">float</a></code></td><td><p>The x-axis scale factor</p></td></tr><tr><td><code>sy = 0</code><span class="mini-flag">optional</span></td><td><code><a class="type-link" href="globals.html#float">float</a></code></td><td><p>The y-axis scale factor. If zero sx will be used as sy</p></td></tr><tr><td><code>cx = 0</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Scale center point x coord</p></td></tr><tr><td><code>cy = 0</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Scale center point y coord</p></td></tr></tbody>
+                <tbody><tr><td><code>sx</code></td><td><code><a class="type-link" href="globals.html#float">float</a></code></td><td><p>The x-axis scale factor</p></td></tr><tr><td><code>sy = 0</code><span class="mini-flag">optional</span></td><td><code><a class="type-link" href="globals.html#float">float</a></code></td><td><p>The y-axis scale factor. If zero <b>sx</b> will be used as <b>sy</b></p></td></tr><tr><td><code>cx = 0</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Scale center point x coord</p></td></tr><tr><td><code>cy = 0</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Scale center point y coord</p></td></tr></tbody>
             </table></div>
         </section>
         
@@ -1461,7 +1815,7 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#SetInterpolationMode">SetInterpolationMode</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:1326</div>
+            <div class="source-location">jsdoc/objects/d2d.js:1644</div>
         </header>
         <pre class="signature"><code>SetInterpolationMode(mode)</code></pre>
         
@@ -1490,7 +1844,7 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#SetSmoothingMode">SetSmoothingMode</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:1332</div>
+            <div class="source-location">jsdoc/objects/d2d.js:1650</div>
         </header>
         <pre class="signature"><code>SetSmoothingMode(mode)</code></pre>
         
@@ -1519,7 +1873,7 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#SetTextRenderingHint">SetTextRenderingHint</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:1338</div>
+            <div class="source-location">jsdoc/objects/d2d.js:1656</div>
         </header>
         <pre class="signature"><code>SetTextRenderingHint(mode)</code></pre>
         
@@ -1548,11 +1902,11 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#SetTransform">SetTransform</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:1231</div>
+            <div class="source-location">jsdoc/objects/d2d.js:1549</div>
         </header>
         <pre class="signature"><code>SetTransform(matrix)</code></pre>
         
-        <div class="description"><p>Replaces the current <a href="D2DGraphics.html#D2DGraphics">D2DGraphics</a> matrix with specified transformation matrix of 3x2 size.<br> Matrix3x2 helper class from the component/docs/Matrix.js will be useful</p></div>
+        <div class="description"><p>Replaces the current <a href="D2DGraphics.html#D2DGraphics">D2DGraphics</a> matrix with specified transformation matrix of 3x2 size.<br> <a href="module-Matrix.html#Matrix3x2">Matrix3x2</a> helper class from the <a href="module-Matrix.html#Matrix">component/docs/Matrix.js</a> will be useful</p></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
@@ -1581,7 +1935,7 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#Skew">Skew</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:1197</div>
+            <div class="source-location">jsdoc/objects/d2d.js:1515</div>
         </header>
         <pre class="signature"><code>Skew(angleX, angleY, cx, cy)</code></pre>
         
@@ -1610,7 +1964,7 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#Translate">Translate</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:1164</div>
+            <div class="source-location">jsdoc/objects/d2d.js:1482</div>
         </header>
         <pre class="signature"><code>Translate(dx, dy)</code></pre>
         
@@ -1631,7 +1985,7 @@ include(<span class="tok-string">`${fb.ComponentPath}docs\\Helpers.js`</span>);
         
         
         
-    </article></main>
-    <script src="assets/search-data.js"></script><script src="assets/app.js"></script>
+    </article><footer class="page-footer"><a href="index.html">JSplitter API</a><a href="#top">Back to top ↑</a></footer></main>
+    <script src="assets/app.js"></script>
 </body>
 </html>

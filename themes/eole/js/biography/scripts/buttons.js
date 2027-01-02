@@ -381,7 +381,7 @@ class Buttons {
 		this.checkScrollBtns(x, y, hover_btn);
 		if (hover_btn) hand = hover_btn.hand;
 		if (!resize.down) {
-			if(!hand && !seeker.hand && !filmStrip.hand && !(btns_manager.cur_btn && btns_manager.cur_btn.state == ButtonStates.hover)) {
+			if(!hand && !seeker.hand && !filmStrip.hand) {
 				window.SetCursor(32512);
 				this.hand = false;
 			} else if(hover_btn){

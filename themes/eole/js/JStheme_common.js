@@ -55,7 +55,7 @@ var globalProperties = {
 	keepProportion: window.GetProperty("GLOBAL keepProportion", false),	
 	record_move_every_x_ms:3000,
 	refreshRate:40,
-	crc: "$if(%album artist%,$if(%album%,$crc32(%album artist%##%album%),undefined),undefined)",
+	crc: "$if(%album artist%,$if(%album%,$if(%catalognumber%,$crc32(%album artist%##%album%##%catalognumber%),$crc32(%album artist%##%album%)),undefined),undefined)",
 	crc_artist: "$crc32('artists'$meta(artist))",
 	create_playlist : "Create Playlist",
 	selection_playlist : "Library Selection",
@@ -417,7 +417,11 @@ function customFilterGrouping(title, top_msg, bottom_msg, input_default_values, 
 				break;
 			}
 			if(refresh_filters){
-				properties.albumArtId = 0;
+				switch(properties.tagMode) {
+					case 1: properties.albumArtId = 0; break;
+					case 2: properties.albumArtId = 4; break;
+					case 3: properties.albumArtId = 5; break;
+				}
 				g_tagswitcherbar.on_init();
 				g_filterbox.reset_layout();
 				brw.populate(true,1);
@@ -984,8 +988,11 @@ oUIHacks = function () {
         else fb.Window.SetPseudoCaption(x, y, w, h, false);
     };
     this.getFullscreenState = function () { return fb.Window.Fullscreen; };
-    this.setFullscreenState = function (value) { fb.Window.Fullscreen = value; };
-    this.toggleFullscreen = function () { fb.Window.Fullscreen = !fb.Window.Fullscreen; };
+    this.setFullscreenState = function (value) {
+        fb.Window.Fullscreen = value;
+        window.NotifyOthers("eole_fullscreen_state", value);
+    };
+    this.toggleFullscreen = function () { this.setFullscreenState(!fb.Window.Fullscreen); };
     this.getMainWindowState = function () {
         return fb.Window.IsMinimized ? WindowState.Minimized : fb.Window.IsMaximized ? WindowState.Maximized : WindowState.Normal;
     };
@@ -1634,39 +1641,52 @@ oGenreCache = function () {
 		}
     };
     this.on_metadb_changed = function (metadbs, fromhook) {
-		if(fromhook) return;
-		var previous = "123456789";
+		if(fromhook || !this.initialized) return;
 		var total = metadbs.Count;
-		var item_genre = "";
+		if(total === 0) return;
+		var genres = typeof this.tf_genre.EvalWithMetadbs === "function" ? this.tf_genre.EvalWithMetadbs(metadbs) : null;
+		var seen = Object.create(null);
+		for (var j = 0; j < this.genreList.length; j++) {
+			seen[this.genreList[j][0]] = true;
+		}
 		var genre_added = false;
-		for(var i=0; i < total; i++) {
-			item_genre = this.tf_genre.EvalWithMetadb(metadbs[i]);
-			if(item_genre!=previous){
-				//genre_added = this.add(item_genre);
-				if(this.add(item_genre)) genre_added = true;
-				previous=item_genre;
+		for(var i = 0; i < total; i++) {
+			var item_genre = genres ? genres[i] : this.tf_genre.EvalWithMetadb(metadbs[i]);
+			if(!seen[item_genre]){
+				seen[item_genre] = true;
+				this.genreList.push([item_genre, "0"]);
+				genre_added = true;
 			}
 		}
 		if(genre_added) this.onFinish();
     };
 	this.build_from_library = function () {
+		this.genreList = [];
 		var libraryList = fb.GetLibraryItems();
-		libraryList.OrderByFormat(globalProperties.tf_genre, 1);
-		var i = 0;
-		var previous = "123456789";
 		var total = libraryList.Count;
-		var item_genre = "";
-		while(i < total){
-			item_genre = this.tf_genre.EvalWithMetadb(libraryList[i]);
-			if(item_genre!=previous){
-				this.add(item_genre);
-				previous=item_genre;
+		if(total > 0) {
+			var genres = typeof this.tf_genre.EvalWithMetadbs === "function" ? this.tf_genre.EvalWithMetadbs(libraryList) : null;
+			var seen = Object.create(null);
+			for(var i = 0; i < total; i++) {
+				var item_genre = genres ? genres[i] : this.tf_genre.EvalWithMetadb(libraryList[i]);
+				if(!seen[item_genre]){
+					seen[item_genre] = true;
+					this.genreList.push([item_genre, "0"]);
+				}
 			}
-			i++;
 		}
 		libraryList = undefined;
 		this.onFinish();
 	}
+}
+function applyGenreCacheFromJson(info) {
+	var parsed = JSON_parse(info);
+	if (!parsed || !Array.isArray(parsed.genreList)) return;
+	if (typeof g_genre_cache === "undefined" || !g_genre_cache || typeof g_genre_cache.isEmpty !== "function") {
+		g_genre_cache = new oGenreCache();
+	}
+	g_genre_cache.genreList = parsed.genreList;
+	g_genre_cache.initialized = !!parsed.initialized;
 }
 var_cache = function(){
 	this.vars = {};
@@ -1745,8 +1765,6 @@ function sortNumber(a,b) {
 function createGenrePopupMenu(firstFile, checked_item, genrePopupMenu){
 	var checked_item = typeof checked_item !== 'undefined' ? checked_item : -1;
 	var genrePopupMenu = typeof genrePopupMenu !== 'undefined' ? genrePopupMenu : window.CreatePopupMenu();
-	if(checked_item >= 1000 && checked_item < 2001) var checked_name=g_genre_cache.genreList[checked_item-1000][0];
-	else checked_name="#";
     //var genrePopupMenu = window.CreatePopupMenu(); //Custom Entries
 
 	//Append first song path
@@ -1756,6 +1774,11 @@ function createGenrePopupMenu(firstFile, checked_item, genrePopupMenu){
 	} catch (e) {
 		g_genre_cache = new oGenreCache();
 		g_genre_cache.build_from_library();
+	}
+	var checked_name = "#";
+	if(checked_item >= 1000 && checked_item < 2001) {
+		var checked_entry = g_genre_cache.genreList[checked_item-1000];
+		if(checked_entry) checked_name = checked_entry[0];
 	}
 	if(firstFile){
 		var firstFileGenre = globalProperties.tf_genre.EvalWithMetadb(firstFile);

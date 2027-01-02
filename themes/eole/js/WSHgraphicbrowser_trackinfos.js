@@ -1,4 +1,4 @@
-// Typography is opt-in for this panel; common fonts and tooltip remain untouched.
+﻿// Typography is opt-in for this panel; common fonts and tooltip remain untouched.
 var browserEmptyText = {};
 var browserFonts = {}, browserFontSize = 12, browserDateFont = null;
 function updateBrowserFonts() {
@@ -79,6 +79,208 @@ var FocusOnNowPlaying=false;
 var Update_Required_function="";
 var randomStartTime = 0;
 
+// Album-art list tint: keep the cover's overall light/dark mood, but choose a usable color instead of blindly trusting its largest cluster.
+function coverTintHsl(r, g, b) {
+	var max = Math.max(r, g, b) / 255, min = Math.min(r, g, b) / 255;
+	var l = (max + min) / 2, d = max - min, h = 0, sat = 0;
+	if(d > 0) {
+		sat = d / (1 - Math.abs(2 * l - 1));
+		if(max === r / 255) h = ((g - b) / 255 / d % 6 + 6) % 6;
+		else if(max === g / 255) h = (b - r) / 255 / d + 2;
+		else h = (r - g) / 255 / d + 4;
+		h /= 6;
+	}
+	return {h:h, s:sat, l:l};
+}
+function readCoverTintPalette(image, maxColors) {
+	var list = [];
+	if(typeof image.GetColourSchemeJSONV2 === "function") {
+		try { list = JSON.parse(image.GetColourSchemeJSONV2(maxColors)) || []; } catch(e) { list = []; }
+	}
+	if(!list.length && typeof image.GetColourSchemeJSON === "function") {
+		try { list = JSON.parse(image.GetColourSchemeJSON(maxColors)) || []; } catch(e) { list = []; }
+	}
+	if(!list.length) {
+		try { list = (image.GetColourScheme(maxColors) || []).map(function(col) { return {col:col, freq:1}; }); } catch(e) { list = []; }
+	}
+	var palette = [];
+	for(var i = 0; i < list.length; i++) {
+		var entry = list[i], col = typeof entry === "number" ? entry : entry && entry.col;
+		if(typeof col !== "number") continue;
+		var r = getRed(col), g = getGreen(col), b = getBlue(col), hsl = coverTintHsl(r, g, b);
+		var freq = entry && typeof entry === "object" ? Number(entry.freq) : NaN;
+		if(!(freq > 0)) freq = 1;
+		var brightness = Math.sqrt(0.299 * r * r + 0.587 * g * g + 0.114 * b * b) / 255;
+		var high = Math.max(r, g, b), low = Math.min(r, g, b);
+		// Perceptual chroma (OKLab/OKLCH): stable for dark colors, unlike HSL saturation.
+		var lin = [r / 255, g / 255, b / 255];
+		for(var c = 0; c < 3; c++) lin[c] = lin[c] <= 0.04045 ? lin[c] / 12.92 : Math.pow((lin[c] + 0.055) / 1.055, 2.4);
+		var okL = Math.cbrt(0.4122214708 * lin[0] + 0.5363325363 * lin[1] + 0.0514459929 * lin[2]), okM = Math.cbrt(0.2119034982 * lin[0] + 0.6806995451 * lin[1] + 0.1073969566 * lin[2]), okS = Math.cbrt(0.0883024619 * lin[0] + 0.2817188376 * lin[1] + 0.6299787005 * lin[2]);
+		var okA = 1.9779984951 * okL - 2.428592205 * okM + 0.4505937099 * okS, okB = 0.0259040371 * okL + 0.7827717662 * okM - 0.808675766 * okS;
+		palette.push({r:r, g:g, b:b, h:hsl.h, s:hsl.s, l:hsl.l, purity:high > 0 ? (high - low) / high : 0, brightness:brightness, range:high - low, chroma:Math.sqrt(okA * okA + okB * okB), okHue:(Math.atan2(okB, okA) * 180 / Math.PI + 360) % 360, okLightness:0.2104542553 * okL + 0.793617785 * okM - 0.0040720468 * okS, okA:okA, okB:okB, freq:freq});
+	}
+	return palette;
+}
+function coverTintLuma(color) {
+	var c = [getRed(color) / 255, getGreen(color) / 255, getBlue(color) / 255];
+	for(var i = 0; i < 3; i++) c[i] = c[i] <= 0.04045 ? c[i] / 12.92 : Math.pow((c[i] + 0.055) / 1.055, 2.4);
+	return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+}
+function coverTintFromOkLab(L, a, b, clampOut) {
+	var l = Math.pow(L + 0.3963377774 * a + 0.2158037573 * b, 3), m = Math.pow(L - 0.1055613458 * a - 0.0638541728 * b, 3), s = Math.pow(L - 0.0894841775 * a - 1.291485548 * b, 3);
+	var lin = [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s];
+	if(!clampOut && (Math.min(lin[0], lin[1], lin[2]) < 0 || Math.max(lin[0], lin[1], lin[2]) > 1)) return null;
+	return lin.map(function(v) { v = Math.max(0, Math.min(1, v)); return Math.round(255 * (v <= 0.0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - 0.055)); });
+}
+function coverTintHslResult(h, s, l) { return {h:h, s:s, l:l, lightBg:coverTintLuma(HSL2RGB(h, s, l, "RGB")) > 0.20}; }
+function coverTintResult(rgb) {
+	var hsl = coverTintHsl(rgb[0], rgb[1], rgb[2]), back = HSL2RGB(hsl.h * 100, hsl.s * 100, hsl.l * 100, "RGB");
+	return {h:hsl.h * 100, s:hsl.s * 100, l:hsl.l * 100, lightBg:coverTintLuma(back) > 0.20};
+}
+function coverTintNeutralMix(palette, total, light) {
+	// One neutral-substrate model for both ends: neutral area forms the actual base colour; the strongest small chromatic contributor is the dye. Dark substrates accept a little more dye so it stays visible on near-black; light substrates accept less so the result stays near-white. Mixing happens in OKLab, so a black base becomes a very dark tint and a white base becomes a pale tint with the same rule.
+	var baseW = 0, baseL = 0, baseA = 0, baseB = 0, accent = null, accentScore = 0;
+	for(var i = 0; i < palette.length; i++) {
+		var p = palette[i], w = p.freq / total, neutral = light ? p.okLightness >= 0.82 && p.chroma <= 0.06 : p.brightness < 0.08 && p.chroma < 0.02;
+		if(neutral) { baseW += w; baseL += w * p.okLightness; baseA += w * p.okA; baseB += w * p.okB; }
+		if(w >= 0.01 && p.chroma >= 0.03 && w * p.chroma > accentScore) { accentScore = w * p.chroma; accent = p; }
+	}
+	if(!(baseW > 0) || !accent) return null;
+	var baseMeanL = baseL / baseW, baseMeanA = baseA / baseW, baseMeanB = baseB / baseW;
+	// Same mixture on both ends. On a light base, chroma-proportional dye is enough. On a dark base the dye amount is raised to reach a very dark perceptual lightness, retaining only 17% of its chroma. Substrate lightness blends the two continuously.
+	var dyeGain = 0.90 + 0.03 * (1 - baseMeanL), alpha = Math.min(0.16, accent.chroma * dyeGain);
+	var lightL = (1 - alpha) * baseMeanL + alpha * accent.okLightness, lightA = (1 - alpha) * baseMeanA + alpha * accent.okA, lightB = (1 - alpha) * baseMeanB + alpha * accent.okB;
+	var targetDarkL = 0.120 + 0.072 * accent.okLightness, darkWeight = Math.max(0, Math.min(0.8, (targetDarkL - baseMeanL) / Math.max(0.001, accent.okLightness - baseMeanL)));
+	var darkL = (1 - darkWeight) * baseMeanL + darkWeight * accent.okLightness, darkA = (1 - darkWeight) * baseMeanA + darkWeight * accent.okA, darkB = (1 - darkWeight) * baseMeanB + darkWeight * accent.okB;
+	var darkChroma = Math.sqrt(darkA * darkA + darkB * darkB), targetDarkC = accent.chroma * 0.24; if(darkChroma > 0) { darkA *= targetDarkC / darkChroma; darkB *= targetDarkC / darkChroma; }
+	var darkInfluence = Math.max(0, Math.min(1, (0.55 - baseMeanL) / 0.40));
+	var mixL = lightL + (darkL - lightL) * darkInfluence, mixA = lightA + (darkA - lightA) * darkInfluence, mixB = lightB + (darkB - lightB) * darkInfluence;
+	var mixed = coverTintFromOkLab(mixL, mixA, mixB, true);
+	if(mixed && darkInfluence > 0) for(var mc = 0; mc < 3; mc++) mixed[mc] = mixed[mc] >= 252 ? 255 : Math.round(mixed[mc] / 4) * 4;
+	return mixed ? coverTintResult(mixed) : null;
+}
+function chooseCoverTint(image) {
+	var palette = readCoverTintPalette(image, 8), total = 0, tone = 0, best = null, strong = [], bestScore = 0;
+	for(var i = 0; i < palette.length; i++) { total += palette[i].freq; tone += palette[i].freq * palette[i].brightness; }
+	if(!palette.length || !(total > 0)) return null;
+	tone /= total;
+	// 1. Gather chromatic evidence once in OKLCH: area, total chroma mass, and circular hue coherence.
+	var ev = [], chromaMass = 0, hueX = 0, hueY = 0;
+	for(var i = 0; i < palette.length; i++) { var p = palette[i], w = p.freq / total; if(w < 0.01 || p.chroma < 0.03) continue; ev.push(p); chromaMass += w * p.chroma; var hr = p.okHue * Math.PI / 180; hueX += w * p.chroma * Math.cos(hr); hueY += w * p.chroma * Math.sin(hr); }
+	var meanHue = Math.atan2(hueY, hueX) * 180 / Math.PI; if(meanHue < 0) meanHue += 360;
+	var coherent = chromaMass > 0 && Math.sqrt(hueX * hueX + hueY * hueY) / chromaMass >= 0.707;
+	for(var i = 0; i < ev.length && coherent; i++) { var dh = Math.abs(ev[i].okHue - meanHue); if(dh > 180) dh = 360 - dh; if(dh > 45) coherent = false; }
+	// Neutral-accent mix: a dominant black/neutral field keeps its actual dark base and takes only a restrained amount of the strongest small accent as dye.
+	var darkNeutralMass = 0; for(var dn = 0; dn < palette.length; dn++) if(palette[dn].brightness < 0.08 && palette[dn].chroma < 0.02) darkNeutralMass += palette[dn].freq / total;
+	if(darkNeutralMass >= 0.80) { var darkMix = coverTintNeutralMix(palette, total, false); if(darkMix) return darkMix; }
+	var blackAnchor = palette[0].chroma < 0.01 && palette[0].brightness < 0.05 && palette[0].freq / total >= 0.25;
+	function evidenceColor() { var r = 0, g = 0, b = 0; for(var n = 0; n < ev.length; n++) { r += ev[n].r * ev[n].freq; g += ev[n].g * ev[n].freq; b += ev[n].b * ev[n].freq; } var sum = 0; for(var n = 0; n < ev.length; n++) sum += ev[n].freq; return coverTintHsl(r / sum, g / sum, b / sum); }
+	function deepResult(hue, sat) { return coverTintHslResult(hue * 100, sat, 24); }
+	// 2. Very dark coherent colors keep their hue in the common deep band. More chroma mass means the whole palette is colorful enough to retain a richer tint.
+	if(coherent && (tone <= 0.22 || (tone <= 0.30 && blackAnchor && chromaMass >= 0.02))) return deepResult(evidenceColor().h, Math.min(67, 38 + Math.max(0, chromaMass - 0.062) * 3150));
+	// A nearly black cover with several incompatible bright accent hues: the black is a stage, not a tint. Among sufficiently chromatic accents, coverage decides first (purity only breaks ties); brightness must not let a smaller highlight outweigh a larger vivid color area. Then apply the deep saturated-highlight treatment.
+	if(!coherent && tone <= 0.22 && blackAnchor && palette[0].freq / total >= 0.40) {
+		var emblem = null;
+		for(var e = 0; e < palette.length; e++) { var ep = palette[e]; if(ep.freq / total < 0.02 || ep.chroma < 0.03 || ep.purity < 0.45) continue; if(!emblem || ep.freq > emblem.freq || (ep.freq === emblem.freq && ep.purity > emblem.purity)) emblem = ep; }
+		if(emblem) {
+			var colourTotal = 0;
+			for(var e = 0; e < palette.length; e++) if(palette[e].chroma >= 0.03 && palette[e].freq / total >= 0.01) colourTotal += palette[e].freq;
+			// Many tiny competing accents are a multicolour logo/sprinkle, not a dominant tint. If the leading accent is less than 35% of all chromatic area, keep the neutral black depth instead of arbitrarily electing it.
+			if(emblem.freq / colourTotal < 0.35) { var darkBack = HSL2RGB(palette[0].h * 100, palette[0].s * 100 * 0.40, palette[0].l * 100, "RGB"); return {h:palette[0].h * 100, s:palette[0].s * 100 * 0.40, l:palette[0].l * 100, lightBg:coverTintLuma(darkBack) > 0.20}; }
+			// Tone-map the selected accent in OKLCH, preserving its perceptual hue without any named-hue rules. A black-heavy cover gets a darker, gamut-safe, less vivid target; larger black coverage pulls target lightness down continuously.
+			var blackShare = palette[0].freq / total, targetL = 0.46 - 0.04 * blackShare, targetC = emblem.chroma * 0.70, targetH = emblem.okHue, mappedRGB = null;
+			while(targetC >= 0.02) { mappedRGB = coverTintFromOkLab(targetL, targetC * Math.cos(targetH * Math.PI / 180), targetC * Math.sin(targetH * Math.PI / 180), false); if(mappedRGB) break; targetC -= 0.001; }
+			if(mappedRGB) return coverTintResult(mappedRGB);
+		}
+	}
+	var familyMembers = [], familyFreq = 0, largestChromatic = 0;
+	for(var g = 0; g < palette.length; g++) {
+		var gm = palette[g], gmMutedDominant = gm === palette[0] && gm.brightness >= 0.08 && gm.range >= 8;
+		if(gm.freq / total < 0.02 || gm.s < 0.10 || (gm.range < 18 && !gmMutedDominant)) continue;
+		familyMembers.push(gm); familyFreq += gm.freq;
+		if(gm.freq / total > largestChromatic) largestChromatic = gm.freq / total;
+	}
+	if(tone >= 0.25 && tone < 0.5 && familyFreq / total >= 0.50) {
+		// Perceptual continuity: order by OKLab lightness and measure the actual OKLab distance between neighbours. A gradual colour ramp has no large local gap; the old hue/saturation span windows are no longer needed.
+		var track = familyMembers.slice().sort(function(a, b) { return a.okLightness - b.okLightness; }), maxStep = 0;
+		for(var g = 1; g < track.length; g++) { var dl = track[g].okLightness - track[g-1].okLightness, da = track[g].okA - track[g-1].okA, db = track[g].okB - track[g-1].okB, step = Math.sqrt(dl*dl + da*da + db*db); if(step > maxStep) maxStep = step; }
+		if(maxStep <= 0.18) {
+		var fr = 0, fg = 0, fb = 0;
+			for(var g = 0; g < familyMembers.length; g++) { fr += familyMembers[g].r * familyMembers[g].freq; fg += familyMembers[g].g * familyMembers[g].freq; fb += familyMembers[g].b * familyMembers[g].freq; }
+			fr /= familyFreq; fg /= familyFreq; fb /= familyFreq;
+			var consensusHsl = coverTintHsl(fr, fg, fb), consensusHigh = Math.max(fr, fg, fb), consensusLow = Math.min(fr, fg, fb);
+			var familyConsensus = {h:consensusHsl.h, s:consensusHsl.s, l:consensusHsl.l, purity:consensusHigh > 0 ? (consensusHigh - consensusLow) / consensusHigh : 0, brightness:Math.sqrt(0.299 * fr * fr + 0.587 * fg * fg + 0.114 * fb * fb) / 255, range:consensusHigh - consensusLow, chroma:consensusHsl.s, freq:familyFreq, isFamily:true};
+		}
+	}
+	if(typeof familyConsensus !== 'undefined') palette.push(familyConsensus);
+	for(var j = 0; j < palette.length; j++) {
+		var p = palette[j];
+		if(p.freq / total < 0.02 || p.s < 0.10 || p.range < 18 || p.chroma < 0.03) continue;
+		var score = Math.pow(p.freq / total, 0.75) * (0.35 + 0.65 * p.purity);
+		if(p.isFamily) score *= Math.max(0.05, 1 - Math.max(0, largestChromatic - 0.30) * 4);
+		if(tone < 0.5 && p.brightness < 0.32 && (p !== palette[0] || (p.brightness >= 0.10 && p.purity >= 0.50) || (tone >= 0.30 && p.brightness < 0.10))) score *= Math.max(0.15, p.brightness / 0.32);
+		if(tone >= 0.5 && p.brightness < 0.55 && p.purity < 0.55) score *= Math.max(0.2, p.brightness / 0.55);
+		if(score > bestScore) { bestScore = score; best = p; }
+		if(!p.isFamily && p.purity >= 0.45 && p.brightness >= 0.24 && p.freq / total >= 0.04) strong.push(p);
+	}
+	// Comparable, vivid clusters in clearly different hue families leave no single dominant color; keep the largest neutral instead.
+	var families = [];
+	for(var m = 0; m < strong.length; m++) {
+		var member = strong[m], fam = {area:member.freq / total, weight:member.freq, r:member.r * member.freq, g:member.g * member.freq, b:member.b * member.freq, shade:0};
+		for(var d = 0; d < palette.length; d++) {
+			var shade = palette[d], shadeGap = Math.abs(shade.h - member.h) * 360;
+			if(shade !== member && shade.brightness < member.brightness && shade.purity >= 0.45 && shade.s >= 0.10 && (shade.range >= 18 || (shade === palette[0] && shade.brightness >= 0.08 && shade.range >= 8)) && Math.abs(shade.s - member.s) <= 0.12 && Math.min(shadeGap, 360 - shadeGap) <= 30 && !(shade.purity >= 0.45 && shade.brightness >= 0.24 && shade.freq / total >= 0.04)) { fam.area += shade.freq / total; fam.weight += shade.freq; fam.r += shade.r * shade.freq; fam.g += shade.g * shade.freq; fam.b += shade.b * shade.freq; fam.shade += shade.freq; }
+		}
+		fam.rgb = {r:fam.r / fam.weight, g:fam.g / fam.weight, b:fam.b / fam.weight}; families.push(fam);
+	}
+	var competing = false;
+	for(var m = 0; m < strong.length; m++) for(var n = m + 1; n < strong.length; n++) { var hueGap = Math.abs(strong[m].h - strong[n].h) * 360; if(Math.min(families[m].area, families[n].area) / Math.max(families[m].area, families[n].area) >= 0.5 && Math.min(hueGap, 360 - hueGap) >= 90) competing = true; }
+	// One palette summary supplies neutral share, chroma strength, purity ceiling and mean OKLab colour.
+	var neutralShare = 0, chromaticMass = 0, chromaticWeight = 0, maxPurity = 0, meanA = 0, meanB = 0;
+	for(var q = 0; q < palette.length; q++) { var qp = palette[q], qshare = qp.freq / total; if(qp.chroma < 0.03) neutralShare = Math.max(neutralShare, qshare); else { chromaticMass += qshare * qp.chroma; chromaticWeight += qshare; } maxPurity = Math.max(maxPurity, qp.purity); meanA += qp.okA * qshare; meanB += qp.okB * qshare; }
+	var accentChromaMean = chromaticWeight > 0 ? chromaticMass / chromaticWeight : 0;
+	var meanChroma = Math.sqrt(meanA * meanA + meanB * meanB);
+	// A whole palette of moderate/low-chroma earth or pastel tones has no vivid leader worth amplifying: mix it as a muted tonal composite.
+	var mutedTonal = tone >= 0.25 && tone < 0.5 && maxPurity < 0.70 && meanChroma >= 0.03 && meanChroma < 0.065;
+	var neutralBackdrop = mutedTonal || (tone < 0.5 && palette[0].chroma < 0.03 && (chromaticMass < 0.008 || (accentChromaMean < 0.07 && chromaticMass < 0.012)));
+	// A weak, chromatically incoherent accent should not elect one of its pieces or collapse to charcoal. Mix the whole muted palette by area in OKLab so the result is the cover's perceptual neutral composite.
+	if(neutralBackdrop) {
+		var mixL = 0, mixA = 0, mixB = 0;
+		for(var x = 0; x < palette.length; x++) { var mx = palette[x], mw = mx.freq / total; mixL += mx.okLightness * mw; mixA += mx.okA * mw; mixB += mx.okB * mw; }
+		if(Math.sqrt(mixA * mixA + mixB * mixB) >= 0.005) { var mixedRGB = coverTintFromOkLab(mixL, mixA, mixB, true); if(mixedRGB) return coverTintResult(mixedRGB); }
+	}
+	// In a truly multicoloured dark cover, a neutral shadow is only background, not a result colour. If clear chromatic clusters cover at least a quarter of the cover, preserve their combined hue in a deep muted rose/plum-like range instead of letting the darkest neutral veto the colour.
+	if(competing && neutralShare >= 0.25 && palette[0].brightness < 0.20) {
+		var colourArea = 0, colourR = 0, colourG = 0, colourB = 0;
+		for(var z = 0; z < palette.length; z++) { var zp = palette[z]; if(zp.chroma >= 0.03 && zp.freq / total >= 0.02) { colourArea += zp.freq / total; colourR += zp.r * zp.freq; colourG += zp.g * zp.freq; colourB += zp.b * zp.freq; } }
+		if(colourArea >= 0.25) {
+			var chromaticBase = coverTintHsl(colourR / (colourArea * total), colourG / (colourArea * total), colourB / (colourArea * total));
+			return coverTintHslResult(chromaticBase.h * 100, 32, 28);
+		}
+	}
+	if(!best || neutralBackdrop || (competing && neutralShare >= 0.25)) {
+			var dominant = null;
+		for(var k = 0; k < palette.length; k++) if(palette[k].chroma < 0.03 && (!dominant || palette[k].freq > dominant.freq)) dominant = palette[k];
+		if(!dominant) dominant = palette[0];
+		var neutralH = dominant.h * 100, neutralS = dominant.s * 100, neutralL = dominant.l * 100;
+		if(neutralL < 65) neutralS *= 0.40;
+		return coverTintHslResult(neutralH, neutralS, neutralL);
+	}
+	var blended = null;
+	for(var f = 0; f < strong.length; f++) if(best === strong[f] && families[f].shade >= strong[f].freq && best.brightness < 0.40) blended = families[f].rgb;
+	var outH = best.h * 100, outS = best.s * 100, outL = best.l * 100;
+	if(blended) { var blendedHsl = coverTintHsl(blended.r, blended.g, blended.b); outH = blendedHsl.h * 100; outS = blendedHsl.s * 100; outL = blendedHsl.l * 100; }
+	// The same neutral-substrate mixture handles a pale environment: enough genuinely near-white, low-chroma area selects the light neutral base. Dark-neutral environments were handled by the same helper above.
+	var lightMass = 0;
+	for(var lm = 0; lm < palette.length; lm++) if(palette[lm].okLightness >= 0.82 && palette[lm].chroma <= 0.06) lightMass += palette[lm].freq / total;
+	if(lightMass >= 0.20) { var lightMix = coverTintNeutralMix(palette, total, true); if(lightMix) return lightMix; }
+	var bright = tone >= 0.5, share = best.freq / total;
+	// Natural tone by default: keep the selected colour's own lightness and hue, cap only excess chroma, and deepen dark-cover selections with the common ceiling. Deep saturated colours need no separate vivid class.
+	var h = outH, s = Math.min(75, outS), l = bright ? outL : Math.min(outL, 20 + tone * 36);
+	// A deep saturated accent on an otherwise bright cover keeps its depth too; mid-light muted fields stay natural.
+	if(bright && s > 50 && best.brightness < 0.53) l = Math.min(l, 20 + tone * 36);
+	return coverTintHslResult(h, s, l);}
+
 var g_showlist = null;
 
 var g_genre_cache = null;
@@ -87,12 +289,14 @@ var g_seconds = 0;
 var g_progress_seconds = 0;
 var g_progress_timer = false;
 var g_progress_interval_ms = 33;
+var g_progress_pause_stable_ticks = 0;
 function stopGraphicBrowserProgressTimer() {
     if(g_progress_timer) { clearInterval(g_progress_timer); g_progress_timer = false; }
 }
 function startGraphicBrowserProgressTimer() {
     stopGraphicBrowserProgressTimer();
-    if(globalProperties.smoothProgress === true && fb.IsPlaying && !fb.IsPaused) g_progress_timer = setInterval(function() {
+    g_progress_pause_stable_ticks = 0;
+    if(globalProperties.smoothProgress === true && (fb.IsPlaying || fb.IsPaused)) g_progress_timer = setInterval(function() {
         if(syncGraphicBrowserProgressClock()) repaintGraphicBrowserPlayingRow();
     }, g_progress_interval_ms);
 }
@@ -109,9 +313,14 @@ function applySmoothProgressSetting(enabled) {
     if(brw) brw.repaint(); else window.Repaint();
 }
 function syncGraphicBrowserProgressClock() {
-    if(!fb.IsPlaying || fb.IsPaused) return false;
+    if(globalProperties.smoothProgress !== true || (!fb.IsPlaying && !fb.IsPaused)) return false;
     var playback_time = fb.PlaybackTime;
-    if(!isFinite(playback_time) || playback_time < 0 || g_progress_seconds === playback_time) return false;
+    if(!isFinite(playback_time) || playback_time < 0) return false;
+    if(g_progress_seconds === playback_time) {
+        if(fb.IsPaused && ++g_progress_pause_stable_ticks >= 3) stopGraphicBrowserProgressTimer();
+        return false;
+    }
+    g_progress_pause_stable_ticks = 0;
     g_progress_seconds = playback_time;
     return true;
 }
@@ -182,6 +391,7 @@ var track_gradient_size = 13;
 var x_previous_lbtn_up=0;
 var y_previous_lbtn_up=0;
 var already_saved=false;
+var g_lbtn_click=false;
 
 //=================================================// Properties
 var properties = {
@@ -1527,36 +1737,18 @@ oShowList = function(parentPanelName) {
         if(!isImage(this.showlist_img)) this.setCover();
 		if(!isImage(this.showlist_img)) return;
 
-		if(properties.circleMode && !properties.CoverGridNoText)
-			image = brw.groups[this.idx].cover_img;
-		else
-			image = brw.groups[this.idx].cover_img_thumb;
-
-		image = this.showlist_img;
-
-		var colorScheme_array = image.GetColourScheme(1);
-
-		var tmp_HSL_colour = RGB2HSL(colorScheme_array[0]);
-
-		if(tmp_HSL_colour.S>70 && tmp_HSL_colour.L>40){
-			this.light_bg = true;
-			var new_H = tmp_HSL_colour.H;
-			var new_S = Math.min(85,tmp_HSL_colour.S);
-			var new_L = Math.min(96,tmp_HSL_colour.L+(100-tmp_HSL_colour.L)/3);
-			this.colorSchemeBack = HSL2RGB(new_H, new_S, new_L, "RGB");
-		} else if(tmp_HSL_colour.L>60) {
-			this.light_bg = true;
-			var new_H = tmp_HSL_colour.H;
-			var new_S = Math.min(85,tmp_HSL_colour.S);
-			var new_L = Math.min(96,tmp_HSL_colour.L);
-			this.colorSchemeBack = HSL2RGB(new_H, new_S, new_L, "RGB");
-		} else {
-			this.light_bg = false;
-			var new_H = tmp_HSL_colour.H;
-			var new_S = Math.min(70,tmp_HSL_colour.S);
-			var new_L = Math.min(30,tmp_HSL_colour.L);
-			this.colorSchemeBack = HSL2RGB(new_H, new_S, new_L, "RGB");
+		var tint = chooseCoverTint(this.showlist_img);
+		this.getColorSchemeFromImageDone = true;
+		if(!tint) {
+			this.light_bg = !properties.darklayout;
+			// showlist_bg can be a translucent wallpaper overlay in the album-art themes; cover-colored rows still need an opaque background.
+			this.colorSchemeBack = setAlpha(colors.showlist_bg, 255);
+			this.setColors();
+			return;
 		}
+		this.light_bg = tint.lightBg;
+		var new_H = tint.h, new_S = tint.s, new_L = tint.l;
+		this.colorSchemeBack = HSL2RGB(new_H, new_S, new_L, "RGB");
 		this.setColors();
 		if(properties.AlbumArtProgressbar && this.light_bg){
 			this.progressbar_color_bg_on = setAlpha(HSL2RGB(new_H, Math.min(new_S*0.45,100), Math.min(40,new_L*0.75), "RGB"),200);
@@ -1566,9 +1758,11 @@ oShowList = function(parentPanelName) {
 			this.progressbar_color_bg_on = HSL2RGB(new_H, Math.min(new_S*0.35,100), new_L+13, "RGB");
 		}
 		if(this.light_bg) {
-			this.colorSchemeTextFaded = HSL2RGB(new_H, Math.min(new_S*0.55,50), Math.min(30,new_L), "RGB");
+			if(new_L < 60) this.colorSchemeTextFaded = GetGrey(20);
+			else this.colorSchemeTextFaded = HSL2RGB(new_H, Math.min(new_S*0.55,50), Math.min(30,new_L), "RGB");
 		} else {
-			this.colorSchemeTextFaded = HSL2RGB(new_H, (new_L<10?Math.min(new_S*new_L/100,30):Math.min(new_S*0.65,15)), Math.max(70,new_L), "RGB");
+			if(new_L <= 45 && new_S > 50) this.colorSchemeTextFaded = GetGrey(210);
+			else this.colorSchemeTextFaded = HSL2RGB(new_H, (new_L<10?Math.min(new_S*new_L/100,30):Math.min(new_S*0.65,15)), Math.max(70,new_L), "RGB");
 			//Math.min(new_S*new_L/100,30)
 		}
 		this.getColorSchemeFromImageDone = true;
@@ -2637,7 +2831,7 @@ oHeaderBar = function(name) {
 		this.x=x;
 		this.y=y;
 		this.w = ww;
-		this.h = brw.headerBarHeight-(properties.CoverGridNoText?0:this.white_space);
+		this.h = Math.max(1, EoleScaling.scale(40) - 1);
 		this.setHideButton();
 	}
     this.setHideButton = function () {
@@ -2668,6 +2862,14 @@ oHeaderBar = function(name) {
 	}
     this.setButtons = function () {
 		var gb;
+		var displayModeImageSize = EoleScaling.scale(23);
+		var displayModeSquareSize = EoleScaling.scale(10);
+		var displayModeCircleSize = EoleScaling.scale(11);
+		var displayModeGridCellSize = EoleScaling.scale(3);
+		var displayModeGridStep = EoleScaling.scale(7);
+		var displayModeSquareOffset = Math.round((displayModeImageSize - displayModeSquareSize) / 2);
+		var displayModeCircleOffset = Math.round((displayModeImageSize - displayModeCircleSize) / 2);
+		var displayModeGridOffset = Math.round((displayModeImageSize - displayModeGridStep - displayModeGridCellSize) / 2);
 		
 
 		
@@ -2706,8 +2908,8 @@ oHeaderBar = function(name) {
 		this.grid_mode_off = gdi.CreateImage(EoleScaling.scale(23), EoleScaling.scale(23));
 		gb = this.grid_mode_off.GetGraphics();
 			gb.SetSmoothingMode(0);
-			var rect_x = EoleScaling.scale(7);
-			var rect_y = EoleScaling.scale(7);
+			var rect_x = displayModeSquareOffset;
+			var rect_y = displayModeSquareOffset;
 			gb.DrawRect(rect_x, rect_y, EoleScaling.scale(10), EoleScaling.scale(10), 1.0, colors.faded_txt);
 		this.grid_mode_off.ReleaseGraphics(gb);
         this.grid_mode_off = this.grid_mode_off;
@@ -2717,8 +2919,8 @@ oHeaderBar = function(name) {
 			gb.SetSmoothingMode(2);
 			gb.FillEllipse(0,0,EoleScaling.scale(23), EoleScaling.scale(23),colors.headerbar_settings_bghv);
 			gb.SetSmoothingMode(0);
-			var rect_x = EoleScaling.scale(7);
-			var rect_y = EoleScaling.scale(7);
+			var rect_x = displayModeSquareOffset;
+			var rect_y = displayModeSquareOffset;
 			gb.DrawRect(rect_x, rect_y, EoleScaling.scale(10), EoleScaling.scale(10), 1.0, colors.normal_txt);
 		this.grid_mode_off_hover.ReleaseGraphics(gb);
         this.grid_mode_off_hover = this.grid_mode_off_hover;
@@ -2726,7 +2928,7 @@ oHeaderBar = function(name) {
 		this.grid_mode_off_circle = gdi.CreateImage(EoleScaling.scale(23), EoleScaling.scale(23));
 		gb = this.grid_mode_off_circle.GetGraphics();
 			gb.SetSmoothingMode(2);
-			gb.DrawEllipse(EoleScaling.scale(6),EoleScaling.scale(6),EoleScaling.scale(11),EoleScaling.scale(11),1.0, colors.faded_txt);
+			gb.DrawEllipse(displayModeCircleOffset,displayModeCircleOffset,displayModeCircleSize,displayModeCircleSize,1.0, colors.faded_txt);
 		this.grid_mode_off_circle.ReleaseGraphics(gb);
         this.grid_mode_off_circle = this.grid_mode_off_circle;
 
@@ -2734,19 +2936,19 @@ oHeaderBar = function(name) {
 		gb = this.grid_mode_off_circle_hover.GetGraphics();
 			gb.SetSmoothingMode(2);
 			gb.FillEllipse(0,0,EoleScaling.scale(23), EoleScaling.scale(23),colors.headerbar_settings_bghv);
-			gb.DrawEllipse(EoleScaling.scale(6),EoleScaling.scale(6),EoleScaling.scale(11),EoleScaling.scale(11),1.0, colors.normal_txt);			
+			gb.DrawEllipse(displayModeCircleOffset,displayModeCircleOffset,displayModeCircleSize,displayModeCircleSize,1.0, colors.normal_txt);
 		this.grid_mode_off_circle_hover.ReleaseGraphics(gb);
         this.grid_mode_off_circle_hover = this.grid_mode_off_circle_hover;
 
 		this.grid_mode_on = gdi.CreateImage(EoleScaling.scale(23), EoleScaling.scale(23));
 		gb = this.grid_mode_on.GetGraphics();
 			gb.SetSmoothingMode(0);
-			var rect_x = EoleScaling.scale(7);
-			var rect_y = EoleScaling.scale(7);
+			var rect_x = displayModeGridOffset;
+			var rect_y = displayModeGridOffset;
 			gb.DrawRect(rect_x, rect_y, EoleScaling.scale(3), EoleScaling.scale(3), 1.0, colors.faded_txt);
-			gb.DrawRect(rect_x, rect_y+7, EoleScaling.scale(3), EoleScaling.scale(3), 1.0, colors.faded_txt);
-			gb.DrawRect(rect_x+7, rect_y, EoleScaling.scale(3), EoleScaling.scale(3), 1.0, colors.faded_txt);
-			gb.DrawRect(rect_x+7, rect_y+7, EoleScaling.scale(3), EoleScaling.scale(3), 1.0, colors.faded_txt);
+			gb.DrawRect(rect_x, rect_y+displayModeGridStep, EoleScaling.scale(3), EoleScaling.scale(3), 1.0, colors.faded_txt);
+			gb.DrawRect(rect_x+displayModeGridStep, rect_y, EoleScaling.scale(3), EoleScaling.scale(3), 1.0, colors.faded_txt);
+			gb.DrawRect(rect_x+displayModeGridStep, rect_y+displayModeGridStep, EoleScaling.scale(3), EoleScaling.scale(3), 1.0, colors.faded_txt);
 		this.grid_mode_on.ReleaseGraphics(gb);
         this.grid_mode_on = this.grid_mode_on;
 
@@ -2755,12 +2957,12 @@ oHeaderBar = function(name) {
 			gb.SetSmoothingMode(2);
 			gb.FillEllipse(0,0,EoleScaling.scale(23), EoleScaling.scale(23),colors.headerbar_settings_bghv);
 			gb.SetSmoothingMode(0);
-			var rect_x = EoleScaling.scale(7);
-			var rect_y = EoleScaling.scale(7);
+			var rect_x = displayModeGridOffset;
+			var rect_y = displayModeGridOffset;
 			gb.DrawRect(rect_x, rect_y, EoleScaling.scale(3), EoleScaling.scale(3), 1.0, colors.normal_txt);
-			gb.DrawRect(rect_x, rect_y+7, EoleScaling.scale(3), EoleScaling.scale(3), 1.0, colors.normal_txt);
-			gb.DrawRect(rect_x+7, rect_y, EoleScaling.scale(3), EoleScaling.scale(3), 1.0, colors.normal_txt);
-			gb.DrawRect(rect_x+7, rect_y+7, EoleScaling.scale(3), EoleScaling.scale(3), 1.0, colors.normal_txt);
+			gb.DrawRect(rect_x, rect_y+displayModeGridStep, EoleScaling.scale(3), EoleScaling.scale(3), 1.0, colors.normal_txt);
+			gb.DrawRect(rect_x+displayModeGridStep, rect_y, EoleScaling.scale(3), EoleScaling.scale(3), 1.0, colors.normal_txt);
+			gb.DrawRect(rect_x+displayModeGridStep, rect_y+displayModeGridStep, EoleScaling.scale(3), EoleScaling.scale(3), 1.0, colors.normal_txt);
 		this.grid_mode_on_hover.ReleaseGraphics(gb);
         this.grid_mode_on_hover = this.grid_mode_on_hover;
 
@@ -4396,7 +4598,7 @@ oBrowser = function(name) {
 	this.searched_track_rawpath = "";
 	this.repaint_rect = false;
 	if(properties.showheaderbar)
-		this.headerBarHeight = EoleScaling.scale(properties.CoverGridNoText?39:43);
+		this.headerBarHeight = EoleScaling.scale(properties.CoverGridNoText?40:43);
 	else
 		this.headerBarHeight = EoleScaling.scale(properties.CoverGridNoText?0:4);
 
@@ -4441,7 +4643,7 @@ oBrowser = function(name) {
 	}
 	this.showheaderbar = function(){
 		if(properties.showheaderbar)
-			this.headerBarHeight = EoleScaling.scale(properties.CoverGridNoText?39:43);
+			this.headerBarHeight = EoleScaling.scale(properties.CoverGridNoText?40:43);
 		else
 			this.headerBarHeight = EoleScaling.scale(properties.CoverGridNoText?0:4);
 		if(properties.showheaderbar){
@@ -4549,6 +4751,13 @@ oBrowser = function(name) {
 
     this.get_albums = function(start, str_comp){
         if(start == null){
+            for(var t = 0; t < get_albums_timer.length; t++) clearTimeout(get_albums_timer[t]);
+            get_albums_timer = [];
+            if(timers.firstPopulate) {
+                clearTimeout(timers.firstPopulate);
+                timers.firstPopulate = false;
+            }
+            if(this.list==undefined) return;
             scroll = 0;
             start = 0;
             this.found_searched_track = false;
@@ -4573,31 +4782,32 @@ oBrowser = function(name) {
 		var currentCallIndex = 0;
         this.gTime.Reset();
         var trackinfos = "", arr = [], group = "";
-		var trackinfosTF = fb.TitleFormat('%TITLE%');
+		var trackinfosTF = properties.TFgrouping.length > 0 ? fb.TitleFormat('%TITLE%') : null;
 		
 		if(this.list==undefined) return;
         while(k < this.totalTracks){
+            var item = this.list[k];
             if(properties.TFgrouping.length > 0) {
-                group_string = TF.grouping.EvalWithMetadb(this.list[k]);
-				trackinfos = trackinfosTF.EvalWithMetadb(this.list[k]);
+                group_string = TF.grouping.EvalWithMetadb(item);
+				trackinfos = trackinfosTF.EvalWithMetadb(item);
 				this.current_grouping = properties.TFgrouping;
             } else {
 				if(this.showFilterBox){
 					if(properties.SingleMultiDisc) {
-						trackinfos = TF.grouping_singlemultidisc_filterbox.EvalWithMetadb(this.list[k]);
+						trackinfos = TF.grouping_singlemultidisc_filterbox.EvalWithMetadb(item);
 						this.current_grouping = properties.TFgrouping_singlemultidisc;
 					} else {
-						trackinfos = TF.grouping_default_filterbox.EvalWithMetadb(this.list[k]);
+						trackinfos = TF.grouping_default_filterbox.EvalWithMetadb(item);
 						this.current_grouping = properties.TFgrouping_default;
 					}
 					arr = trackinfos.replace(/\r?\n/gm, ' ').split(" ^^ ");
 					group_string = arr[0]+arr[1];
 				} else {
 					if(properties.SingleMultiDisc) {
-						trackinfos = TF.grouping_singlemultidisc.EvalWithMetadb(this.list[k]);
+						trackinfos = TF.grouping_singlemultidisc.EvalWithMetadb(item);
 						this.current_grouping = properties.TFgrouping_singlemultidisc;
 					} else {
-						trackinfos = TF.grouping_default.EvalWithMetadb(this.list[k]);
+						trackinfos = TF.grouping_default.EvalWithMetadb(item);
 						this.current_grouping = properties.TFgrouping_default;
 					}
 					group_string = trackinfos;
@@ -4624,27 +4834,27 @@ oBrowser = function(name) {
                 this.groups[i] = {};
 				this.groups_draw.push(i);
                 this.groups[i].trackIndex = k;
-				this.groups[i].tracktype = TrackType(this.list[k]);
+				this.groups[i].tracktype = TrackType(item);
 
 				if(properties.TFgrouping.length > 0) {
-					groupinfoscustom = TF.groupinfoscustom.EvalWithMetadb(this.list[k]);
+					groupinfoscustom = TF.groupinfoscustom.EvalWithMetadb(item);
 					groupinfoscustom = groupinfoscustom.replace(/\r?\n/gm, ' ').split(" ^^ ");
 					this.groups[i].artist = groupinfoscustom[0];
 					this.groups[i].album = groupinfoscustom[1];
 					this.groups[i].genre = groupinfoscustom[2];
 					this.groups[i].date = groupinfoscustom[3];
 					this.groups[i].discnb = groupinfoscustom[4];
-					this.groups[i].cachekey = process_cachekey(this.list[k]);
+					this.groups[i].cachekey = process_cachekey(item);
 				} else {
 					if(!this.showFilterBox) arr = trackinfos.replace(/\r?\n/gm, ' ').split(" ^^ ");
-					groupinfos = TF.groupinfos.EvalWithMetadb(this.list[k]);
+					groupinfos = TF.groupinfos.EvalWithMetadb(item);
 					groupinfos = groupinfos.replace(/\r?\n/gm, ' ').split(" ^^ ");
 					this.groups[i].artist = arr[0];
 					this.groups[i].album = arr[1];
 					this.groups[i].genre = groupinfos[0];
 					this.groups[i].date = groupinfos[1];
 					this.groups[i].discnb = groupinfos[2];
-					this.groups[i].cachekey = process_cachekey(this.list[k],'',groupinfos[3]);
+					this.groups[i].cachekey = process_cachekey(item,'',groupinfos[3]);
 				}
 				
 				if(this.groups[i].album=="?") this.groups[i].album="Single(s)";
@@ -4653,14 +4863,14 @@ oBrowser = function(name) {
 
 				if(properties.extractYearFromDate && properties.showdateOverCover) this.groups[i].year = this.groups[i].date.extract_year();
 
-                this.groups[i].pl = plman.GetPlaylistItems(-1);
-                this.groups[i].pl.Add(this.list[k]);
+                this.groups[i].pl = new FbMetadbHandleList();
+                this.groups[i].pl.Add(item);
                 this.groups[i].tr = [];
 				this.groups[i].filtered_tr = [];
                 this.groups[i].tr.push(trackinfos);
-                this.groups[i].length = this.list[k].Length;
+                this.groups[i].length = item.Length;
 
-                this.groups[i].metadb = this.list[k];
+                this.groups[i].metadb = item;
                 this.groups[i].tid = -1;
 				this.groups[i].mask_applied=false;
                 this.groups[i].idx = i;
@@ -4680,15 +4890,15 @@ oBrowser = function(name) {
 				this.groups[i].load_requested=0;
                 i++;
             } else {
-                this.groups[i-1].pl.Add(this.list[k]);
-                this.groups[i-1].length += this.list[k].Length;
+                this.groups[i-1].pl.Add(item);
+                this.groups[i-1].length += item.Length;
                 this.groups[i-1].tr.push(trackinfos);
             }
 			if((this.searched_track!=null || this.searched_track_rawpath!="") && !this.found_searched_track)  {
-				if(this.searched_track_rawpath!="" && this.searched_track_rawpath==this.list[k].RawPath) {
+				if(this.searched_track_rawpath!="" && this.searched_track_rawpath==item.RawPath) {
 					this.found_searched_track = true;
-					this.searched_track = this.list[k];
-				} else if(this.searched_track!=null) this.found_searched_track = this.list[k].Compare(this.searched_track);
+					this.searched_track = item;
+				} else if(this.searched_track!=null) this.found_searched_track = item.Compare(this.searched_track);
 				if(this.found_searched_track) {
 					this.found_albumIdx=this.groups_draw.length-1;
 				}
@@ -4696,14 +4906,15 @@ oBrowser = function(name) {
             k++;currentCallIndex++;
 			//Set a timer to avoid freezing on really big libraries
             if(currentCallIndex > 500 && this.gTime.Time > 150){
-				string_compare_timeout=string_compare;
-				if(this.firstInitialisation) this.get_albums(k, string_compare_timeout);
-				else {
-					get_albums_timer[get_albums_timer.length] = setTimeout(function(){
-						clearTimeout(get_albums_timer[get_albums_timer.length-1]);
-						brw.get_albums(k, string_compare_timeout);
-					}, 30);
-				}
+				var nextComp = string_compare;
+				var nextIdx = k;
+				var timerId = setTimeout(function(){
+					clearTimeout(timerId);
+					var pos = get_albums_timer.indexOf(timerId);
+					if(pos !== -1) get_albums_timer.splice(pos, 1);
+					brw.get_albums(nextIdx, nextComp);
+				}, 30);
+				get_albums_timer.push(timerId);
                 return;
             }
         }
@@ -6233,10 +6444,6 @@ function ClearCoversTimers(){
 		window.ClearInterval(populate_covers_timer[i]);
 	}
 	populate_covers_timer = [];
-	for(var i=0; i < get_albums_timer.length; i++) {
-		window.ClearInterval(get_albums_timer[i]);
-	}
-	get_albums_timer = [];
 };
 
 
@@ -6396,6 +6603,7 @@ function on_mouse_mbtn_up(x, y, mask) {
 	}
 }
 function on_mouse_lbtn_down(x, y, m) {
+	g_lbtn_click = true;
 	var isResizing = g_resizing.on_mouse("lbtn_down", x, y, m, !g_scrollbar.ishover && ((g_showlist.idx > -1 && g_showlist.prev_bt.state != ButtonStates.hover && g_showlist.next_bt.state != ButtonStates.hover) || (g_showlist.idx<=-1)));
 	if(!isResizing){
 		if(g_cursor.x!=x || g_cursor.y!=y) on_mouse_move(x,y);
@@ -6530,6 +6738,8 @@ function on_mouse_lbtn_up_delayed(x, y){
 }
 
 function on_mouse_lbtn_up(x, y, m) {
+	if(!g_lbtn_click) return;
+	g_lbtn_click = false;
 	if(g_dragA || g_dragR) g_drag_up_action=true;
 	else g_drag_up_action=false;
 
@@ -7322,17 +7532,15 @@ function on_colours_changed() {
 
 function on_script_unload() {
     stopGraphicBrowserProgressTimer();
+    for(var t = 0; t < get_albums_timer.length; t++) clearTimeout(get_albums_timer[t]);
+    get_albums_timer = [];
     //brw.resetTimer();
 }
 
 //=================================================// Playback Callbacks =================================================
 function on_playback_pause(state) {
 	if(globalProperties.smoothProgress !== true) return;
-	var paused = typeof state === 'boolean' ? state : fb.IsPaused;
-	var playback_time = fb.PlaybackTime;
-	if(isFinite(playback_time) && playback_time >= 0) g_progress_seconds = playback_time;
-	if(paused) stopGraphicBrowserProgressTimer();
-	else startGraphicBrowserProgressTimer();
+	startGraphicBrowserProgressTimer();
 	repaintGraphicBrowserPlayingRow();
 }
 
@@ -7413,7 +7621,7 @@ function on_playback_new_track(metadb) {
 
 function on_playback_time(time) {
 	g_seconds = time;
-	if(globalProperties.smoothProgress === true && !g_progress_timer) startGraphicBrowserProgressTimer();
+	if(globalProperties.smoothProgress === true && !g_progress_timer && !fb.IsPaused) startGraphicBrowserProgressTimer();
 	if(window.IsVisible) {
 		if(g_showlist.idx > -1 && g_showlist.playing_row_w>0) {
 			if(g_showlist.y > 0 - g_showlist.h && g_showlist.y < wh && g_showlist.playing_row_y>0) {
@@ -7614,6 +7822,7 @@ function on_drag_enter(action, x, y, mask) {
 }
 
 function on_drag_leave() {
+	g_lbtn_click = false;
 	g_resizing.on_mouse("lbtn_up", 0, 0, null);
 	if(properties.DragToPlaylist) {
 		len = g_plmanager.playlists.length;
@@ -7629,6 +7838,7 @@ function on_drag_leave() {
 }
 
 function on_drag_drop(action, x, y, mask) {
+	g_lbtn_click = false;
 	if(g_dragA || g_dragR) {
 		g_resizing.on_mouse("lbtn_up", 0, 0, null);
 	}
@@ -7921,7 +8131,7 @@ function on_notify_data(name, info) {
 			window.Reload();
             break;
 		case "hereIsGenreList":
-			g_genre_cache=JSON_parse(info);
+			applyGenreCacheFromJson(info);
 			break;
 		case "avoid_on_playlists_changed":
 			g_avoid_on_playlists_changed=info;

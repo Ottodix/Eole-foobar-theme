@@ -9,8 +9,8 @@ function BinaryReader() {
 
     /**
      * Reads bytes into an existing <b>Uint8Array</b> without allocating a new buffer.<br>
-     * If <b>offset</b> is omitted, reading starts at index 0. If <b>count</b> is omitted, bytes are read up to the end of the buffer.<br>
-     * An explicitly supplied <b>offset + count</b> must fit inside the buffer.
+     * If <b>offset</b> is omitted, reading starts at index 0. If <b>count</b> is omitted, bytes are read up to the end of the <b>buffer</b>.<br>
+     * An explicitly supplied <b>offset + count</b> must fit inside the <b>buffer</b>.
      *
      * @param {Uint8Array} buffer Destination buffer.
      * @param {number=} [offset=0] Destination offset in bytes.
@@ -78,8 +78,8 @@ function BinaryWriter() {
 
     /**
      * Writes bytes from an existing <b>Uint8Array</b> without creating a temporary typed array.<br>
-     * If <b>offset</b> is omitted, writing starts at index 0. If <b>count</b> is omitted, bytes are written up to the end of the buffer.<br>
-     * An explicitly supplied <b>offset + count</b> must fit inside the buffer.
+     * If <b>offset</b> is omitted, writing starts at index 0. If <b>count</b> is omitted, bytes are written up to the end of the <b>buffer</b>.<br>
+     * An explicitly supplied <b>offset + count</b> must fit inside the <b>buffer</b>.
      *
      * @param {Uint8Array} buffer Source buffer.
      * @param {number=} [offset=0] Source offset in bytes.
@@ -362,9 +362,9 @@ function RunResult() {
 
     /**
      * High-level operation result.<br>
-     * If wait=false, true means that ShellExecuteEx accepted the shell request.<br>
-     * If wait=true and a process exit code is available, true means that the process exited with code 0.<br>
-     * A non-zero process exit code is reported as OK=false, while Win32Error usually remains 0.<br>
+     * If <b>wait</b>=false, true means that <b>ShellExecuteEx</b> accepted the shell request.<br>
+     * If <b>wait</b>=true and a process exit code is available, true means that the process exited with code 0.<br>
+     * A non-zero process exit code is reported as {@link RunResult#OK RunResult.OK}=false, while {@link RunResult#Win32Error RunResult.Win32Error} usually remains 0.<br>
      *
      * @type {boolean}
      * @readonly
@@ -374,8 +374,8 @@ function RunResult() {
 
     /**
      * Process exit code.<br>
-     * This value is meaningful when wait=true and the launched process handle was available.<br>
-     * If wait=false, this value is usually 0.<br>
+     * This value is meaningful when <b>wait</b>=true and the launched process handle was available.<br>
+     * If <b>wait</b>=false, this value is usually 0.<br>
      *
      * @type {number}
      * @readonly
@@ -384,9 +384,9 @@ function RunResult() {
     this.ExitCode = 0;
 
     /**
-     * Win32 error code returned by GetLastError, or an internally assigned Win32 error code.<br>
+     * Win32 error code returned by <b>GetLastError</b>, or an internally assigned Win32 error code.<br>
      * This is 0 on success.<br>
-     * If OK=false and Win32Error is 0, the process was usually started successfully but returned a non-zero ExitCode.<br>
+     * If {@link RunResult#OK RunResult.OK}=false and {@link RunResult#Win32Error RunResult.Win32Error} is 0, the process was usually started successfully but returned a non-zero {@link RunResult#ExitCode RunResult.ExitCode}.<br>
      *
      * @type {number}
      * @readonly
@@ -395,7 +395,7 @@ function RunResult() {
     this.Win32Error = 0;
 
     /**
-     * Native ShellExecuteEx result code.<br>
+     * Native <b>ShellExecuteEx</b> result code.<br>
      * Values greater than 32 usually indicate a successful shell-level operation.<br>
      * Values less than or equal to 32 indicate a shell-level error, such as file not found, access denied, no association, or invalid executable format.<br>
      * This value describes the shell operation itself, not the launched process exit code.<br>

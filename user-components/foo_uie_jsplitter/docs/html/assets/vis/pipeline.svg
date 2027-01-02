@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="354" viewBox="0 0 1200 354" role="img" aria-labelledby="title desc">
+  <title id="title">From audio to the panel</title>
+  <desc id="desc">Audio drives source drawing, optionally through compute. The source draws over a background supplied by feedback. Full steps store the frame before post. Feedback transforms the stored frame into the next background. Post changes only the displayed image.</desc>
+  <defs>
+    <marker id="mainArrow" markerWidth="8" markerHeight="8" refX="6.4" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#c4d2e2"/>
+    </marker>
+    <marker id="historyArrow" markerWidth="8" markerHeight="8" refX="6.4" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#b4a9e8"/>
+    </marker>
+    <style>
+      .node { stroke-width: 1.5; }
+      .node-title { font: 600 23px 'Segoe UI', Arial, sans-serif; fill: #f5f7fc; text-anchor: middle; }
+      .node-subtitle { font: 500 19px 'Segoe UI', Arial, sans-serif; fill: #e6eef6; text-anchor: middle; }
+      .small-label { font: 500 17px 'Segoe UI', Arial, sans-serif; fill: #aabbd0; }
+      .history-label { font: 500 17px 'Segoe UI', Arial, sans-serif; fill: #c5b9f2; }
+      .main-line { stroke: #c4d2e2; stroke-width: 3; fill: none; stroke-linejoin: round; marker-end: url(#mainArrow); }
+      .history-line { stroke: #b4a9e8; stroke-width: 3; fill: none; stroke-linejoin: round; marker-end: url(#historyArrow); }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="1198" height="352" rx="18" fill="#191f2b" stroke="#354054" stroke-width="2"/>
+  <g aria-hidden="true">
+    <text class="small-label" x="34" y="48" letter-spacing="1.6">CURRENT FRAME</text>
+    <text class="small-label" x="826" y="48" letter-spacing="1.6">DISPLAY ONLY</text>
+    <rect class="node" x="34" y="72" width="142" height="86" rx="12" fill="#31465d" stroke="#566a84"/>
+    <text class="node-title" x="105" y="108">Audio</text>
+    <text class="node-subtitle" x="105" y="136">analysis</text>
+    <rect class="node" x="218" y="72" width="154" height="86" rx="12" fill="#29596b" stroke="#4d8293"/>
+    <text class="node-title" x="295" y="108">Compute</text>
+    <text class="node-subtitle" x="295" y="136">optional</text>
+    <path class="main-line" d="M176 115 H210"/>
+    <rect class="node" x="408" y="72" width="194" height="86" rx="12" fill="#29596b" stroke="#4d8293"/>
+    <text class="node-title" x="505" y="108">Draw source</text>
+    <text class="node-subtitle" x="505" y="136">shader or geometry</text>
+    <path class="main-line" d="M372 115 H400"/>
+    <rect class="node" x="638" y="72" width="146" height="86" rx="12" fill="#325568" stroke="#608396"/>
+    <text class="node-title" x="711" y="108">Frame</text>
+    <text class="node-subtitle" x="711" y="136">before post</text>
+    <path class="main-line" d="M602 115 H630"/>
+    <rect class="node" x="826" y="72" width="146" height="86" rx="12" fill="#336165" stroke="#639092"/>
+    <text class="node-title" x="899" y="108">Post</text>
+    <text class="node-subtitle" x="899" y="136">optional</text>
+    <path class="main-line" d="M784 115 H818"/>
+    <rect class="node" x="1014" y="72" width="152" height="86" rx="12" fill="#31594f" stroke="#5f8676"/>
+    <text class="node-title" x="1090" y="108">Panel</text>
+    <text class="node-subtitle" x="1090" y="136">final image</text>
+    <path class="main-line" d="M972 115 H1006"/>
+    <rect class="node" x="408" y="232" width="194" height="86" rx="12" fill="#545476" stroke="#8885b0"/>
+    <text class="node-title" x="505" y="268">Feedback</text>
+    <text class="node-subtitle" x="505" y="296">transform</text>
+    <rect class="node" x="638" y="232" width="146" height="86" rx="12" fill="#545476" stroke="#8885b0"/>
+    <text class="node-title" x="711" y="268">History</text>
+    <text class="node-subtitle" x="711" y="296">saved frame</text>
+    <path class="history-line" d="M711 158 V224"/>
+    <path class="history-line" d="M638 275 H610"/>
+    <path class="history-line" d="M505 232 V166"/>
+    <text class="history-label" x="524" y="201">warp</text>
+    <text class="history-label" x="730" y="201">full steps only</text>
+    <text class="history-label" x="34" y="268" letter-spacing="1.6">FEEDBACK LOOP</text>
+    <text class="history-label" x="34" y="298">Reuse the last saved frame.</text>
+  </g>
+</svg>

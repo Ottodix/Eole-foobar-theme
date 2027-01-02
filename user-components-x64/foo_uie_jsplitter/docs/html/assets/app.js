@@ -1,8 +1,18 @@
-﻿(() => {
+﻿// The search index loads with defer. A query can already be present on
+// slow connections when the index becomes available.
+document.addEventListener('DOMContentLoaded', () => {
     const input = document.getElementById('doc-search');
     const results = document.getElementById('search-results');
     const data = Array.isArray(window.__DOC_SEARCH__) ? window.__DOC_SEARCH__ : [];
     if (!input || !results) return;
+
+    document.addEventListener('keydown', e => {
+        if (e.key !== '/' || e.ctrlKey || e.altKey || e.metaKey || e.isComposing ||
+            !(e.target instanceof Element) || e.target.isContentEditable || e.target.closest('input, textarea, select')) return;
+        e.preventDefault();
+        input.focus();
+        input.select();
+    });
 
     function hide() {
         results.hidden = true;
@@ -46,8 +56,9 @@
         }
 
         results.innerHTML = matches.map(({ item }) =>
-            `<a class="search-result" href="${item.href}"><b>${escapeHtml(item.canonical)}</b><small>${escapeHtml(item.kind)}</small></a>`
+            `<a class="search-result" href="${escapeHtml(item.href)}"><b>${escapeHtml(item.canonical)}</b><small>${escapeHtml(item.kind)}</small></a>`
         ).join('');
+        results.scrollTop = 0;
         results.hidden = false;
     }
 
@@ -70,9 +81,21 @@
             hide();
             input.blur();
         }
-        else if (e.key === 'Enter') {
-            const first = results.querySelector('a');
-            if (first) first.click();
+        else if (e.key === 'Enter' && !e.isComposing) {
+            const match = results.querySelector('a.selected') || results.querySelector('a');
+            if (match) { match.click(); input.blur(); }
+        }
+        else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+            const links = Array.from(results.querySelectorAll('a'));
+            if (!links.length) return;
+            e.preventDefault();
+            const active = results.querySelector('a.selected');
+            const step = e.key === 'ArrowDown' ? 1 : -1;
+            const index = active ? links.indexOf(active) : (step === 1 ? -1 : 0);
+            if (active) active.classList.remove('selected');
+            const link = links[(index + step + links.length) % links.length];
+            link.classList.add('selected');
+            link.scrollIntoView({ block: 'nearest' });
         }
     });
     document.addEventListener('click', e => {
@@ -85,315 +108,8 @@
         }
         else if (e.target !== input) hide();
     });
-})();
-
-(() => {
-    const sidebar = document.querySelector('.sidebar');
-    const searchBox = document.querySelector('.search-box');
-    const navData = window.__DOC_NAV__ && typeof window.__DOC_NAV__ === 'object'
-        ? window.__DOC_NAV__
-        : {};
-    if (!sidebar) return;
-
-    const treeStateKey = 'jsplitter-docgen-tree-state';
-    const navScrollKey = 'jsplitter-docgen-nav-scroll';
-    const rootTrees = Array.from(sidebar.querySelectorAll('.nav-page-tree[data-nav-root]'));
-
-    function readJson(key, fallback) {
-        try {
-            const raw = sessionStorage.getItem(key);
-            if (!raw) return fallback;
-            const value = JSON.parse(raw);
-            return value && typeof value === 'object' ? value : fallback;
-        }
-        catch {
-            return fallback;
-        }
-    }
-
-    function writeJson(key, value) {
-        try {
-            sessionStorage.setItem(key, JSON.stringify(value));
-        }
-        catch {
-            // Storage may be unavailable for local file URLs or restricted contexts.
-        }
-    }
-
-    const treeState = readJson(treeStateKey, { roots: {}, groups: {} });
-    if (!treeState.roots || typeof treeState.roots !== 'object') treeState.roots = {};
-    if (!treeState.groups || typeof treeState.groups !== 'object') treeState.groups = {};
-
-    function rootKey(tree) {
-        return tree ? tree.getAttribute('data-nav-root') || '' : '';
-    }
-
-    function rootPageLink(tree) {
-        return tree ? tree.querySelector(':scope > .nav-page-link[href]') : null;
-    }
-
-    function navigationTarget(url) {
-        return `${url.pathname}${url.search}`;
-    }
-
-    function currentTarget() {
-        return navigationTarget(window.location);
-    }
-
-    function isOrdinaryLeftClick(event) {
-        return event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
-    }
-
-    function groupState(root, title) {
-        const states = treeState.groups[root];
-        if (!states || !Object.prototype.hasOwnProperty.call(states, title)) return true;
-        return Boolean(states[title]);
-    }
-
-    function saveGroupState(root, title, open) {
-        if (!treeState.groups[root]) treeState.groups[root] = {};
-        treeState.groups[root][title] = Boolean(open);
-        writeJson(treeStateKey, treeState);
-    }
-
-    function memberHref(href) {
-        const url = new URL(href, window.location.href);
-        if (url.origin === window.location.origin && navigationTarget(url) === currentTarget()) {
-            return url.hash || href;
-        }
-        return href;
-    }
-
-    function buildGroup(root, group) {
-        const details = document.createElement('details');
-        details.className = 'nav-member-group';
-        details.setAttribute('data-nav-group', group.title);
-        details.open = groupState(root, group.title);
-
-        const summary = document.createElement('summary');
-        summary.className = 'nav-member-summary';
-
-        const title = document.createElement('span');
-        title.textContent = group.title;
-        summary.appendChild(title);
-
-        const count = document.createElement('span');
-        count.className = 'nav-member-count';
-        count.textContent = String(group.items.length);
-        summary.appendChild(count);
-        details.appendChild(summary);
-
-        const links = document.createElement('div');
-        links.className = 'nav-member-links';
-
-        for (const item of group.items) {
-            const link = document.createElement('a');
-            link.className = 'nav-member-link';
-            link.href = memberHref(item.href);
-            link.textContent = item.name;
-            links.appendChild(link);
-        }
-
-        details.appendChild(links);
-        details.addEventListener('toggle', () => saveGroupState(root, group.title, details.open));
-        return details;
-    }
-
-    function populateRoot(tree) {
-        if (!tree || tree.dataset.navPopulated === '1') return;
-
-        const root = rootKey(tree);
-        const container = tree.querySelector(':scope > [data-nav-members]');
-        const groups = Array.isArray(navData[root]) ? navData[root] : [];
-        if (!container) return;
-
-        for (const group of groups) container.appendChild(buildGroup(root, group));
-        tree.dataset.navPopulated = '1';
-    }
-
-    function isRootOpen(tree) {
-        return Boolean(tree && tree.classList.contains('open'));
-    }
-
-    function setRootOpen(tree, open, persist) {
-        if (!tree) return;
-
-        const shouldOpen = Boolean(open);
-        if (shouldOpen) populateRoot(tree);
-        tree.classList.toggle('open', shouldOpen);
-
-        const container = tree.querySelector(':scope > [data-nav-members]');
-        if (container) container.hidden = !shouldOpen;
-
-        if (persist) {
-            treeState.roots[rootKey(tree)] = shouldOpen;
-            writeJson(treeStateKey, treeState);
-        }
-    }
-
-    function isActiveRoot(tree) {
-        const link = rootPageLink(tree);
-        if (!link) return false;
-        const url = new URL(link.href, window.location.href);
-        return url.origin === window.location.origin && navigationTarget(url) === currentTarget();
-    }
-
-    // Reconstruct the same tree geometry before restoring scroll. Explicit state wins;
-    // on a first/direct visit the active page opens by default.
-    for (const tree of rootTrees) {
-        const key = rootKey(tree);
-        const hasState = Object.prototype.hasOwnProperty.call(treeState.roots, key);
-        const open = hasState ? Boolean(treeState.roots[key]) : isActiveRoot(tree);
-        setRootOpen(tree, open, false);
-    }
-
-    function activeMemberLink() {
-        if (!window.location.hash) return null;
-
-        for (const link of sidebar.querySelectorAll('.nav-member-link[href]')) {
-            const url = new URL(link.href, window.location.href);
-            const active = url.origin === window.location.origin &&
-                navigationTarget(url) === currentTarget() &&
-                url.hash === window.location.hash;
-            link.classList.toggle('active', active);
-            if (active) return link;
-        }
-
-        return null;
-    }
-
-    function ensureActiveMemberBranch() {
-        if (!window.location.hash) return null;
-        const activeTree = rootTrees.find(isActiveRoot);
-        if (!activeTree) return null;
-
-        if (!isRootOpen(activeTree)) setRootOpen(activeTree, true, true);
-        else populateRoot(activeTree);
-
-        const link = activeMemberLink();
-        if (!link) return null;
-
-        const group = link.closest('.nav-member-group');
-        if (group && !group.open) {
-            group.open = true;
-            saveGroupState(rootKey(activeTree), group.getAttribute('data-nav-group') || '', true);
-        }
-        return link;
-    }
-
-    function visibleTreeTop() {
-        const sidebarRect = sidebar.getBoundingClientRect();
-        if (!searchBox || getComputedStyle(searchBox).position !== 'sticky') return sidebarRect.top;
-        return Math.max(sidebarRect.top, searchBox.getBoundingClientRect().bottom);
-    }
-
-    function ensureVisible(element) {
-        if (!element || element.offsetParent === null || sidebar.scrollHeight <= sidebar.clientHeight) return;
-
-        const sidebarRect = sidebar.getBoundingClientRect();
-        const rect = element.getBoundingClientRect();
-        const padding = 8;
-        const top = visibleTreeTop();
-
-        if (rect.top < top + padding) sidebar.scrollTop += rect.top - top - padding;
-        else if (rect.bottom > sidebarRect.bottom - padding) sidebar.scrollTop += rect.bottom - sidebarRect.bottom + padding;
-    }
-
-    function scrollActiveRootNearTop() {
-        const tree = rootTrees.find(isActiveRoot);
-        if (!tree || sidebar.scrollHeight <= sidebar.clientHeight) return;
-
-        const link = rootPageLink(tree);
-        if (!link) return;
-
-        const sidebarRect = sidebar.getBoundingClientRect();
-        const linkRect = link.getBoundingClientRect();
-        const context = linkRect.height * 1.5;
-        const target = sidebar.scrollTop + linkRect.top - visibleTreeTop() - context;
-        sidebar.scrollTop = Math.max(0, target);
-    }
-
-    function storeNavigationScroll(url) {
-        writeJson(navScrollKey, {
-            target: navigationTarget(url),
-            scrollTop: sidebar.scrollTop
-        });
-    }
-
-    function restoreNavigationScroll() {
-        const state = readJson(navScrollKey, null);
-        try { sessionStorage.removeItem(navScrollKey); } catch {}
-
-        if (!state || state.target !== currentTarget() || !Number.isFinite(state.scrollTop)) return false;
-        sidebar.scrollTop = state.scrollTop;
-        return true;
-    }
-
-    sidebar.addEventListener('click', event => {
-        const link = event.target.closest('a[href]');
-        if (!link || !sidebar.contains(link) || !isOrdinaryLeftClick(event)) return;
-
-        const url = new URL(link.href, window.location.href);
-        if (url.origin !== window.location.origin) return;
-
-        const tree = link.classList.contains('nav-page-link')
-            ? link.closest('.nav-page-tree')
-            : null;
-        const samePage = navigationTarget(url) === currentTarget();
-
-        if (link.classList.contains('search-result')) {
-            // Search results are not tree links. Do not preserve the old tree
-            // scroll position when navigating to another page from search.
-            if (samePage && url.hash === window.location.hash) {
-                // Selecting the current result does not fire hashchange.
-                const member = ensureActiveMemberBranch();
-                requestAnimationFrame(() => {
-                    if (member) ensureVisible(member);
-                    else scrollActiveRootNearTop();
-                });
-            }
-            return;
-        }
-
-        if (tree && samePage && !url.hash) {
-            // The active root is already the current page. Clicking its label is a
-            // tree operation, not a page reload. Modified clicks are filtered above
-            // and therefore keep normal browser link behaviour.
-            event.preventDefault();
-            setRootOpen(tree, !isRootOpen(tree), true);
-            return;
-        }
-
-        if (tree && !samePage) {
-            // Persist the destination as open, but do not expand it in the current
-            // document. The clicked row therefore cannot move even transiently
-            // before navigation starts. The destination page reconstructs it open.
-            treeState.roots[rootKey(tree)] = true;
-            writeJson(treeStateKey, treeState);
-        }
-
-        if (!samePage) storeNavigationScroll(url);
-    });
-
-    window.addEventListener('hashchange', () => {
-        for (const link of sidebar.querySelectorAll('.nav-member-link.active')) link.classList.remove('active');
-        const link = ensureActiveMemberBranch();
-
-        // Opening a root or member group changes the sidebar geometry. When a search
-        // result navigates to another member on the current page, hashchange fires
-        // before that new layout has been painted. Defer visibility adjustment by
-        // one frame so the active member is scrolled into view reliably.
-        requestAnimationFrame(() => ensureVisible(link));
-    });
-
-    const initialMember = ensureActiveMemberBranch();
-    requestAnimationFrame(() => {
-        if (restoreNavigationScroll()) return;
-        if (initialMember) ensureVisible(initialMember);
-        else scrollActiveRootNearTop();
-    });
-})();
-
+    if (document.activeElement === input && input.value.trim()) render(input.value);
+}, { once: true });
 
 // Keep ordinary fragment navigation and modified clicks intact. Clipboard access
 // is optional; the link still works in a local/offline copy of the documentation.
@@ -412,6 +128,44 @@
         field.remove();
         if (previous instanceof HTMLElement) previous.focus({ preventScroll: true });
         return copied;
+    }
+
+    const labels = { js: 'JavaScript', cpp: 'C++', hlsl: 'HLSL', json: 'JSON', text: 'Text' };
+    for (const pre of document.querySelectorAll('pre.example, pre.source-code, pre.description-code')) {
+        const lang = pre.dataset.language || (pre.className.match(/language-([\w-]+)/) || [])[1] || 'js';
+        const tools = document.createElement('div');
+        tools.className = 'code-tools';
+        tools.textContent = labels[lang] || lang.toUpperCase();
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'copy-code';
+        button.setAttribute('aria-live', 'polite');
+        button.innerHTML = '<svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="7" y="7" width="10" height="11" rx="2"/><path d="M4 13H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v1"/></svg><span>Copy</span>';
+        button.addEventListener('click', async () => {
+            const text = pre.textContent;
+            let ok = false;
+            try {
+                await navigator.clipboard.writeText(text);
+                ok = true;
+            } catch { ok = legacyCopy(text); }
+            if (!ok) {
+                const range = document.createRange();
+                range.selectNodeContents(pre);
+                const selection = window.getSelection();
+                selection.removeAllRanges();
+                selection.addRange(range);
+            }
+            button.toggleAttribute('data-copied', ok);
+            const status = button.querySelector('span');
+            status.textContent = ok ? 'Copied' : 'Selected';
+            clearTimeout(button.resetLabel);
+            button.resetLabel = setTimeout(() => {
+                button.removeAttribute('data-copied');
+                status.textContent = 'Copy';
+            }, 1600);
+        });
+        tools.appendChild(button);
+        pre.before(tools);
     }
 
     function showCopied(link) {
@@ -435,4 +189,81 @@
         }
         else if (legacyCopy(url)) showCopied(link);
     });
+})();
+
+// On wide article pages, reuse the static links instead of making a second tree.
+(() => {
+    const main = document.querySelector('main');
+    const contents = main.querySelector('.api-item:first-of-type > .description > .article-contents');
+    if (!contents) return;
+    const details = contents.querySelector('details');
+    const list = details.querySelector('ul');
+    const items = Array.from(list.querySelectorAll('a'), link => ({
+        link, heading: document.getElementById(decodeURIComponent(link.hash.slice(1)))
+    })).filter(item => item.heading);
+    if (!items.length) return;
+
+    const article = contents.parentElement;
+    const minimumWidth = 244;
+    const gap = 32;
+    let docked = false;
+    const title = document.createElement('div');
+    title.className = 'outline-title';
+    title.textContent = 'On this page';
+    let current, pending = 0;
+    function track() {
+        pending = 0;
+        let lo = 0, hi = items.length;
+        while (lo < hi) {
+            const mid = (lo + hi) >> 1;
+            if (items[mid].heading.getBoundingClientRect().top <= 68) lo = mid + 1;
+            else hi = mid;
+        }
+        const link = lo ? items[lo - 1].link : null;
+        if (link === current) return;
+        if (current) current.removeAttribute('aria-current');
+        current = link;
+        if (!link) { list.scrollTop = 0; return; }
+        link.setAttribute('aria-current', 'location');
+        const box = list.getBoundingClientRect();
+        const row = link.getBoundingClientRect();
+        if (row.top < box.top || row.bottom > box.bottom) list.scrollTop += row.top - box.top - box.height * .3;
+    }
+    function schedule() {
+        if (!pending) pending = requestAnimationFrame(track);
+    }
+    function layout() {
+        // Read the same column edge on every page. The fixed outline can
+        // occupy spare space, but never affects the width of that column.
+        const left = Math.ceil(article.getBoundingClientRect().right) + gap;
+        const room = document.documentElement.clientWidth - left - 18;
+        const fits = room >= minimumWidth;
+        if (fits) contents.style.left = left + 'px';
+        if (fits === docked) {
+            if (docked) schedule();
+            return;
+        }
+
+        docked = fits;
+        contents.classList.toggle('outline', docked);
+        details.hidden = docked;
+        if (docked) {
+            contents.append(title, list);
+            window.addEventListener('scroll', schedule, { passive: true });
+            schedule();
+        }
+        else {
+            window.removeEventListener('scroll', schedule);
+            cancelAnimationFrame(pending);
+            pending = 0;
+            contents.style.removeProperty('left');
+            title.remove();
+            details.append(list);
+            if (current) current.removeAttribute('aria-current');
+            current = null;
+        }
+    }
+    window.addEventListener('resize', layout);
+    window.addEventListener('load', layout);
+    layout();
 })();

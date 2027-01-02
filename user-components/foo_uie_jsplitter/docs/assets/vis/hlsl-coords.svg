@@ -1,0 +1,29 @@
+<svg width="1200" height="346" viewBox="0 0 1200 346" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d">
+<title id="t">Panel coordinates</title><desc id="d">A circle of radius 100 is centered at (400, 200) in an 800 by 400 drawing. The point (480, 140) lies on its edge.</desc>
+<rect width="1200" height="346" rx="16" fill="#191f2b"/>
+<g font-family="Segoe UI, Arial, sans-serif" font-size="22">
+<path d="M76 56 H588 V312 H76 Z" stroke="#40536d" stroke-width="2" stroke-dasharray="none" fill="#101621" stroke-linejoin="round"/>
+<path d="M76 184 H588 M332 56 V312" stroke="#40536d" stroke-width="1.5" stroke-dasharray="6 6" fill="none" stroke-linejoin="round"/>
+<path d="M76 56 H588 m-13 -7 13 7 -13 7 M76 56 V312 m-7 -13 7 13 7 -13" stroke="#b1c3db" stroke-width="2" stroke-dasharray="none" fill="none" stroke-linejoin="round"/>
+<text x="76" y="37" font-size="22" fill="#b1c3db" text-anchor="start" font-weight="400">(0, 0)</text>
+<text x="587" y="37" font-size="20" fill="#b1c3db" text-anchor="end" font-weight="400">X</text>
+<text x="47" y="310" font-size="22" fill="#b1c3db" text-anchor="start" font-weight="400">Y</text>
+<circle cx="332" cy="184" r="64" fill="#204454"/>
+<circle cx="332" cy="184" r="64" fill="none" stroke="#65dcfa" stroke-width="3"/>
+<path d="M332 184 H383.2 V145.6" stroke="#ffc28c" stroke-width="2" stroke-dasharray="5 3" fill="none" stroke-linejoin="round"/>
+<path d="M332 184 L383.2 145.6" stroke="#e6eef6" stroke-width="2.5" stroke-dasharray="none" fill="none" stroke-linejoin="round"/>
+<circle cx="332" cy="184" r="5" fill="#e6eef6"/>
+<circle cx="383.2" cy="145.6" r="6" fill="#ffc28c"/>
+<text x="397" y="135" font-size="22" fill="#ffc28c" text-anchor="start" font-weight="400">(480, 140)</text>
+<text x="332" y="277" font-size="21" fill="#e6eef6" text-anchor="middle" font-weight="400">(400, 200)</text>
+<text x="656" y="68" font-size="26" fill="#e6eef6" text-anchor="start" font-weight="600">An 800 × 400 panel</text>
+<text x="656" y="120" font-size="22" fill="#b1c3db" text-anchor="start" font-weight="400">Center</text>
+<text x="852" y="120" font-size="22" fill="#e6eef6" text-anchor="start" font-weight="400">(400, 200)</text>
+<text x="656" y="163" font-size="22" fill="#b1c3db" text-anchor="start" font-weight="400">Pixel</text>
+<text x="852" y="163" font-size="22" fill="#ffc28c" text-anchor="start" font-weight="400">(480, 140)</text>
+<text x="656" y="206" font-size="22" fill="#b1c3db" text-anchor="start" font-weight="400">Offset</text>
+<text x="852" y="206" font-size="22" fill="#e6eef6" text-anchor="start" font-weight="400">(+80, −60)</text>
+<path d="M656 235 H1144" stroke="#40536d" stroke-width="2" stroke-dasharray="none" fill="none" stroke-linejoin="round"/>
+<text x="656" y="283" font-size="23" fill="#65dcfa" text-anchor="start" font-weight="600">Distance</text>
+<text x="852" y="283" font-size="23" fill="#65dcfa" text-anchor="start" font-weight="400">√(80² + 60²) = 100 px</text>
+</g></svg>

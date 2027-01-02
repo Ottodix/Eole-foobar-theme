@@ -1,0 +1,25 @@
+<svg width="1200" height="300" viewBox="0 0 1200 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d">
+<title id="t">Interpolation between two samples</title><desc id="d">At position 12.25 the sample is one quarter of the way from minus 0.4 to plus 0.4, giving minus 0.2.</desc>
+<rect width="1200" height="300" rx="16" fill="#191f2b"/>
+<g font-family="Segoe UI, Arial, sans-serif" font-size="22">
+<path d="M96 44 V236 H638 M96 140 H638 M142 44 V236 M590 44 V236" stroke="#40536d" stroke-width="2" stroke-dasharray="none" fill="none" stroke-linejoin="round"/>
+<text x="82" y="67" font-size="20" fill="#b1c3db" text-anchor="end" font-weight="400">+0.4</text>
+<text x="82" y="147" font-size="20" fill="#b1c3db" text-anchor="end" font-weight="400">0</text>
+<text x="82" y="227" font-size="20" fill="#b1c3db" text-anchor="end" font-weight="400">−0.4</text>
+<path d="M142 220 L590 60" stroke="#65dcfa" stroke-width="4" stroke-dasharray="none" fill="none" stroke-linejoin="round"/>
+<path d="M96 180 H254 V236" stroke="#ffc28c" stroke-width="2" stroke-dasharray="5 4" fill="none" stroke-linejoin="round"/>
+<circle cx="142" cy="220" r="7" fill="#65dcfa"/>
+<text x="142" y="269" font-size="21" fill="#65dcfa" text-anchor="middle" font-weight="600">12</text>
+<circle cx="590" cy="60" r="7" fill="#65dcfa"/>
+<text x="590" y="269" font-size="21" fill="#65dcfa" text-anchor="middle" font-weight="600">13</text>
+<circle cx="254" cy="180" r="7" fill="#ffc28c"/>
+<text x="254" y="269" font-size="21" fill="#ffc28c" text-anchor="middle" font-weight="600">12.25</text>
+<text x="270" y="207" font-size="20" fill="#ffc28c" text-anchor="start" font-weight="400">−0.2</text>
+<text x="704" y="70" font-size="26" fill="#e6eef6" text-anchor="start" font-weight="600">One quarter of the way</text>
+<text x="704" y="124" font-size="22" fill="#b1c3db" text-anchor="start" font-weight="400">Sample 12</text>
+<text x="930" y="124" font-size="22" fill="#65dcfa" text-anchor="start" font-weight="400">−0.4</text>
+<text x="704" y="163" font-size="22" fill="#b1c3db" text-anchor="start" font-weight="400">Sample 13</text>
+<text x="930" y="163" font-size="22" fill="#65dcfa" text-anchor="start" font-weight="400">+0.4</text>
+<path d="M704 193 H1156" stroke="#40536d" stroke-width="2" stroke-dasharray="none" fill="none" stroke-linejoin="round"/>
+<text x="704" y="243" font-size="24" fill="#ffc28c" text-anchor="start" font-weight="600">−0.4 + 0.25 × 0.8 = −0.2</text>
+</g></svg>

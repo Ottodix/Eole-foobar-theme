@@ -1,12 +1,12 @@
 ﻿/**
  * Runs JavaScript in a separate JSplitter Worker realm and Worker thread.<br>
- * JSplitter Workers use a Web-Worker-inspired programming model, but this page describes the actual JSplitter behaviour and should be treated as the primary guide. A Worker has its own global scope and event loop, communicates with its parent panel through structured-clone messages, and has no direct access to the panel UI.
+ * JSplitter Workers use a Web-Worker-inspired programming model, but this page describes the actual JSplitter behaviour and should be treated as the primary guide. A {@link Worker} has its own global scope and event loop, communicates with its parent panel through structured-clone messages, and has no direct access to the panel UI.
  *
  * Workers can also run computationally intensive {@link module:WebAssembly WebAssembly} modules;
  * see the {@link module:WebAssembly WebAssembly guide} for a complete example.
  *
- * <h2>Why use a Worker?</h2>
- * A panel script shares its thread with panel/UI work. Expensive JavaScript, large metadata aggregation, image processing, or repeated frame preparation performed there can make the interface less responsive. A Worker moves suitable work to another thread and lets the panel remain focused on interaction and presentation.
+ * <h2>Why use a {@link Worker}?</h2>
+ * A panel script shares its thread with panel/UI work. Expensive JavaScript, large metadata aggregation, image processing, or repeated frame preparation performed there can make the interface less responsive. A {@link Worker} moves suitable work to another thread and lets the panel remain focused on interaction and presentation.
  *
  * <div class="doc-article-diagram">Panel realm                         Worker realm
  * UI / callbacks                       own JS realm + event loop
@@ -23,7 +23,7 @@
  *     |                                      |
  *     | terminate                close ----|</div>
  *
- * <h2>Creating a Worker</h2>
+ * <h2>Creating a {@link Worker}</h2>
  * The {@link Worker} constructor has two explicit startup forms:
  *
  * <ul class="doc-article-list">
@@ -33,7 +33,7 @@
  *
  * In the file-backed form, <b>file</b> may be an absolute or relative path. Relative filesystem paths are resolved as described in {@link utils.ReadTextFile}. The caller/package/component search roots are considered, and the resolved file becomes the Worker's startup script origin. 
  * 
- * The optional second <b>name</b> argument has the same meaning in both startup forms: it is the Worker's immutable identity for its lifetime. Supply it when the Worker is created; inside the Worker the same value is exposed through read-only {@link WorkerGlobalScope#name self.name}. JSplitter also uses this exact name in {@link window.JsMemoryStats} (<b>Workers[].Name</b>) and as the first diagnostic metadata line of every unhandled Worker exception (see below). Giving long-lived or multiple concurrent Workers short descriptive names therefore makes both memory inspection and failures much easier to identify.
+ * The optional second argument, <b>name</b>, identifies the {@link Worker} for its entire lifetime in both startup forms. Supply it when the Worker is created; inside the Worker the same value is exposed through read-only {@link WorkerGlobalScope#name WorkerGlobalScope.name}. JSplitter also uses this exact name in {@link window.JsMemoryStats} ({@link JsWorkerMemoryStats.Name Workers[].Name}) and as the first diagnostic metadata line of every unhandled Worker exception (see below). Giving long-lived or multiple concurrent Workers short descriptive names therefore makes both memory inspection and failures much easier to identify.
  *
  * Here are the examples of Worker creation:
  *
@@ -60,20 +60,20 @@
  * `, 'example-worker');
  * ```
  *
- * The code inside the string runs in the Worker, not in the panel. It can use the APIs available to Worker code just as ordinary panel JavaScript can use panel APIs.
+ * The code inside the string runs in the {@link Worker}, not in the panel. It can use the APIs available to Worker code just as ordinary panel JavaScript can use panel APIs.
  *
- * This example is intentionally not very useful: it performs one calculation and does not communicate with the panel. The next section explains an important consequence of this execution model: the Worker remains alive even after that startup code reaches its end. Later sections show how messaging turns it into a useful long-lived Worker.
+ * This example is intentionally not very useful: it performs one calculation and does not communicate with the panel. The next section explains an important consequence of this execution model: the {@link Worker} remains alive even after that startup code reaches its end. Later sections show how messaging turns it into a useful long-lived Worker.
  *
  * <h2>Worker lifetime and the event loop</h2>
  * Reaching the end of the Worker's initial source does <b>not</b> mean that the Worker has finished. In the example above, execution reaches the end immediately after {@link console.log}, but the Worker itself remains alive. JSplitter keeps it running in its event loop. In this documentation, <b>event loop</b> simply means the Worker waits for the next unit of work and dispatches it when it arrives: a message from the panel, a timer, a Worker-capable asynchronous host completion, observer delivery, or Promise work associated with a task. When there is nothing to do, the Worker waits; it does not repeatedly execute the initial source and it does not need a user-written loop.
  *
- * This also means that processing one message does not end the Worker. The same Worker can receive many later messages through the same {@link WorkerGlobalScope#onmessage onmessage} handler with one {@link MessageEvent} parameter. If the panel stays loaded and keeps the Worker alive, and neither side closes it, the Worker remains alive waiting for more work. It is therefore important to end Workers that are no longer needed rather than assuming that returning from the startup script or from a message handler stops them.
+ * This also means that processing one message does not end the Worker. The same Worker can receive many later messages through the same {@link WorkerGlobalScope#onmessage WorkerGlobalScope.onmessage} handler with one {@link MessageEvent} parameter. If the panel stays loaded and keeps the Worker alive, and neither side closes it, the Worker remains alive waiting for more work. It is therefore important to end Workers that are no longer needed rather than assuming that returning from the startup script or from a message handler stops them.
  *
- * There are two normal ways to end a Worker:
+ * There are two normal ways to end a {@link Worker}:
  *
  * <ul class="doc-article-list">
  * <li>The parent panel calls {@link Worker#terminate terminate} when it decides that the Worker is no longer needed.</li>
- * <li>Worker code calls Worker-global {@link WorkerGlobalScope#close close} when the Worker itself knows that its work is finished. New work is no longer accepted, the current task is allowed to finish, and then the event loop exits.</li>
+ * <li>Worker code calls {@link WorkerGlobalScope#close WorkerGlobalScope.close} when the Worker itself knows that its work is finished. New work is no longer accepted, the current task is allowed to finish, and then the event loop exits.</li>
  * </ul>
  *
  * Next example shows typical <b>worker <-> panel</b> messaging:
@@ -113,14 +113,14 @@
  *
  * JSplitter automatically terminates all Workers still owned by a panel when that panel is unloaded, so explicit cleanup is not required merely for panel teardown. Explicit {@link Worker#terminate terminate} is for ending a Worker <b>earlier</b>, while the panel continues to live. Conversely, while the panel remains loaded, a Worker that is still kept alive and is never closed or terminated will remain waiting in its event loop and will continue to hold its Worker realm and associated resources.
  *
- * <div class="doc-note warning"><b>Do not treat a Worker created with <b>new Worker(...)</b> as a one-shot function call.</b><br>
- * If the panel keeps an ordinary Worker alive after its useful work is finished, returning from the Worker source or from its last message handler does not dispose it. Call {@link Worker#terminate terminate} when the panel is done with it, design the Worker protocol so Worker-global {@link WorkerGlobalScope#close close} is called when the Worker knows it is finished, or use {@link Worker.RunAsync RunAsync} when the task is naturally one-shot.</div>
+ * <div class="doc-note warning"><b>Do not treat a {@link Worker} as a one-shot function call.</b><br>
+ * If the panel keeps an ordinary Worker alive after its useful work is finished, returning from the Worker source or from its last message handler does not dispose it. Call {@link Worker#terminate terminate} when the panel is done with it, design the Worker protocol so {@link WorkerGlobalScope#close WorkerGlobalScope.close} is called when the Worker knows it is finished, or use {@link Worker.RunAsync RunAsync} when the task is naturally one-shot.</div>
  *
  * <h2>Handling Worker errors</h2>
  * 
  * An exception that is <strong>not caught by Worker code</strong> and escapes Worker startup code, a Worker message handler, a timer callback, or another Worker task is reported as an {@link ErrorEvent}. A normal <b>try...catch</b> handles the exception locally and prevents this error-reporting path from being used.
  * 
- * For uncaught exceptions, Worker-local handling comes first: if Worker-global {@link WorkerGlobalScope#onerror onerror} or an <strong><b>error</b></strong> listener is installed, the error is handled there and is not forwarded to the parent. Otherwise it is forwarded to the parent side, where {@link Worker#onerror Worker.onerror} or an <strong><b>error</b></strong> listener can handle it.
+ * For uncaught exceptions, Worker-local handling comes first: if {@link WorkerGlobalScope#onerror WorkerGlobalScope.onerror} or an <b>error</b> listener is installed, the error is handled there and is not forwarded to the parent. Otherwise it is forwarded to the parent side, where {@link Worker#onerror Worker.onerror} or an <b>error</b> listener can handle it.
  * 
  * ```js
  * worker.onerror = function (event) {
@@ -167,7 +167,7 @@
  * ```
  *
  * <h2>Sending structured data</h2>
- * Messages are not limited to strings. {@link Worker#postMessage Worker.postMessage} and Worker-global {@link WorkerGlobalScope#postMessage postMessage} use structured-clone semantics: the sender serializes the value and the receiver reconstructs its own independent value. The two realms do not share the same JavaScript object.
+ * Messages are not limited to strings. {@link Worker#postMessage Worker.postMessage} and {@link WorkerGlobalScope#postMessage WorkerGlobalScope.postMessage} use structured-clone semantics: the sender serializes the value and the receiver reconstructs its own independent value. The two realms do not share the same JavaScript object.
  *
  * ```js
  * const worker = new Worker(`
@@ -213,7 +213,7 @@
  * channel.postMessage({ playing: true, track: 12 });
  * ```
  *
- * The same constructor and handlers are available in panel and Worker realms. One important difference from direct Worker messaging is ownership: <b>BroadcastChannel has no transfer list and never detaches the sender's objects.</b> Values are structured-cloned for its receivers. A broadcast can fan out to several independent destinations, so there is no single receiver that could take ownership of a transferred resource.
+ * The same constructor and handlers are available in panel and Worker realms. One important difference from direct Worker messaging is ownership: {@link BroadcastChannel} <b>has no transfer list and never detaches the sender's objects.</b> Values are structured-cloned for its receivers. A broadcast can fan out to several independent destinations, so there is no single receiver that could take ownership of a transferred resource.
  *
  * ```js
  * // Broadcast: cloned for listeners; bitmap stays usable here.
@@ -272,16 +272,16 @@
  *
  * A message is delivered only after sender-side serialization and transfer have completed successfully.
  * If the receiving realm then cannot reconstruct one of the message values, that endpoint receives a
- * {@link Worker#onmessageerror messageerror} event and remains usable for later messages. This is a
+ * <b>messageerror</b> event through {@link Worker#onmessageerror onmessageerror} and remains usable for later messages. This is a
  * receiver-side delivery failure and is therefore separate from a synchronous exception thrown by
  * {@link Worker#postMessage postMessage} in the sender. A completed transfer is <b>not rolled back</b>, and transferred
  * source objects remain detached.
  *
  * JSplitter adds two diagnostic fields to that {@link MessageEvent}:
- * {@link MessageEvent#errorMessage errorMessage} tells you why reconstruction failed, while
- * {@link MessageEvent#direction direction} tells you whether the failed delivery was
+ * {@link MessageEvent#errorMessage MessageEvent.errorMessage} tells you why reconstruction failed, while
+ * {@link MessageEvent#direction MessageEvent.direction} tells you whether the failed delivery was
  * <b>panel-to-worker</b> or <b>worker-to-panel</b>. The original payload is not available because
- * reconstruction did not complete, so {@link MessageEvent#data data} is <b>undefined</b>.
+ * reconstruction did not complete, so {@link MessageEvent#data MessageEvent.data} is <b>undefined</b>.
  *
  * ```js
  * worker.onmessageerror = function (event) {
@@ -291,7 +291,7 @@
  * };
  * ```
  *
- * Inside a Worker, Worker-global {@link WorkerGlobalScope#onmessageerror onmessageerror} exposes
+ * Inside a Worker, {@link WorkerGlobalScope#onmessageerror WorkerGlobalScope.onmessageerror} exposes
  * the same fields; its direction is <b>panel-to-worker</b>. This is a delivery/structured-clone
  * failure, not an uncaught Worker exception, so it is separate from
  * {@link Worker#onerror onerror}.
@@ -355,8 +355,8 @@
  * </details>
  *
  * <h2>Panel realm versus Worker realm</h2>
- * A Worker is not another panel. It has no panel HWND, no {@link window} object, no panel graphics render target, and no panel UI/input callbacks such as {@link module:Callbacks.on_paint on_paint}, {@link module:Callbacks.on_key_down on_key_down} or {@link module:Callbacks.on_mouse_move on_mouse_move}. This does not mean Worker code has no callbacks at all: message/event handlers and completion callbacks belonging to Worker-capable asynchronous host APIs remain available where documented. A Worker has its own {@link fb}, {@link plman}, {@link utils}, {@link gdi}, {@link console} and {@link performance} namespace objects. When Direct2D is initialized before the Worker is created, {@link d2d} is available as well.
- * These APIs are exposed in the Worker realm, but this does not mean that every operation runs on the Worker thread: methods marked <strong>MAIN THREAD</strong> cross to the main thread internally but, for example, GDI and Direct2D resources can be created and used by the Worker for offscreen rendering in its own thread.
+ * A {@link Worker} is not another panel. It has no panel HWND, no {@link window} object, no panel graphics render target, and no panel UI/input callbacks such as {@link module:Callbacks.on_paint on_paint}, {@link module:Callbacks.on_key_down on_key_down} or {@link module:Callbacks.on_mouse_move on_mouse_move}. This does not mean Worker code has no callbacks at all: message/event handlers and completion callbacks belonging to Worker-capable asynchronous host APIs remain available where documented. A {@link Worker} has its own {@link fb}, {@link plman}, {@link utils}, {@link http}, {@link zip}, {@link gdi}, {@link console} and {@link performance} namespace objects. When Direct2D is initialized before the {@link Worker} is created, {@link d2d} is available as well.
+ * These APIs are exposed in the Worker realm, but this does not mean that every operation runs on the Worker thread: methods marked <strong>MAIN THREAD</strong> cross to the main thread internally but, for example, GDI and Direct2D resources can be created and used by the {@link Worker} for offscreen rendering in its own thread.
  *
  * The Worker environment implements the JSplitter subset of familiar Worker primitives: {@link EventTarget}, {@link Event}, {@link MessageEvent}, {@link ErrorEvent}, {@link PromiseRejectionEvent}, {@link WorkerGlobalScope}, timers and promises. The local JSplitter interface pages describe the supported surface and behaviour.
  *
@@ -368,7 +368,9 @@
  * <li>{@link fb} — <b>mostly available</b>. Playback, library/selection data, title formatting, DSP/output state and most non-modal host operations are exposed.</li>
  * <li>{@link plman} — <b>mostly available</b>. Playlist manipulation, playback queue, sorting, undo/redo and the playlist recycler are exposed.</li>
  * <li>{@link utils} — <b>mostly available</b>. Filesystem, hashing, text/binary/INI, package/system information, HTML parsing, drives, image/album-art loading, process, HTTP and download helpers are exposed.</li>
- * <li>{@link gdi} — <b>fully available</b> as a {@link window.DrawMode DrawMode}-aware Worker namespace. In GDI mode its factories create GDI+ resources; when the Worker is created from a Direct2D panel, the same <b>gdi.*</b> factories route to the Worker Direct2D backend and create the corresponding D2D resources.</li>
+ * <li>{@link zip} provides the full ZIP API. A {@link ZipArchive} and its {@link ZipTask} objects belong to their creating context. Send entry metadata or Uint8Array data through messages. Worker shutdown requests cancellation of outstanding tasks.</li>
+ * <li>{@link http} — <b>fully available</b>. Asynchronous HTTP requests and file downloads, including {@link HttpTask} cancellation and progress. Tasks belong to the Worker that creates them and are cancelled on termination; send ordinary response data, not the task object, through messages.</li>
+ * <li>{@link gdi} — <b>fully available</b> as a {@link window.DrawMode DrawMode}-aware Worker namespace. In GDI mode its factories create GDI+ resources; when the Worker is created from a Direct2D panel, the same {@link gdi} factories route to the Worker Direct2D backend and create the corresponding D2D resources.</li>
  * <li>{@link d2d} — <b>fully available</b> as a Worker namespace when Direct2D is initialized before Worker creation, including effects, {@link d2d.CompileAsync asynchronous HLSL compilation} and Worker-local offscreen rendering. {@link d2d.CompileAsync} returns a Promise of {@link D2DCompileInfo}; the resulting DXBC bytes can be sent to the panel. Compiler errors resolve in {@link D2DCompileInfo#Error D2DCompileInfo.Error}, rather than rejecting the Promise. Set {@link window.DrawMode} to <b>1</b> in the panel <b>before</b> creating a Worker that needs Direct2D.</li>
  * <li>{@link console} — <b>fully available</b> inside a Worker.</li>
  * <li>{@link performance} — <b>fully available</b> inside a Worker.</li>
@@ -377,7 +379,7 @@
  * <h2>APIs intentionally unavailable in Workers</h2>
  * <b>Panel and browser globals.</b> The panel {@link window} namespace, panel UI/input callbacks such as {@link module:Callbacks.on_paint on_paint}, {@link module:Callbacks.on_key_down on_key_down} and {@link module:Callbacks.on_mouse_move on_mouse_move}, tooltips, theme/HWND services and the panel graphics render target are not Worker concepts. In particular, the panel-provided {@link GdiGraphics} or {@link D2DGraphics} graphics context passed to UI painting callbacks is not available to Worker code. Also panel-only compatibility globals such as {@link ActiveXObject} and {@link Enumerator}, and nested {@link Worker} creation are also unavailable.
  *
- * The mostly available namespaces listed above also omit a small number of operations that are modal, interactive, tied to live panel UI state, or otherwise unsuitable for a Worker:
+ * The mostly available namespaces listed above also omit a small number of operations that are modal, interactive, tied to live panel UI state, or otherwise unsuitable for a {@link Worker}:
  *
  * <details class="doc-capability-list"><summary>{@link fb fb}</summary>
  * <ul class="doc-api-link-list">
@@ -415,7 +417,7 @@
  * </details>
  *
  * <h2>Main-thread host operations</h2>
- * Many APIs are callable from Worker code but ultimately use foobar2000 services that can only execute on the main thread (this is a foobar2000 SDK requirement). When the Worker calls one of these APIs, it waits synchronously until that host operation finishes. Occasional calls are fine; a tight loop of them defeats much of the reason for moving work to a Worker.
+ * Many APIs are callable from Worker code but ultimately use foobar2000 services that can only execute on the main thread (this is a foobar2000 SDK requirement). When the {@link Worker} calls one of these APIs, it waits synchronously until that host operation finishes. Occasional calls are fine; a tight loop of them defeats much of the reason for moving work to a {@link Worker}.
  *
  * <div class="doc-article-diagram">GOOD
  * panel:  send one useful batch
@@ -430,9 +432,9 @@
  * worker: main thread -> main thread -> main thread -> ...</div>
  *
  * <div class="doc-note warning"><b>Avoid building a Worker around repeated main-thread calls.</b><br>
- * If most of a Worker consists of frequent synchronous host calls, moving that code to a Worker will usually provide no performance benefit and can make it slower because of repeated cross-thread synchronization. If the main thread is busy, the Worker waits too.</div>
+ * If most of a {@link Worker} consists of frequent synchronous host calls, moving that code to a {@link Worker} will usually provide no performance benefit and can make it slower because of repeated cross-thread synchronization. If the main thread is busy, the {@link Worker} waits too.</div>
  *
- * The lists below show the Worker-accessible API that uses this synchronous main-thread bridge:
+ * The lists below show the {@link Worker}-accessible API that uses this synchronous main-thread bridge:
  *
  * <details class="doc-capability-list"><summary>{@link plman plman}</summary>
  * <p><b>EVERY</b> Worker-exposed {@link plman} function is main-thread bridged. These live properties also have main-thread accessors:</p>
@@ -442,7 +444,7 @@
  * <li>{@link plman.PlayingPlaylist}</li>
  * <li>{@link plman.PlaylistCount}</li>
  * </ul>
- * <p>Reading {@link plman.PlaylistRecycler} itself only obtains the Worker-local {@link FbPlaylistRecycler} wrapper; its operations are main-thread bridged.</p>
+ * <p>Reading {@link plman.PlaylistRecycler} itself only obtains the {@link Worker}-local {@link FbPlaylistRecycler} wrapper; its operations are main-thread bridged.</p>
  * </details>
  *
  * <details class="doc-capability-list"><summary>{@link fb fb}</summary>
@@ -506,8 +508,8 @@
  * </ul>
  * </details>
  *
- * <details class="doc-capability-list"><summary><b>utils / console</b></summary>
- * <h4>utils</h4>
+ * <details class="doc-capability-list"><summary>{@link utils} / {@link console}</summary>
+ * <h4>{@link utils}</h4>
  * <ul class="doc-api-link-list">
  * <li>{@link utils.CheckComponent}</li>
  * <li>{@link utils.GetClipboardText}</li>
@@ -517,7 +519,7 @@
  * <li>{@link utils.Run}</li>
  * <li>{@link utils.SetClipboardText}</li>
  * </ul>
- * <h4>console</h4>
+ * <h4>{@link console}</h4>
  * <ul class="doc-api-link-list">
  * <li>{@link console.GetLines}</li>
  * <li>{@link console.ClearBacklog}</li>
@@ -549,9 +551,9 @@
  * </ul>
  * </details>
  *
- * A small note on {@link fb.GetAudioChunk fb.GetAudioChunk}: it's normally accesses the visualisation stream directly from the Worker but its first use may briefly synchronize with the main thread while that stream is initialized.
+ * A small note on {@link fb.GetAudioChunk fb.GetAudioChunk}: it's normally accesses the visualisation stream directly from the {@link Worker} but its first use may briefly synchronize with the main thread while that stream is initialized.
  *
- * A Worker waiting for a bridge call can normally be terminated cleanly. Once a main-thread callback has already begun executing, however, it cannot be interrupted halfway through; that in-progress host operation must return before it can be fully unwound. Blocking or modal host APIs are therefore deliberately excluded from the Worker surface.
+ * A {@link Worker} waiting for a bridge call can normally be terminated cleanly. Once a main-thread callback has already begun executing, however, it cannot be interrupted halfway through; that in-progress host operation must return before it can be fully unwound. Blocking or modal host APIs are therefore deliberately excluded from the {@link Worker} surface.
  *
  * <h2>Capability badges and terms</h2>
  * The detailed API pages use four local badges for the concepts introduced above:
@@ -644,7 +646,7 @@
  * <h2>Samples</h2>
  * The samples are intentionally ordered. Start with lifecycle/messaging, then move through batch data processing, CPU-bound work, asynchronous image processing and finally a real-time audio/render pipeline.
  *
- * <b>1. Basic Messaging.</b> The smallest complete lifecycle example: create a named inline Worker, send a structured object, receive a result, install parent/Worker <b>messageerror</b> diagnostics and a parent error handler, then let the Worker finish with Worker-global {@link WorkerGlobalScope#close close}. The unload handler also shows that parent {@link Worker#terminate terminate} is safe during panel teardown.
+ * <b>1. Basic Messaging.</b> The smallest complete lifecycle example: create a named inline Worker, send a structured object, receive a result, install parent/Worker <b>messageerror</b> diagnostics and a parent error handler, then let the Worker finish with {@link WorkerGlobalScope#close WorkerGlobalScope.close}. The unload handler also shows that parent {@link Worker#terminate terminate} is safe during panel teardown.
  *
  * ```js
  * // PANEL: create and immediately start a named Worker from prepared source text.
@@ -671,7 +673,7 @@
  * // Main mode runs the same analyseHandles(handles) function in the panel realm.
  * ```
  *
- * <b>3. Fractal Renderer.</b> Demonstrates a CPU-bound render job that belongs entirely in a Worker. Pan and zoom reuse one completed frame locally for immediate feedback; drag sends one final viewport on release, while wheel and resize bursts are coalesced for 80 ms. The Worker renders only the settled viewport, transfers the completed bitmap, and stale results are rejected by view id. The <b>GDI / D2D</b> switch recreates the Worker so the same <b>gdi.*</b> facade can be compared in both rendering modes.
+ * <b>3. Fractal Renderer.</b> Demonstrates a CPU-bound render job that belongs entirely in a Worker. Pan and zoom reuse one completed frame locally for immediate feedback; drag sends one final viewport on release, while wheel and resize bursts are coalesced for 80 ms. The Worker renders only the settled viewport, transfers the completed bitmap, and stale results are rejected by view id. The <b>GDI / D2D</b> switch recreates the Worker so the same {@link gdi} facade can be compared in both rendering modes.
  *
  * <b>4. Playlist Album Gallery.</b> A practical artwork-loading A/B test. <b>Main / Worker</b> runs the same visible-cover pipeline either in the panel or in the Worker. In Worker mode the panel sends one cloneable {@link FbMetadbHandleList}; the Worker deduplicates it into albums, loads artwork with {@link utils.GetAlbumArtAsyncV2 GetAlbumArtAsyncV2}, resizes each image and transfers completed bitmaps back individually. Only the covers that fit in the current viewport are requested, changing cover size intentionally reloads them, and the sample has no artwork cache. <b>Concurrency</b> controls how many artwork requests may be in flight, while <b>GDI / D2D</b> selects the rendering backend. Targeted {@link window.RepaintRect RepaintRect} updates and timing counters make first display, loading, delivery and paint cost visible.
  *
@@ -704,8 +706,8 @@
  * @signature Worker(source[, name])
  * @signature Worker({ file }[, name])
  * @param {(string|Object)} source JavaScript source text, or a file descriptor object such as <b>{ file: 'workers/main.js' }</b>.
- * @param {string=} [name=""] Optional immutable Worker identity exposed through read-only Worker-global {@link WorkerGlobalScope#name name}, reported by {@link window.JsMemoryStats}, and shown in unhandled Worker exception diagnostics.
- * @throws {Error} If the arguments are invalid, a file-backed Worker cannot resolve or read its startup file, or the Worker cannot be created or started.
+ * @param {string=} [name=""] Optional immutable Worker identity exposed through read-only {@link WorkerGlobalScope#name WorkerGlobalScope.name}, reported by {@link window.JsMemoryStats}, and shown in unhandled Worker exception diagnostics.
+ * @throws {Error} If the arguments are invalid, a file-backed Worker cannot resolve or read its startup file, or the {@link Worker} cannot be created or started.
  * 
  * @sourceFile ../../component/samples/worker/01. Basic Messaging.js
  * @sourceFile ../../component/samples/worker/02. Playlist Statistics.js
@@ -723,7 +725,7 @@ function Worker(source, name) {
      * @static
      * @param {function()} callback User-defined JavaScript function to execute in the temporary Worker. The function may return a value or a Promise.
      * @param {...*} args Values passed to <b>callback</b> through structured clone.
-     * @return {Promise.<*>} Promise resolved with the structured-cloned callback result. It rejects if the callback throws or rejects, the callback cannot be recreated, Worker startup fails, or an argument/result cannot be structured-cloned.
+     * @return {Promise.<*>} Promise resolved with the structured-cloned callback result. It rejects if the <b>callback</b> throws or rejects, the callback cannot be recreated, Worker startup fails, or an argument/result cannot be structured-cloned.
      * @throws {Error} If <b>callback</b> is not callable or the {@link Worker.RunAsync RunAsync} helper itself cannot be initialized.
      *
      * @example
@@ -741,7 +743,7 @@ function Worker(source, name) {
     this.RunAsync = function (callback, ...args) { };
 
     /**
-     * Receives messages sent from the Worker through Worker-global {@link WorkerGlobalScope#postMessage postMessage}.
+     * Receives messages sent from the Worker through {@link WorkerGlobalScope#postMessage WorkerGlobalScope.postMessage}.
      *
      * @type {?WorkerMessageCallback}
      */
@@ -749,7 +751,7 @@ function Worker(source, name) {
 
     /**
      * Receives uncaught Worker errors reported to the parent endpoint as an {@link ErrorEvent}.
-     * The callback argument exposes the error text through {@link ErrorEvent#message message} and the original Worker source location through {@link ErrorEvent#filename filename}, {@link ErrorEvent#lineno lineno} and {@link ErrorEvent#colno colno}.
+     * The callback argument exposes the error text through {@link ErrorEvent#message ErrorEvent.message} and the original Worker source location through {@link ErrorEvent#filename ErrorEvent.filename}, {@link ErrorEvent#lineno ErrorEvent.lineno} and {@link ErrorEvent#colno ErrorEvent.colno}.
      * If no parent error handler exists, the Worker error is promoted to the normal panel-script error UI/failure path. Throwing from this handler likewise propagates as a normal panel script exception, whose stack begins in the parent handler.
      *
      * @type {?WorkerErrorCallback}
@@ -758,7 +760,7 @@ function Worker(source, name) {
 
     /**
      * Receives a {@link MessageEvent} when a serialized message cannot be reconstructed by the parent endpoint.
-     * {@link MessageEvent#errorMessage errorMessage} contains the reconstruction failure and {@link MessageEvent#direction direction} is <b>worker-to-panel</b>.
+     * {@link MessageEvent#errorMessage MessageEvent.errorMessage} contains the reconstruction failure and {@link MessageEvent#direction MessageEvent.direction} is <b>worker-to-panel</b>.
      *
      * @type {?WorkerMessageCallback}
      */
@@ -769,7 +771,7 @@ function Worker(source, name) {
      *
      * @param {*} data Value to send.
      * @param {(Array<*>|Object)=} [transfer] Transfer list, either directly as an array or as an object containing <b>{ transfer: [...] }</b>.
-     * @throws {Error} If the required data argument is omitted, the value cannot be structured-cloned, or the transfer list is invalid or cannot be committed. No message is queued and transferable source objects remain usable when this happens.
+     * @throws {Error} If the required <b>data</b> argument is omitted, the value cannot be structured-cloned, or the transfer list is invalid or cannot be committed. No message is queued and transferable source objects remain usable when this happens.
      */
     this.postMessage = function (data, transfer) { };
 
@@ -782,7 +784,7 @@ function Worker(source, name) {
 }
 
 /**
- * Base event target used by Worker objects, Worker global scopes and {@link BroadcastChannel} objects.
+ * Base event target used by {@link Worker} objects, {@link Worker} global scopes and {@link BroadcastChannel} objects.
  *
  * @constructor
  * @worker
@@ -791,7 +793,7 @@ function EventTarget() {
     /**
      * Registers an event listener.
      * @param {string} type
-     * @param {(function|Object)} callback Function or object with a <b>handleEvent()</b> method.
+     * @param {(function|Object)} callback Function or object with a <b>handleEvent</b> method.
      * @param {(boolean|Object)=} [options]
      * @worker
      */
@@ -816,7 +818,7 @@ function EventTarget() {
 }
 
 /**
- * Standard-style event object used by the Worker event system.
+ * Standard-style event object used by the {@link Worker} event system.
  *
  * @constructor
  * @worker
@@ -881,7 +883,7 @@ function Event(type, options) {
 }
 
 /**
- * Event carrying a structured-clone message payload. Used by direct Worker messaging and {@link BroadcastChannel} in both panel and Worker realms.
+ * {@link Event} carrying a structured-clone message payload. Used by direct {@link Worker} messaging and {@link BroadcastChannel} in both panel and {@link Worker} realms.
  *
  * @constructor
  * @worker
@@ -898,7 +900,7 @@ function MessageEvent(type, options) {
     this.data = undefined;
 
     /**
-     * Message origin. JSplitter Worker and {@link BroadcastChannel BroadcastChannel} messages use an empty string because they are not URL-origin messages.
+     * Message origin. JSplitter {@link Worker} and {@link BroadcastChannel BroadcastChannel} messages use an empty string because they are not URL-origin messages.
      * @type {string}
      * @readonly
      * @worker
@@ -906,7 +908,7 @@ function MessageEvent(type, options) {
     this.origin = "";
 
     /**
-     * Last event identifier. JSplitter Worker messages do not use event-stream IDs, so this is an empty string.
+     * Last event identifier. JSplitter {@link Worker} messages do not use event-stream IDs, so this is an empty string.
      * @type {string}
      * @readonly
      * @worker
@@ -914,7 +916,7 @@ function MessageEvent(type, options) {
     this.lastEventId = "";
 
     /**
-     * Message source endpoint. JSplitter Worker and {@link BroadcastChannel BroadcastChannel} messages do not expose a MessagePort-style source, so this is <b>null</b>.
+     * Message source endpoint. JSplitter {@link Worker} and {@link BroadcastChannel BroadcastChannel} messages do not expose a <b>MessagePort</b>-style source, so this is <b>null</b>.
      * @type {*}
      * @readonly
      * @worker
@@ -922,7 +924,7 @@ function MessageEvent(type, options) {
     this.source = null;
 
     /**
-     * Transferred message ports. JSplitter does not expose MessagePort objects, so this array is empty. Trusted JSplitter messaging events expose it as an empty frozen array.
+     * Transferred message ports. JSplitter does not expose <b>MessagePort</b> objects, so this array is empty. Trusted JSplitter messaging events expose it as an empty frozen array.
      * @type {Array}
      * @readonly
      * @worker
@@ -949,7 +951,7 @@ function MessageEvent(type, options) {
 }
 
 /**
- * Event carrying an uncaught Worker error. Trusted Worker error events dispatched by JSplitter are non-cancelable because handler presence itself determines whether the error is handled.
+ * {@link Event} carrying an uncaught {@link Worker} error. Trusted {@link Worker} error events dispatched by JSplitter are non-cancelable because handler presence itself determines whether the error is handled.
  *
  * @constructor
  * @worker
@@ -958,7 +960,7 @@ function MessageEvent(type, options) {
  */
 function ErrorEvent(type, options) {
     /**
-     * Human-readable error message reported by the failing Worker script or callback.
+     * Human-readable error message reported by the failing {@link Worker} script or callback.
      * @type {string}
      * @readonly
      * @worker
@@ -999,7 +1001,7 @@ function ErrorEvent(type, options) {
 }
 
 /**
- * Event used for unhandled and later-handled Worker Promise rejections.
+ * {@link Event} used for unhandled and later-handled {@link Worker} Promise rejections.
  *
  * @constructor
  * @worker
@@ -1025,7 +1027,7 @@ function PromiseRejectionEvent(type, options) {
 }
 
 /**
- * Global object available inside every JSplitter Worker.
+ * Global object available inside every JSplitter {@link Worker}.
  *
  * @constructor
  * @hideconstructor
@@ -1033,7 +1035,7 @@ function PromiseRejectionEvent(type, options) {
  */
 function WorkerGlobalScope() {
     /**
-     * The Worker global object itself.
+     * The {@link Worker} global object itself.
      * @type {WorkerGlobalScope}
      * @readonly
      * @worker
@@ -1041,8 +1043,8 @@ function WorkerGlobalScope() {
     this.self = undefined;
 
     /**
-     * Immutable Worker identity supplied through the Worker constructor. The value is fixed for the Worker's lifetime.
-     * JSplitter reports the same name in {@link window.JsMemoryStats} and in unhandled Worker exception diagnostics. If no name was supplied this value is an empty string; diagnostics display it as <b>&lt;unnamed&gt;</b>.
+     * Immutable {@link Worker} identity supplied through the {@link Worker} constructor. The value is fixed for the {@link Worker}'s lifetime.
+     * JSplitter reports the same name in {@link window.JsMemoryStats} and in unhandled {@link Worker} exception diagnostics. If no name was supplied this value is an empty string; diagnostics display it as <b>&lt;unnamed&gt;</b>.
      * @type {string}
      * @readonly
      * @worker
@@ -1050,18 +1052,18 @@ function WorkerGlobalScope() {
     this.name = "";
 
     /**
-     * Serializes and sends a value from the Worker to its parent. Sender-side serialization and transfer-list validation are synchronous; successful delivery to the parent is asynchronous.
+     * Serializes and sends a value from the {@link Worker} to its parent. Sender-side serialization and transfer-list validation are synchronous; successful delivery to the parent is asynchronous.
      *
      * @param {*} data Value to send.
      * @param {(Array<*>|Object)=} [transfer] Transfer list, either directly as an array or as an object containing <b>{ transfer: [...] }</b>.
-     * @throws {Error} If the required data argument is omitted, the value cannot be structured-cloned, or the transfer list is invalid or cannot be committed. No message is queued and transferable source objects remain usable when this happens.
+     * @throws {Error} If the required <b>data</b> argument is omitted, the value cannot be structured-cloned, or the transfer list is invalid or cannot be committed. No message is queued and transferable source objects remain usable when this happens.
      * @worker
      */
     this.postMessage = function (data, transfer) { };
 
     /**
-     * Requests Worker shutdown from inside the Worker after the current task completes.
-     * Use this when Worker code itself knows that no more event-loop work is needed.
+     * Requests {@link Worker} shutdown from inside the {@link Worker} after the current task completes.
+     * Use this when {@link Worker} code itself knows that no more event-loop work is needed.
      *
      * @worker
      */
@@ -1075,15 +1077,15 @@ function WorkerGlobalScope() {
     this.onmessage = null;
 
     /**
-     * Receives a {@link MessageEvent} when a serialized parent message cannot be reconstructed by the Worker.
-     * {@link MessageEvent#errorMessage errorMessage} contains the reconstruction failure and {@link MessageEvent#direction direction} is <b>panel-to-worker</b>.
+     * Receives a {@link MessageEvent} when a serialized parent message cannot be reconstructed by the {@link Worker}.
+     * {@link MessageEvent#errorMessage MessageEvent.errorMessage} contains the reconstruction failure and {@link MessageEvent#direction MessageEvent.direction} is <b>panel-to-worker</b>.
      * @type {?WorkerMessageCallback}
      * @worker
      */
     this.onmessageerror = null;
 
     /**
-     * Global error handler for uncaught Worker task exceptions. The callback receives an {@link ErrorEvent} with the error text and Worker source location. When this handler or a Worker-global <b>error</b> listener is installed, the error is handled locally and is not forwarded to the parent Worker.
+     * Global error handler for uncaught {@link Worker} task exceptions. The callback receives an {@link ErrorEvent} with the error text and {@link Worker} source location. When this handler or a {@link Worker}-global <b>error</b> listener is installed, the error is handled locally and is not forwarded to the parent {@link Worker}.
      * @type {?WorkerErrorCallback}
      * @worker
      */
@@ -1104,7 +1106,7 @@ function WorkerGlobalScope() {
     this.onrejectionhandled = null;
 
     /**
-     * Worker-local performance timeline.
+     * {@link Worker}-local performance timeline.
      * @type {Object}
      * @readonly
      * @worker
@@ -1113,7 +1115,7 @@ function WorkerGlobalScope() {
 }
 
 /**
- * Callback used for Worker <b>message</b> and <b>messageerror</b> handlers.
+ * Callback used for {@link Worker} <b>message</b> and <b>messageerror</b> handlers.
  *
  * @callback WorkerMessageCallback
  * @param {MessageEvent} event
@@ -1122,7 +1124,7 @@ function WorkerGlobalScope() {
  */
 
 /**
- * Callback used for Worker error handlers.
+ * Callback used for {@link Worker} error handlers.
  *
  * @callback WorkerErrorCallback
  * @param {ErrorEvent} event
@@ -1131,7 +1133,7 @@ function WorkerGlobalScope() {
  */
 
 /**
- * Callback used for Worker Promise rejection handlers.
+ * Callback used for {@link Worker} Promise rejection handlers.
  *
  * @callback WorkerPromiseRejectionCallback
  * @param {PromiseRejectionEvent} event

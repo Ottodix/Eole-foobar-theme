@@ -78,7 +78,7 @@ let plman = {
      * @param {number} playlistIndex
      * @param {Array<string>} paths An array of files/URLs
      * @param {boolean=} [select=false]
-     *        If true, the active playlist will be set to the playlistIndex, the items will
+     *        If true, the active playlist will be set to the <b>playlistIndex</b>, the items will
      *        be selected and focus will be set to the first new item.
      *
      * @throws {Error} If <b>playlistIndex</b> is invalid or a playlist lock prevents adding items.
@@ -148,11 +148,11 @@ let plman = {
     CreatePlaylist: function (playlistIndex, name) { }, // (uint)
 
     /**
-     * Creates an autoplaylist from selected branches of the Media Library. A track is included if its path, evaluated using the view pattern, starts with any selected path (complete labels, case-insensitive comparison).
+     * Creates an autoplaylist from selected branches of the Media Library. A track is included if its path, evaluated using the <b>view</b> pattern, starts with any selected path (complete labels, case-insensitive comparison).
      *
-     * The view and paths are saved with the autoplaylist. Its contents update automatically as the Media Library changes, independently of the creating script or panel. JSplitter must remain installed.
+     * The <b>view</b> and <b>paths</b> are saved with the autoplaylist. Its contents update automatically as the Media Library changes, independently of the creating script or panel. JSplitter must remain installed.
      *
-     * <b>Multivalue branching (View pattern only)</b><br>Supports the branching syntax of <a href="https://wiki.hydrogenaudio.org/index.php?title=Foobar2000%3ATitleformat_Album_List">Album List</a> and <a href="https://wiki.hydrogenaudio.org/index.php?title=Foobar2000%3AComponents%2FFacets_%28foo_facets%29#Multivalue_fields">Facets</a>, based on Columns UI Album List Panel. These extensions are not available in <b>fb.TitleFormat()</b>, the query or the sort pattern. The script must use equivalent branching rules and preprocess its own extensions.
+     * <b>Multivalue branching (View pattern only)</b><br>Supports the branching syntax of <a href="https://wiki.hydrogenaudio.org/index.php?title=Foobar2000%3ATitleformat_Album_List">Album List</a> and <a href="https://wiki.hydrogenaudio.org/index.php?title=Foobar2000%3AComponents%2FFacets_%28foo_facets%29#Multivalue_fields">Facets</a>, based on Columns UI Album List Panel. These extensions are not available in {@link fb.TitleFormat}, the query or the sort pattern. The script must use equivalent branching rules and preprocess its own extensions.
      *
      * <div class="table-wrap">
      * <table>
@@ -174,11 +174,11 @@ let plman = {
      *
      * Multiple branching fields match combinations of their values. String functions such as $strcmp, $left and $cut may not work as expected with branching expressions (see Facets limitations). Missing <b>%&lt;FIELD&gt;%</b> produces the usual missing-field placeholder; branch functions report a missing field as not found.
      *
-     * <b>Hierarchy separator</b><br>The separator must match the view pattern and the script’s hierarchy. With the default <b>|</b>, pipes in metadata are protected (U+EFA0 is reserved). Custom separators must not occur in generated labels.
+     * <b>Hierarchy separator</b><br>The <b>separator</b> must match the view pattern and the script’s hierarchy. With the default <b>|</b>, pipes in metadata are protected (U+EFA0 is reserved). Custom separators must not occur in generated labels.
      *
-     * The created playlist is not activated. Its query and sorting options can be edited via {@link plman.ShowAutoPlaylistUI}; the view and paths are read-only. For a query-only autoplaylist, see {@link plman.CreateAutoPlaylist}.
+     * The created playlist is not activated. Its query and sorting options can be edited via {@link plman.ShowAutoPlaylistUI}; the <b>view</b> and <b>paths</b> are read-only. For a query-only autoplaylist, see {@link plman.CreateAutoPlaylist}.
      *
-     * @param {number} playlistIndex Insertion index; use plman.PlaylistCount to append.
+     * @param {number} playlistIndex Insertion index; use {@link plman.PlaylistCount} to append.
      * @param {string} name Name of the new autoplaylist. An empty string requests an automatic name.
      * @param {string} view Original title formatting expression for the hierarchy. An empty string uses library-relative folder paths.
      * @param {Array<Array<string>>} paths Array of selected paths, each an array of complete node labels from the root (excluding the synthetic root label). An empty outer array selects all music; empty inner arrays are invalid. Empty labels are allowed.
@@ -187,7 +187,7 @@ let plman = {
      * @param {number=} [flags=0] 0 or 1; 1 keeps the autoplaylist sorted and prevents manual reordering.
      * @param {string=} [separator='|'] Single ASCII hierarchy delimiter other than NUL, U+0004 or U+0005. In folder mode the delimiter is ignored (after validation); relative paths are split on backslash, slash or pipe, skipping empty levels.
      * @return {number} Index of the created playlist, or -1 if playlist creation fails.
-     * @throws {Error} If the path definition, separator, flags, query or sort pattern is invalid, or the native client cannot be registered.
+     * @throws {Error} If the path definition, <b>separator</b>, <b>flags</b>, <b>query</b> or <b>sort</b> pattern is invalid, or the native client cannot be registered.
      *
      * @example
      * // Select two artists and one album.
@@ -211,7 +211,7 @@ let plman = {
     CreateTreeAutoPlaylist: function (playlistIndex, name, view, paths, query, sort, flags, separator) { }, // (uint) [, query][, sort][, flags][, separator]
 
     /**
-     * Note: the duplicated playlist gets inserted directly after the source playlistIndex.<br>
+     * Note: the duplicated playlist gets inserted directly after the source <b>playlistIndex</b>.<br>
      * It only duplicates playlist content, not the properties of the playlist (e.g. Autoplaylist).
      *
      * @param {number} playlistIndex
@@ -250,7 +250,7 @@ let plman = {
      *
      * @param {string} name
      * @param {boolean} unlocked If true, locked playlists are ignored when looking for existing playlists.
-     *                           If false, the playlistIndex of any playlist with the matching name will be returned.
+     *                           If false, the <b>playlistIndex</b> of any playlist with the matching name will be returned.
      * @return {number} Index of the found or created playlist.
      * @worker
      * @mainthread
@@ -323,13 +323,13 @@ let plman = {
      * 
      * @param {number} playlistIndex
      * @return {Array<string>} May contain the following:<br>
-     *   - 'AddItems'<br>
-     *   - 'RemoveItems'<br>
-     *   - 'ReorderItems'<br>
-     *   - 'ReplaceItems'<br>
-     *   - 'RenamePlaylist'<br>
-     *   - 'RemovePlaylist'<br>
-     *   - 'ExecuteDefaultAction'
+     *   - '<b>AddItems</b>'<br>
+     *   - '<b>RemoveItems</b>'<br>
+     *   - '<b>ReorderItems</b>'<br>
+     *   - '<b>ReplaceItems</b>'<br>
+     *   - '<b>RenamePlaylist</b>'<br>
+     *   - '<b>RemovePlaylist</b>'<br>
+     *   - '<b>ExecuteDefaultAction</b>'
      * @throws {Error} If <b>playlistIndex</b> is out of bounds.
      * @worker
      * @mainthread
@@ -399,7 +399,7 @@ let plman = {
     InsertPlaylistItems: function (playlistIndex, base, handle_list, select) { }, // (void) [, select]
 
     /**
-     * Same as {@link plman.InsertPlaylistItems InsertPlaylistItems} except any duplicates contained in handle_list are removed.
+     * Same as {@link plman.InsertPlaylistItems InsertPlaylistItems} except any duplicates contained in <b>handle_list</b> are removed.
      *
      * @param {number} playlistIndex
      * @param {number} base Position in playlist
@@ -628,7 +628,7 @@ let plman = {
     SelectQueryItems: function (playlistIndex, query) { }, 
 
     /**
-     * Workaround so you can use the Edit menu or run {@link fb.RunMainMenuCommand}("Edit/Something...")
+     * Workaround so you can use the Edit menu or run Edit commands through {@link fb.RunMainMenuCommand}
      * when your panel has focus and a dedicated playlist viewer doesn't.
      *
      * @example
@@ -676,13 +676,13 @@ let plman = {
      * 
      * @param {number} playlistIndex
      * @param {Array<string>} lockedActions May contain the following:<br>
-     *   - 'AddItems'<br>
-     *   - 'RemoveItems'<br>
-     *   - 'ReorderItems'<br>
-     *   - 'ReplaceItems'<br>
-     *   - 'RenamePlaylist'<br>
-     *   - 'RemovePlaylist'<br>
-     *   - 'ExecuteDefaultAction'
+     *   - '<b>AddItems</b>'<br>
+     *   - '<b>RemoveItems</b>'<br>
+     *   - '<b>ReorderItems</b>'<br>
+     *   - '<b>ReplaceItems</b>'<br>
+     *   - '<b>RenamePlaylist</b>'<br>
+     *   - '<b>RemovePlaylist</b>'<br>
+     *   - '<b>ExecuteDefaultAction</b>'
      * @throws {Error} If <b>lockedActions</b> is invalid, <b>playlistIndex</b> is out of bounds, the lock belongs to another component, or an action name is unknown.
      * @worker
      * @mainthread

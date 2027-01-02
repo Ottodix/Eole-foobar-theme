@@ -1,100 +1,101 @@
 ﻿/**
- *  @module Flags 
+ * For Columns UI client GUIDs, see {@link window.GetColourCUI} and {@link window.GetFontCUI}.
+ * @module Flags
  */
 
 /** 
- * Flag used with {@link GdiGraphics#GdiDrawText GdiDrawText}<br>
+ * Flag used with {@link GdiGraphics#GdiDrawText GdiGraphics.GdiDrawText}<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx}
  * @memberof module:Flags
  * @default 0x00000000
  */
 const DT_TOP = 0x00000000;
 /** 
- * Flag used with {@link GdiGraphics#GdiDrawText GdiDrawText}<br>
+ * Flag used with {@link GdiGraphics#GdiDrawText GdiGraphics.GdiDrawText}<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx}
  * @memberof module:Flags
  * @default 0x00000000
  */
 const DT_LEFT = 0x00000000;
 /** 
- * Flag used with {@link GdiGraphics#GdiDrawText GdiDrawText}<br>
+ * Flag used with {@link GdiGraphics#GdiDrawText GdiGraphics.GdiDrawText}<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx}
  * @memberof module:Flags
  * @default 0x00000001
  */
 const DT_CENTER = 0x00000001;
 /** 
- * Flag used with {@link GdiGraphics#GdiDrawText GdiDrawText}<br>
+ * Flag used with {@link GdiGraphics#GdiDrawText GdiGraphics.GdiDrawText}<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx}
  * @memberof module:Flags
  * @default 0x00000002
  */
 const DT_RIGHT = 0x00000002;
 /** 
- * Flag used with {@link GdiGraphics#GdiDrawText GdiDrawText}<br>
+ * Flag used with {@link GdiGraphics#GdiDrawText GdiGraphics.GdiDrawText}<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx}
  * @memberof module:Flags
  * @default 0x00000004
  */
 const DT_VCENTER = 0x00000004;
 /** 
- * Flag used with {@link GdiGraphics#GdiDrawText GdiDrawText}<br>
+ * Flag used with {@link GdiGraphics#GdiDrawText GdiGraphics.GdiDrawText}<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx}
  * @memberof module:Flags
  * @default 0x00000008
  */
 const DT_BOTTOM = 0x00000008;
 /** 
- * Flag used with {@link GdiGraphics#GdiDrawText GdiDrawText}<br>
+ * Flag used with {@link GdiGraphics#GdiDrawText GdiGraphics.GdiDrawText}<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx}
  * @memberof module:Flags
  * @default 0x00000010
  */
 const DT_WORDBREAK = 0x00000010;
 /** 
- * Flag used with {@link GdiGraphics#GdiDrawText GdiDrawText}<br>
+ * Flag used with {@link GdiGraphics#GdiDrawText GdiGraphics.GdiDrawText}<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx}
  * @memberof module:Flags
  * @default 0x00000020
  */
 const DT_SINGLELINE = 0x00000020;
 /** 
- * Flag used with {@link GdiGraphics#GdiDrawText GdiDrawText}<br>
+ * Flag used with {@link GdiGraphics#GdiDrawText GdiGraphics.GdiDrawText}<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx}
  * @memberof module:Flags
  * @default 0x00000040
  */
 const DT_EXPANDTABS = 0x00000040;
 /** 
- * Flag used with {@link GdiGraphics#GdiDrawText GdiDrawText}<br>
+ * Flag used with {@link GdiGraphics#GdiDrawText GdiGraphics.GdiDrawText}<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx}
  * @memberof module:Flags
  * @default 0x00000080
  */
 const DT_TABSTOP = 0x00000080;
 /** 
- * Flag used with {@link GdiGraphics#GdiDrawText GdiDrawText}<br>
+ * Flag used with {@link GdiGraphics#GdiDrawText GdiGraphics.GdiDrawText}<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx}
  * @memberof module:Flags
  * @default 0x00000100
  */
 const DT_NOCLIP = 0x00000100;
 /** 
- * Flag used with {@link GdiGraphics#GdiDrawText GdiDrawText}<br>
+ * Flag used with {@link GdiGraphics#GdiDrawText GdiGraphics.GdiDrawText}<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx}
  * @memberof module:Flags
  * @default 0x00000200
  */
 const DT_EXTERNALLEADING = 0x00000200;
 /** 
- * Flag used with {@link GdiGraphics#GdiDrawText GdiDrawText}<br>
+ * Flag used with {@link GdiGraphics#GdiDrawText GdiGraphics.GdiDrawText}<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx}
  * @memberof module:Flags
  * @default 0x00000400
  */
 const DT_CALCRECT = 0x00000400;
 /** 
- * Flag used with {@link GdiGraphics#GdiDrawText GdiDrawText}<br>
+ * Flag used with {@link GdiGraphics#GdiDrawText GdiGraphics.GdiDrawText}<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx}<br>
  * NOTE: Please use this flag, or a '&' character will become an underline '_'
  * @memberof module:Flags
@@ -102,35 +103,35 @@ const DT_CALCRECT = 0x00000400;
  */
 const DT_NOPREFIX = 0x00000800;  // NOTE: Please use this flag, or a '&' character will become an underline '_'
 /** 
- * Flag used with {@link GdiGraphics#GdiDrawText GdiDrawText}<br>
+ * Flag used with {@link GdiGraphics#GdiDrawText GdiGraphics.GdiDrawText}<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx}
  * @memberof module:Flags
  * @default 0x00001000
  */
 const DT_INTERNAL = 0x00001000;
 /** 
- * Flag used with {@link GdiGraphics#GdiDrawText GdiDrawText}<br>
+ * Flag used with {@link GdiGraphics#GdiDrawText GdiGraphics.GdiDrawText}<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx}
  * @memberof module:Flags
  * @default 0x00002000
  */
 const DT_EDITCONTROL = 0x00002000;
 /** 
- * Flag used with {@link GdiGraphics#GdiDrawText GdiDrawText}<br>
+ * Flag used with {@link GdiGraphics#GdiDrawText GdiGraphics.GdiDrawText}<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx}
  * @memberof module:Flags
  * @default 0x00004000
  */
 const DT_PATH_ELLIPSIS = 0x00004000;
 /** 
- * Flag used with {@link GdiGraphics#GdiDrawText GdiDrawText}<br>
+ * Flag used with {@link GdiGraphics#GdiDrawText GdiGraphics.GdiDrawText}<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx}
  * @memberof module:Flags
  * @default 0x00008000
  */
 const DT_END_ELLIPSIS = 0x00008000;
 /** 
- * Flag used with {@link GdiGraphics#GdiDrawText GdiDrawText}<br>
+ * Flag used with {@link GdiGraphics#GdiDrawText GdiGraphics.GdiDrawText}<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx}<br>
  * DO NOT USE
  * @memberof module:Flags
@@ -138,35 +139,35 @@ const DT_END_ELLIPSIS = 0x00008000;
  */
 const DT_MODIFYSTRING = 0x00010000;  // DO NOT USE
 /** 
- * Flag used with {@link GdiGraphics#GdiDrawText GdiDrawText}<br>
+ * Flag used with {@link GdiGraphics#GdiDrawText GdiGraphics.GdiDrawText}<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx}
  * @memberof module:Flags
  * @default 0x00020000
  */
 const DT_RTLREADING = 0x00020000;
 /** 
- * Flag used with {@link GdiGraphics#GdiDrawText GdiDrawText}<br>
+ * Flag used with {@link GdiGraphics#GdiDrawText GdiGraphics.GdiDrawText}<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx}
  * @memberof module:Flags
  * @default 0x00040000
  */
 const DT_WORD_ELLIPSIS = 0x00040000;
 /** 
- * Flag used with {@link GdiGraphics#GdiDrawText GdiDrawText}<br>
+ * Flag used with {@link GdiGraphics#GdiDrawText GdiGraphics.GdiDrawText}<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx}
  * @memberof module:Flags
  * @default 0x00080000
  */
 const DT_NOFULLWIDTHCHARBREAK = 0x00080000;
 /** 
- * Flag used with {@link GdiGraphics#GdiDrawText GdiDrawText}<br>
+ * Flag used with {@link GdiGraphics#GdiDrawText GdiGraphics.GdiDrawText}<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx}
  * @memberof module:Flags
  * @default 0x00100000
  */
 const DT_HIDEPREFIX = 0x00100000;
 /** 
- * Flag used with {@link GdiGraphics#GdiDrawText GdiDrawText}<br>
+ * Flag used with {@link GdiGraphics#GdiDrawText GdiGraphics.GdiDrawText}<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx}
  * @memberof module:Flags
  * @default 0x00200000
@@ -174,63 +175,63 @@ const DT_HIDEPREFIX = 0x00100000;
 const DT_PREFIXONLY = 0x00200000;
 
 /** 
- * Used in {@link MenuObject#AppendMenuItem AppendMenuItem} and {@link MenuObject#AppendTo AppendTo}<br>
+ * Used in {@link MenuObject#AppendMenuItem MenuObject.AppendMenuItem} and {@link MenuObject#AppendTo MenuObject.AppendTo}<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/ms647616(VS.85).aspx}
  * @memberof module:Flags
  * @default 0x00000800
  */
 const MF_SEPARATOR = 0x00000800;
 /** 
- * Used in {@link MenuObject#AppendMenuItem AppendMenuItem} and {@link MenuObject#AppendTo AppendTo}<br>
+ * Used in {@link MenuObject#AppendMenuItem MenuObject.AppendMenuItem} and {@link MenuObject#AppendTo MenuObject.AppendTo}<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/ms647616(VS.85).aspx}
  * @memberof module:Flags
  * @default 0x00000000
  */
 const MF_ENABLED = 0x00000000;
 /** 
- * Used in {@link MenuObject#AppendMenuItem AppendMenuItem} and {@link MenuObject#AppendTo AppendTo}<br>
+ * Used in {@link MenuObject#AppendMenuItem MenuObject.AppendMenuItem} and {@link MenuObject#AppendTo MenuObject.AppendTo}<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/ms647616(VS.85).aspx}
  * @memberof module:Flags
  * @default 0x00000001
  */
 const MF_GRAYED = 0x00000001;
 /** 
- * Used in {@link MenuObject#AppendMenuItem AppendMenuItem} and {@link MenuObject#AppendTo AppendTo}<br>
+ * Used in {@link MenuObject#AppendMenuItem MenuObject.AppendMenuItem} and {@link MenuObject#AppendTo MenuObject.AppendTo}<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/ms647616(VS.85).aspx}
  * @memberof module:Flags
  * @default 0x00000002
  */
 const MF_DISABLED = 0x00000002;
 /** 
- * Used in {@link MenuObject#AppendMenuItem AppendMenuItem} and {@link MenuObject#AppendTo AppendTo}<br>
+ * Used in {@link MenuObject#AppendMenuItem MenuObject.AppendMenuItem} and {@link MenuObject#AppendTo MenuObject.AppendTo}<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/ms647616(VS.85).aspx}
  * @memberof module:Flags
  * @default 0x00000000
  */
 const MF_UNCHECKED = 0x00000000;
 /** 
- * Used in {@link MenuObject#AppendMenuItem AppendMenuItem} and {@link MenuObject#AppendTo AppendTo}<br>
+ * Used in {@link MenuObject#AppendMenuItem MenuObject.AppendMenuItem} and {@link MenuObject#AppendTo MenuObject.AppendTo}<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/ms647616(VS.85).aspx}
  * @memberof module:Flags
  * @default 0x00000008
  */
 const MF_CHECKED = 0x00000008;
 /** 
- * Used in {@link MenuObject#AppendMenuItem AppendMenuItem} and {@link MenuObject#AppendTo AppendTo}<br>
+ * Used in {@link MenuObject#AppendMenuItem MenuObject.AppendMenuItem} and {@link MenuObject#AppendTo MenuObject.AppendTo}<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/ms647616(VS.85).aspx}
  * @memberof module:Flags
  * @default 0x00000000
  */
 const MF_STRING = 0x00000000;
 /** 
- * Used in {@link MenuObject#AppendMenuItem AppendMenuItem} and {@link MenuObject#AppendTo AppendTo}<br>
+ * Used in {@link MenuObject#AppendMenuItem MenuObject.AppendMenuItem} and {@link MenuObject#AppendTo MenuObject.AppendTo}<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/ms647616(VS.85).aspx}
  * @memberof module:Flags
  * @default 0x00000020
  */
 const MF_MENUBARBREAK = 0x00000020;
 /** 
- * Used in {@link MenuObject#AppendMenuItem AppendMenuItem} and {@link MenuObject#AppendTo AppendTo}<br>
+ * Used in {@link MenuObject#AppendMenuItem MenuObject.AppendMenuItem} and {@link MenuObject#AppendTo MenuObject.AppendTo}<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/ms647616(VS.85).aspx}
  * @memberof module:Flags
  * @default 0x00000040
@@ -238,56 +239,56 @@ const MF_MENUBARBREAK = 0x00000020;
 const MF_MENUBREAK = 0x00000040;
 
 /** 
- * Used in {@link MenuObject#TrackPopupMenu TrackPopupMenu}<br>
+ * Used in {@link MenuObject#TrackPopupMenu MenuObject.TrackPopupMenu}<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx}
  * @memberof module:Flags
  * @default 0x0000
  */
 const TPM_LEFTALIGN       = 0x0000;
 /** 
- * Used in {@link MenuObject#TrackPopupMenu TrackPopupMenu}<br>
+ * Used in {@link MenuObject#TrackPopupMenu MenuObject.TrackPopupMenu}<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx}
  * @memberof module:Flags
  * @default 0x0004
  */
 const TPM_CENTERALIGN     = 0x0004;
 /** 
- * Used in {@link MenuObject#TrackPopupMenu TrackPopupMenu}<br>
+ * Used in {@link MenuObject#TrackPopupMenu MenuObject.TrackPopupMenu}<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx}
  * @memberof module:Flags
  * @default 0x0008
  */
 const TPM_RIGHTALIGN      = 0x0008;
 /** 
- * Used in {@link MenuObject#TrackPopupMenu TrackPopupMenu}<br>
+ * Used in {@link MenuObject#TrackPopupMenu MenuObject.TrackPopupMenu}<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx}
  * @memberof module:Flags
  * @default 0x0000
  */
 const TPM_TOPALIGN        = 0x0000;
 /** 
- * Used in {@link MenuObject#TrackPopupMenu TrackPopupMenu}<br>
+ * Used in {@link MenuObject#TrackPopupMenu MenuObject.TrackPopupMenu}<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx}
  * @memberof module:Flags
  * @default 0x0010
  */
 const TPM_VCENTERALIGN    = 0x0010;
 /** 
- * Used in {@link MenuObject#TrackPopupMenu TrackPopupMenu}<br>
+ * Used in {@link MenuObject#TrackPopupMenu MenuObject.TrackPopupMenu}<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx}
  * @memberof module:Flags
  * @default 0x0020
  */
 const TPM_BOTTOMALIGN     = 0x0020;
 /** 
- * Used in {@link MenuObject#TrackPopupMenu TrackPopupMenu}<br>
+ * Used in {@link MenuObject#TrackPopupMenu MenuObject.TrackPopupMenu}<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx}
  * @memberof module:Flags
  * @default 0x0000
  */
 const TPM_HORIZONTAL      = 0x0000;     /* Horz alignment matters more */
 /** 
- * Used in {@link MenuObject#TrackPopupMenu TrackPopupMenu}<br>
+ * Used in {@link MenuObject#TrackPopupMenu MenuObject.TrackPopupMenu}<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx}<br>
  * NOTE: Vert alignment matters more
  * @memberof module:Flags
@@ -297,7 +298,7 @@ const TPM_VERTICAL        = 0x0040;     /* Vert alignment matters more */
 
 /**
  * Animations
- * Used in {@link MenuObject#TrackPopupMenu TrackPopupMenu}<br>
+ * Used in {@link MenuObject#TrackPopupMenu MenuObject.TrackPopupMenu}<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx}
  * @memberof module:Flags
  * @default 0x0400
@@ -305,7 +306,7 @@ const TPM_VERTICAL        = 0x0040;     /* Vert alignment matters more */
 const TPM_HORPOSANIMATION = 0x0400;
 /**
  * Animations
- * Used in {@link MenuObject#TrackPopupMenu TrackPopupMenu}<br>
+ * Used in {@link MenuObject#TrackPopupMenu MenuObject.TrackPopupMenu}<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx}
  * @memberof module:Flags
  * @default 0x0800
@@ -313,7 +314,7 @@ const TPM_HORPOSANIMATION = 0x0400;
 const TPM_HORNEGANIMATION = 0x0800;
 /**
  * Animations
- * Used in {@link MenuObject#TrackPopupMenu TrackPopupMenu}<br>
+ * Used in {@link MenuObject#TrackPopupMenu MenuObject.TrackPopupMenu}<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx}
  * @memberof module:Flags
  * @default 0x1000
@@ -321,7 +322,7 @@ const TPM_HORNEGANIMATION = 0x0800;
 const TPM_VERPOSANIMATION = 0x1000;
 /**
  * Animations
- * Used in {@link MenuObject#TrackPopupMenu TrackPopupMenu}<br>
+ * Used in {@link MenuObject#TrackPopupMenu MenuObject.TrackPopupMenu}<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx}
  * @memberof module:Flags
  * @default 0x2000
@@ -329,7 +330,7 @@ const TPM_VERPOSANIMATION = 0x1000;
 const TPM_VERNEGANIMATION = 0x2000;
 /**
  * Animations
- * Used in {@link MenuObject#TrackPopupMenu TrackPopupMenu}<br>
+ * Used in {@link MenuObject#TrackPopupMenu MenuObject.TrackPopupMenu}<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx}
  * @memberof module:Flags
  * @default 0x4000
@@ -337,43 +338,43 @@ const TPM_VERNEGANIMATION = 0x2000;
 const TPM_NOANIMATION     = 0x4000;
 
 /** 
- * Mask for mouse callbacks (on_mouse_*)
+ * Mask for mouse callbacks (<b>on_mouse_*</b>)
  * @memberof module:Flags
  * @default 0x0001
  */
 const MK_LBUTTON  = 0x0001;
 /** 
- * Mask for mouse callbacks (on_mouse_*)
+ * Mask for mouse callbacks (<b>on_mouse_*</b>)
  * @memberof module:Flags
  * @default 0x0002
  */
 const MK_RBUTTON  = 0x0002;
 /** 
- * Mask for mouse callbacks (on_mouse_*)
+ * Mask for mouse callbacks (<b>on_mouse_*</b>)
  * @memberof module:Flags
  * @default 0x0004
  */
 const MK_SHIFT    = 0x0004;
 /** 
- * Mask for mouse callbacks (on_mouse_*)
+ * Mask for mouse callbacks (<b>on_mouse_*</b>)
  * @memberof module:Flags
  * @default 0x0008
  */
 const MK_CONTROL  = 0x0008; // The CTRL key is down.
 /** 
- * Mask for mouse callbacks (on_mouse_*)
+ * Mask for mouse callbacks (<b>on_mouse_*</b>)
  * @memberof module:Flags
  * @default 0x0010
  */
 const MK_MBUTTON  = 0x0010;
 /** 
- * Mask for mouse callbacks (on_mouse_*)
+ * Mask for mouse callbacks (<b>on_mouse_*</b>)
  * @memberof module:Flags
  * @default 0x0020
  */
 const MK_XBUTTON1 = 0x0020;
 /** 
- * Mask for mouse callbacks (on_mouse_*)
+ * Mask for mouse callbacks (<b>on_mouse_*</b>)
  * @memberof module:Flags
  * @default 0x0040
  */
@@ -801,28 +802,28 @@ const VK_DELETE = 0x2E;
 const VK_SPACEBAR = 0x20;
 
 /**
- * Used in {@link FbTooltip#GetDelayTime GetDelayTime} and {@link FbTooltip#SetDelayTime SetDelayTime}<br>
+ * Used in {@link FbTooltip#GetDelayTime FbTooltip.GetDelayTime} and {@link FbTooltip#SetDelayTime FbTooltip.SetDelayTime}<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/bb760404(VS.85).aspx}
  * @memberof module:Flags
  * @default
  */
 const TTDT_AUTOMATIC = 0;
 /**
- * Used in {@link FbTooltip#GetDelayTime GetDelayTime} and {@link FbTooltip#SetDelayTime SetDelayTime}<br>
+ * Used in {@link FbTooltip#GetDelayTime FbTooltip.GetDelayTime} and {@link FbTooltip#SetDelayTime FbTooltip.SetDelayTime}<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/bb760404(VS.85).aspx}
  * @memberof module:Flags
  * @default
  */
 const TTDT_RESHOW = 1;
 /**
- * Used in {@link FbTooltip#GetDelayTime GetDelayTime} and {@link FbTooltip#SetDelayTime SetDelayTime}<br>
+ * Used in {@link FbTooltip#GetDelayTime FbTooltip.GetDelayTime} and {@link FbTooltip#SetDelayTime FbTooltip.SetDelayTime}<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/bb760404(VS.85).aspx}
  * @memberof module:Flags
  * @default
  */
 const TTDT_AUTOPOP = 2;
 /**
- * Used in {@link FbTooltip#GetDelayTime GetDelayTime} and {@link FbTooltip#SetDelayTime SetDelayTime}<br>
+ * Used in {@link FbTooltip#GetDelayTime FbTooltip.GetDelayTime} and {@link FbTooltip#SetDelayTime FbTooltip.SetDelayTime}<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/bb760404(VS.85).aspx}
  * @memberof module:Flags
  * @default
@@ -845,7 +846,7 @@ const FontStyle = {
 };
 
 /**
- * Used in {@link GdiGraphics#SetTextRenderingHint SetTextRenderingHint}<br>
+ * Used in {@link GdiGraphics#SetTextRenderingHint GdiGraphics.SetTextRenderingHint}<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/ms534404(VS.85).aspx}
  * @memberof module:Flags
  * @enum {number}
@@ -860,7 +861,7 @@ const TextRenderingHint = {
 };
 
 /**
- * Used in {@link GdiGraphics#SetSmoothingMode SetSmoothingMode}<br>
+ * Used in {@link GdiGraphics#SetSmoothingMode GdiGraphics.SetSmoothingMode}<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/ms534173(VS.85).aspx}
  * @memberof module:Flags
  * @enum {number}
@@ -875,7 +876,7 @@ const SmoothingMode = {
 };
 
 /**
- * Used in {@link GdiGraphics#SetInterpolationMode SetInterpolationMode}<br>
+ * Used in {@link GdiGraphics#SetInterpolationMode GdiGraphics.SetInterpolationMode}<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/ms534141(VS.85).aspx}
  * @memberof module:Flags
  * @enum {number}
@@ -893,7 +894,7 @@ const InterpolationMode = {
 };
 
 /**
- * Used in {@link GdiBitmap#RotateFlip RotateFlip}<br>
+ * Used in {@link GdiBitmap#RotateFlip GdiBitmap.RotateFlip}<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/ms534171(VS.85).aspx}
  * @memberof module:Flags
  * @enum {number}
@@ -921,7 +922,7 @@ const RotateFlipType = {
 };
 
 /**
- * h_align/v_align:<br>
+ * <b>h_align</b>/<b>v_align</b>:<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/ms534177(VS.85).aspx}
  * @memberof module:Flags
  * @enum {number}
@@ -948,7 +949,7 @@ const StringTrimming = {
 };
 
 /**
- * flags for StringFormat (helpers) can be combined of:<br>
+ * Combine the following flags for {@link module:Helpers.StringFormat StringFormat}.<br>
  * For more information, see: {@link http://msdn.microsoft.com/en-us/library/ms534181(VS.85).aspx}
  * @memberof module:Flags
  * @enum {number}
@@ -1207,7 +1208,7 @@ const LCMAP_SIMPLIFIED_CHINESE =  0x02000000; // map traditional chinese to simp
 const LCMAP_TRADITIONAL_CHINESE = 0x04000000; // map simplified chinese to traditional chinese
 
 /**
- * Native frame style used by {@link FbWindow#FrameStyle fb.Window.FrameStyle}.
+ * Native frame style used by {@link FbWindow#FrameStyle FbWindow.FrameStyle}.
  * @memberof module:Flags
  * @enum {number}
  */
@@ -1229,9 +1230,9 @@ const UIInstanceType = {
 
 /**
  * Direct2D dash style. A value can be passed directly to D2D drawing methods as a shorthand,
- * or used as the <b>dashStyle</b> option of {@link D2DStrokeStyleOptions} when creating a reusable
- * {@link D2DStrokeStyle}.<br><b>Dot visibility:</b> Direct2D uses zero-length dash segments for {@link module:Flags.DashStyle.Dot Dot} and the dot portions of {@link module:Flags.DashStyle.DashDot DashDot}/{@link module:Flags.DashStyle.DashDotDot DashDotDot}. JSplitter therefore uses {@link module:Flags.CapStyle CapStyle}.Round as the implicit dash cap for those predefined styles, both for the numeric drawing-method shorthand and for {@link d2d.StrokeStyle d2d.StrokeStyle} when <b>dashCap</b> is omitted. An explicit <b>dashCap</b> always overrides this default. See {@link https://learn.microsoft.com/en-us/windows/win32/api/d2d1/ne-d2d1-d2d1_dash_style Microsoft: D2D1_DASH_STYLE} and {@link https://learn.microsoft.com/en-us/windows/win32/api/d2d1/ne-d2d1-d2d1_cap_style Microsoft: D2D1_CAP_STYLE}.<br>
- * {@link module:Flags.DashStyle.Custom Custom} requires a non-empty <b>dashes</b> array and is intended for
+ * or used as the {@link D2DStrokeStyleOptions.dashStyle dashStyle} option of {@link D2DStrokeStyleOptions} when creating a reusable
+ * {@link D2DStrokeStyle}.<br><b>Dot visibility:</b> Direct2D uses zero-length dash segments for {@link module:Flags.DashStyle.Dot Dot} and the dot portions of {@link module:Flags.DashStyle.DashDot DashDot}/{@link module:Flags.DashStyle.DashDotDot DashDotDot}. JSplitter therefore uses {@link module:Flags.CapStyle CapStyle}.Round as the implicit dash cap for those predefined styles, both for the numeric drawing-method shorthand and for {@link d2d.StrokeStyle d2d.StrokeStyle} when {@link D2DStrokeStyleOptions.dashCap dashCap} is omitted. An explicit {@link D2DStrokeStyleOptions.dashCap dashCap} always overrides this default. See {@link https://learn.microsoft.com/en-us/windows/win32/api/d2d1/ne-d2d1-d2d1_dash_style Microsoft: D2D1_DASH_STYLE} and {@link https://learn.microsoft.com/en-us/windows/win32/api/d2d1/ne-d2d1-d2d1_cap_style Microsoft: D2D1_CAP_STYLE}.<br>
+ * {@link module:Flags.DashStyle.Custom Custom} requires a non-empty {@link D2DStrokeStyleOptions.dashes dashes} array and is intended for
  * {@link d2d.StrokeStyle d2d.StrokeStyle}; do not pass {@link DashStyle.Custom Custom} directly to a drawing method.
  * @memberof module:Flags
  * @enum {number}
@@ -1247,7 +1248,7 @@ const DashStyle = {
 
 /**
  * Direct2D line cap style used by {@link d2d.StrokeStyle d2d.StrokeStyle}.
- * The legacy {@link D2DGraphics#DrawLine DrawLine} startCap/endCap parameters use the same values.
+ * The legacy {@link D2DGraphics#DrawLine D2DGraphics.DrawLine} <b>startCap</b>/<b>endCap</b> parameters use the same values.
  * @memberof module:Flags
  * @enum {number}
  */
@@ -1305,7 +1306,7 @@ const D2DCompileFlags = {
 };
 
 /**
- * Composition mode flags for {@link D2DGraphics#DrawEffect DrawEffect}
+ * Composition mode flags for {@link D2DGraphics#DrawEffect D2DGraphics.DrawEffect}
  * @memberof module:Flags
  * @enum {number}
  */
@@ -1434,7 +1435,7 @@ const DialogResult = {
 };
 
 /**
- * Image codecs used in {@link FbMetadbHandleList#AttachImage2 AttachImage2}<br>
+ * Image codecs used in {@link FbMetadbHandleList#AttachImage2 FbMetadbHandleList.AttachImage2}<br>
  * @memberof module:Flags
  * @enum {number}
  * @property Jpeg lossy, maximum compatibility
@@ -1488,12 +1489,12 @@ const ShowWindow = {
  * The following verbs are commonly used:<br>
  * @memberof module:Flags
  * @enum {string}
- * @property Open Opens the file specified by the lpFile parameter. The file can be an executable file, a document file, or a folder.
+ * @property Open Opens the file specified by the <b>lpFile</b> parameter. The file can be an executable file, a document file, or a folder.
  * @property Edit Launches an editor and opens the document for editing. If <b>target</b> is not a document file, the function will fail.
- * @property Explore Explores the folder specified by lpFile.
+ * @property Explore Explores the folder specified by <b>lpFile</b>.
  * @property Find Initiates a search starting from the specified directory.
  * @property OpenAs Launches a picker UI allowing the user to select an app with which to open the file specified by the <b>target</b> parameter.
- * @property Print Prints the document file specified by lpFile. If lpFile is not a document file, the function will fail.
+ * @property Print Prints the document file specified by <b>lpFile</b>. If <b>lpFile</b> is not a document file, the function will fail.
  * @property Properties Displays the file or folder's properties.
  * @property RunAs Launches an application as Administrator. User Account Control (UAC) will prompt the user for consent to run the application elevated or enter the credentials of an administrator account used to run the application.
  */
@@ -1509,9 +1510,9 @@ const RunVerb = {
     RunAs: "runas"
 };
 
-/**
+/*
  * === Colours ===
- * Used in {@link window.GetColourCUI GetColourCUI} as client_guid
+ * Used in window.GetColourCUI as client_guid
  * NG Playlist: "{C882D3AC-C014-44DF-9C7E-2DADF37645A0}"
  * Columns Playlist: "{0CF29D60-1262-4F55-A6E1-BC4AE6579D19}"
  * Item Details: "{4E20CEED-42F6-4743-8EB3-610454457E19}"
@@ -1524,7 +1525,7 @@ const RunVerb = {
  * JSplitter: "{E1F81EB4-63D0-4ADE-99C2-E653A8C9858F}"
  * 
  * === Fonts ===
- * Used in {@link window.GetFontCUI GetFontCUI} as client_guid
+ * Used in window.GetFontCUI as client_guid
  * Album List: "{06B856CC-86E7-4459-A75C-2DAB5B33B8BB}"
  * Item Properties: Group Titles: "{AF5A96A6-96ED-468F-8BA1-C22533C53491}"
  * Columns Playlist: Items: "{82196D79-69BC-4041-8E2A-E3B4406BB6FC}"
@@ -1571,3 +1572,103 @@ const VisRendererType = {
     Shader: 2
 };
 
+
+/**
+ * Paragraph alignment used by {@link D2DTextLayout#TextAlignment D2DTextLayout.TextAlignment}.
+ * @memberof module:Flags
+ * @enum {number}
+ * @property Leading Aligns to the leading edge according to the text reading direction.
+ * @property Trailing Aligns to the trailing edge according to the text reading direction.
+ * @property Center Centers the text.
+ * @property Justified Justifies the text.
+ */
+const D2DTextAlignment = {
+    Leading: 0,
+    Trailing: 1,
+    Center: 2,
+    Justified: 3
+};
+
+/**
+ * Word wrapping mode used by {@link D2DTextLayout#WordWrapping D2DTextLayout.WordWrapping}.
+ * @memberof module:Flags
+ * @enum {number}
+ * @property Wrap Wraps at available word boundaries.
+ * @property NoWrap Does not wrap text.
+ * @property EmergencyBreak Wraps at word boundaries, breaking words when necessary.
+ * @property WholeWord Wraps at word boundaries without breaking words.
+ * @property Character Allows wrapping between characters.
+ */
+const D2DWordWrapping = {
+    Wrap: 0,
+    NoWrap: 1,
+    EmergencyBreak: 2,
+    WholeWord: 3,
+    Character: 4
+};
+
+/**
+ * Line-spacing mode accepted by {@link D2DTextLayout#SetLineSpacing D2DTextLayout.SetLineSpacing} and returned in {@link D2DLineSpacingInfo}.
+ * @memberof module:Flags
+ * @enum {number}
+ * @property Default Uses DirectWrite default line spacing.
+ * @property Uniform Uses the specified uniform spacing and baseline.
+ */
+const D2DLineSpacingMethod = {
+    Default: 0,
+    Uniform: 1
+};
+
+/**
+ * HTTP methods accepted by the {@link HttpOptions.Method Method} property of {@link HttpOptions}. Input is case-insensitive; {@link module:Flags.HttpMethod.Head HEAD} is supported only by {@link http.RequestAsync http.RequestAsync}.
+ * @memberof module:Flags
+ * @enum {string}
+ * @property Get Retrieves a resource.
+ * @property Head Retrieves headers without a response body.
+ * @property Post Submits request data.
+ * @property Put Replaces a resource.
+ * @property Patch Applies partial updates.
+ * @property Delete Deletes a resource.
+ * @property Options Requests supported communication options.
+ */
+const HttpMethod = {
+    Get: "GET",
+    Head: "HEAD",
+    Post: "POST",
+    Put: "PUT",
+    Patch: "PATCH",
+    Delete: "DELETE",
+    Options: "OPTIONS"
+};
+
+/**
+ * Response body formats accepted by the {@link HttpOptions.ResponseType ResponseType} property of {@link HttpOptions} for {@link http.RequestAsync http.RequestAsync}.
+ * @memberof module:Flags
+ * @enum {string}
+ * @property Text Decodes the body as UTF-8 text.
+ * @property Binary Returns the body as a Uint8Array.
+ */
+const HttpResponseType = {
+    Text: "text",
+    Binary: "binary"
+};
+
+/**
+ * Native operation states returned by {@link HttpTask#State HttpTask.State}. The {@link HttpTask#Result HttpTask.Result} Promise determines JavaScript completion.
+ * @memberof module:Flags
+ * @enum {string}
+ * @property Pending Waiting for execution.
+ * @property Running Executing, including the final non-cancellable file commit.
+ * @property Aborting Cancellation requested, not yet finished.
+ * @property Completed Native operation completed successfully.
+ * @property Failed Native operation failed.
+ * @property Aborted Native operation cancelled.
+ */
+const HttpTaskState = {
+    Pending: "pending",
+    Running: "running",
+    Aborting: "aborting",
+    Completed: "completed",
+    Failed: "failed",
+    Aborted: "aborted"
+};

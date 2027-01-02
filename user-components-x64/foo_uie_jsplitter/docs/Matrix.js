@@ -6,7 +6,7 @@
 /**
  * Matrix class to provide helper functions for transforming the image in 3 dimensions.<br>
  * For more information, see: {@link https://learn.microsoft.com/en-us/windows/win32/api/d2d1helper/nl-d2d1helper-matrix3x2f}<br>
- * May be used for {@link D2DGraphics#SetTransform SetTransform}, {@link D2DGraphics#ApplyTransform ApplyTransform} or {@link module:Effects.Effects Effects.AffineTransform}<br>
+ * May be used for {@link D2DGraphics#SetTransform D2DGraphics.SetTransform}, {@link D2DGraphics#ApplyTransform D2DGraphics.ApplyTransform} or {@link module:Effects.Effects Effects.AffineTransform}<br>
  * @memberof module:Matrix
  * @class
  * @hideconstructor

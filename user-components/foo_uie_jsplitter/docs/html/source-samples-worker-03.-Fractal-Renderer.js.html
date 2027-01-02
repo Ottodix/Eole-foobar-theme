@@ -1,0 +1,927 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>03. Fractal Renderer.js — JSplitter source example</title>
+    <script>try { var mode = localStorage.getItem('jsplitter-docgen-theme'); if (mode === 'dark' || mode === 'light') document.documentElement.dataset.theme = mode; } catch (_) {}</script>
+    <link rel="stylesheet" href="assets/style.css">
+    <script defer src="assets/search-data.js"></script>
+    <script src="assets/sidebar.js"></script>
+    <noscript><style>.search-box { display: none; }</style></noscript>
+</head>
+<body id="top">
+    <aside class="sidebar">
+        <div class="brand-row">
+            <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#08776f"/><path d="M7 14v4m4.5-9v14M16 6v20m4.5-15v10M25 14v4" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>JSplitter <span>API</span></a>
+            <button class="theme" type="button" hidden aria-label="Change color theme"></button>
+            <button class="menu-toggle" type="button" hidden aria-label="Navigation" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h16M2 10h16M2 16h16"/></svg></button>
+        </div>
+        <div class="search-box">
+            <svg class="search-icon" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5"/></svg>
+            <input id="doc-search" type="search" placeholder="Search API" aria-label="Search API" aria-controls="search-results" autocomplete="off" spellcheck="false"><kbd hidden>/</kbd>
+            <div id="search-results" class="search-results" hidden></div>
+        </div>
+        <nav class="nav-groups" aria-label="API navigation">
+            <div class="nav-page-tree" data-nav-root="__globals__">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Globals members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="globals.html">Globals</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div>
+            <div class="nav-group"><div class="nav-title">Namespaces</div><div class="nav-page-tree" data-nav-root="console">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle console members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="console.html">console</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="d2d">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle d2d members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="d2d.html">d2d</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="fb">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle fb members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="fb.html">fb</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="gdi">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle gdi members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="gdi.html">gdi</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="http">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle http members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="http.html">http</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="performance">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle performance members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="performance.html">performance</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="plman">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle plman members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="plman.html">plman</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="utils">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle utils members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="utils.html">utils</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="vis">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle vis members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="vis.html">vis</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="window">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle window members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="window.html">window</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="zip">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle zip members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="zip.html">zip</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div></div><div class="nav-group"><div class="nav-title">Classes</div><div class="nav-page-tree" data-nav-root="ActiveXObject">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ActiveXObject members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ActiveXObject.html">ActiveXObject</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BinaryReader">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle BinaryReader members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="BinaryReader.html">BinaryReader</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BinaryWriter">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle BinaryWriter members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="BinaryWriter.html">BinaryWriter</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BroadcastChannel">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle BroadcastChannel members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="BroadcastChannel.html">BroadcastChannel</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ButtonObject">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ButtonObject members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ButtonObject.html">ButtonObject</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ContextMenuManager">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ContextMenuManager members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ContextMenuManager.html">ContextMenuManager</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DBitmap">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DBitmap members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DBitmap.html">D2DBitmap</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DBrush">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DBrush members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DBrush.html">D2DBrush</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DCompileInfo">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DCompileInfo members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DCompileInfo.html">D2DCompileInfo</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DEffect">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DEffect members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DEffect.html">D2DEffect</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DFont">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DFont members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DFont.html">D2DFont</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DGraphics">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DGraphics members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DGraphics.html">D2DGraphics</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DStrokeStyle">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DStrokeStyle members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DStrokeStyle.html">D2DStrokeStyle</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DTextLayout">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DTextLayout members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DTextLayout.html">D2DTextLayout</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="DriveInfo">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle DriveInfo members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="DriveInfo.html">DriveInfo</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="DropTargetAction">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle DropTargetAction members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="DropTargetAction.html">DropTargetAction</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Enumerator">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Enumerator members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="Enumerator.html">Enumerator</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ErrorEvent">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ErrorEvent members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ErrorEvent.html">ErrorEvent</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Event">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Event members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="Event.html">Event</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="EventTarget">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle EventTarget members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="EventTarget.html">EventTarget</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbAudioChunk">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbAudioChunk members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbAudioChunk.html">FbAudioChunk</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbFileInfo">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbFileInfo members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbFileInfo.html">FbFileInfo</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbMetadbHandle">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbMetadbHandle members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbMetadbHandle.html">FbMetadbHandle</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbMetadbHandleList">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbMetadbHandleList members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbMetadbHandleList.html">FbMetadbHandleList</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlaybackQueueItem">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbPlaybackQueueItem members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbPlaybackQueueItem.html">FbPlaybackQueueItem</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlayingItemLocation">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbPlayingItemLocation members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbPlayingItemLocation.html">FbPlayingItemLocation</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlaylistRecycler">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbPlaylistRecycler members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbPlaylistRecycler.html">FbPlaylistRecycler</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbProfiler">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbProfiler members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbProfiler.html">FbProfiler</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbTitleFormat">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbTitleFormat members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbTitleFormat.html">FbTitleFormat</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbTooltip">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbTooltip members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbTooltip.html">FbTooltip</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbUiSelectionHolder">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbUiSelectionHolder members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbUiSelectionHolder.html">FbUiSelectionHolder</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbWindow">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbWindow members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbWindow.html">FbWindow</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiBitmap">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiBitmap members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiBitmap.html">GdiBitmap</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiBrush">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiBrush members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiBrush.html">GdiBrush</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiFont">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiFont members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiFont.html">GdiFont</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiGraphics">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiGraphics members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiGraphics.html">GdiGraphics</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiRawBitmap">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiRawBitmap members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiRawBitmap.html">GdiRawBitmap</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HtmlDocument">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle HtmlDocument members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="HtmlDocument.html">HtmlDocument</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HtmlNode">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle HtmlNode members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="HtmlNode.html">HtmlNode</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HttpTask">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle HttpTask members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="HttpTask.html">HttpTask</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MainMenuManager">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle MainMenuManager members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="MainMenuManager.html">MainMenuManager</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MenuObject">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle MenuObject members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="MenuObject.html">MenuObject</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MessageEvent">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle MessageEvent members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="MessageEvent.html">MessageEvent</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PanelObject">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle PanelObject members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="PanelObject.html">PanelObject</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PerformanceObserver">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle PerformanceObserver members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="PerformanceObserver.html">PerformanceObserver</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PerformanceObserverEntryList">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle PerformanceObserverEntryList members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="PerformanceObserverEntryList.html">PerformanceObserverEntryList</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PromiseRejectionEvent">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle PromiseRejectionEvent members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="PromiseRejectionEvent.html">PromiseRejectionEvent</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="RunResult">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle RunResult members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="RunResult.html">RunResult</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ScriptDialog">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ScriptDialog members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ScriptDialog.html">ScriptDialog</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="SQLiteDatabase">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle SQLiteDatabase members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="SQLiteDatabase.html">SQLiteDatabase</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="SQLiteStatement">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle SQLiteStatement members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="SQLiteStatement.html">SQLiteStatement</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="TextReader">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle TextReader members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="TextReader.html">TextReader</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="TextWriter">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle TextWriter members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="TextWriter.html">TextWriter</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ThemeManager">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ThemeManager members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ThemeManager.html">ThemeManager</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Visualization">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Visualization members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="Visualization.html">Visualization</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Worker">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Worker members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="Worker.html">Worker</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="WorkerGlobalScope">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle WorkerGlobalScope members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="WorkerGlobalScope.html">WorkerGlobalScope</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ZipArchive">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ZipArchive members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ZipArchive.html">ZipArchive</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ZipTask">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ZipTask members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ZipTask.html">ZipTask</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div></div><div class="nav-group"><div class="nav-title">Modules</div><div class="nav-page-tree" data-nav-root="module:Callbacks">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Callbacks members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Callbacks.html">Callbacks</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Codepages">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Codepages members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Codepages.html">Codepages</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Effects">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Effects members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Effects.html">Effects</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><a class="nav-link" href="module-ESModules.html">ESModules</a><div class="nav-page-tree" data-nav-root="module:Flags">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Flags members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Flags.html">Flags</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Helpers">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Helpers members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Helpers.html">Helpers</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Matrix">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Matrix members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Matrix.html">Matrix</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><a class="nav-link" href="module-TitleFormatting.html">TitleFormatting</a><a class="nav-link" href="module-Visualizations.html">Visualizations</a><a class="nav-link" href="module-WebAssembly.html">WebAssembly</a></div>
+            <div class="nav-group"><div class="nav-title">Tools</div><a class="nav-link " href="audit.html">Documentation audit</a></div>
+        </nav></aside>
+    <main class="content">
+        <div class="page-top"><a href="index.html">Documentation</a><span>/</span><b>Source example</b></div>
+        <header class="source-header">
+            <div class="eyebrow">Example source</div>
+            <h1>samples/worker/03. Fractal Renderer.js</h1>
+            <div class="source-references"><b>Referenced by:</b><a href="Worker.html#Worker">Worker</a></div>
+        </header>
+        <pre class="source-code" data-language="js"><code><span class="tok-string">&#39;use strict&#39;</span>;
+
+<span class="tok-comment">// Worker sample 3: Fractal Renderer</span>
+<span class="tok-comment">// Demonstrates: CPU-bound Worker work, stable local pan/zoom preview,</span>
+<span class="tok-comment">// settled-view rendering, stale-frame rejection and transferable bitmap frames.</span>
+<span class="tok-comment">// The in-panel Renderer switch recreates the Worker so the same gdi.* facade can be</span>
+<span class="tok-comment">// compared in GDI+ and Direct2D modes.</span>
+<span class="tok-keyword">let</span> drawMode = <span class="tok-number">1</span>;
+window.DrawMode = drawMode;
+
+<span class="tok-keyword">const</span> DT_LEFT = <span class="tok-number">0x0000</span>;
+<span class="tok-keyword">const</span> DT_CENTER = <span class="tok-number">0x0001</span>;
+<span class="tok-keyword">const</span> DT_VCENTER = <span class="tok-number">0x0004</span>;
+<span class="tok-keyword">const</span> DT_SINGLELINE = <span class="tok-number">0x0020</span>;
+<span class="tok-keyword">const</span> DT_NOPREFIX = <span class="tok-number">0x0800</span>;
+
+<span class="tok-keyword">const</span> VIEW_DEBOUNCE_MS = <span class="tok-number">80</span>;
+<span class="tok-keyword">const</span> MAX_ITERATIONS = <span class="tok-number">220</span>;
+<span class="tok-keyword">const</span> PREVIEW_INTERPOLATION = <span class="tok-number">2</span>; <span class="tok-comment">// InterpolationMode.HighQuality</span>
+<span class="tok-keyword">let</span> INFO_FONT = gdi.Font(<span class="tok-string">&#39;Segoe UI&#39;</span>, <span class="tok-number">13</span>);
+<span class="tok-keyword">let</span> switchingRenderer = <span class="tok-literal">false</span>;
+<span class="tok-keyword">const</span> DEFAULT_VIEW = { centerX: -<span class="tok-number">0.65</span>, centerY: <span class="tok-number">0.0</span>, scale: <span class="tok-number">2.8</span> };
+
+<span class="tok-keyword">let</span> frame = <span class="tok-literal">null</span>;
+<span class="tok-keyword">let</span> frameView = <span class="tok-literal">null</span>;
+<span class="tok-keyword">let</span> previewFrame = <span class="tok-literal">null</span>;
+<span class="tok-keyword">let</span> previewView = <span class="tok-literal">null</span>;
+<span class="tok-keyword">let</span> previewActive = <span class="tok-literal">false</span>;
+<span class="tok-keyword">let</span> view = { ...DEFAULT_VIEW };
+<span class="tok-keyword">let</span> viewId = <span class="tok-number">0</span>;
+<span class="tok-keyword">let</span> viewDirty = <span class="tok-literal">true</span>;
+<span class="tok-keyword">let</span> mouseX = <span class="tok-number">0</span>;
+<span class="tok-keyword">let</span> mouseY = <span class="tok-number">0</span>;
+<span class="tok-keyword">let</span> drag = <span class="tok-literal">null</span>;
+<span class="tok-keyword">let</span> wheelActive = <span class="tok-literal">false</span>;
+<span class="tok-keyword">let</span> sendTimer = <span class="tok-number">0</span>;
+
+<span class="tok-keyword">const</span> workerSource = String.raw<span class="tok-string">`
+&#39;use strict&#39;;
+
+function getPalette(maxIterations) {
+    const palette = new Uint32Array(maxIterations + 1);
+    for (let iteration = 0; iteration &lt; maxIterations; ++iteration) {
+        const t = iteration / maxIterations;
+        const r = Math.floor(255 * Math.min(1, 9 * (1 - t) * t * t * t));
+        const g = Math.floor(255 * Math.min(1, 15 * (1 - t) * (1 - t) * t * t));
+        const b = Math.floor(255 * Math.min(1, 8.5 * (1 - t) * (1 - t) * (1 - t) * t));
+        palette[iteration] = (0xFF000000 | (r &lt;&lt; 16) | (g &lt;&lt; 8) | b) &gt;&gt;&gt; 0;
+    }
+    palette[maxIterations] = 0xFF0C0808;
+    return palette;
+}
+
+const palettes = new Map();
+
+function paletteFor(maxIterations) {
+    let palette = palettes.get(maxIterations);
+    if (!palette) {
+        palette = getPalette(maxIterations);
+        palettes.set(maxIterations, palette);
+    }
+    return palette;
+}
+
+function createRenderJob(width, height, centerX, centerY, scale, maxIterations) {
+    const pixels = new Uint8Array(width * height * 4);
+    return {
+        width,
+        height,
+        centerX,
+        centerY,
+        scale,
+        maxIterations,
+        pixels,
+        pixel32: new Uint32Array(pixels.buffer),
+        palette: paletteFor(maxIterations),
+        xStep: scale * (width / Math.max(1, height)) / width,
+        yStep: scale / height,
+        left: centerX - scale * (width / Math.max(1, height)) * 0.5,
+        top: centerY - scale * 0.5,
+        y: 0
+    };
+}
+
+function renderRow(job, y) {
+    const cy = job.top + y * job.yStep;
+    const row = y * job.width;
+
+    for (let x = 0; x &lt; job.width; ++x) {
+        const cx = job.left + x * job.xStep;
+        const xm = cx - 0.25;
+        const q = xm * xm + cy * cy;
+        let iteration = job.maxIterations;
+
+        // Main cardioid and period-2 bulb are known to be inside the set.
+        if (q * (q + xm) &gt; 0.25 * cy * cy &amp;&amp; (cx + 1) * (cx + 1) + cy * cy &gt; 0.0625) {
+            let zx = 0;
+            let zy = 0;
+            let zx2 = 0;
+            let zy2 = 0;
+            iteration = 0;
+
+            while (zx2 + zy2 &lt;= 4 &amp;&amp; iteration &lt; job.maxIterations) {
+                zy = 2 * zx * zy + cy;
+                zx = zx2 - zy2 + cx;
+                zx2 = zx * zx;
+                zy2 = zy * zy;
+                ++iteration;
+            }
+        }
+
+        job.pixel32[row + x] = job.palette[iteration];
+    }
+}
+
+function finishBitmap(job) {
+    // In DrawMode 0 this is a GdiBitmap; in DrawMode 1 the same gdi.* call
+    // is routed to the Worker&#39;s Direct2D backend and returns a D2DBitmap.
+    return gdi.CreateImageFromPixelData(job.pixels, job.width, job.height, &#39;bgra32&#39;);
+}
+
+function renderBitmap(width, height, centerX, centerY, scale, maxIterations) {
+    const job = createRenderJob(width, height, centerX, centerY, scale, maxIterations);
+    for (; job.y &lt; job.height; ++job.y) renderRow(job, job.y);
+    return finishBitmap(job);
+}
+
+onmessage = function (event) {
+    const current = event.data;
+    const bitmap = renderBitmap(
+        current.width,
+        current.height,
+        current.centerX,
+        current.centerY,
+        current.scale,
+        current.maxIterations
+    );
+
+    if (bitmap) {
+        postMessage({
+            viewId: current.viewId,
+            width: current.width,
+            height: current.height,
+            centerX: current.centerX,
+            centerY: current.centerY,
+            scale: current.scale,
+            bitmap
+        }, [bitmap]);
+    }
+};
+`</span>;
+
+<span class="tok-keyword">let</span> worker = <span class="tok-literal">null</span>;
+
+<span class="tok-keyword">function</span> startWorker() {
+    switchingRenderer = <span class="tok-literal">true</span>;
+    <span class="tok-keyword">if</span> (worker) worker.terminate();
+
+    frame = <span class="tok-literal">null</span>;
+    frameView = <span class="tok-literal">null</span>;
+    previewFrame = <span class="tok-literal">null</span>;
+    previewView = <span class="tok-literal">null</span>;
+    previewActive = <span class="tok-literal">false</span>;
+    wheelActive = <span class="tok-literal">false</span>;
+    <span class="tok-keyword">if</span> (sendTimer) {
+        clearTimeout(sendTimer);
+        sendTimer = <span class="tok-number">0</span>;
+    }
+
+    <span class="tok-keyword">try</span> {
+        window.DrawMode = drawMode;
+        INFO_FONT = gdi.Font(<span class="tok-string">&#39;Segoe UI&#39;</span>, <span class="tok-number">13</span>);
+    } <span class="tok-keyword">finally</span> {
+        switchingRenderer = <span class="tok-literal">false</span>;
+    }
+
+    <span class="tok-keyword">const</span> currentWorker = <span class="tok-keyword">new</span> Worker(workerSource, <span class="tok-string">&#39;fractal-renderer&#39;</span>);
+    worker = currentWorker;
+
+    currentWorker.onmessage = <span class="tok-keyword">function</span> (event) {
+        <span class="tok-keyword">const</span> data = event.data;
+        <span class="tok-keyword">if</span> (worker !== currentWorker || data.viewId !== viewId || drag || wheelActive) <span class="tok-keyword">return</span>;
+
+        frame = data.bitmap;
+        frameView = {
+            width: data.width,
+            height: data.height,
+            centerX: data.centerX,
+            centerY: data.centerY,
+            scale: data.scale
+        };
+        previewFrame = <span class="tok-literal">null</span>;
+        previewView = <span class="tok-literal">null</span>;
+        previewActive = <span class="tok-literal">false</span>;
+        window.Repaint();
+    };
+
+    currentWorker.onerror = <span class="tok-keyword">function</span> (event) {
+        <span class="tok-keyword">if</span> (worker === currentWorker) console.log(<span class="tok-string">`Worker error: ${event.message}`</span>);
+    };
+
+    invalidateView();
+    sendView();
+    window.Repaint();
+}
+
+<span class="tok-keyword">function</span> invalidateView() {
+    ++viewId;
+    viewDirty = <span class="tok-literal">true</span>;
+}
+
+<span class="tok-keyword">function</span> sendView() {
+    sendTimer = <span class="tok-number">0</span>;
+    <span class="tok-keyword">if</span> (!viewDirty || window.Width &lt;= <span class="tok-number">0</span> || window.Height &lt;= <span class="tok-number">0</span> || !worker) <span class="tok-keyword">return</span>;
+
+    viewDirty = <span class="tok-literal">false</span>;
+    worker.postMessage({
+        type: <span class="tok-string">&#39;render&#39;</span>,
+        viewId,
+        width: window.Width,
+        height: window.Height,
+        centerX: view.centerX,
+        centerY: view.centerY,
+        scale: view.scale,
+        maxIterations: MAX_ITERATIONS
+    });
+}
+
+<span class="tok-keyword">function</span> queueView() {
+    <span class="tok-keyword">if</span> (sendTimer) clearTimeout(sendTimer);
+    sendTimer = setTimeout(<span class="tok-keyword">function</span> () {
+        sendTimer = <span class="tok-number">0</span>;
+        wheelActive = <span class="tok-literal">false</span>;
+        <span class="tok-keyword">if</span> (!drag) sendView();
+    }, VIEW_DEBOUNCE_MS);
+}
+
+<span class="tok-keyword">function</span> flushView() {
+    <span class="tok-keyword">if</span> (sendTimer) {
+        clearTimeout(sendTimer);
+        sendTimer = <span class="tok-number">0</span>;
+    }
+    wheelActive = <span class="tok-literal">false</span>;
+    sendView();
+}
+
+<span class="tok-keyword">function</span> screenToWorld(x, y, currentView = view) {
+    <span class="tok-keyword">const</span> width = Math.max(<span class="tok-number">1</span>, window.Width);
+    <span class="tok-keyword">const</span> height = Math.max(<span class="tok-number">1</span>, window.Height);
+    <span class="tok-keyword">const</span> aspect = width / height;
+    <span class="tok-keyword">return</span> {
+        x: currentView.centerX + (x / width - <span class="tok-number">0.5</span>) * currentView.scale * aspect,
+        y: currentView.centerY + (y / height - <span class="tok-number">0.5</span>) * currentView.scale
+    };
+}
+
+<span class="tok-keyword">function</span> frameSlice(sourceView) {
+    <span class="tok-keyword">if</span> (!sourceView || window.Width &lt;= <span class="tok-number">0</span> || window.Height &lt;= <span class="tok-number">0</span>) <span class="tok-keyword">return</span> <span class="tok-literal">null</span>;
+
+    <span class="tok-keyword">const</span> viewAspect = window.Width / window.Height;
+    <span class="tok-keyword">const</span> viewWorldW = view.scale * viewAspect;
+    <span class="tok-keyword">const</span> viewLeft = view.centerX - viewWorldW * <span class="tok-number">0.5</span>;
+    <span class="tok-keyword">const</span> viewTop = view.centerY - view.scale * <span class="tok-number">0.5</span>;
+    <span class="tok-keyword">const</span> viewRight = viewLeft + viewWorldW;
+    <span class="tok-keyword">const</span> viewBottom = viewTop + view.scale;
+
+    <span class="tok-keyword">const</span> frameAspect = sourceView.width / Math.max(<span class="tok-number">1</span>, sourceView.height);
+    <span class="tok-keyword">const</span> frameWorldW = sourceView.scale * frameAspect;
+    <span class="tok-keyword">const</span> frameLeft = sourceView.centerX - frameWorldW * <span class="tok-number">0.5</span>;
+    <span class="tok-keyword">const</span> frameTop = sourceView.centerY - sourceView.scale * <span class="tok-number">0.5</span>;
+    <span class="tok-keyword">const</span> frameRight = frameLeft + frameWorldW;
+    <span class="tok-keyword">const</span> frameBottom = frameTop + sourceView.scale;
+
+    <span class="tok-keyword">const</span> left = Math.max(viewLeft, frameLeft);
+    <span class="tok-keyword">const</span> top = Math.max(viewTop, frameTop);
+    <span class="tok-keyword">const</span> right = Math.min(viewRight, frameRight);
+    <span class="tok-keyword">const</span> bottom = Math.min(viewBottom, frameBottom);
+    <span class="tok-keyword">if</span> (right &lt;= left || bottom &lt;= top) <span class="tok-keyword">return</span> <span class="tok-literal">null</span>;
+
+    <span class="tok-keyword">return</span> {
+        sx: (left - frameLeft) / frameWorldW * sourceView.width,
+        sy: (top - frameTop) / sourceView.scale * sourceView.height,
+        sw: (right - left) / frameWorldW * sourceView.width,
+        sh: (bottom - top) / sourceView.scale * sourceView.height,
+        dx: (left - viewLeft) / viewWorldW * window.Width,
+        dy: (top - viewTop) / view.scale * window.Height,
+        dw: (right - left) / viewWorldW * window.Width,
+        dh: (bottom - top) / view.scale * window.Height
+    };
+}
+
+<span class="tok-keyword">function</span> beginPreview() {
+    <span class="tok-keyword">if</span> (previewActive) <span class="tok-keyword">return</span>;
+    previewFrame = frame;
+    previewView = frameView;
+    previewActive = !!previewFrame;
+}
+
+<span class="tok-keyword">function</span> on_size() {
+    beginPreview();
+    invalidateView();
+    window.Repaint();
+    queueView();
+}
+
+<span class="tok-keyword">function</span> on_mouse_move(x, y) {
+    mouseX = x;
+    mouseY = y;
+
+    <span class="tok-keyword">if</span> (!drag || window.Width &lt;= <span class="tok-number">0</span> || window.Height &lt;= <span class="tok-number">0</span>) <span class="tok-keyword">return</span>;
+
+    <span class="tok-keyword">const</span> aspect = window.Width / Math.max(<span class="tok-number">1</span>, window.Height);
+    view.centerX = drag.centerX - (x - drag.x) / window.Width * drag.scale * aspect;
+    view.centerY = drag.centerY - (y - drag.y) / window.Height * drag.scale;
+
+    invalidateView();
+
+    <span class="tok-comment">// Interaction is immediate and uses one stable completed bitmap for the</span>
+    <span class="tok-comment">// entire drag. The Worker is not fed intermediate drag positions.</span>
+    window.Repaint();
+}
+
+<span class="tok-keyword">const</span> RENDERER_GDI = { x: <span class="tok-number">82</span>, y: <span class="tok-number">8</span>, w: <span class="tok-number">46</span>, h: <span class="tok-number">26</span> };
+<span class="tok-keyword">const</span> RENDERER_D2D = { x: <span class="tok-number">132</span>, y: <span class="tok-number">8</span>, w: <span class="tok-number">52</span>, h: <span class="tok-number">26</span> };
+
+<span class="tok-keyword">function</span> contains(rect, x, y) {
+    <span class="tok-keyword">return</span> x &gt;= rect.x &amp;&amp; x &lt; rect.x + rect.w &amp;&amp; y &gt;= rect.y &amp;&amp; y &lt; rect.y + rect.h;
+}
+
+<span class="tok-keyword">function</span> on_mouse_lbtn_down(x, y) {
+    <span class="tok-keyword">if</span> (contains(RENDERER_GDI, x, y) || contains(RENDERER_D2D, x, y)) <span class="tok-keyword">return</span>;
+
+    mouseX = x;
+    mouseY = y;
+    beginPreview();
+    drag = {
+        x,
+        y,
+        centerX: view.centerX,
+        centerY: view.centerY,
+        scale: view.scale
+    };
+}
+
+<span class="tok-keyword">function</span> on_mouse_lbtn_up(x, y) {
+    <span class="tok-keyword">if</span> (contains(RENDERER_GDI, x, y) || contains(RENDERER_D2D, x, y)) {
+        <span class="tok-keyword">const</span> nextMode = contains(RENDERER_D2D, x, y) ? <span class="tok-number">1</span> : <span class="tok-number">0</span>;
+        drag = <span class="tok-literal">null</span>;
+        <span class="tok-keyword">if</span> (nextMode !== drawMode) {
+            <span class="tok-keyword">if</span> (sendTimer) {
+                clearTimeout(sendTimer);
+                sendTimer = <span class="tok-number">0</span>;
+            }
+            drawMode = nextMode;
+            startWorker();
+        }
+        <span class="tok-keyword">return</span>;
+    }
+
+    <span class="tok-keyword">if</span> (!drag) <span class="tok-keyword">return</span>;
+    drag = <span class="tok-literal">null</span>;
+    <span class="tok-keyword">if</span> (viewDirty) flushView();
+}
+
+<span class="tok-keyword">function</span> on_mouse_wheel(step) {
+    <span class="tok-keyword">if</span> (window.Width &lt;= <span class="tok-number">0</span> || window.Height &lt;= <span class="tok-number">0</span> || !step) <span class="tok-keyword">return</span>;
+
+    <span class="tok-keyword">if</span> (!wheelActive) beginPreview();
+
+    <span class="tok-keyword">const</span> before = screenToWorld(mouseX, mouseY);
+    <span class="tok-keyword">const</span> factor = Math.pow(<span class="tok-number">0.82</span>, step);
+    view.scale = Math.max(<span class="tok-number">1e-12</span>, Math.min(<span class="tok-number">4.0</span>, view.scale * factor));
+    <span class="tok-keyword">const</span> after = screenToWorld(mouseX, mouseY);
+    view.centerX += before.x - after.x;
+    view.centerY += before.y - after.y;
+
+    wheelActive = <span class="tok-literal">true</span>;
+    invalidateView();
+
+    <span class="tok-comment">// Zoom one stable completed frame locally for the whole wheel burst.</span>
+    <span class="tok-comment">// Only the final viewport is rendered after the burst settles.</span>
+    window.Repaint();
+    queueView();
+}
+
+<span class="tok-keyword">function</span> on_mouse_rbtn_up() {
+    beginPreview();
+    view = { ...DEFAULT_VIEW };
+    drag = <span class="tok-literal">null</span>;
+    wheelActive = <span class="tok-literal">false</span>;
+    invalidateView();
+    window.Repaint();
+    flushView();
+    <span class="tok-keyword">return</span> <span class="tok-literal">true</span>;
+}
+
+<span class="tok-keyword">function</span> drawChoice(gr, rect, text, selected) {
+    gr.FillSolidRect(rect.x, rect.y, rect.w, rect.h, selected ? <span class="tok-number">0xFF355D7A</span> : <span class="tok-number">0xFF20262E</span>);
+    gr.DrawText(text, INFO_FONT, selected ? <span class="tok-number">0xFFFFFFFF</span> : <span class="tok-number">0xFFB7C1CB</span>,
+        rect.x, rect.y, rect.w, rect.h, DT_CENTER | DT_VCENTER | DT_SINGLELINE | DT_NOPREFIX);
+}
+
+<span class="tok-keyword">function</span> on_paint(gr) {
+    gr.FillSolidRect(<span class="tok-number">0</span>, <span class="tok-number">0</span>, window.Width, window.Height, <span class="tok-number">0xFF101014</span>);
+    <span class="tok-keyword">if</span> (switchingRenderer) <span class="tok-keyword">return</span>;
+    <span class="tok-keyword">const</span> shownFrame = previewActive &amp;&amp; previewFrame ? previewFrame : frame;
+    <span class="tok-keyword">const</span> shownView = previewActive &amp;&amp; previewFrame ? previewView : frameView;
+    <span class="tok-keyword">if</span> (shownFrame) {
+        <span class="tok-keyword">const</span> slice = frameSlice(shownView);
+        <span class="tok-keyword">if</span> (slice) {
+            gr.SetInterpolationMode(PREVIEW_INTERPOLATION);
+            gr.DrawImage(shownFrame, slice.dx, slice.dy, slice.dw, slice.dh, slice.sx, slice.sy, slice.sw, slice.sh);
+        }
+    }
+
+    gr.FillSolidRect(<span class="tok-number">8</span>, <span class="tok-number">8</span>, Math.max(<span class="tok-number">1</span>, Math.min(window.Width - <span class="tok-number">16</span>, <span class="tok-number">520</span>)), <span class="tok-number">26</span>, <span class="tok-number">0xC0101318</span>);
+    gr.DrawText(<span class="tok-string">&#39;Renderer:&#39;</span>, INFO_FONT, <span class="tok-number">0xFFB7C1CB</span>, <span class="tok-number">14</span>, <span class="tok-number">8</span>, <span class="tok-number">66</span>, <span class="tok-number">26</span>,
+        DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_NOPREFIX);
+    drawChoice(gr, RENDERER_GDI, <span class="tok-string">&#39;GDI&#39;</span>, drawMode === <span class="tok-number">0</span>);
+    drawChoice(gr, RENDERER_D2D, <span class="tok-string">&#39;D2D&#39;</span>, drawMode === <span class="tok-number">1</span>);
+    gr.DrawText(<span class="tok-string">&#39;Wheel: zoom   Drag: pan   Right click: reset&#39;</span>, INFO_FONT, <span class="tok-number">0xFFE8EDF2</span>,
+        <span class="tok-number">196</span>, <span class="tok-number">8</span>, Math.max(<span class="tok-number">1</span>, window.Width - <span class="tok-number">210</span>), <span class="tok-number">26</span>, DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_NOPREFIX);
+}
+
+startWorker();
+</code></pre><footer class="page-footer"><a href="index.html">JSplitter API</a><a href="#top">Back to top ↑</a></footer></main>
+    <script src="assets/app.js"></script>
+</body>
+</html>

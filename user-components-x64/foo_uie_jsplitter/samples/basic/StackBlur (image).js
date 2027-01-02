@@ -13,8 +13,7 @@ let wh = 0;
 StackBlur(radius);
 
 function StackBlur(radius) {
-    blur_img = img.Clone(0, 0, img.Width, img.Height);
-    blur_img.StackBlur(radius);
+    blur_img = img.StackBlurNew(radius);
 }
 
 function on_paint(gr) {

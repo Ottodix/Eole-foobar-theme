@@ -4,29 +4,27 @@
         <meta http-equiv="x-ua-compatible" content="IE=8"/>
         <link rel="stylesheet" type="text/css" href="styles10.css">
         <style type="text/css">
-			body{padding:0;margin:0}
-            .cnt { font:caption; padding: 10px 25px; word-wrap: break-word; white-space: pre-wrap; } 
-			#btn_container {
-				padding:10px; background:#e5e5e5;
-				border-top:1px solid #d0d0d0;
-				position:absolute; bottom:0;left:0;right:0;
-				text-align:center;
-			}
-			#div_text{ padding-top:10px; padding-bottom:20px; 
+            html, body { margin: 0; padding: 0; overflow: hidden; font: caption; }
+            #content { width: 30em; overflow: auto; word-wrap: break-word; }
+            .cnt { padding: .8em 2em; white-space: pre-wrap; line-height: 1.4; }
+			#div_text{ padding-top:1em; padding-bottom:1.5em;
 				background: #ffffff; /* Old browsers */
 				background: -moz-linear-gradient(top,  #ffffff 0%, #f0f0f0 100%); /* FF3.6-15 */
 				background: -webkit-linear-gradient(top,  #ffffff 0%,#f0f0f0 100%); /* Chrome10-25,Safari5.1-6 */
 				background: linear-gradient(to bottom,  #ffffff 0%,#f0f0f0 100%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
 				filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#f0f0f0',GradientType=0 ); /* IE6-9 */
-			}			
-            .button_ok { display:inline-block; } 
-            .button_cancel { display:inline-block; } 
+			}
+            #btn_container { padding: .6em; background: #e5e5e5; border-top: 1px solid #d0d0d0; text-align: center; }
+            #btn_container button {
+                width: auto; min-width: 6em; max-width: 95%; white-space: normal;
+                border-width: 1px; margin: .3em; padding: .45em 1em; line-height: 1.3;
+            }
         </style>
         <title></title>
     </head>
     <body>
-        <div id="div_text" class="cnt"></div>
-		<div id="btn_container"> 
+        <div id="content"><div id="div_text" class="cnt"></div></div>
+		<div id="btn_container">
 			<button id="btn_ok" class="button">Yes</button>	
 		</div>		
         <script>   
@@ -56,17 +54,28 @@
 					window.document.activeElement.onclick();
 				}
 			};
-            // main script
-            var window_w = 358;
-            window_h = 120 + window.div_text.offsetHeight + window.btn_container.offsetHeight;
-            if (window_w < window_h + 50) window_w += 50;
-            window.resizeTo(window_w, window_h);
             window.btn_ok.onclick = function () {
                 callback_fn && callback_fn("ok", true);
                 close_window();
             };
-            window.document.body.focus();
-            window.btn_ok.focus();
+            window.onload = function () {
+                var content = document.getElementById("content");
+                var buttons = document.getElementById("btn_container");
+                var viewport = document.documentElement;
+                var width = Math.min(content.offsetWidth, screen.availWidth);
+                content.style.width = "auto";
+                var height = Math.min(screen.availHeight, width);
+                window.resizeTo(width, height);
+                height += content.offsetHeight + buttons.offsetHeight - viewport.clientHeight + 1;
+                window.resizeTo(width, Math.min(screen.availHeight, height));
+                function fitContent() {
+                    content.style.maxHeight = Math.max(0, viewport.clientHeight - buttons.offsetHeight) + "px";
+                }
+                window.onresize = fitContent;
+                fitContent();
+                window.document.body.focus();
+                window.btn_ok.focus();
+            };
         </script>
     </body>
 </html>

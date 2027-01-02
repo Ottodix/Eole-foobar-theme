@@ -1,5 +1,4 @@
 ﻿'use strict';
-//29/10/24
 
 function _text(mode, x, y, w, h) {
 	this.size = () => {
@@ -12,11 +11,6 @@ function _text(mode, x, y, w, h) {
 	}
 
 	this.paint = (gr) => {
-		if (this.mode === 'lastfm_bio' && !lastfm.api_key.value.length) {
-			gr.GdiDrawText('No API key found. Add it using R. Click.', panel.fonts.normal, panel.colours.text, this.x, this.y + _scale(12), this.w, panel.row_height, LEFT);
-			return;
-		}
-
 		for (let i = 0; i < Math.min(this.rows, this.lines.length); i++) {
 			if (this.mode == 'text_reader' && this.properties.fixed.enabled) {
 				gr.GdiDrawText(this.lines[i + this.offset], panel.fonts.fixed, panel.colours.text, this.x, this.y + _scale(12) + (i * panel.row_height) + Math.floor(panel.row_height / 2), this.w, panel.row_height, LEFT);
@@ -32,43 +26,15 @@ function _text(mode, x, y, w, h) {
 		let temp_artist;
 		if (panel.metadb) {
 			switch (this.mode) {
-			case 'allmusic':
-				temp_artist = panel.tf('%album artist%');
-				const temp_album = panel.tf('%album%');
-				if (this.artist == temp_artist && this.album == temp_album) {
-					return;
-				}
-				this.artist = temp_artist;
-				this.album = temp_album;
-				this.filename = _artistFolder(this.artist) + 'allmusic.' + _fbSanitise(this.album) + '.txt';
-				this.content = '';
-				this.allmusic_url = false;
-				if (_isFile(this.filename)) {
-					this.content = _.trim(_open(this.filename));
-					// content is static so only check for updates if no review found previously
-					if (!this.content.length && _fileExpired(this.filename, ONE_DAY)) {
-						this.get();
-					}
-				} else {
-					this.get();
-				}
-				break;
 			case 'lastfm_bio':
 				temp_artist = panel.tf(DEFAULT_ARTIST);
 				if (this.artist == temp_artist) {
 					return;
 				}
 				this.artist = temp_artist;
-				this.content = '';
-				this.filename = _artistFolder(this.artist) + 'lastfm.artist.getInfo.' + this.langs[this.properties.lang.value] + '.json';
-				if (_isFile(this.filename)) {
-					this.content = _stripTags(_.get(_jsonParseFile(this.filename), 'artist.bio.content', '')).replace('Read more on Last.fm. User-contributed text is available under the Creative Commons By-SA License; additional terms may apply.', '');
-					if (_fileExpired(this.filename, ONE_DAY)) {
-						this.get();
-					}
-				} else {
-					this.get();
-				}
+				this.filename = _artistFolder(this.artist) + 'lastfm.bio.' + this.langs[this.properties.lang.value] + '.txt';
+				this.content = _open(this.filename);
+				if (!this.content || _fileExpired(this.filename, ONE_DAY)) this.get();
 				break;
 			case 'text_reader':
 				const temp_filename = panel.tf(this.properties.filename_tf.value);
@@ -143,11 +109,6 @@ function _text(mode, x, y, w, h) {
 
 	this.rbtn_up = (x, y) => {
 		switch (this.mode) {
-		case 'allmusic':
-			this.cb = _getClipboardData();
-			panel.m.AppendMenuItem(panel.metadb && _.isString(this.cb) && _tagged(this.artist) && _tagged(this.album) ? MF_STRING : MF_GRAYED, 1000, 'Paste text from clipboard');
-			panel.m.AppendMenuSeparator();
-			break;
 		case 'lastfm_bio':
 			panel.m.AppendMenuItem(panel.metadb ? MF_STRING : MF_GRAYED, 1100, 'Force update');
 			panel.m.AppendMenuSeparator();
@@ -156,8 +117,6 @@ function _text(mode, x, y, w, h) {
 			});
 			panel.s10.CheckMenuRadioItem(1110, 1121, this.properties.lang.value + 1110);
 			panel.s10.AppendTo(panel.m, MF_STRING, 'Last.fm language');
-			panel.m.AppendMenuSeparator();
-			panel.m.AppendMenuItem(MF_STRING, 1199, 'Last.fm API key');
 			panel.m.AppendMenuSeparator();
 			break;
 		case 'text_reader':
@@ -177,11 +136,6 @@ function _text(mode, x, y, w, h) {
 
 	this.rbtn_up_done = (idx) => {
 		switch (idx) {
-		case 1000:
-			_save(this.filename, this.cb);
-			this.artist = '';
-			panel.item_focus_change();
-			break;
 		case 1100:
 			this.get();
 			break;
@@ -200,10 +154,6 @@ function _text(mode, x, y, w, h) {
 			this.properties.lang.value = idx - 1110;
 			this.artist = '';
 			panel.item_focus_change();
-			break;
-		case 1199:
-			lastfm.api_key.value = utils.InputBox(window.ID, 'On the 31st August 2024, it was noticed that the Last.fm API key supplied for many years has been blocked for excessive usage.\nYou can get one from this link:\n\nhttps://www.last.fm/api/account/create\n\nInput your own API key:', 'Last.fm API key', lastfm.api_key.value, false);
-			window.Reload();
 			break;
 		case 1200:
 			this.filename = '';
@@ -262,8 +212,6 @@ function _text(mode, x, y, w, h) {
 
 	this.header_text = () => {
 		switch (this.mode) {
-		case 'allmusic':
-			return panel.tf('%album artist%[ - %album%]');
 		case 'lastfm_bio':
 			return this.artist;
 		case 'text_reader':
@@ -271,168 +219,36 @@ function _text(mode, x, y, w, h) {
 		}
 	}
 
-	this.reset = function () {
-		this.text = this.artist = this.album = this.filename = '';
-	}
-
 	this.init = () => {
 		switch (this.mode) {
-		case 'allmusic':
-			this.get = function () {
-				var url;
-
-				if (this.review_url.length) {
-					url = this.review_url;
-				} else {
-					if (!_tagged(this.artist) || !_tagged(this.album))
-						return;
-
-					if (this.artist.toLowerCase() == 'various artists') {
-						url = this.search_base + encodeURIComponent(this.album);
-					} else {
-						url = this.search_base + encodeURIComponent(this.artist + ' ' + this.album);
-					}
-
-					if (this.history[url])
-						return;
-
-					this.history[url] = true;
-				}
-
-				var task_id = utils.HTTPRequestAsync(0, url, this.headers);
-				this.filenames[task_id] = this.filename;
-			}
-
-			this.http_request_done = function (id, success, response_text) {
-				var filename = this.filenames[id];
-
-				if (!filename)
-					return;
-
-				if (!success) {
-					console.log(N, response_text);
-					return;
-				}
-
-				if (this.review_url.length) {
-					this.review_url = '';
-					var content = this.parse_review(response_text);
-
-					if (content.length) {
-						console.log(N, 'A review was found and saved.');
-						_save(filename, content);
-						this.reset();
-						this.metadb_changed();
-					} else {
-						console.log(N, 'No review was found on the page for this album.');
-					}
-				} else {
-					this.parse_search_results(response_text);
-				}
-			}
-
-			this.parse_review = function (response_text) {
-				if (response_text.length == 0)
-					return '';
-
-				var p = _.first(_getElementsByTagName(response_text, 'p'));
-
-				if (typeof p == 'object')
-					return p.innerText;
-
-				return '';
-			}
-
-			this.parse_search_results = function (response_text) {
+		case 'lastfm_bio':
+			this.pending = new Set();
+			this.get = async () => {
+				const filename = this.filename;
+				if (!_tagged(this.artist) || !filename || this.pending.has(filename)) return;
+				this.pending.add(filename);
 				try {
-					this.review_url = '';
+					const page = await lastfmWeb.page(this.artist, 'wiki', this.langs[this.properties.lang.value]);
+					const wiki = page.querySelector('.wiki-content');
+					if (!wiki) return;
 
-					_(_getElementsByTagName(response_text, 'div'))
-						.filter({className : 'info'})
-						.forEach((info_div) => {
-							var artist, album, url;
-							var divs = info_div.getElementsByTagName('div');
-
-							for (var i = 0; i < divs.length; i++) {
-								var div = divs[i];
-								var className = div.className;
-								var a = _firstElement(div, 'a');
-
-								if (typeof a == 'object') {
-									if (className == 'artist') {
-										artist = a.innerText;
-									} else if (className == 'title') {
-										album = a.innerText;
-										url = a.href + '/reviewAjax';
-									}
-								} else if (className == 'artist') {
-									artist = 'Various Artists';
-								}
-							}
-
-							if (this.is_match(artist, album)) {
-								this.review_url = url;
-								return false;
-							}
-						}, this);
-
-					if (this.review_url.length) {
-						console.log(N, 'A page was found for ' + _q(this.album) + '. Now checking for review...');
-						this.get();
-					} else {
-						console.log(N, 'A match could not be found for ' + _q(this.album));
+					// The native parser exposes textContent without visual paragraph breaks.
+					const paragraphs = wiki.querySelectorAll('p');
+					const content = Array.from(paragraphs.length ? paragraphs : [wiki], p =>
+						p.textContent.replace(/\s+/g, ' ').trim()).filter(Boolean).join('\n\n');
+					if (!content) return;
+					_save(filename, content);
+					if (filename === this.filename) {
+						this.content = content;
+						this.update();
+						window.Repaint();
 					}
 				} catch (e) {
-					console.log(N, 'Could not parse Allmusic server response.');
+					console.log(N, e.message);
+				} finally {
+					this.pending.delete(filename);
 				}
 			}
-
-			this.is_match = (artist, album) => {
-				if (!panel.metadb)
-					return false;
-
-				return this.tidy(artist) == this.tidy(this.artist) && this.tidy(album) == this.tidy(this.album);
-			}
-
-			this.tidy = (value) => {
-				return fb.TitleFormat('$replace($lower($ascii(' + _fbEscape(value) + ')), & ,, and ,)').EvalWithMetadb(panel.metadb);
-			}
-
-			this.headers = JSON.stringify({
-				'User-Agent' : 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:123.0) Gecko/20100101 Firefox/123.0',
-				'Referer' : 'https://allmusic.com',
-			});
-
-			this.filenames = {};
-			this.review_url = '';
-			this.search_base = 'https://www.allmusic.com/search/albums/';
-			this.history = {};
-
-			_createFolder(folders.data);
-			_createFolder(folders.artists);
-			break;
-		case 'lastfm_bio':
-			this.get = function () {
-				if (lastfm.api_key.value.length == 0 || !_tagged(this.artist))
-					return;
-
-				var url = lastfm.get_base_url() + '&method=artist.getInfo&autocorrect=1&lang=' + this.langs[this.properties.lang.value] + '&artist=' + encodeURIComponent(this.artist);
-				utils.DownloadFileAsync(url, this.filename);
-			}
-
-			this.download_file_done = function (path, success, error_text) {
-				if (success) {
-					this.reset();
-					this.metadb_changed();
-				} else {
-					console.log(N, error_text);
-				}
-			}
-
-			this.headers = JSON.stringify({
-				'User-Agent' : 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:123.0) Gecko/20100101 Firefox/123.0',
-				'Referer' : 'https://www.last.fm',
-			});
 
 			this.langs = ['en', 'de', 'es', 'fr', 'it', 'ja', 'pl', 'pt', 'ru', 'sv', 'tr', 'zh'];
 			this.properties.lang = new _p('2K3.TEXT.BIO.LANG', 0);
@@ -460,7 +276,6 @@ function _text(mode, x, y, w, h) {
 	this.offset = 0;
 	this.content = '';
 	this.artist = '';
-	this.album = '';
 	this.filename = '';
 
 	this.up_btn = new _sb(chars.up, this.x, this.y, _scale(12), _scale(12), () => { return this.offset > 0; }, () => { this.wheel(1); });

@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>ScriptDialog — JSplitter API</title>
+    <script>try { var mode = localStorage.getItem('jsplitter-docgen-theme'); if (mode === 'dark' || mode === 'light') document.documentElement.dataset.theme = mode; } catch (_) {}</script>
+    <link rel="stylesheet" href="assets/style.css">
+    <script defer src="assets/search-data.js"></script>
+    <script src="assets/sidebar.js"></script>
+    <noscript><style>.search-box { display: none; }</style></noscript>
+</head>
+<body id="top">
+    <aside class="sidebar">
+        <div class="brand-row">
+            <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#08776f"/><path d="M7 14v4m4.5-9v14M16 6v20m4.5-15v10M25 14v4" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>JSplitter <span>API</span></a>
+            <button class="theme" type="button" hidden aria-label="Change color theme"></button>
+            <button class="menu-toggle" type="button" hidden aria-label="Navigation" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h16M2 10h16M2 16h16"/></svg></button>
+        </div>
+        <div class="search-box">
+            <svg class="search-icon" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5"/></svg>
+            <input id="doc-search" type="search" placeholder="Search API" aria-label="Search API" aria-controls="search-results" autocomplete="off" spellcheck="false"><kbd hidden>/</kbd>
+            <div id="search-results" class="search-results" hidden></div>
+        </div>
+        <nav class="nav-groups" aria-label="API navigation">
+            <div class="nav-page-tree" data-nav-root="__globals__">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Globals members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="globals.html">Globals</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div>
+            <div class="nav-group"><div class="nav-title">Namespaces</div><div class="nav-page-tree" data-nav-root="console">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle console members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="console.html">console</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="d2d">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle d2d members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="d2d.html">d2d</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="fb">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle fb members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="fb.html">fb</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="gdi">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle gdi members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="gdi.html">gdi</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="http">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle http members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="http.html">http</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="performance">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle performance members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="performance.html">performance</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="plman">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle plman members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="plman.html">plman</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="utils">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle utils members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="utils.html">utils</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="vis">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle vis members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="vis.html">vis</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="window">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle window members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="window.html">window</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="zip">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle zip members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="zip.html">zip</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div></div><div class="nav-group"><div class="nav-title">Classes</div><div class="nav-page-tree" data-nav-root="ActiveXObject">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ActiveXObject members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ActiveXObject.html">ActiveXObject</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BinaryReader">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle BinaryReader members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="BinaryReader.html">BinaryReader</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BinaryWriter">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle BinaryWriter members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="BinaryWriter.html">BinaryWriter</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BroadcastChannel">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle BroadcastChannel members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="BroadcastChannel.html">BroadcastChannel</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ButtonObject">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ButtonObject members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ButtonObject.html">ButtonObject</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ContextMenuManager">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ContextMenuManager members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ContextMenuManager.html">ContextMenuManager</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DBitmap">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DBitmap members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DBitmap.html">D2DBitmap</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DBrush">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DBrush members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DBrush.html">D2DBrush</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DCompileInfo">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DCompileInfo members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DCompileInfo.html">D2DCompileInfo</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DEffect">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DEffect members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DEffect.html">D2DEffect</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DFont">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DFont members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DFont.html">D2DFont</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DGraphics">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DGraphics members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DGraphics.html">D2DGraphics</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DStrokeStyle">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DStrokeStyle members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DStrokeStyle.html">D2DStrokeStyle</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DTextLayout">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DTextLayout members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DTextLayout.html">D2DTextLayout</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="DriveInfo">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle DriveInfo members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="DriveInfo.html">DriveInfo</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="DropTargetAction">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle DropTargetAction members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="DropTargetAction.html">DropTargetAction</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Enumerator">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Enumerator members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="Enumerator.html">Enumerator</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ErrorEvent">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ErrorEvent members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ErrorEvent.html">ErrorEvent</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Event">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Event members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="Event.html">Event</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="EventTarget">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle EventTarget members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="EventTarget.html">EventTarget</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbAudioChunk">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbAudioChunk members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbAudioChunk.html">FbAudioChunk</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbFileInfo">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbFileInfo members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbFileInfo.html">FbFileInfo</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbMetadbHandle">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbMetadbHandle members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbMetadbHandle.html">FbMetadbHandle</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbMetadbHandleList">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbMetadbHandleList members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbMetadbHandleList.html">FbMetadbHandleList</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlaybackQueueItem">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbPlaybackQueueItem members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbPlaybackQueueItem.html">FbPlaybackQueueItem</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlayingItemLocation">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbPlayingItemLocation members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbPlayingItemLocation.html">FbPlayingItemLocation</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlaylistRecycler">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbPlaylistRecycler members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbPlaylistRecycler.html">FbPlaylistRecycler</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbProfiler">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbProfiler members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbProfiler.html">FbProfiler</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbTitleFormat">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbTitleFormat members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbTitleFormat.html">FbTitleFormat</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbTooltip">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbTooltip members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbTooltip.html">FbTooltip</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbUiSelectionHolder">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbUiSelectionHolder members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbUiSelectionHolder.html">FbUiSelectionHolder</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbWindow">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbWindow members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbWindow.html">FbWindow</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiBitmap">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiBitmap members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiBitmap.html">GdiBitmap</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiBrush">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiBrush members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiBrush.html">GdiBrush</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiFont">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiFont members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiFont.html">GdiFont</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiGraphics">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiGraphics members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiGraphics.html">GdiGraphics</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiRawBitmap">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiRawBitmap members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiRawBitmap.html">GdiRawBitmap</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HtmlDocument">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle HtmlDocument members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="HtmlDocument.html">HtmlDocument</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HtmlNode">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle HtmlNode members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="HtmlNode.html">HtmlNode</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HttpTask">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle HttpTask members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="HttpTask.html">HttpTask</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MainMenuManager">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle MainMenuManager members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="MainMenuManager.html">MainMenuManager</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MenuObject">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle MenuObject members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="MenuObject.html">MenuObject</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MessageEvent">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle MessageEvent members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="MessageEvent.html">MessageEvent</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PanelObject">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle PanelObject members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="PanelObject.html">PanelObject</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PerformanceObserver">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle PerformanceObserver members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="PerformanceObserver.html">PerformanceObserver</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PerformanceObserverEntryList">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle PerformanceObserverEntryList members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="PerformanceObserverEntryList.html">PerformanceObserverEntryList</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PromiseRejectionEvent">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle PromiseRejectionEvent members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="PromiseRejectionEvent.html">PromiseRejectionEvent</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="RunResult">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle RunResult members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="RunResult.html">RunResult</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ScriptDialog">
+        <div class="nav-page-row active">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ScriptDialog members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link active" href="ScriptDialog.html">ScriptDialog</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="SQLiteDatabase">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle SQLiteDatabase members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="SQLiteDatabase.html">SQLiteDatabase</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="SQLiteStatement">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle SQLiteStatement members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="SQLiteStatement.html">SQLiteStatement</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="TextReader">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle TextReader members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="TextReader.html">TextReader</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="TextWriter">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle TextWriter members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="TextWriter.html">TextWriter</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ThemeManager">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ThemeManager members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ThemeManager.html">ThemeManager</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Visualization">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Visualization members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="Visualization.html">Visualization</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Worker">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Worker members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="Worker.html">Worker</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="WorkerGlobalScope">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle WorkerGlobalScope members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="WorkerGlobalScope.html">WorkerGlobalScope</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ZipArchive">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ZipArchive members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ZipArchive.html">ZipArchive</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ZipTask">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ZipTask members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ZipTask.html">ZipTask</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div></div><div class="nav-group"><div class="nav-title">Modules</div><div class="nav-page-tree" data-nav-root="module:Callbacks">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Callbacks members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Callbacks.html">Callbacks</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Codepages">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Codepages members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Codepages.html">Codepages</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Effects">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Effects members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Effects.html">Effects</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><a class="nav-link" href="module-ESModules.html">ESModules</a><div class="nav-page-tree" data-nav-root="module:Flags">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Flags members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Flags.html">Flags</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Helpers">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Helpers members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Helpers.html">Helpers</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Matrix">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Matrix members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Matrix.html">Matrix</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><a class="nav-link" href="module-TitleFormatting.html">TitleFormatting</a><a class="nav-link" href="module-Visualizations.html">Visualizations</a><a class="nav-link" href="module-WebAssembly.html">WebAssembly</a></div>
+            <div class="nav-group"><div class="nav-title">Tools</div><a class="nav-link " href="audit.html">Documentation audit</a></div>
+        </nav></aside>
+    <main class="content">
+        <div class="page-top"><a href="index.html">Documentation</a><span>/</span><b>ScriptDialog</b></div>
+        
+    <article class="api-item" id="ScriptDialog" data-kind="class" data-name="scriptdialog">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-class">class</span></div>
+                <h2><a class="anchor" href="#ScriptDialog">ScriptDialog</a></h2>
+            </div>
+            <div class="source-location">jsdoc/script_dialog.js:7</div>
+        </header>
+        
+        
+        <div class="description"><p>Native modal script window created by <a href="utils.html#ShowScriptDialog">utils.ShowScriptDialog</a>.</p>
+<p><p>A script dialog is a native Windows window containing a JSplitter panel. Its script can use the usual panel API, including drawing, input callbacks, timers, <a href="http.html#http">http</a> and Workers.</p></p>
+<p><p>While the dialog is open, user input to its owner window is blocked. Other panel scripts continue to run, receive callbacks and repaint.</p></p>
+<nav class="article-contents" aria-label="Article contents"><details><summary>On this page</summary><ul><li class="contents-level-0"><a href="#quick-start">Quick start</a></li><li class="contents-level-0"><a href="#opening-a-dialog">Opening a dialog</a></li><li class="contents-level-0"><a href="#accessing-the-dialog">Accessing the dialog</a></li><li class="contents-level-0"><a href="#applying-settings-while-the-dialog-is-open">Applying settings while the dialog is open</a></li><li class="contents-level-0"><a href="#messages-and-structured-clone">Messages and structured clone</a></li><li class="contents-level-0"><a href="#closing-a-dialog">Closing a dialog</a></li><li class="contents-level-0"><a href="#editing-and-debugging-a-dialog">Editing and debugging a dialog</a></li><li class="contents-level-0"><a href="#temporary-panel-properties">Temporary panel properties</a></li><li class="contents-level-0"><a href="#keyboard-handling-and-nested-native-dialogs">Keyboard handling and nested native dialogs</a></li><li class="contents-level-0"><a href="#current-scope">Current scope</a></li><li class="contents-level-0"><a href="#sample">Sample</a></li></ul></details></nav>
+<h3 id="quick-start">Quick start <a class="section-permalink" href="#quick-start" title="Copy section link" aria-label="Copy link to Quick start"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<p><p>Call <a href="utils.html#ShowScriptDialog">utils.ShowScriptDialog</a> from an ordinary panel. As with <a href="Worker.html#Worker">Worker</a>, the first argument can be script source text or an object containing a file path.</p></p>
+<pre class="description-code language-js"><code>utils.ShowScriptDialog(source, title, width, height, data = <span class="tok-literal">undefined</span>,
+    resizable = <span class="tok-literal">false</span>, x = <span class="tok-literal">undefined</span>, y = <span class="tok-literal">undefined</span>);</code></pre>
+<p><p>The following in-memory example paints a message and returns a value when clicked.</p></p>
+<pre class="description-code language-js"><code><span class="tok-keyword">const</span> dialog = utils.ShowScriptDialog(<span class="tok-string">`
+    const font = gdi.Font(&#39;Segoe UI&#39;, 14, 0);
+    function on_paint(gr) {
+        gr.FillSolidRect(0, 0, window.Width, window.Height, 0xff202020);
+        gr.DrawString(window.Dialog.data.text, font, 0xffffffff,
+            12, 12, Math.max(1, window.Width - 24), 32);
+    }
+    function on_mouse_lbtn_up() {
+        window.Dialog.close({ accepted: true });
+    }
+`</span>, <span class="tok-string">&#39;Example&#39;</span>, <span class="tok-number">360</span>, <span class="tok-number">100</span>, { text: <span class="tok-string">&#39;Click to close&#39;</span> });
+
+dialog.closed.then(result =&gt; console.log(result), error =&gt; console.log(error));</code></pre>
+<p><p>For a larger dialog, use a separate script file:</p></p>
+<pre class="description-code language-js"><code><span class="tok-keyword">const</span> dialog = utils.ShowScriptDialog(
+    { file: <span class="tok-string">&#39;dialogs/settings.js&#39;</span> }, <span class="tok-string">&#39;Settings&#39;</span>, <span class="tok-number">640</span>, <span class="tok-number">480</span>, settings
+);</code></pre>
+<p><p>Relative file paths are resolved in the same way as <a href="Worker.html#Worker">Worker</a> source files. A string is treated as JavaScript code, not a file path. Dialog scripts must be classic scripts, not ES Modules.</p></p>
+<h3 id="opening-a-dialog">Opening a dialog <a class="section-permalink" href="#opening-a-dialog" title="Copy section link" aria-label="Copy link to Opening a dialog"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<p><p>The <b>width</b> and <b>height</b> arguments specify the client area in pixels, excluding the window frame and title bar.</p> <p>By default the window is centered over the main foobar2000 window (or the top-level window containing the calling panel if different). The optional <b>x</b> and <b>y</b> arguments are screen-pixel coordinates of the outer window's upper-left corner. Omit either coordinate to center on that axis.</p></p>
+<h3 id="accessing-the-dialog">Accessing the dialog <a class="section-permalink" href="#accessing-the-dialog" title="Copy section link" aria-label="Copy link to Accessing the dialog"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<p><p>The calling panel receives a <a href="ScriptDialog.html#ScriptDialog">ScriptDialog</a> object from <a href="utils.html#ShowScriptDialog">ShowScriptDialog</a>. Inside the dialog script, use <a href="window.html#Dialog">window.Dialog</a>. Both objects provide <a href="ScriptDialog.html#postMessage">postMessage</a>, <a href="ScriptDialog.html#onmessage">onmessage</a> and <a href="ScriptDialog.html#close">close</a>.</p> <p>The calling panel uses <a href="ScriptDialog.html#closed">closed</a> to receive the result when the window closes. The dialog uses <a href="ScriptDialog.html#data">data</a> to read its initial data. This data is a separate copy of the value passed to <a href="utils.html#ShowScriptDialog">ShowScriptDialog</a> and is available as soon as the dialog script starts. In an ordinary panel, <a href="window.html#Dialog">window.Dialog</a> is null.</p></p>
+<h3 id="applying-settings-while-the-dialog-is-open">Applying settings while the dialog is open <a class="section-permalink" href="#applying-settings-while-the-dialog-is-open" title="Copy section link" aria-label="Copy link to Applying settings while the dialog is open"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<p><p>Use <a href="ScriptDialog.html#postMessage">postMessage</a> to apply settings without closing the dialog, and <a href="ScriptDialog.html#close">close</a> to return the final settings.</p></p>
+<pre class="description-code language-js"><code><span class="tok-comment">// CALLING PANEL</span>
+<span class="tok-keyword">const</span> dialog = utils.ShowScriptDialog({ file: <span class="tok-string">&#39;settings.js&#39;</span> },
+    <span class="tok-string">&#39;Settings&#39;</span>, <span class="tok-number">640</span>, <span class="tok-number">480</span>, settings);
+
+dialog.onmessage = event =&gt; {
+    <span class="tok-keyword">const</span> message = event.data;
+    <span class="tok-keyword">if</span> (message.type === <span class="tok-string">&#39;apply&#39;</span>) {
+        applySettings(message.settings);
+        window.Repaint();
+    }
+};
+
+dialog.closed.then(result =&gt; {
+    <span class="tok-keyword">if</span> (result !== <span class="tok-literal">undefined</span>) applySettings(result);
+}, error =&gt; console.log(error));</code></pre>
+<pre class="description-code language-js"><code><span class="tok-comment">// DIALOG PANEL (settings.js)</span>
+<span class="tok-keyword">const</span> dialog = window.Dialog;
+<span class="tok-keyword">const</span> draft = dialog.data;
+
+<span class="tok-keyword">function</span> apply() {
+    dialog.postMessage({ type: <span class="tok-string">&#39;apply&#39;</span>, settings: draft });
+}
+
+<span class="tok-keyword">function</span> ok() {
+    dialog.close(draft);
+}
+
+<span class="tok-keyword">function</span> cancel() {
+    dialog.close();
+}</code></pre>
+<p><p>Apply, Reset, OK and Cancel are implemented by the script. In this example, Cancel discards only changes made since the last Apply. JSplitter does not save settings or undo changes automatically.</p></p>
+<h3 id="messages-and-structured-clone">Messages and structured clone <a class="section-permalink" href="#messages-and-structured-clone" title="Copy section link" aria-label="Copy link to Messages and structured clone"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<p><p>The calling panel and the dialog can exchange messages privately using <a href="ScriptDialog.html#postMessage">postMessage</a> and <a href="ScriptDialog.html#onmessage">onmessage</a>. As with <a href="BroadcastChannel.html#BroadcastChannel">BroadcastChannel</a>, each message is copied when sent and delivered asynchronously.</p> <p>The receiver gets a <a href="MessageEvent.html#MessageEvent">MessageEvent</a> with the payload in <a href="MessageEvent.html#data">MessageEvent.data</a>. The value of <a href="MessageEvent.html#direction">MessageEvent.direction</a> is <b>dialog</b>. The callback's <b>this</b>, <a href="Event.html#target">Event.target</a> and <a href="Event.html#currentTarget">Event.currentTarget</a> refer to the receiving <a href="ScriptDialog.html#ScriptDialog">ScriptDialog</a> object during the callback.</p> <p>Messages are delivered in the order they were sent in each direction. You can send messages immediately after calling <a href="utils.html#ShowScriptDialog">ShowScriptDialog</a>; they will be delivered after the dialog script has initialized. Set <a href="ScriptDialog.html#onmessage">onmessage</a> before expecting any messages, since messages delivered without a handler are discarded.</p> <p>Initial data, messages and return values can contain structured-clone values such as objects, arrays, maps, sets and typed arrays. Functions cannot be copied. Supported JSplitter objects can also be copied using the same rules as <a href="Worker.html#Worker">Worker</a>. Transfer lists are not supported.</p> <p>A dialog starts in GDI mode. D2D bitmaps and brushes cannot be passed as initial data. Send them using <a href="ScriptDialog.html#postMessage">postMessage</a> after the receiving panel has enabled Direct2D (set <a href="window.html#DrawMode">window.DrawMode</a> to <b>1</b>).</p> <p>If a value cannot be serialized, <a href="ScriptDialog.html#postMessage">postMessage</a> throws an exception. If a message cannot be reconstructed, it is discarded and an error is logged to the console. Exceptions in <a href="ScriptDialog.html#onmessage">onmessage</a> are also logged to the console. Neither of these receiving-side errors stops the script. There is no separate <b>onmessageerror</b> handler.</p></p>
+<h3 id="closing-a-dialog">Closing a dialog <a class="section-permalink" href="#closing-a-dialog" title="Copy section link" aria-label="Copy link to Closing a dialog"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<p><p><a href="utils.html#ShowScriptDialog">ShowScriptDialog</a> returns immediately. The window opens asynchronously, so the calling script can set up its message handler and <a href="ScriptDialog.html#closed">closed</a> Promise without waiting for the window to close.</p> <p>Either panel can request closure using <a href="ScriptDialog.html#close">close</a>. The current callback can finish normally. Only the dialog itself can return a result, using <a href="ScriptDialog.html#close">close</a> on <a href="window.html#Dialog">window.Dialog</a> with <b>result</b>.</p> <p>The <a href="ScriptDialog.html#closed">closed</a> Promise resolves after the dialog has closed, with the returned result or undefined if no result was supplied. Messages sent by the dialog before a normal close are delivered to the calling panel before <a href="ScriptDialog.html#closed">closed</a> resolves. If the dialog cannot be created or its script fails, <a href="ScriptDialog.html#closed">closed</a> rejects. Invalid arguments may throw directly from <a href="utils.html#ShowScriptDialog">ShowScriptDialog</a>.</p> <p>You can close a dialog before its window opens. Repeated calls to <a href="ScriptDialog.html#close">close</a> are harmless, but <a href="ScriptDialog.html#postMessage">postMessage</a> throws once closing has been requested. Messages still waiting to be delivered to the dialog are discarded.</p> <p>The dialog also closes if its calling panel is unloaded or reloaded, or if the dialog script calls <a href="window.html#Reload">window.Reload</a>. Its timers, Workers and other script resources are released automatically.</p></p>
+<h3 id="editing-and-debugging-a-dialog">Editing and debugging a dialog <a class="section-permalink" href="#editing-and-debugging-a-dialog" title="Copy section link" aria-label="Copy link to Editing and debugging a dialog"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<p><p>A dialog is configured by the calling script, so the full JSplitter panel menu is not available. Custom context menus created with <a href="window.html#CreatePopupMenu">window.CreatePopupMenu</a> work as usual.</p> <p>Hold <b>Shift+Win</b> and right-click inside the dialog to access <b>Reload</b> and <b>Edit panel script...</b>. Use <b>Apply</b> in the editor to test changes without closing the window. Changes to a file script are saved to its file. Changes to an in-memory script last only until the dialog closes and do not modify the calling script.</p> <p>Both the Reload command in the context menu and the Apply button in the script editor restart the dialog script without closing the dialog window. The window retains its position and size, and the calling panel keeps its <a href="ScriptDialog.html#ScriptDialog">ScriptDialog</a> object. Its <a href="ScriptDialog.html#closed">closed</a> Promise remains pending.</p> <p>The restarted script receives a new copy of the original initial data. Its previous timers and Workers are released, and pending messages are discarded.</p> <p>If the restarted script fails, the window stays open so you can correct the code and apply it again. The calling panel cannot send messages to the failed script until it runs successfully. A request to close the dialog while its editor is open takes effect after the editor closes.</p> <p>Unlike Reload from the menu, calling <a href="window.html#Reload">window.Reload</a> in the dialog script closes the dialog.</p></p>
+<h3 id="temporary-panel-properties">Temporary panel properties <a class="section-permalink" href="#temporary-panel-properties" title="Copy section link" aria-label="Copy link to Temporary panel properties"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<p><p>Use <a href="window.html#GetProperty">window.GetProperty</a> and <a href="window.html#SetProperty">window.SetProperty</a> as in any other panel. Dialog properties are independent of the calling panel's properties and survive Apply and Reload from the debug menu. They are discarded when the dialog closes. To save settings permanently, send them to the calling panel or return them as a close result and let the calling panel save them.</p></p>
+<h3 id="keyboard-handling-and-nested-native-dialogs">Keyboard handling and nested native dialogs <a class="section-permalink" href="#keyboard-handling-and-nested-native-dialogs" title="Copy section link" aria-label="Copy link to Keyboard handling and nested native dialogs"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<p><p>The system close button and Alt+F4 close the window without a result. Escape and Enter do not automatically close or accept it; the script decides how to handle them, for example:</p></p>
+<pre class="description-code language-js"><code><span class="tok-keyword">function</span> on_key_down(vkey) {
+    <span class="tok-keyword">if</span> (vkey === <span class="tok-number">0x1b</span>) window.Dialog.close(); <span class="tok-comment">// Escape</span>
+}</code></pre>
+<p><p>You can open native pickers and HTML dialogs from a script dialog. Pass <a href="window.html#ID">window.ID</a> as the owner where required.</p></p>
+<h3 id="current-scope">Current scope <a class="section-permalink" href="#current-scope" title="Copy section link" aria-label="Copy link to Current scope"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<p><p>Only one script dialog can be opening or open at a time. Calling <a href="utils.html#ShowScriptDialog">ShowScriptDialog</a> again before it closes throws an exception. Modeless windows are not supported.</p></p>
+<h3 id="sample">Sample <a class="section-permalink" href="#sample" title="Copy section link" aria-label="Copy link to Sample"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<p><p>Load <b>Script Dialog.js</b> into an ordinary panel and open Settings. The separate child script changes the preview's text size, accent and detail visibility. Apply sends settings without closing the window and receives an acknowledgment; OK returns the final value, and Cancel discards unsubmitted changes.</p></p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        <section class="member-section">
+            <h3>See also</h3>
+            <ul class="see-also-list"><li><p><a href="utils.html#ShowScriptDialog">utils.ShowScriptDialog</a></p></li><li><p><a href="window.html#Dialog">window.Dialog</a></p></li><li><p><a href="BroadcastChannel.html#BroadcastChannel">BroadcastChannel</a></p></li><li><p><a href="Worker.html#Worker">Worker</a></p></li><li><p><a href="MessageEvent.html#MessageEvent">MessageEvent</a></p></li></ul>
+        </section>
+        
+        <section class="member-section">
+            <h3>Example sources</h3>
+            <div class="source-links"><a class="source-link" href="source-samples-basic-Script-Dialog.js.html"><span>samples/basic/Script Dialog.js</span><small>open source</small></a><a class="source-link" href="source-samples-basic-script_dialog-Settings.js.html"><span>samples/basic/script_dialog/Settings.js</span><small>open source</small></a></div>
+        </section>
+    </article>
+        
+    <article class="api-item" id="closed" data-kind="property" data-name="closed">
+        <header class="api-item-header" id="group-properties">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag">readonly</span></div>
+                <h2><a class="anchor" href="#closed">closed</a></h2>
+            </div>
+            <div class="source-location">jsdoc/script_dialog.js:176</div>
+        </header>
+        <pre class="signature"><code>closed: Promise = null</code></pre>
+        
+        <div class="description"><p>Promise available on the calling panel's <a href="ScriptDialog.html#ScriptDialog">ScriptDialog</a> object. Resolves after the dialog closes, with its returned result or undefined. Rejects on creation or fatal script errors. Apply and Reload from the debug menu do not settle the Promise, even if the restarted script fails.</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="data" data-kind="property" data-name="data">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag">readonly</span></div>
+                <h2><a class="anchor" href="#data">data</a></h2>
+            </div>
+            <div class="source-location">jsdoc/script_dialog.js:169</div>
+        </header>
+        <pre class="signature"><code>data: *</code></pre>
+        
+        <div class="description"><p>A copy of the initial data supplied to <a href="utils.html#ShowScriptDialog">ShowScriptDialog</a>. Available only inside the dialog through <a href="window.html#Dialog">window.Dialog</a>. Apply and Reload from the debug menu restore a copy of the original value.</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="onmessage" data-kind="property" data-name="onmessage">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span></div>
+                <h2><a class="anchor" href="#onmessage">onmessage</a></h2>
+            </div>
+            <div class="source-location">jsdoc/script_dialog.js:163</div>
+        </header>
+        <pre class="signature"><code>onmessage: ?<a class="type-link" href="globals.html#ScriptDialogMessageCallback">ScriptDialogMessageCallback</a> = null</code></pre>
+        
+        <div class="description"><p>Handler invoked asynchronously for messages from the other panel. Defaults to null.</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="close" data-kind="method" data-name="close">
+        <header class="api-item-header" id="group-methods">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span></div>
+                <h2><a class="anchor" href="#close">close</a></h2>
+            </div>
+            <div class="source-location">jsdoc/script_dialog.js:191</div>
+        </header>
+        <pre class="signature"><code>close(result)</code></pre>
+        
+        <div class="description"><p>Close the dialog asynchronously. When called inside the dialog, the optional <b>result</b> is copied and returned through the calling panel's <a href="ScriptDialog.html#closed">closed</a> Promise. When called by the calling panel, the argument is ignored.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>result</code><span class="mini-flag">optional</span></td><td><code>*</code></td><td><p>Result to return from inside the dialog. Omit to resolve <a href="ScriptDialog.html#closed">closed</a> with undefined.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the child result cannot be cloned.</p></div>
+        </section>
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="postMessage" data-kind="method" data-name="postmessage">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span></div>
+                <h2><a class="anchor" href="#postMessage">postMessage</a></h2>
+            </div>
+            <div class="source-location">jsdoc/script_dialog.js:184</div>
+        </header>
+        <pre class="signature"><code>postMessage(data)</code></pre>
+        
+        <div class="description"><p>Send a copy of a value asynchronously to the other panel. The argument is required; undefined is a valid value.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>data</code></td><td><code>*</code></td><td><p>The message value.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the argument is missing, the value cannot be cloned, the dialog is closing or closed, or its script has failed during Apply or menu Reload.</p></div>
+        </section>
+        
+        
+        
+        
+    </article><footer class="page-footer"><a href="index.html">JSplitter API</a><a href="#top">Back to top ↑</a></footer></main>
+    <script src="assets/app.js"></script>
+</body>
+</html>

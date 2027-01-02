@@ -22,7 +22,7 @@ const backgroundColor = window.InstanceType === UIInstanceType.DefaultUI ?
     window.GetColourDUI(ColourTypeDUI.background) : window.GetColourCUI(ColourTypeCUI.background);
 
 const spectrum = vis.Create(VisSourceType.Spectrum, {
-        
+        active: false, // Start analysis only when the panel has a visible area.
         channel: "mix", // Default: "mix"; also accepts a vis.AudioFormat channel name or unsigned PCM index.
 
         fftSize: 4096, // Default: 4096; allowed: power of two, 256..16384.
@@ -72,4 +72,27 @@ function on_paint(gr) {
     if (w > 0 && h > 0) spectrum.Draw(gr, 0, 0, w, h);
 }
 
-setInterval(() => window.Repaint(), 33);
+let frameTimer = null;
+
+function updateActivity(visible) {
+    const active = visible && window.Width > 0 && window.Height > 0;
+    if (spectrum.Active === active) return;
+    spectrum.Active = active;
+    if (active) {
+        frameTimer = setInterval(() => window.Repaint(), 33);
+        window.Repaint();
+    } else {
+        clearInterval(frameTimer);
+        frameTimer = null;
+    }
+}
+
+function on_visibility_changed(visible) {
+    updateActivity(visible);
+}
+
+function on_size() {
+    updateActivity(window.IsVisible);
+}
+
+updateActivity(window.IsVisible);

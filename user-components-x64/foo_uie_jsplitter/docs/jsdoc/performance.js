@@ -9,7 +9,7 @@
  * @property {number} startTime
  * Start timestamp in milliseconds relative to {@link performance.timeOrigin}.
  * @property {number} duration
- * Entry duration in milliseconds. Always 0 for marks; for measures it is <b>endTime - startTime</b> and may be negative.
+ * Entry duration in milliseconds. Always 0 for marks; for measures it is <b>endTime</b> − {@link PerformanceEntry.startTime startTime} and may be negative.
  * @property {*} detail
  * Optional metadata associated with the entry. Defaults to null.<br>
  * <b>JSplitter note:</b> unlike the Web User Timing specification, {@link PerformanceEntry.detail detail} is currently retained as the original JavaScript value and is not structured-cloned.
@@ -187,7 +187,7 @@ let performance = {
 
     /**
      * Returns a monotonically increasing high-resolution timestamp in milliseconds relative to {@link performance.timeOrigin timeOrigin}. The value may contain a fractional part; actual resolution depends on the underlying system clock.<br>
-     * Unlike <b>Date.now()</b>, this timestamp is intended for measuring elapsed time and is not affected by wall-clock adjustments.
+     * Unlike <b>Date.now</b>, this timestamp is intended for measuring elapsed time and is not affected by wall-clock adjustments.
      * @return {number}
      * @example
      * const t0 = performance.now();
@@ -205,7 +205,7 @@ let performance = {
      * @param {string} name Mark name.
      * @param {PerformanceMarkOptions} [markOptions] Optional mark timestamp and metadata.
      * @return {PerformanceEntry} The created mark entry.
-     * @throws {Error} If <b>startTime</b> is not a finite non-negative number.
+     * @throws {Error} If {@link PerformanceMarkOptions.startTime startTime} is not a finite non-negative number.
      * @example
      * const beginMark = performance.mark("work-begin", {
      *   detail: { description: "Begin of some important work", id: 777 }
@@ -238,7 +238,7 @@ let performance = {
      *
      * See {@link PerformanceMeasureOptions} for the options object.
      *
-     * In <b>options</b>, <b>start</b> and <b>end</b> may be either mark names or finite non-negative timestamps. <b>duration</b> may be supplied with exactly one of <b>start</b> or <b>end</b>. If an explicitly named mark does not exist, an error is thrown.<br>
+     * In <b>options</b>, {@link PerformanceMeasureOptions.start start} and {@link PerformanceMeasureOptions.end end} may be either mark names or finite non-negative timestamps. {@link PerformanceMeasureOptions.duration duration} may be supplied with exactly one of {@link PerformanceMeasureOptions.start start} or {@link PerformanceMeasureOptions.end end}. If an explicitly named mark does not exist, an error is thrown.<br>
      * Multiple measures may use the same name. Named mark lookup always uses the most recently created matching mark.<br>
      *
      * <b>Compatibility note:</b> for historical JSplitter compatibility, a fourth <b>legacyMeasureOptions</b> argument is also accepted. This form preserves the previous JSplitter precedence rules: existing explicit <b>startMark</b>/<b>endMark</b> values take precedence, while numeric <b>start</b>, <b>end</b>, or <b>duration</b> options fill missing values. New code should prefer the standard forms above.<br>

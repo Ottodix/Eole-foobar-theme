@@ -101,6 +101,8 @@ let currentIndex = Math.max(0, presets.findIndex(item => item.id === oldId));
 let visual = null;
 // The visible preset can differ from the selection while CreateAsync runs.
 let visualPresetId = null;
+let visualHasFeedback = false;
+let visualControlPixels = 0;
 // Re-evaluate only the cadence of an opted-in preset when display FPS changes.
 let visualFeedbackCadence = null;
 let status = 'idle';
@@ -183,8 +185,7 @@ function formatTime(ms) {
     return ms < 1000 ? ms.toFixed(1) : ms.toFixed(0);
 }
 
-// The native HLSL -> DXBC LRU is process-wide, not local to this panel.
-// Its defaults are 128 entries and 16 MiB; inspect without overriding them.
+// All panels share the native shader cache. Display its current limits without changing them.
 function cacheStats() {
     const now = Date.now();
     if (!shaderCacheSnapshot || now - shaderCacheSampleTime >= 400) {
@@ -565,16 +566,19 @@ function validatePreset(data, id) {
     const variant = data.renderer;
     if (!variant || typeof variant !== 'object' || Array.isArray(variant))
         throw new Error('Missing renderer object');
-    if (typeof variant.shader !== 'string' || !variant.shader.trim())
-        throw new Error('Missing shader HLSL');
     const isShaderCode = value =>
         (typeof value === 'string' && !!value.trim()) ||
         (value instanceof Uint8Array && value.byteLength > 0) ||
         (value instanceof ArrayBuffer && value.byteLength > 0);
+    // Geometry-only presets such as 0246 supply their own source draws.
+    // CreateAsync validates each stage and reports the exact failing field.
+    if (variant.geometry == null && !isShaderCode(variant.shader))
+        throw new Error('Missing source shader or geometry');
     const isImagePass = value => {
         if (isShaderCode(value)) return true;
         if (!value || typeof value !== 'object' || Array.isArray(value) ||
             !isShaderCode(value.shader)) return false;
+        if (value.textures == null) return true; // Optional inputs are validated by CreateAsync.
         return Array.isArray(value.textures) && value.textures.length >= 1 &&
             value.textures.length <= 3 &&
             value.textures.every(path => typeof path === 'string' && !!path);
@@ -586,6 +590,14 @@ function validatePreset(data, id) {
             variant.post.every(isImagePass)))
         throw new Error('Invalid post shader pass');
     return variant;
+}
+
+// The first few history texels may carry control data. Cover them only on
+// the destination, before UI overlays or a transition to another preset.
+function drawVisual(gr, x, width, height) {
+    visual.Draw(gr, x, 0, width, height);
+    if (visualControlPixels)
+        gr.FillSolidRect(x, 0, Math.min(width, visualControlPixels), 1, 0xff000000);
 }
 
 // Capture the complete presented image only for seeding a newly selected
@@ -606,7 +618,7 @@ function captureOutgoingFrame(message = null) {
     const bg = bitmap.GetGraphics();
     try {
         bg.FillSolidRect(0, 0, sw, sh, C.background);
-        visual.Draw(bg, 0, 0, sw, sh);
+        drawVisual(bg, 0, sw, sh);
         if (message) drawCompileOverlay(bg, 0, 0, sw, sh, message);
     } finally {
         bitmap.ReleaseGraphics(bg);
@@ -650,13 +662,11 @@ function captureTrackNoticeOverlay() {
 function injectPlaylistOverlay() {
     if (!playlistVisible) return;
     try {
-        if (visual) {
+        if (visual && visualHasFeedback) {
             const frame = capturePlaylistOverlay();
             if (frame) visual.InjectFeedback(frame);
         }
     } catch (e) {
-        // A source-only renderer may reject feedback injection; hiding the
-        // overlay and continuing playback/preset selection is still safe.
         console.log('MilkDrop playlist feedback injection: ' + String(e));
     }
     playlistVisible = false;
@@ -668,7 +678,7 @@ function injectTrackNotice() {
     if (!trackNoticeVisible) return;
     trackNoticeTimer = null;
     try {
-        if (visual) {
+        if (visual && visualHasFeedback) {
             const frame = captureTrackNoticeOverlay();
             if (frame) visual.InjectFeedback(frame);
         }
@@ -698,6 +708,7 @@ function activate() {
     if (!presets.length) {
         visual = null;
         visualPresetId = null;
+        visualHasFeedback = false;
         visualFeedbackCadence = null;
         compilingLabel = '';
         status = 'empty';
@@ -754,7 +765,7 @@ function activate() {
                 // Only a transition to a different preset may seed history
                 // with the outgoing screen. FPS changes retain the existing
                 // visualization; its post output must not re-enter its history.
-                if (visual && visualPresetId !== selected.id) {
+                if (renderer.feedback && data.seedFeedback !== false && visual && visualPresetId !== selected.id) {
                     try {
                         frame = captureOutgoingFrame(
                             compileIndicatorShown ? compilingLabel : null);
@@ -767,14 +778,15 @@ function activate() {
                     try {
                         next.InjectFeedback(frame);
                     } catch (e) {
-                        // Some presets cannot accept feedback injection.
                         console.log('MilkDrop feedback injection: ' + String(e));
                     }
                 }
 
                 vis.UpdateIntervalMs = data.updateIntervalMs;
                 visual = next;
+                visualControlPixels = data.controlPixels || 0;
                 visualPresetId = selected.id;
+                visualHasFeedback = !!renderer.feedback;
                 visualFeedbackCadence = feedbackCadence;
                 resetFrameMetrics();
                 status = 'ready';
@@ -1125,12 +1137,13 @@ function on_paint(gr) {
     if (visual && r.viewWidth > 0) {
         try {
             const drawStartedAt = performance.now();
-            visual.Draw(gr, r.viewX, 0, r.viewWidth, h);
+            drawVisual(gr, r.viewX, r.viewWidth, h);
             recordDrawCpuTime(performance.now() - drawStartedAt);
         } catch (e) {
             // Report a failing visualization once, not at every paint tick.
             visual = null;
             visualPresetId = null;
+            visualHasFeedback = false;
             status = 'error';
             errorText = String(e);
             console.log('MilkDrop draw: ' + errorText);

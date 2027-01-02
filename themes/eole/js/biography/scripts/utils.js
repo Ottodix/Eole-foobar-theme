@@ -16,6 +16,14 @@ my_utils.packageInfo.Directories.Scripts = biography_scripts;
 my_utils.packageInfo.Directories.Storage = ProfilePath+"yttm";
 my_utils.packagePath = biography_root;
 
+my_utils.version = (() => {
+	try {
+		const info = JSON.parse(utils.ReadTextFile(biography_root + "\\package.json").replace(/^\uFEFF/, ""));
+		if (info && info.version) return String(info.version);
+	} catch (e) {}
+	return window.ScriptInfo.Version;
+})();
+
 /*my_utils.scriptInfo = window.ScriptInfo;
 my_utils.packageInfo = utils.GetPackageInfo(my_utils.scriptInfo.PackageId);
 my_utils.packagePath = `${my_utils.packageInfo.Directories.Root}/`;

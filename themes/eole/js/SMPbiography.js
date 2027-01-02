@@ -38,8 +38,7 @@ const files = [
 	'timers.js',
 	'popupbox.js',
 	'initialise.js',
-	'callbacks.js',
-	'eole.js'	
+	'callbacks.js'
 ];
 
 if (loadAsync) {

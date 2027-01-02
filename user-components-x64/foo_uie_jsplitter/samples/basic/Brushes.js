@@ -36,8 +36,8 @@ function on_paint(gr) {
 	);
 	gr.DrawString(text, font, linearGradientBrush, 0, 0, ww, wh, StringFormat(1));
 	
-	bitmapBrush.Scale(ww / img.Width / 2, (wh - ms.Height) / img.Height / 2);
-	bitmapBrush.Translate(0, ms.Height);
+	bitmapBrush.Scale(ww / img.Width / 2, (wh - ms.Height) / img.Height / 2)
+		.Translate(0, ms.Height);
 	gr.FillEllipse(0, ms.Height, ww, wh - ms.Height, bitmapBrush);
 	bitmapBrush.ResetTransform();
 

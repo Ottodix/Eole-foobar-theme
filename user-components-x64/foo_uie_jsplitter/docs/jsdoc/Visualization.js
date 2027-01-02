@@ -1,9 +1,9 @@
-/**
+﻿/**
  * <p>JSplitter provides a visualization API built around reusable audio sources and renderers. A <b>source</b> prepares audio measurements; a <b>renderer</b> turns them into a picture. Six native sources are available: Waveform, Spectrum, Peak Meter, VU Meter, Spectrogram, and Vectorscope. Each source can use its built-in renderer or provide data to a custom JavaScript or shader renderer.</p>
  * <p>This article covers both approaches: it starts with the built-in visualizations and their settings, then explains how the same sources can be used with custom renderers.</p>
  * <h2>How the analysis engine works</h2>
  * <p>Each panel has one native analysis engine shared by its visualizations. It starts with the first visualization, stops after the last one is released, and performs audio analysis on a dedicated thread.</p>
- * <p>Active sources request only the measurements they need, and compatible analysis work is reused automatically. {@link vis.UpdateIntervalMs} controls the requested shared engine update cadence; the default is <b>16 ms</b>. Individual sources may perform analysis less often while continuing to update their presentation dynamics on each engine tick. Panel repainting is independent: scripts request repaints and {@link Visualization#Draw Draw} renders the latest available snapshot.</p>
+ * <p>Active sources request only the measurements they need, and compatible analysis work is reused automatically. Set {@link Visualization#Active Visualization.Active} independently on any built-in, JavaScript or shader visualization. With no active sources, the thread waits without polling the playback clock or reading PCM. Set <b>active</b> to <b>false</b> in the source options to start with analysis disabled. {@link vis.UpdateIntervalMs} controls the requested shared engine update cadence; the default is <b>16 ms</b>. Individual sources may perform analysis less often while continuing to update their presentation dynamics on each engine tick. Panel repainting is independent: scripts request repaints and {@link Visualization#Draw Visualization.Draw} renders the latest available snapshot.</p>
  * <h2>Creating your first visualization</h2>
  * <p>Start playback and run this complete script in a panel. It creates one waveform, draws it in the paint callback and requests regular repaints:</p>
  * ```js
@@ -23,7 +23,7 @@
  *
  * setInterval(() => window.Repaint(), 33); // Request roughly 30 FPS presentation.
  * ```
- * <p>{@link include include} loads the named constants used by the script. {@link module:Callbacks.on_paint on_paint} paints the panel, {@link Visualization#Draw Draw} draws the latest visualization snapshot inside the specified rectangle, and the timer requests another paint with {@link window.Repaint Repaint}. A visualization does not clear the panel, so draw the background before calling {@link Visualization#Draw Draw}. The built-in renderer uses the active UI text color by default; the example therefore uses the matching DUI/CUI background color.</p>
+ * <p>{@link include include} loads the named constants used by the script. {@link module:Callbacks.on_paint on_paint} paints the panel, {@link Visualization#Draw Visualization.Draw} draws the latest visualization snapshot inside the specified rectangle, and the timer requests another paint with {@link window.Repaint Repaint}. A visualization does not clear the panel, so draw the background before calling {@link Visualization#Draw Visualization.Draw}. The built-in renderer uses the active UI text color by default; the example therefore uses the matching DUI/CUI background color.</p>
  * <h2>Sources and renderers</h2>
  * <p>Audio reaches the engine as <b>PCM</b> (Pulse-Code Modulation): successive amplitude samples for each channel.</p>
  * <p>{@link vis.Create vis.Create} creates a visualization from one of JSplitter's native audio sources.</p>
@@ -41,8 +41,8 @@
  * ```js
  * const waveform = vis.Create(VisSourceType.Waveform, null, { style: "line", lineWidth: 2 });
  * ```
- * <p>The returned {@link Visualization} object has {@link Visualization#Draw Draw}, which draws inside the specified rectangle in panel pixels. The visualization does not schedule repaints by itself, so the script requests them with {@link window.Repaint window.Repaint}. Create the visualization once, outside {@link module:Callbacks.on_paint on_paint}.</p>
- * <div class="doc-note"><b>Built-in renderers support both GDI and Direct2D.</b> They draw through the graphics context passed to {@link Visualization#Draw Draw}. JavaScript callback renderers likewise use the panel's current GDI or Direct2D context. Only shader renderers created with {@link vis.CreateAsync CreateAsync} require Direct2D ({@link window.DrawMode} = 1).</div>
+ * <p>The returned {@link Visualization} object has {@link Visualization#Draw Visualization.Draw}, which draws inside the specified rectangle in panel pixels. The visualization does not schedule repaints by itself, so the script requests them with {@link window.Repaint window.Repaint}. Create the visualization once, outside {@link module:Callbacks.on_paint on_paint}.</p>
+ * <div class="doc-note"><b>Built-in renderers support both GDI and Direct2D.</b> They draw through the graphics context passed to {@link Visualization#Draw Visualization.Draw}. JavaScript callback renderers likewise use the panel's current GDI or Direct2D context. Only shader renderers created with {@link vis.CreateAsync CreateAsync} require Direct2D ({@link window.DrawMode} = 1).</div>
  * <h3>Changing settings at runtime</h3>
  * <p>The returned {@link Visualization} object exposes settings that can be inspected and changed at runtime. The tables below pair creation settings with their corresponding runtime properties. Unless noted otherwise, exposed settings are readable and writable.</p>
  * <p>Source and renderer settings are exposed on the same visualization object. Source properties remain available with every renderer type. Built-in renderer properties are exposed only by built-in visualizations; JavaScript callbacks perform their own drawing, while shader visualizations expose only their shader-specific renderer properties.</p>
@@ -57,7 +57,7 @@
  * const waveform = vis.Create(VisSourceType.Waveform, null, { opacity: 0.5 });
  * waveform.Opacity = 0.8; // Change output transparency without recreating it.
  * ```
- * <p>On the returned visualization object, {@link Visualization#SourceType SourceType}, {@link Visualization#RendererType RendererType}, and {@link Visualization#DebugInfo DebugInfo} are read-only.</p>
+ * <p>On the returned visualization object, {@link Visualization#SourceType Visualization.SourceType}, {@link Visualization#RendererType Visualization.RendererType}, and {@link Visualization#DebugInfo Visualization.DebugInfo} are read-only.</p>
  * <h3>Selecting source channels</h3>
  * <p>Waveform, Spectrum, Peak Meter, VU Meter, and Spectrogram use <b>channel</b> to select the audio input. Vectorscope uses <b>leftChannel</b> and <b>rightChannel</b> instead.</p>
  * <p>A channel selector accepts a channel name or PCM index:</p>
@@ -120,6 +120,13 @@
  * </tr>
  * </thead>
  * <tbody>
+ * <tr>
+ * <td><b>active</b></td>
+ * <td>{@link Visualization#Active Visualization.Active}</td>
+ * <td>true</td>
+ * <td>true or false</td>
+ * <td>Set to false to pause audio analysis for this source and keep its last data available for drawing.</td>
+ * </tr>
  * <tr>
  * <td><b>channel</b></td>
  * <td><b>Channel</b></td>
@@ -255,6 +262,13 @@
  * </thead>
  * <tbody>
  * <tr>
+ * <td><b>active</b></td>
+ * <td>{@link Visualization#Active Visualization.Active}</td>
+ * <td>true</td>
+ * <td>true or false</td>
+ * <td>Set to false to pause audio analysis for this source and keep its last data available for drawing.</td>
+ * </tr>
+ * <tr>
  * <td><b>channel</b></td>
  * <td><b>Channel</b></td>
  * <td>"mix"</td>
@@ -266,7 +280,7 @@
  * <td><b>FftSize</b></td>
  * <td>4096</td>
  * <td>Power of two: 256–16384</td>
- * <td>Fourier-transform length, in samples. By default the source uses up to this many real PCM samples; fftWindowDurationMs can select fewer samples and zero-pad the remaining FFT input. Increasing the transform length alone with a fixed shorter PCM window does not increase the actual frequency resolution.</td>
+ * <td>Fourier-transform length, in samples. By default the source uses up to this many real PCM samples; <b>fftWindowDurationMs</b> can select fewer samples and zero-pad the remaining FFT input. Increasing the transform length alone with a fixed shorter PCM window does not increase the actual frequency resolution.</td>
  * </tr>
  * <tr>
  * <td><b>bands</b></td>
@@ -287,7 +301,7 @@
  * <td><b>FftWindowDurationMs</b></td>
  * <td>0</td>
  * <td>Integer 0–2000 ms (0 = automatic)</td>
- * <td>Maximum duration of the real PCM window used for the Spectrum FFT. Zero preserves the automatic window of up to fftSize samples. A positive value selects up to the corresponding number of samples (rounded to the nearest sample), limited by fftSize and available PCM. The window remains centered on the playback-time anchor. The chosen window function and coherent-gain normalization are applied to the real samples before the remaining FFT input is zero-padded. The FFT length, frequency-bin spacing, shared PCM acquisition and update cadence do not change. Shorter windows can respond to transients more quickly at the expense of true frequency resolution. A runtime change forces new target levels on the next audio tick without resetting level or peak dynamics.</td>
+ * <td>Maximum duration of the real PCM window used for the Spectrum FFT. Zero preserves the automatic window of up to <b>fftSize</b> samples. A positive value selects up to the corresponding number of samples (rounded to the nearest sample), limited by <b>fftSize</b> and available PCM. The window remains centered on the playback-time anchor. The chosen window function and coherent-gain normalization are applied to the real samples before the remaining FFT input is zero-padded. The FFT length, frequency-bin spacing, shared PCM acquisition and update cadence do not change. Shorter windows can respond to transients more quickly at the expense of true frequency resolution. A runtime change forces new target levels on the next audio tick without resetting level or peak dynamics.</td>
  * </tr>
  * <tr>
  * <td><b>fftRateDivisor</b></td>
@@ -300,28 +314,28 @@
  * <td><b>minFrequency</b></td>
  * <td><b>MinFrequency</b></td>
  * <td>40</td>
- * <td>Finite Hz: 0 &lt; value &lt; maxFrequency</td>
+ * <td>Finite Hz: 0 &lt; value &lt; <b>maxFrequency</b></td>
  * <td>Lower boundary of the requested frequency range, in hertz.</td>
  * </tr>
  * <tr>
  * <td><b>maxFrequency</b></td>
  * <td><b>MaxFrequency</b></td>
  * <td>23000</td>
- * <td>Finite Hz: value &gt; minFrequency</td>
+ * <td>Finite Hz: value &gt; <b>minFrequency</b></td>
  * <td>Upper boundary of the requested frequency range, in hertz. The effective range is clamped to frequencies representable by the current sample rate and FFT configuration.</td>
  * </tr>
  * <tr>
  * <td><b>minDb</b></td>
  * <td><b>MinDb</b></td>
  * <td>-72</td>
- * <td>Finite dB: −160 ≤ value &lt; maxDb</td>
+ * <td>Finite dB: −160 ≤ value &lt; <b>maxDb</b></td>
  * <td>Low end of the FFT magnitude-to-display conversion. It is a relative FFT dB scale, not a calibrated peak dBFS measurement.</td>
  * </tr>
  * <tr>
  * <td><b>maxDb</b></td>
  * <td><b>MaxDb</b></td>
  * <td>0</td>
- * <td>Finite dB: minDb &lt; value ≤ +24</td>
+ * <td>Finite dB: <b>minDb</b> &lt; value ≤ +24</td>
  * <td>Upper reference of the FFT magnitude-to-display conversion. The normalized source values are capped at 0.98.</td>
  * </tr>
  * <tr>
@@ -371,7 +385,7 @@
  *     fftWindowDurationMs: 60
  * });
  * ```
- * <p>At 44.1 kHz, this configuration analyzes 2646 real samples and zero-pads to 4096. At 96 kHz it uses at most 4096 real samples, so the effective duration is about 42.7 ms. The duration is a cap, not a request to increase fftSize.</p>
+ * <p>At 44.1 kHz, this configuration analyzes 2646 real samples and zero-pads to 4096. At 96 kHz it uses at most 4096 real samples, so the effective duration is about 42.7 ms. The duration is a cap, not a request to increase <b>fftSize</b>.</p>
  * <p>The divisor reduces the work requested by this Spectrum source; it does not reduce the shared engine's PCM acquisition cadence. Other active sources can still request fresh audio measurements on every tick. Compatible FFT results may be shared by sources, so the total number of FFT computations performed by the engine depends on all active sources. Repaint scheduling remains the script's responsibility.</p>
  * <h4>Built-in renderer</h4>
  * <p>The built-in renderer turns analyzed bands into bars, colors them according to the chosen dB zones, and optionally draws peak markers. Bar spacing and segment geometry do not change the underlying analysis.</p>
@@ -505,6 +519,13 @@
  * </thead>
  * <tbody>
  * <tr>
+ * <td><b>active</b></td>
+ * <td>{@link Visualization#Active Visualization.Active}</td>
+ * <td>true</td>
+ * <td>true or false</td>
+ * <td>Set to false to pause audio analysis for this source and keep its last data available for drawing.</td>
+ * </tr>
+ * <tr>
  * <td><b>channel</b></td>
  * <td><b>Channel</b></td>
  * <td>"mix"</td>
@@ -515,14 +536,14 @@
  * <td><b>minDb</b></td>
  * <td><b>MinDb</b></td>
  * <td>-60</td>
- * <td>Finite dB: −160 ≤ value &lt; maxDb</td>
+ * <td>Finite dB: −160 ≤ value &lt; <b>maxDb</b></td>
  * <td>Lower end of the peak meter scale, in dBFS.</td>
  * </tr>
  * <tr>
  * <td><b>maxDb</b></td>
  * <td><b>MaxDb</b></td>
  * <td>0</td>
- * <td>Finite dB: minDb &lt; value ≤ +24</td>
+ * <td>Finite dB: <b>minDb</b> &lt; value ≤ +24</td>
  * <td>Upper end of the peak meter scale, in dBFS.</td>
  * </tr>
  * <tr>
@@ -593,6 +614,13 @@
  * </thead>
  * <tbody>
  * <tr>
+ * <td><b>active</b></td>
+ * <td>{@link Visualization#Active Visualization.Active}</td>
+ * <td>true</td>
+ * <td>true or false</td>
+ * <td>Set to false to pause audio analysis for this source and keep its last data available for drawing.</td>
+ * </tr>
+ * <tr>
  * <td><b>channel</b></td>
  * <td><b>Channel</b></td>
  * <td>"mix"</td>
@@ -610,14 +638,14 @@
  * <td><b>minVu</b></td>
  * <td><b>MinVu</b></td>
  * <td>-20</td>
- * <td>Finite VU: −160 ≤ value &lt; maxVu</td>
+ * <td>Finite VU: −160 ≤ value &lt; <b>maxVu</b></td>
  * <td>Lower end of the displayed VU scale, where normalized level 0 occurs.</td>
  * </tr>
  * <tr>
  * <td><b>maxVu</b></td>
  * <td><b>MaxVu</b></td>
  * <td>3</td>
- * <td>Finite VU: minVu &lt; value ≤ +24</td>
+ * <td>Finite VU: <b>minVu</b> &lt; value ≤ +24</td>
  * <td>Upper end of the displayed VU scale, where normalized level 1 occurs.</td>
  * </tr>
  * <tr>
@@ -780,6 +808,13 @@
  * </thead>
  * <tbody>
  * <tr>
+ * <td><b>active</b></td>
+ * <td>{@link Visualization#Active Visualization.Active}</td>
+ * <td>true</td>
+ * <td>true or false</td>
+ * <td>Set to false to pause audio analysis for this source and keep its last data available for drawing.</td>
+ * </tr>
+ * <tr>
  * <td><b>channel</b></td>
  * <td><b>Channel</b></td>
  * <td>"mix"</td>
@@ -805,7 +840,7 @@
  * <td><b>FftWindowDurationMs</b></td>
  * <td>0</td>
  * <td>Integer 0–2000 ms (0 = automatic)</td>
- * <td>Maximum duration of the real PCM window. Zero retains the automatic window of up to fftSize samples. Positive values select up to the requested number of samples, limited by fftSize and available PCM. The centered real samples are windowed and normalized, then zero-padded if necessary. Shorter windows improve temporal localization at the expense of frequency resolution. Changing this setting starts a new spectral history. Matching Spectrum and Spectrogram FFT requests share the same cached result within an engine tick.</td>
+ * <td>Maximum duration of the real PCM window. Zero retains the automatic window of up to <b>fftSize</b> samples. Positive values select up to the requested number of samples, limited by <b>fftSize</b> and available PCM. The centered real samples are windowed and normalized, then zero-padded if necessary. Shorter windows improve temporal localization at the expense of frequency resolution. Changing this setting starts a new spectral history. Matching Spectrum and Spectrogram FFT requests share the same cached result within an engine tick.</td>
  * </tr>
  * <tr>
  * <td><b>columnIntervalMs</b></td>
@@ -818,14 +853,14 @@
  * <td><b>minFrequency</b></td>
  * <td><b>MinFrequency</b></td>
  * <td>50</td>
- * <td>Finite Hz: 0 &lt; value &lt; maxFrequency</td>
+ * <td>Finite Hz: 0 &lt; value &lt; <b>maxFrequency</b></td>
  * <td>Lower boundary of the requested frequency range, in hertz.</td>
  * </tr>
  * <tr>
  * <td><b>maxFrequency</b></td>
  * <td><b>MaxFrequency</b></td>
  * <td>20000</td>
- * <td>Finite Hz: value &gt; minFrequency</td>
+ * <td>Finite Hz: value &gt; <b>minFrequency</b></td>
  * <td>Upper boundary of the requested frequency range, in hertz. The effective range is clamped to frequencies representable by the current sample rate and FFT configuration.</td>
  * </tr>
  * <tr>
@@ -839,14 +874,14 @@
  * <td><b>minDb</b></td>
  * <td><b>MinDb</b></td>
  * <td>-78</td>
- * <td>Finite dB: −160 ≤ value &lt; maxDb</td>
+ * <td>Finite dB: −160 ≤ value &lt; <b>maxDb</b></td>
  * <td>Low end of the spectrogram intensity scale; lower magnitudes are suppressed.</td>
  * </tr>
  * <tr>
  * <td><b>maxDb</b></td>
  * <td><b>MaxDb</b></td>
  * <td>0</td>
- * <td>Finite dB: minDb &lt; value ≤ +24</td>
+ * <td>Finite dB: <b>minDb</b> &lt; value ≤ +24</td>
  * <td>High end of the spectrogram intensity scale; larger magnitudes become fully saturated.</td>
  * </tr>
  * <tr>
@@ -938,6 +973,13 @@
  * </tr>
  * </thead>
  * <tbody>
+ * <tr>
+ * <td><b>active</b></td>
+ * <td>{@link Visualization#Active Visualization.Active}</td>
+ * <td>true</td>
+ * <td>true or false</td>
+ * <td>Set to false to pause audio analysis for this source and keep its last data available for drawing.</td>
+ * </tr>
  * <tr>
  * <td><b>leftChannel</b></td>
  * <td><b>LeftChannel</b></td>
@@ -1062,7 +1104,7 @@
  * </table>
  * <p><b>Sample:</b> <a href="source-samples-vis-Builtin---Vectorscope.js.html">Builtin - Vectorscope.js</a>.</p>
  * <h2>Custom JavaScript renderers</h2>
- * <p>To use a custom JavaScript renderer, pass the renderer callback as the third argument to {@link vis.Create Create}, instead of a built-in renderer settings object. When a source snapshot is available, the callback runs when your script calls {@link Visualization#Draw Draw}. It receives the drawing context <b>gr</b>, the drawing rectangle <b>x, y, w, h</b>, and a <b>data</b> object containing the source's current measurements.</p>
+ * <p>To use a custom JavaScript renderer, pass the renderer callback as the third argument to {@link vis.Create Create}, instead of a built-in renderer settings object. When a source snapshot is available, the callback runs when your script calls {@link Visualization#Draw Visualization.Draw}. It receives the drawing context <b>gr</b>, the drawing rectangle <b>x, y, w, h</b>, and a <b>data</b> object containing the source's current measurements.</p>
  * <p>Numeric source data is passed to JavaScript renderer callbacks through reusable typed arrays such as <b>Float32Array</b>. Source-specific scalar metadata may also be present.</p>
  * ```js
  * include('docs/Flags.js');
@@ -1143,7 +1185,7 @@
  * <tr><td><b>levels</b></td><td>Float32Array(1)</td><td>Current VU position, normalized to 0–1 over the source's <b>minVu</b>/<b>maxVu</b> scale.</td></tr>
  * <tr><td><b>peaks</b></td><td>Float32Array(1)</td><td>Held VU marker on the same normalized scale.</td></tr>
  * </tbody></table>
- * <p>Unlike the Peak Meter, these values describe the slower VU measurement rather than a peak-based dBFS level, and there is no clipping field. To draw a 0 VU reference mark, map zero with (0 - minVu) / (maxVu - minVu); the current reading is already normalized.</p>
+ * <p>Unlike the Peak Meter, these values describe the slower VU measurement rather than a peak-based dBFS level, and there is no clipping field. To draw a 0 VU reference mark, map zero with (0 - <b>minVu</b>) / (<b>maxVu</b> - <b>minVu</b>); the current reading is already normalized.</p>
  * ```js
  * const vu = data.levels[0];
  * const held = data.peaks[0];
@@ -1254,11 +1296,22 @@
  * <p>Indices 0–2 select <b>bass</b>, <b>mid</b> and <b>treb</b>; adding 3 selects the matching <b>_att</b> value. The display caps values at 2 only to keep the drawing inside the rectangle; the source data remains unchanged and may exceed 2. During playback, compare the colored bar with the white marker to see the smoothing. You can use the same values to control a shape's size or color instead of drawing bars.</p>
  * <p>JavaScript callbacks are useful for custom layouts, labels and geometry using familiar drawing operations. For effects that calculate a color for every pixel, a shader is another way to render the same native source.</p>
  * <h2>Custom HLSL renderers</h2>
- * <p>Use a custom HLSL renderer when you want to implement the visualization as a pixel shader. The native source still captures and analyzes the audio; your shader receives prepared source data and produces the pixels drawn by {@link Visualization#Draw Draw}.</p>
- * <p>Create it with {@link vis.CreateAsync vis.CreateAsync}. The third argument is a renderer object containing <b>shader</b>, in place of built-in renderer settings. Shader visualizations require {@link window.DrawMode} set to 1 (Direct2D). The returned object is a normal {@link Visualization}: source runtime properties remain available, while the shader defines the appearance.</p>
- * <p>The examples below build a Peak Meter shader from one analyzed audio value.</p>
- * <h3>1. Create a visualization that fills its rectangle</h3>
- * <p>Start with a shader that ignores the audio and returns the same color for every pixel. The Peak Meter source is already selected here; its level will be used in step 3.</p>
+ * You can draw a visualization in JavaScript by telling a graphics object where to put lines and shapes. Now imagine pointing at one pixel on the panel. Given its position and the sound playing now, what color should it be?
+ *
+ * <h3 id="hlsl-first-meter">Tutorial · Build a glowing waveform</h3>
+ * Start here if you know a little JavaScript and have never written a shader. You will draw a circle, turn a volume reading into a bar, then connect audio samples into a moving line. The last lessons give the line a fading trail and a glow. You can stop at any step and use that script as a starting point.
+ * <div class="hlsl-flow"><figure class="vis-figure vis-diagram"><a href="assets/vis/hlsl-overview.png"><img src="assets/vis/hlsl-overview.png" alt="The same signal as a green trace, a colored trace with trails and a glowing trace."></a><figcaption>Three stages of the project, calculated from the lesson formulas with fixed test values. Your track will produce a different shape.</figcaption></figure></div>
+ * <b>What you need.</b> Use a spare JSplitter panel so you can replace its script safely. Open the panel script editor, start a track and keep the foobar2000 console available for errors. Apply the script after each edit. The first script switches the panel to Direct2D, the graphics backend used for these examples. The track supplies the audio. You do not need any image files.
+ *
+ * <b>How to follow along.</b> Step 1 is a whole panel script. Each later code block changes part of the preceding script. The link under each step opens the complete result for that step. You can also load any one file from <b>samples/vis/HLSL</b>. If you experiment with a value, restore it before continuing.
+ *
+ * <b>Shortcuts.</b> Start with <a href="#1-create-a-visualization-that-fills-its-rectangle">a solid color</a>, jump to <a href="#hlsl-wave">a live waveform</a> or open <a href="source-samples-vis-HLSL-11-Glow.js.html">11-Glow.js</a>. To test yourself, try the <a href="#hlsl-ring">pulsing ring project</a>. For API details go to the <a href="#hlsl-reference">reference</a>.
+ * <h4 id="1-create-a-visualization-that-fills-its-rectangle">1. Paint the panel a single color</h4>
+ * A <b>shader</b> is a small program that runs on the graphics processor (GPU). We write it in <b>High-Level Shader Language (HLSL)</b>. JavaScript creates the visualization and decides when to draw. The <b>source</b> supplies audio measurements. The <b>renderer</b> describes how to turn them into an image.
+ *
+ * For now the renderer contains just a <b>pixel shader</b>. Think of the GPU calling its <b>main</b> function once for each pixel in the drawing rectangle. Many pixels can run in parallel. A call has its own local variables and cannot count on its neighbor having finished. There is no loop over the screen in your script.
+ *
+ * Paste this entire script into the editor.
  * ```js
  * include('docs/Flags.js');
  * window.DrawMode = 1; // Shader visualizations require Direct2D.
@@ -1268,8 +1321,9 @@
  *     return float4(0.4, 0.9, 0.6, 1.0);
  * }`;
  *
+ * const renderer = { shader };
  * let visual = null;
- * vis.CreateAsync(VisSourceType.PeakMeter, null, { shader })
+ * vis.CreateAsync(VisSourceType.PeakMeter, null, renderer)
  *     .then(v => { visual = v; window.Repaint(); })
  *     .catch(e => console.log("Visualization creation failed: " + e));
  *
@@ -1278,13 +1332,30 @@
  *     gr.FillSolidRect(0, 0, w, h, 0xff101010);
  *     if (visual && w > 0 && h > 0) visual.Draw(gr, 0, 0, w, h);
  * }
- * setInterval(() => window.Repaint(), 33); // Request roughly 30 FPS presentation.
+ * setInterval(() => window.Repaint(), 33);
  * ```
- * <p>The HLSL entry point is <b>main</b>. It returns a <b>float4</b> containing red, green, blue and alpha values; <b>SV_Target</b> marks that value as the output pixel color. Here every pixel receives the same opaque color.</p>
- * <p>The JavaScript string <b>shader</b> contains the GPU program, and <b>{ shader }</b> is shorthand for a renderer object whose <b>shader</b> property contains that string. {@link vis.CreateAsync CreateAsync} compiles the shader off the panel UI thread and resolves to the visualization when it is ready. The repaint timer and {@link Visualization#Draw Draw} work the same way as with other visualizations.</p>
- * <p>For the next two steps, keep this JavaScript setup and replace only the HLSL inside the <b>shader</b> string, then reload the script.</p>
- * <h3>2. Give each pixel a position</h3>
- * <p>Next, use the current pixel position and the drawing size to produce a horizontal gradient.</p>
+ * <b>Check.</b> The panel should turn green and stay green regardless of volume. If you see only dark gray, the background paint worked. Look for a creation error in the console and check that playback is running before changing the color.
+ *
+ * <b>When the script fails.</b> If JavaScript reports a syntax error, check both backticks and the braces around the renderer. If the console says shader compilation failed, start with the first compiler error. A location such as <b>(5,12)</b> points to a line and column inside the HLSL text. A blank line after the opening backtick counts. If the shader uses a shared header, count its lines too.
+ *
+ * <b>How the script works</b>
+ * <ul>
+ * <li>{@link include} loads the names of the available audio sources from <b>docs/Flags.js</b>. Set {@link window.DrawMode} to <b>1</b> to select Direct2D.</li>
+ * <li>The two backticks delimit a JavaScript string. Only the text inside them is HLSL. JSplitter compiles this text into a GPU program.</li>
+ * <li>A <b>float</b> is a number that can have a fractional part. A <b>float4</b> groups four of them into a vector. Here they are red, green, blue and opacity (alpha), each from 0 to 1. The last value, 1, makes the pixel opaque.</li>
+ * <li>The label after the function, <b>SV_Target</b>, tells the GPU what the result means. Such labels are called <b>semantics</b>. This one means “write this color to the output image”.</li>
+ * <li><b>{ shader }</b> is JavaScript shorthand for <b>{ shader: shader }</b>. {@link vis.CreateAsync} receives a source type, its settings (<b>null</b> for defaults) and the renderer. Peak Meter measures the sound level. Our first shader ignores it.</li>
+ * <li>A <b>Promise</b> represents work that will finish later. On success <b>.then</b> stores the visualization in <b>visual</b>. On failure <b>.catch</b> prints the error in the console. The timer asks for a repaint about every 33 milliseconds. In {@link module:Callbacks.on_paint on_paint}, {@link Visualization#Draw Visualization.Draw} runs the renderer using the latest data.</li>
+ * </ul>
+ * <b>Try it.</b> Change the return value to <b>float4(1, 0, 0, 1)</b>. You should see a solid red rectangle.
+ *
+ * <b>Complete script</b> · <a href="source-samples-vis-HLSL-01-Fill.js.html">01-Fill.js</a>
+ * <h4 id="2-give-each-pixel-a-position">2. Make color depend on position</h4>
+ * In steps 2–4 replace the entire text <b>between the backticks</b> in <b>const shader</b>. Keep the backticks and JavaScript around it.
+ *
+ * HLSL gives variables and function arguments explicit types. In <b>float x</b>, the word <b>float</b> names the type and <b>x</b> names the variable. The type before <b>main</b> describes its result. HLSL statements end in a semicolon. We will now give the function an input as well. A <b>struct</b> groups named fields. Here <b>PS</b> is our name for that group and <b>p</b> is the value passed to <b>main</b>. Keep the <b>SV_POSITION</b> field for the GPU. JSplitter provides local pixel coordinates through <b>SCENE_POS</b>. X increases to the right and Y increases downwards.
+ *
+ * Every pixel also needs the same width and height. JSplitter passes these in a <b>constant buffer</b>, a group of values shared during a draw. A <b>register</b> is a numbered connection to a resource. <b>register(b0)</b> means constant buffer number zero. Its first two numbers form a <b>float2</b> named <b>viewportSize</b>.
  * ```hlsl
  * cbuffer Params : register(b0) {
  *     float2 viewportSize;
@@ -1298,11 +1369,42 @@
  *     return float4(x, 0.4, 0.2, 1.0);
  * }
  * ```
- * <p>The red component now increases from left to right. <b>sceneSpacePos.xy</b> is the local pixel position supplied to <b>main</b>; X increases rightward and Y downward. <b>viewportSize</b> is the drawing width and height supplied through the constant buffer at <b>b0</b>. Dividing X by the width gives a relative position from about 0 to 1.</p>
- * <p>A <b>constant buffer</b> is a group of values supplied by the host. <b>register(b0)</b> selects its binding slot; nothing is passed explicitly from JavaScript. <b>SCENE_POS</b> identifies the local-position input. <b>SV_POSITION</b> is also part of the shader input layout but is not used here.</p>
- * <p>This example declares only the first two floats of <b>b0</b>. The complete layout is listed in <b>Source shader input reference</b>.</p>
- * <h3>3. Read one audio value</h3>
- * <p>Now use the Peak Meter source data to turn the rectangle into a level meter.</p>
+ * The <b>cbuffer</b> declaration describes the constant buffer. The suffix <b>.x</b> picks the first component, <b>.y</b> the second and <b>.xy</b> both. <b>max</b> selects the larger value and keeps the divisor at least 1. A pixel near X = 200 in an 800-pixel panel has a <b>normalized</b> X of about 0.25. The midpoint is always about 0.5, even after resizing.
+ *
+ * <b>Check.</b> Red increases from left to right while green and blue stay constant. Try replacing both occurrences of <b>.x</b> in the calculation with <b>.y</b>. Predict the direction first.
+ *
+ * <b>Complete script</b> · <a href="source-samples-vis-HLSL-02-Gradient.js.html">02-Gradient.js</a>
+ * <h4 id="hlsl-circle">3. Draw a circle with a soft edge</h4>
+ * How do you draw a circle when you can only choose one pixel’s color? Ask how far this pixel is from the center. Use pixel distances so the circle stays round in a wide panel.
+ * <div class="hlsl-flow"><figure class="vis-figure vis-diagram"><a href="assets/vis/hlsl-coords.svg"><img src="assets/vis/hlsl-coords.svg" alt="In an 800 × 400 panel the offset from (400, 200) to (480, 140) is (80, −60). Its length is 100 pixels."></a><figcaption>A pixel on the circle is one radius from the center. The vertical offset is negative because the pixel is above the center.</figcaption></figure></div>
+ * Subtracting half the panel size moves the origin to its center. Vector arithmetic works component by component. For example, half of (800, 400) is (400, 200). The function <b>length</b> turns the horizontal and vertical offsets into a distance. Choose a radius of one quarter of the shorter side with <b>min</b>.
+ * ```hlsl
+ * cbuffer Params : register(b0) {
+ *     float2 viewportSize;
+ * };
+ * struct PS {
+ *     float4 clipSpacePos : SV_POSITION;
+ *     float4 sceneSpacePos : SCENE_POS;
+ * };
+ * float4 main(PS p) : SV_Target {
+ *     float2 offset = p.sceneSpacePos.xy - viewportSize * 0.5;
+ *     float radius = min(viewportSize.x, viewportSize.y) * 0.25;
+ *     float d = length(offset);
+ *     float a = 1.0 - smoothstep(radius - 0.5, radius + 0.5, d);
+ *     return float4(0.4, 0.9, 0.6, 1.0) * a;
+ * }
+ * ```
+ * <b>smoothstep(low, high, d)</b> returns 0 below the lower edge, 1 above the upper edge and a smooth transition between them. Subtracting from 1 makes the inside opaque. A one-pixel transition softens the staircase along a curved edge. This is <b>antialiasing</b>.
+ *
+ * JSplitter expects <b>premultiplied alpha</b>. Multiply the color channels by the opacity as well. At half coverage the green in step 1 becomes (0.2, 0.45, 0.3, 0.5). At zero coverage the result is transparent black, so the panel background shows through.
+ *
+ * <b>Check.</b> Resize the panel. The circle should stay centered and round. For a ring, replace <b>float d = length(offset);</b> with <b>float d = abs(length(offset) - radius);</b> and use <b>smoothstep(2.0, 3.0, d)</b>. The absolute value measures distance from the circumference on either side.
+ *
+ * <b>Complete script</b> · <a href="source-samples-vis-HLSL-03-Circle.js.html">03-Circle.js</a>
+ * <h4 id="3-read-one-audio-value">4. Let the sound control a bar</h4>
+ * A <b>texture</b> is a grid of values. One cell is a <b>texel</b>. Our Peak Meter supplies its current level between 0 and 1 in a one-cell texture. <b>Texture2D&lt;float&gt;</b> means one number per cell. The letter <b>t</b> selects a read-only resource, so <b>t0</b> and <b>b0</b> can both exist in the same program.
+ *
+ * <b>Load</b> reads one exact cell. An <b>int</b> is a whole number. The <b>int3</b> argument holds three integers for column, row and resolution level. They start at 0. Level 0 is the original resolution. To draw a horizontal bar, compare the pixel’s X with the level times the panel width.
  * ```hlsl
  * Texture2D<float> Level : register(t0);
  * cbuffer Params : register(b0) {
@@ -1318,31 +1420,406 @@
  *     return float4(0.4 * alpha, 0.9 * alpha, 0.6 * alpha, alpha);
  * }
  * ```
- * <p>The Peak Meter source publishes its normalized level from 0 to 1 through a texture bound at <b>t0</b>. <b>Texture2D&lt;float&gt;</b> declares a texture containing floating-point values, and <b>Load(int3(0, 0, 0))</b> reads its first value. The source already performs level detection and smoothing; the shader only turns that value into a bar width.</p>
- * <p>During playback, the green bar follows the current level. Pixels outside it return transparent black, revealing the background drawn by {@link module:Callbacks.on_paint on_paint}. Shader output uses <b>premultiplied RGBA</b>: multiply RGB by alpha whenever the output is transparent or partially transparent.</p>
- * <p>The three input mechanisms now have distinct roles: <b>b0</b> provides values shared by the draw, <b>SCENE_POS</b> identifies the current pixel, and <b>t0</b> supplies analyzed audio. Their HLSL names can change, but their bindings and layouts must match the selected source.</p>
- * <p>Other sources use the same creation and drawing setup, with different texture layouts detailed in the reference below.</p>
- * <h2>Source shader input reference</h2>
- * <p>The main <b>shader</b> receives the selected source's analysis data through textures <b>t0</b>..<b>t2</b> and its drawing constants through <b>b0</b>. The snippets below show the smallest useful reads for each source; the linked samples contain complete shaders.</p>
- * <p>For non-spectrogram sources, <b>b0</b> starts with this layout:</p>
+ * The expression <b>condition ? a : b</b> works like the JavaScript conditional operator. With a level of 0.25 and a width of 800, pixels to the left of X = 200 are green. The rest are transparent.
+ *
+ * <b>Check.</b> The bar extends from the left and changes length during playback. If the bar looks stuck, temporarily set <b>level</b> to 0.25 inside <b>main</b>. A fixed quarter-width bar confirms that the drawing math works. Restore the texture read afterwards.
+ *
+ * <b>Try it.</b> For a bar that rises from the bottom, replace the comparison with <b>p.sceneSpacePos.y &gt; (1.0 - level) * viewportSize.y</b>. Think about why the test uses greater than.
+ *
+ * <b>Complete script</b> · <a href="source-samples-vis-HLSL-04-Meter.js.html">04-Meter.js</a>
+ * <h4 id="hlsl-wave">5. Connect samples into a waveform</h4>
+ * A level tells us how strong the sound is. A <b>waveform</b> also shows its shape over time. Each sample is a signed number, normally between −1 and +1. We will draw zero at the center and positive values above it.
+ *
+ * <b>Change the JavaScript first.</b> Replace just the line that begins with {@link vis.CreateAsync}. Keep the following <b>.then</b> and <b>.catch</b>. Request 128 points spanning 40 milliseconds of audio.
+ * ```js
+ * vis.CreateAsync(VisSourceType.Waveform, { points: 128, durationMs: 40 }, renderer)
+ * ```
+ * The Waveform source now puts a row of samples at <b>t0</b>. Its constant buffer starts with width, height, time in seconds and point count. Keep <b>time</b> even though we will not use it. The GPU reads fields by position, and skipping it would put the count in the wrong place.
+ *
+ * There are 127 intervals between 128 points. Multiply normalized X by 127 to locate a pixel along the row. For a position of 12.25, read samples 12 and 13 and go one quarter of the way between their values. This is <b>linear interpolation</b>. HLSL spells it <b>lerp(left, right, 0.25)</b>.
+ * <div class="hlsl-flow"><figure class="vis-figure vis-diagram"><a href="assets/vis/hlsl-sample.svg"><img src="assets/vis/hlsl-sample.svg" alt="A quarter of the way from sample 12 at −0.4 to sample 13 at +0.4, the interpolated value is −0.2."></a><figcaption>The two blue points are stored values. The orange point is the value calculated for this pixel.</figcaption></figure></div>
+ * <b>Replace the HLSL</b> inside <b>shader</b>. The first half finds the height of the trace. The second half decides how close our pixel is to it.
  * ```hlsl
- * cbuffer VisConstants : register(b0) {
+ * Texture2D<float> Samples : register(t0);
+ * cbuffer Params : register(b0) {
  *     float2 viewportSize;
  *     float time;
- *     float sourceCount;
+ *     float pointCount;
+ * };
+ * struct PS {
+ *     float4 pos : SV_POSITION;
+ *     float4 scene : SCENE_POS;
+ * };
+ * float4 main(PS p) : SV_Target {
+ *     int n = int(pointCount);
+ *     if (n < 2) return float4(0, 0, 0, 0);
+ *
+ *     float u = saturate(p.scene.x / viewportSize.x);
+ *     float pos = u * (n - 1);
+ *     int i = min(int(pos), n - 2);
+ *     float left = Samples.Load(int3(i, 0, 0));
+ *     float right = Samples.Load(int3(i + 1, 0, 0));
+ *     float value = lerp(left, right, pos - i);
+ *
+ *     float y = (0.5 - 0.4 * value) * viewportSize.y;
+ *     float dx = viewportSize.x / (n - 1);
+ *     float dy = (right - left) * 0.4 * viewportSize.y;
+ *     float d = abs(p.scene.y - y) * dx / length(float2(dx, dy));
+ *     float a = 1.0 - smoothstep(1.0, 2.0, d);
+ *     return float4(0.4, 0.9, 0.6, 1.0) * a;
+ * }
+ * ```
+ * <ul>
+ * <li><b>saturate</b> confines a number to 0–1. <b>int(pos)</b> drops the fractional part here. The largest allowed left index is <b>n − 2</b> so the right neighbor is always valid. At the right edge we use the final pair with a weight of 1.</li>
+ * <li>A value of +1 gives Y = 10% of the height. Zero gives 50% and −1 gives 90%. This leaves space above and below the trace.</li>
+ * <li><b>abs</b> gives a positive distance on either side of the line. A fixed vertical thickness looks thinner on a steep slope. Multiplying by horizontal span divided by segment length converts the gap into perpendicular distance. For a flat segment the ratio is 1.</li>
+ * </ul>
+ * <b>Check.</b> During a quiet passage the trace should approach the center. To test the mapping, temporarily replace the result of <b>lerp</b> with 0.5. Expect a horizontal line 30% of the way down. Restore the interpolation before continuing.
+ *
+ * <b>Complete script</b> · <a href="source-samples-vis-HLSL-05-Waveform.js.html">05-Waveform.js</a>
+ * <h4 id="hlsl-color">6. Color the peaks and soften the line</h4>
+ * Keep step 5 through the calculation of <b>d</b>. Replace the last two statements inside <b>main</b>, starting with <b>float a</b>. Keep its closing brace.
+ *
+ * A <b>float3</b> can hold red, green and blue together. The same <b>lerp</b> that joined two samples can mix two colors. Use the magnitude of the signal so both positive and negative peaks warm up.
+ * ```hlsl
+ *     float3 cool = float3(0.08, 0.85, 1.0);
+ *     float3 warm = float3(1.0, 0.28, 0.12);
+ *     float3 rgb = lerp(cool, warm, saturate(abs(value) * 1.5));
+ *     float core = 1.0 - smoothstep(1.0, 2.0, d);
+ *     float halo = 0.32 * (1.0 - smoothstep(0.0, 8.0, d));
+ *     float a = max(core, halo);
+ *     return float4(rgb * a, a);
+ * ```
+ * <b>Check.</b> The line is cyan near the center, orange at strong peaks and surrounded by a faint halo. The bright center fades out by two pixels. The halo extends to eight. Both come from the same distance calculation.
+ *
+ * <b>Try it.</b> Change 1.5 to 3.0 to bring out the warm color in quieter music. Change 0.32 to 0 to inspect the core alone.
+ *
+ * <b>Complete script</b> · <a href="source-samples-vis-HLSL-06-Color.js.html">06-Color.js</a>
+ * <h4 id="hlsl-trail">7. Give the waveform a fading trail</h4>
+ * So far the shader has seen only the current sound. A <b>pass</b> is one stage of rendering. A <b>feedback</b> pass reads the last saved picture, called <b>history</b>, and turns it into a background for the new drawing. The source draws over this background. The combined picture is a <b>frame</b>. Saving it gives the next draw something to read.
+ *
+ * In this new program the resource at <b>t0</b> is an image with four channels per texel. Its constant buffer puts <b>frameStep</b>, the duration of the step in units of 1/60 second, immediately after time. Registers are local to a program. The source still sees samples and a point count.
+ *
+ * <b>Keep the waveform shader.</b> Replace the JavaScript line <b>const renderer = { shader };</b> with the block below. The string <b>imageHeader</b> holds the declarations that our image shaders will share. The plus sign joins two strings before compilation.
+ * ```js
+ * const imageHeader = `
+ * Texture2D<float4> Image : register(t0);
+ * SamplerState ImageSampler : register(s0);
+ * cbuffer ImageConstants : register(b0) {
+ *     float2 viewportSize;
+ *     float time;
  *     float frameStep;
  * };
- * ```
- * <p>The fourth float is the number of source elements. Name it <b>pointCount</b> or <b>bandCount</b> when that makes the shader clearer. <b>frameStep</b> is optional and uses 60 Hz frame units. The field names are yours to choose; the order and types are not.</p>
- * <p>Audio textures use <b>R32F</b>, so declare them as <b>Texture2D&lt;float&gt;</b> and read exact values with <b>Load()</b>:</p>
- * ```hlsl
- * Texture2D<float> Input : register(t0);
- * float value = Input.Load(int3(i, 0, 0)).r;
- * ```
- * <p>For one-row textures, index <b>i</b> selects the source element and the final zero selects mip level 0. No sampler is needed for these reads. <b>sceneSpacePos.xy</b> is the current pixel position inside the rectangle passed to {@link Visualization#Draw Draw}.</p>
+ * struct Pixel {
+ *     float4 pos : SV_POSITION;
+ *     float4 scene : SCENE_POS;
+ *     float4 tex : TEXEL_POS;
+ * };
+ * `;
  *
- * <h3>Waveform</h3>
- * <p><b>t0</b> contains the recent waveform as signed PCM values. A horizontal pixel can select one source sample like this:</p>
+ * const feedback = imageHeader + `
+ * float4 main(Pixel p) : SV_Target {
+ *     float4 old = Image.SampleLevel(ImageSampler, p.tex.xy, 0);
+ *     return old * 0.90;
+ * }`;
+ *
+ * const renderer = { shader, feedback };
+ * ```
+ * <b>How the read works.</b> The <b>TEXEL_POS</b> field supplies the location to read. <b>p.tex.xy</b> takes its first two components, often called U and V. A <b>sampler</b> at <b>s0</b> tells the GPU how to combine neighboring texels. <b>SampleLevel</b> uses that sampler, the location and the desired resolution level. Here 0 selects the original image.
+ *
+ * Imagine a row of cells holding 0 and 1. <b>Load</b> picks a cell by its integer address. With linear filtering, <b>SampleLevel</b> halfway between their centers gives 0.5. This lets the next lesson move the image by fractions of a pixel.
+ *
+ * <b>Check.</b> The first frame has no trail. Each later draw keeps 90% of the previous values, then adds the new trace on top. After ten such updates a mark that received no new color retains roughly 35% of its brightness. Try 0.70 for a shorter trail. If you see no trail at all, check that the source returns zero alpha away from the line. An opaque source covers the background.
+ *
+ * <b>Complete script</b> · <a href="source-samples-vis-HLSL-07-Trail.js.html">07-Trail.js</a>
+ * <h4 id="hlsl-motion">8. Move the trail</h4>
+ * The transformed background is the <b>warp</b>. To move a mark down by three pixels, ask each output pixel to fetch the old color from three rows <em>above</em> it. A mark at row 20 then appears at row 23.
+ *
+ * Replace the two statements inside the <b>feedback</b> function. <b>uint</b> holds a nonnegative integer. <b>GetDimensions</b> writes the input texture width and height into the two variables. Texture coordinates span one unit over the full texture, so one row is <b>1.0 / h</b>. Use the supplied location as the starting point even when the image occupies only part of a texture.
+ * ```hlsl
+ *     uint w, h;
+ *     Image.GetDimensions(w, h);
+ *     float2 uv = p.tex.xy - float2(0.0, 3.0 / h);
+ *     float4 old = Image.SampleLevel(ImageSampler, uv, 0);
+ *     return old * 0.90;
+ * ```
+ * <b>Check.</b> The fresh trace still follows the current samples while the copies drift down. Reverse the minus sign before <b>float2</b> to send them up. Restore it and try changing the repaint delay from 33 to 16 milliseconds. Notice how the drift and fading now depend on how often the renderer runs. Step 9 fixes both.
+ *
+ * <b>Complete script</b> · <a href="source-samples-vis-HLSL-08-Motion.js.html">08-Motion.js</a>
+ * <h4 id="hlsl-timing">9. Keep the same speed at different frame rates</h4>
+ * Three things have their own timing. Audio analysis updates the samples. The panel requests repaints. The renderer decides which draws save a new frame. We want the trail to travel 90 pixels per second and keep 90% of its brightness every 1/30 second.
+ *
+ * A <b>full step</b> updates history. A <b>preview</b> draws an intermediate image from the last save and leaves the save intact. Set the history interval to 1000/30 milliseconds and allow previews between updates. Each draw receives the distance in time from the last saved boundary in <b>frameStep</b> units.
+ *
+ * Replace the <b>feedback</b> and <b>renderer</b> declarations together. Keep <b>imageHeader</b>. Set the delay in {@link setInterval} to 16 milliseconds to request roughly 60 frames per second (FPS). A timer only requests a repaint. Actual timing varies.
+ * ```js
+ * const feedback = imageHeader + `
+ * float4 main(Pixel p) : SV_Target {
+ *     uint w, h;
+ *     Image.GetDimensions(w, h);
+ *     float2 uv = p.tex.xy - float2(0.0, 1.5 * frameStep / h);
+ *     float4 old = Image.SampleLevel(ImageSampler, uv, 0);
+ *     return old * pow(0.90, frameStep / 2.0);
+ * }`;
+ *
+ * const renderer = {
+ *     shader,
+ *     feedback,
+ *     feedbackIntervalMs: 1000 / 30,
+ *     feedbackPreview: true
+ * };
+ * ```
+ * <b>Why these numbers?</b> In 1/60 second the image should travel 90/60 = 1.5 pixels. At 30 updates per second a full step is 2 units, so it moves 3 pixels. Fading compounds. <b>pow(base, exponent)</b> raises the base to a power. Half a step uses the square root of 0.90, because two such factors multiply to 0.90.
+ *
+ * <table class="vis-settings"><thead><tr><th>Draw at a steady 120 FPS</th><th><b>frameStep</b></th><th>Offset from last save</th><th>Save?</th></tr></thead><tbody>
+ * <tr><td>First preview</td><td>0.5</td><td>0.75 px</td><td>No</td></tr>
+ * <tr><td>Second preview</td><td>1</td><td>1.5 px</td><td>No</td></tr>
+ * <tr><td>Third preview</td><td>1.5</td><td>2.25 px</td><td>No</td></tr>
+ * <tr><td>Full step</td><td>2</td><td>3 px</td><td>Yes</td></tr>
+ * </tbody></table>
+ * <b>Check.</b> Compare timer delays of 33, 16 and 8 milliseconds. Watch the speed of the background trail, which should stay similar. The latest audio can still change the shape of the foreground on every draw. At 75 FPS the number of previews per save varies. The formula still uses elapsed time.
+ *
+ * You now have a complete visualization. Keep <a href="source-samples-vis-HLSL-09-Timing.js.html">09-Timing.js</a> as a small starting point. The remaining steps show how to split the work and add a wider glow.
+ *
+ * <b>Complete script</b> · <a href="source-samples-vis-HLSL-09-Timing.js.html">09-Timing.js</a>
+ * <h4 id="hlsl-geometry">10a. Draw a strip around each segment</h4>
+ * The pixel shader in step 9 computes the distance to a line even in empty corners. With {@link VisualizationShaderRenderer.geometry geometry} we can describe a narrow strip around each segment. The GPU determines which pixels the strip covers. This process is called <b>rasterization</b>. Only those pixels need our color calculation.
+ *
+ * A <b>vertex</b> is a corner. A <b>vertex shader</b> places the corners, and a <b>pixel shader</b> colors the covered area. The rule for joining corners is called the {@link VisualizationGeometryPass.topology topology}. A <b>triangle strip</b> joins four vertices into two triangles. We repeat this shape once per segment. Each repetition is called an <b>instance</b>.
+ * <div class="hlsl-flow"><figure class="vis-figure vis-diagram"><a href="assets/vis/hlsl-strip.svg"><img src="assets/vis/hlsl-strip.svg" alt="Two triangles share vertices 1 and 2 and extend eight pixels on each side of the trace."></a><figcaption>Vertices 0, 1 and 2 form the first triangle. Vertices 2, 1 and 3 form the second. The orange line runs through the strip.</figcaption></figure></div>
+ * <b>Replace the entire JavaScript declaration</b> <b>const shader = …</b> with the next two blocks in order. Keep <b>imageHeader</b>, feedback and the timer.
+ *
+ * The GPU supplies vertex number <b>v</b> from 0 to 3 and segment number <b>id</b> from 0 to 126. The expression <b>v &amp; 1u</b> takes the lowest bit of an unsigned number. It selects the left endpoint for vertices 0 and 2 and the right endpoint for 1 and 3. The first pair sits above the trace and the second below.
+ * ```js
+ * const vertex = `
+ * Texture2D<float> Samples : register(t0);
+ * cbuffer Params : register(b0) {
+ *     float2 viewportSize;
+ *     float time;
+ *     float pointCount;
+ * };
+ * struct Out {
+ *     float4 pos : SV_POSITION;
+ *     float2 data : TEXCOORD0;
+ * };
+ * Out main(uint v : SV_VertexID, uint id : SV_InstanceID) {
+ *     Out o;
+ *     int i = int(id);
+ *     if (i + 1 >= int(pointCount)) {
+ *         o.pos = float4(2, 2, 0, 1);
+ *         o.data = float2(0, 0);
+ *         return o;
+ *     }
+ *     float left = Samples.Load(int3(i, 0, 0));
+ *     float right = Samples.Load(int3(i + 1, 0, 0));
+ *     float side = float(v & 1u);
+ *     float edge = (v < 2u) ? -8.0 : 8.0;
+ *     float dx = viewportSize.x / (pointCount - 1.0);
+ *     float dy = (right - left) * 0.4 * viewportSize.y;
+ *     float value = lerp(left, right, side);
+ *     float x = (i + side) * dx;
+ *     float y = (0.5 - 0.4 * value) * viewportSize.y;
+ *     y += edge * length(float2(dx, dy)) / dx;
+ *     float2 uv = float2(x, y) / viewportSize;
+ *     o.pos = float4(2.0 * uv.x - 1.0, 1.0 - 2.0 * uv.y, 0, 1);
+ *     o.data = float2(edge, value);
+ *     return o;
+ * }`;
+ * ```
+ * The output <b>o.pos</b> uses the GPU’s <b>clip space</b>. With the last component set to 1, the visible X and Y coordinates run from −1 to +1. The top of our panel has Y = 0 pixels but Y = +1 in clip space. This explains the subtraction in <b>1.0 - 2.0 * uv.y</b>.
+ *
+ * The halo needs eight pixels on each side. The vertex shader widens the vertical offset on steep slopes using the inverse of the correction from step 5. The <b>TEXCOORD0</b> label connects two values from the vertex output to the pixel input. The GPU interpolates them across each triangle. Halfway between −8 and +8, the signed distance is zero. The second value carries the local signal height.
+ * ```js
+ * const pixel = `
+ * float4 main(float4 pos : SV_POSITION, float2 data : TEXCOORD0) : SV_Target {
+ *     float d = abs(data.x);
+ *     float value = data.y;
+ *     float3 cool = float3(0.08, 0.85, 1.0);
+ *     float3 warm = float3(1.0, 0.28, 0.12);
+ *     float3 rgb = lerp(cool, warm, saturate(abs(value) * 1.5));
+ *     float core = 1.0 - smoothstep(1.0, 2.0, d);
+ *     float halo = 0.32 * (1.0 - smoothstep(0.0, 8.0, d));
+ *     float a = max(core, halo);
+ *     return float4(rgb * a, a);
+ * }`;
+ *
+ * const geometry = {
+ *     vertex, pixel, topology: "triangle-strip",
+ *     vertexCount: 4, instanceCount: 127
+ * };
+ * ```
+ * In <b>const renderer</b> replace the {@link VisualizationShaderRenderer.shader shader} property with {@link VisualizationShaderRenderer.geometry geometry}. Leave the 128-point source unchanged. There are 127 segments, so {@link VisualizationGeometryPass.instanceCount instanceCount} is 127.
+ *
+ * <b>Check.</b> The result should look similar to step 9. For a quick experiment set {@link VisualizationGeometryPass.instanceCount instanceCount} to 16. Only the leftmost 16 segments should appear. Restore 127. Geometry helps most when the shapes cover a small part of the screen. A wide glow or a very steep trace can cover more pixels than you expect.
+ *
+ * <b>Complete script</b> · <a href="source-samples-vis-HLSL-10a-Geometry.js.html">10a-Geometry.js</a>
+ * <h4 id="hlsl-compute">10b. Smooth the samples once before drawing</h4>
+ * A <b>compute shader</b> runs calculations before drawing. A <b>thread</b> runs one copy of its function. Here each thread averages a sample with its two neighbors. The four vertices of a strip and the adjacent strips can reuse the result. This optional step needs Direct3D feature level 11.0 or higher. To skip it, continue from step 10a and omit <b>compute,</b> in the step 11 renderer.
+ *
+ * Insert this JavaScript before <b>const vertex</b>. A <b>structured buffer</b> is an array of entries with a fixed layout. JSplitter provides a writable array of <b>float4</b> values at <b>u0</b>. We need only the first component.
+ * ```js
+ * const prepare = `
+ * Texture2D<float> Samples : register(t0);
+ * cbuffer Params : register(b0) {
+ *     float2 viewportSize;
+ *     float time;
+ *     float pointCount;
+ * };
+ * RWStructuredBuffer<float4> Result : register(u0);
+ * [numthreads(64, 1, 1)]
+ * void main(uint3 id : SV_DispatchThreadID) {
+ *     int i = int(id.x);
+ *     int n = int(pointCount);
+ *     if (i >= n) return;
+ *     float a = Samples.Load(int3(max(i - 1, 0), 0, 0));
+ *     float b = Samples.Load(int3(i, 0, 0));
+ *     float c = Samples.Load(int3(min(i + 1, n - 1), 0, 0));
+ *     float value = 0.25 * a + 0.50 * b + 0.25 * c;
+ *     Result[i] = float4(value, 0, 0, 0);
+ * }`;
+ * const compute = { shader: prepare, count: 128 };
+ * ```
+ * <b>numthreads(64, 1, 1)</b> groups 64 threads together. JSplitter launches two groups to cover 128 entries. <b>id.x</b> is the index across all groups. The guard ignores surplus threads. At either end we repeat the nearest valid sample. For input values 0, 1, 0 the middle output becomes 0.5. This smooths neighboring points in the same waveform. It does not mix different frames.
+ *
+ * In the vertex shader only, replace the declaration of <b>Samples</b> with this read-only view of the result at <b>t3</b>.
+ * ```hlsl
+ * StructuredBuffer<float4> Result : register(t3);
+ * ```
+ * Replace the two <b>Samples.Load</b> statements in that vertex shader with these reads. Keep the original audio reads inside <b>prepare</b>.
+ * ```hlsl
+ *     float left = Result[i].x;
+ *     float right = Result[i + 1].x;
+ * ```
+ * Finally add {@link VisualizationShaderRenderer.compute compute} immediately before {@link VisualizationShaderRenderer.geometry geometry} in <b>renderer</b>.
+ *
+ * <b>Check.</b> Sharp peaks should be rounder. To compare against the same drawing path, change the averaging expression to <b>float value = b;</b>. Restore the weights for step 11. A separate compute stage has a cost. Measure both versions before keeping this extra stage for a small filter.
+ *
+ * <b>Complete script</b> · <a href="source-samples-vis-HLSL-10b-Compute.js.html">10b-Compute.js</a>
+ * <h4 id="hlsl-glow">11. Add a wide glow without blurring the line</h4>
+ * We want the current trace <em>and</em> its trail to glow. Keep the full-size frame sharp. An <b>offscreen pass</b> writes an extra image that another program can read. A <b>post</b> pass changes the displayed picture after history has been saved. Combining the two lets the glow surround the picture without feeding it back and getting brighter on every update.
+ *
+ * Insert both declarations just above <b>const renderer</b>. The first program averages four nearby colors into a smaller image. The second reads the full frame at <b>t0</b> and the soft copy at <b>t4</b>. The suffix <b>.rgb</b> takes the three color components. In HLSL <b>.rgba</b> names the same components as <b>.xyzw</b>. Reordering them, for example with <b>.bgra</b>, swaps red and blue.
+ * ```js
+ * const blur = imageHeader + `
+ * float4 main(Pixel p) : SV_Target {
+ *     float2 uv = p.tex.xy;
+ *     float2 d = 1.0 / viewportSize;
+ *     return 0.25 * (
+ *         Image.SampleLevel(ImageSampler, uv + float2(-d.x, -d.y), 0) +
+ *         Image.SampleLevel(ImageSampler, uv + float2( d.x, -d.y), 0) +
+ *         Image.SampleLevel(ImageSampler, uv + float2(-d.x,  d.y), 0) +
+ *         Image.SampleLevel(ImageSampler, uv + float2( d.x,  d.y), 0));
+ * }`;
+ *
+ * const finish = imageHeader + `
+ * Texture2D<float4> Soft : register(t4);
+ * float4 main(Pixel p) : SV_Target {
+ *     float2 uv = p.tex.xy;
+ *     float3 sharp = Image.SampleLevel(ImageSampler, uv, 0).rgb;
+ *     float3 haze = Soft.SampleLevel(ImageSampler, uv, 0).rgb;
+ *     return float4(sharp + (1.0 - sharp) * haze * 0.65, 1.0);
+ * }`;
+ * ```
+ * Replace the whole renderer declaration with the following object.
+ * ```js
+ * const renderer = {
+ *     compute, geometry,
+ *     feedback,
+ *     feedbackIntervalMs: 1000 / 30,
+ *     feedbackPreview: true,
+ *     passes: [{ input: "frame", scale: 0.25, shader: blur }],
+ *     post: { shader: finish, inputs: [0] }
+ * };
+ * ```
+ * <b>input: "frame"</b> selects the image after source drawing. {@link VisualizationOffscreenPass.scale scale}: <b>0.25</b> makes a 480 × 270 result for a 1920 × 1080 panel. The blur runs at one sixteenth the pixel count. Its <b>viewportSize</b> refers to that smaller target, so one step there spans about four full-size pixels.
+ *
+ * {@link VisualizationImagePass.inputs inputs}: <b>[0]</b> gives post the result of the first offscreen pass. The first extra image is always at <b>t4</b>. The engine draws the source directly over the feedback background when these passes are present. <b>1.0 - sharp</b> measures the room left in each color channel. Bright pixels receive less extra light. We choose an opaque final image here.
+ *
+ * <b>Check.</b> Set 0.65 to 0 to remove just the wide glow. The narrow halo from step 6 remains. Restore 0.65 and try a scale of 0.5. The glow becomes narrower because the sampling offset is measured in output pixels. The full frame and its saved history retain their original dimensions.
+ *
+ * <b>Complete script</b> · <a href="source-samples-vis-HLSL-11-Glow.js.html">11-Glow.js</a>
+ * <h4 id="hlsl-own">Make it yours</h4>
+ * Start from <a href="source-samples-vis-HLSL-09-Timing.js.html">09-Timing.js</a>. Make a trace that travels to the left at 45 pixels per second, turns gold at either peak and uses a one-second half-life for fading. Change one thing at a time. First watch the direction, then compare the colors and finally check the trail at two repaint rates.
+ *
+ * <b>Check your solution.</b> A leftward shift reads from the right. One unit of <b>frameStep</b> lasts 1/60 second, so the offset is 45/60 = 0.75 pixels per unit. In <b>feedback</b>, keep <b>GetDimensions</b> and replace the last three statements. In the source try <b>float3(1.0, 0.72, 0.12)</b> for <b>warm</b>.
+ * ```hlsl
+ *     float2 uv = p.tex.xy + float2(0.75 * frameStep / w, 0.0);
+ *     float4 old = Image.SampleLevel(ImageSampler, uv, 0);
+ *     return old * pow(0.5, frameStep / 60.0);
+ * ```
+ * <b>Next challenge.</b> Make two mirrored traces. In step 5 use the smaller of the distances to <b>y</b> and <b>viewportSize.y - y</b>. Both traces should meet at the center during silence. For independent left and right channels use the <a href="#vectorscope-2">Vectorscope inputs</a>.
+ * <h4 id="hlsl-ring">Independent project · Build a pulsing ring</h4>
+ * Go back to <a href="source-samples-vis-HLSL-01-Fill.js.html">01-Fill.js</a>. Use the same panel code to make a different visualization. Draw a gold ring centered in the panel. Its radius should grow from 15% to 40% of the shorter side as the sound gets louder. Keep a constant stroke width and a transparent center. Try writing the shader before looking at the solution.
+ *
+ * <b>Plan the three decisions.</b> Which source gives you one value per draw? Which quantity should depend on the sound? What must be true of a pixel for it to lie on the ring?
+ *
+ * <b>Hint.</b> The original script already selects Peak Meter. Use the texture read from <a href="#3-read-one-audio-value">step 4</a> and the center calculation from <a href="#hlsl-circle">step 3</a>. A point two pixels inside the circle is just as close to its edge as a point two pixels outside.
+ *
+ * <b>One solution.</b> Replace only the HLSL string contents in step 1.
+ * ```hlsl
+ * Texture2D<float> Level : register(t0);
+ * cbuffer Params : register(b0) { float2 viewportSize; };
+ * struct PS {
+ *     float4 pos : SV_POSITION;
+ *     float4 scene : SCENE_POS;
+ * };
+ * float4 main(PS p) : SV_Target {
+ *     float level = Level.Load(int3(0, 0, 0));
+ *     float side = min(viewportSize.x, viewportSize.y);
+ *     float radius = side * lerp(0.15, 0.40, level);
+ *     float fromCenter = length(p.scene.xy - 0.5 * viewportSize);
+ *     float fromRing = abs(fromCenter - radius);
+ *     float a = 1.0 - smoothstep(2.0, 3.0, fromRing);
+ *     return float4(1.0, 0.72, 0.12, 1.0) * a;
+ * }
+ * ```
+ * <b>Check.</b> In an 800 × 400 panel the radius should be 60, 110 and 160 pixels for levels 0, 0.5 and 1. Try each fixed value first. Resize the panel and check that the ring stays round. Restore the texture read and add the fading trail from step 7 without changing the ring shader.
+ *
+ * <b>Design your own version.</b> Decide what the sound controls. Hold the radius at 25% and change the thickness instead. Or leave the shape fixed and use <b>lerp</b> to move between two colors. A useful way to debug either design is to draw the measured level as a gray field with <b>return float4(level, level, level, 1);</b> before working on the shape.
+ * <h3 id="hlsl-reference">Reference · Follow a frame through the renderer</h3>
+ * Start with the diagram to see how the pieces fit together. Then follow one draw from the latest audio measurements to the panel. The examples use <a href="source-samples-vis-HLSL-04-Meter.js.html">04-Meter.js</a> so that each change has a visible effect. Keep the creation and paint code unless the example says otherwise.
+ *
+ * <b>Quick links.</b> <a href="#hlsl-draw">One draw</a> · <a href="#source-shader-input-reference">Audio inputs</a> · <a href="#shader-renderer-settings">Settings</a> · <a href="#performance-considerations">Performance</a> · <a href="#hlsl-troubleshooting">Troubleshooting</a> · <a href="#complete-milkdrop-example-and-preset-browser">Complete example</a>
+ * <h3>Shader pipeline</h3>
+ * A <b>pass</b> is one stage of work on the GPU. Start with the shortest path. The audio analyzer supplies measurements. A <b>source pixel shader</b> turns them into a picture that fills the drawing rectangle. The panel displays it. To draw individual shapes, use {@link VisualizationShaderRenderer.geometry geometry}. To prepare values for many pixels or shapes at once, run a {@link VisualizationShaderRenderer.compute compute} pass before drawing.
+ *
+ * For a trail, keep the previous picture as <b>history</b>. A {@link VisualizationShaderRenderer.feedback feedback} shader transforms that picture into the background for the next one. We call this background the <b>warp</b>, even when the shader only fades the old pixels. The new drawing goes over the warp. A script can also queue a bitmap to be drawn on top of the source. This is called <b>injection</b>.
+ *
+ * The combined picture is the <b>frame</b>. A <b>full step</b> updates history with this frame. Between steps a <b>preview</b> can show intermediate motion without updating history. A {@link VisualizationShaderRenderer.post post} shader changes the picture on its way to the panel. Its output stays out of the history loop.
+ *
+ * An <b>image pass</b> reads a picture as a texture. Feedback and post are image passes. An <b>offscreen pass</b> is another kind of image pass. It makes a separate result, such as a blurred copy of the warp or frame, for another shader to read.
+ * <div class="hlsl-flow"><figure class="vis-figure vis-diagram"><a href="assets/vis/pipeline.svg" title="Open the full-size diagram"><img src="assets/vis/pipeline.svg" alt="Audio drives the source. Feedback supplies its background. A full step saves the frame before post."></a><figcaption>The top row follows the current image to the panel. The purple loop shows how the next draw gets its background. A preview reads history and leaves it unchanged.</figcaption></figure></div>
+ * <h4 id="hlsl-draw">Following one {@link Visualization#Draw Visualization.Draw} call</h4>
+ * Imagine a meter with a fading trail, a title queued for injection and a final color adjustment. The diagram follows the pictures. This table follows the work inside one {@link Visualization#Draw Visualization.Draw} call when a full step is due. Skip any stage you have left out.
+ * <table class="vis-settings"><colgroup><col style="width:28%"><col style="width:72%"></colgroup><thead><tr><th>Stage</th><th>What happens on this step</th></tr></thead><tbody>
+ * <tr><td>1. Select the inputs</td><td>Use the latest available measurements and the last saved frame. If compute is enabled, it can prepare shared values such as the length of the bar.</td></tr>
+ * <tr><td>2. Prepare the source</td><td>The <b>ordinary</b> path draws the bar into a separate image now. The <b>direct</b> path waits until the background is ready and draws the bar there in step 4.</td></tr>
+ * <tr><td>3. Prepare the background</td><td>Clear the target. If history exists, feedback fades it. Offscreen passes that read <b>warp</b> now see the faded trail alone. On the first step they see the cleared background.</td></tr>
+ * <tr><td>4. Add the drawing</td><td>Place the prepared source over the warp or draw directly onto it. Within the source, the rectangle shader runs first, then geometry in list order.</td></tr>
+ * <tr><td>5. Finish the frame</td><td>Draw the queued title once over the bar. Offscreen passes that read <b>frame</b> now see the trail, bar and title together.</td></tr>
+ * <tr><td>6. Keep and display</td><td>History gets the frame before color adjustment, along with any extra results selected for future feedback. Post adjusts the color for display. On the next step the title fades with the bar.</td></tr>
+ * </tbody></table>
+ * <b>Try tracing a second draw.</b> If it is a preview, start again from the saved frame. Leave any newly queued title pending and discard the temporary frame after display. If previews are disabled and no step is due, reuse the saved image and its results. Post can still run. With feedback disabled, skip the history loop entirely. A post shader can still change the displayed picture.
+ *
+ * The rest of the reference follows the data through these stages. Use the <a href="#direct-feedback">path table</a> to check which combinations are available and the <a href="#feedback-interval-ms">timing table</a> to predict what runs between saves.
+ * <h3>Source shader input reference</h3>
+ * In the JavaScript API the <b>source</b> selects a native audio analyzer. The source drawing stages receive its measurements. All six sources supply a constant buffer at <b>b0</b> and one or more textures at <b>t0</b> through <b>t2</b>. These slot numbers apply to this program. A later program can bind different data to the same numbers.
+ *
+ * Except for Spectrogram, the buffer contains five floats in this order. You may omit trailing fields. Keep every field before the last one you read, even if unused.
+ * ```hlsl
+ * cbuffer VisConstants : register(b0) {
+ *     float2 viewportSize; // Drawing width and height in pixels
+ *     float time;          // Animation time in seconds
+ *     float sourceCount;   // Number of elements in the source
+ *     float frameStep;     // Duration of this step in units of 1/60 second
+ * };
+ * ```
+ * Names are local to HLSL. For example, <b>pointCount</b> and <b>bandCount</b> below both refer to the fourth float. A <b>frameStep</b> of 2 represents 1/30 second. The <a href="#feedback-interval-ms">timing rules</a> explain when this differs from the interval between repaints.
+ *
+ * Every audio texture uses one 32-bit float per cell (<b>R32F</b>). Use <b>Texture2D&lt;float&gt;</b> and <b>Load</b> for exact reads. The following fragments show declarations and reads together. For each one, keep the field names in the buffer consistent with the names used by the fragment. Put texture and buffer declarations above <b>main</b> and the calculations inside it. Here <b>input</b> is the pixel argument and <b>i</b> is an integer from 0 to <b>sourceCount − 1</b>. Each linked sample contains a complete program.
+ * <h4>Waveform</h4>
+ * <b>t0</b> contains the recent waveform as signed PCM values. A horizontal pixel can select one source sample like this:
+ *
  * ```hlsl
  * Texture2D<float> Samples : register(t0);
  * int count = max((int)pointCount, 1);
@@ -1350,14 +1827,16 @@
  * float amplitude = Samples.Load(int3(i, 0, 0)).r;
  * ```
  * <table class="vis-settings" style="table-layout:fixed;width:100%"><colgroup><col style="width:20%"><col style="width:26%"><col style="width:54%"></colgroup><thead><tr><th>Input</th><th>Layout</th><th>Contents</th></tr></thead><tbody>
- * <tr><td><b>t0</b></td><td>pointCount × 1 R32F</td><td>Signed resampled waveform values, approximately −1 to 1.</td></tr>
- * <tr><td><b>b0 count</b></td><td>pointCount</td><td>Number of valid waveform samples.</td></tr>
+ * <tr><td><b>t0</b></td><td><b>pointCount</b> × 1 R32F</td><td>Signed resampled waveform values, approximately −1 to 1.</td></tr>
+ * <tr><td><b>b0 count</b></td><td><b>pointCount</b></td><td>Number of valid waveform samples.</td></tr>
  * </tbody></table>
- * <p>Map +1 to the top, 0 to the center and −1 to the bottom. The shader texture contains the center trace only; the min/max envelope exposed to JavaScript callbacks is not uploaded to HLSL.</p>
- * <p><b>Sample:</b> <a href="source-samples-vis-Shader---Waveform.js.html">Shader - Waveform.js</a>.</p>
+ * Map +1 to the top, 0 to the center and −1 to the bottom. Only the center trace is uploaded. JavaScript callbacks also receive the minimum and maximum envelope.
  *
- * <h3>Spectrum</h3>
- * <p><b>t0</b> and <b>t1</b> use the same band index:</p>
+ * <b>Sample:</b> <a href="source-samples-vis-Shader---Waveform.js.html">Shader - Waveform.js</a>.
+ *
+ * <h4>Spectrum</h4>
+ * <b>t0</b> and <b>t1</b> use the same band index:
+ *
  * ```hlsl
  * Texture2D<float> Levels : register(t0);
  * Texture2D<float> Peaks  : register(t1);
@@ -1365,15 +1844,17 @@
  * float peak  = Peaks.Load(int3(i, 0, 0)).r;
  * ```
  * <table class="vis-settings" style="table-layout:fixed;width:100%"><colgroup><col style="width:20%"><col style="width:26%"><col style="width:54%"></colgroup><thead><tr><th>Input</th><th>Layout</th><th>Contents</th></tr></thead><tbody>
- * <tr><td><b>t0</b></td><td>bandCount × 1 R32F</td><td>Current normalized FFT-band levels.</td></tr>
- * <tr><td><b>t1</b></td><td>bandCount × 1 R32F</td><td>Held peaks for the same bands.</td></tr>
- * <tr><td><b>b0 count</b></td><td>bandCount</td><td>Number of valid bands in both textures.</td></tr>
+ * <tr><td><b>t0</b></td><td><b>bandCount</b> × 1 R32F</td><td>Current normalized FFT-band levels.</td></tr>
+ * <tr><td><b>t1</b></td><td><b>bandCount</b> × 1 R32F</td><td>Held peaks for the same bands.</td></tr>
+ * <tr><td><b>b0 count</b></td><td><b>bandCount</b></td><td>Number of valid bands in both textures.</td></tr>
  * </tbody></table>
- * <p>Values use the source's <b>minDb</b>/<b>maxDb</b> range on a normalized 0–1 scale and are capped at 0.98. Source frequency settings define what each band represents; the shader decides only how to place those bands on screen.</p>
- * <p><b>Sample:</b> <a href="source-samples-vis-Shader---Spectrum.js.html">Shader - Spectrum.js</a>.</p>
+ * Values use the source's <b>minDb</b>/<b>maxDb</b> range on a normalized 0–1 scale and are capped at 0.98. Source frequency settings define what each band represents. The shader decides where to place each band on screen.
  *
- * <h3>Peak Meter</h3>
- * <p>The meter exposes its current level, held peak and clipping state as three 1×1 textures:</p>
+ * <b>Sample:</b> <a href="source-samples-vis-Shader---Spectrum.js.html">Shader - Spectrum.js</a>.
+ *
+ * <h4>Peak Meter</h4>
+ * The meter exposes its current level, held peak and clipping state as three 1×1 textures:
+ *
  * ```hlsl
  * Texture2D<float> Level : register(t0);
  * Texture2D<float> Peak  : register(t1);
@@ -1386,13 +1867,15 @@
  * <tr><td><b>t0</b></td><td>1 × 1 R32F</td><td>Current normalized level, 0–1.</td></tr>
  * <tr><td><b>t1</b></td><td>1 × 1 R32F</td><td>Held peak position, 0–1.</td></tr>
  * <tr><td><b>t2</b></td><td>1 × 1 R32F</td><td>Numeric clipping flag: 0 or 1.</td></tr>
- * <tr><td><b>b0 count</b></td><td>sourceCount = 1</td><td>Single meter value set.</td></tr>
+ * <tr><td><b>b0 count</b></td><td><b>sourceCount</b> = 1</td><td>Single meter value set.</td></tr>
  * </tbody></table>
- * <p>The source already applies its attack/release, peak hold and clipping hold behavior. The shader only renders the resulting values.</p>
- * <p><b>Sample:</b> <a href="source-samples-vis-Shader---Peak-Meter.js.html">Shader - Peak Meter.js</a>.</p>
+ * The source already applies its attack/release, peak hold and clipping hold behavior. The shader only renders the resulting values.
  *
- * <h3>VU Meter</h3>
- * <p>VU Meter uses the same first two slots for its current and held readings:</p>
+ * <b>Sample:</b> <a href="source-samples-vis-Shader---Peak-Meter.js.html">Shader - Peak Meter.js</a>.
+ *
+ * <h4>VU Meter</h4>
+ * VU Meter uses the same first two slots for its current and held readings:
+ *
  * ```hlsl
  * Texture2D<float> VU   : register(t0);
  * Texture2D<float> Hold : register(t1);
@@ -1402,14 +1885,16 @@
  * <table class="vis-settings" style="table-layout:fixed;width:100%"><colgroup><col style="width:20%"><col style="width:26%"><col style="width:54%"></colgroup><thead><tr><th>Input</th><th>Layout</th><th>Contents</th></tr></thead><tbody>
  * <tr><td><b>t0</b></td><td>1 × 1 R32F</td><td>Current normalized VU reading over the configured <b>minVu</b>..<b>maxVu</b> range.</td></tr>
  * <tr><td><b>t1</b></td><td>1 × 1 R32F</td><td>Held VU marker on the same normalized scale.</td></tr>
- * <tr><td><b>t2</b></td><td>1 × 1 R32F</td><td>Reserved auxiliary slot containing zero; VU Meter does not expose clipping.</td></tr>
- * <tr><td><b>b0 count</b></td><td>sourceCount = 1</td><td>Single meter value set.</td></tr>
+ * <tr><td><b>t2</b></td><td>1 × 1 R32F</td><td>Reserved auxiliary slot containing zero. VU Meter does not expose clipping.</td></tr>
+ * <tr><td><b>b0 count</b></td><td><b>sourceCount</b> = 1</td><td>Single meter value set.</td></tr>
  * </tbody></table>
- * <p>The source performs the VU measurement and smoothing. A 0 VU reference tick is a display convention, not another input value.</p>
- * <p><b>Sample:</b> <a href="source-samples-vis-Shader---VU-Meter.js.html">Shader - VU Meter.js</a>.</p>
+ * The source performs the VU measurement and smoothing. A 0 VU reference tick is a display convention, not another input value.
  *
- * <h3>Spectrogram</h3>
- * <p>Spectrogram is the exception to the one-row texture layout. <b>t0</b> is a 2D circular history: X is time and Y is frequency, with high frequencies at the top. The shader receives the ring position in an extended <b>b0</b>:</p>
+ * <b>Sample:</b> <a href="source-samples-vis-Shader---VU-Meter.js.html">Shader - VU Meter.js</a>.
+ *
+ * <h4>Spectrogram</h4>
+ * Spectrogram is the exception to the one-row texture layout. <b>t0</b> is a 2D circular history: X is time and Y is frequency, with high frequencies at the top. The shader receives the ring position in an extended <b>b0</b>:
+ *
  * ```hlsl
  * Texture2D<float> History : register(t0);
  * cbuffer VisConstants : register(b0) {
@@ -1427,24 +1912,31 @@
  *     float4 reservedColor;
  * };
  * ```
- * <p>For a full ring, display column <b>x</b> maps to the physical texture by wrapping from <b>nextColumn</b>:</p>
+ * The fragment below aligns valid columns to the right and wraps at the end of the texture. Use it inside a pixel shader returning float4.
+ *
  * ```hlsl
  * int width = max((int)textureWidth, 1);
  * int height = max((int)textureHeight, 1);
  * int x = clamp((int)(input.sceneSpacePos.x / max(viewportSize.x, 1.0) * width), 0, width - 1);
  * int row = clamp((int)(input.sceneSpacePos.y / max(viewportSize.y, 1.0) * height), 0, height - 1);
- * int physicalX = ((int)nextColumn + x) % width;
+ * // During startup the newest valid columns are aligned to the right.
+ * if (x < width - (int)validColumns) return float4(0, 0, 0, 0);
+ * int physicalX = (int)validColumns < width
+ *     ? x - (width - (int)validColumns)
+ *     : ((int)nextColumn + x) % width;
  * float level = History.Load(int3(physicalX, row, 0)).r;
  * ```
  * <table class="vis-settings" style="table-layout:fixed;width:100%"><colgroup><col style="width:20%"><col style="width:26%"><col style="width:54%"></colgroup><thead><tr><th>Input</th><th>Layout</th><th>Contents</th></tr></thead><tbody>
  * <tr><td><b>t0</b></td><td>2D R32F history texture</td><td>Circular timeline of normalized spectral intensities. Columns are time slots; rows are frequency cells.</td></tr>
  * <tr><td><b>b0</b></td><td>16 floats</td><td>Viewport, time, texture dimensions, ring position, valid-column count and fractional scroll position.</td></tr>
  * </tbody></table>
- * <p>Texture values are already normalized: 0 corresponds to <b>minDb</b> and 1 to <b>maxDb</b>. Before the ring fills, only <b>validColumns</b> slots contain history; the complete sample handles the partial-ring case and <b>scrollPixels</b> for smooth scrolling. One display-history column represents 20 ms on the fixed 50 px/s display timeline, independently of the source's <b>columnIntervalMs</b>.</p>
- * <p><b>Sample:</b> <a href="source-samples-vis-Shader---Spectrogram.js.html">Shader - Spectrogram.js</a>.</p>
+ * Texture values are already normalized: 0 corresponds to <b>minDb</b> and 1 to <b>maxDb</b>. Before the ring fills, only <b>validColumns</b> slots contain history. The complete sample also uses <b>scrollPixels</b> for smooth scrolling. One display-history column represents 20 ms on the fixed 50 px/s display timeline, independently of the source's <b>columnIntervalMs</b>.
  *
- * <h3>Vectorscope</h3>
- * <p><b>t0</b> and <b>t1</b> contain synchronized left/right PCM samples. Read the same index from both, then convert the pair to vectorscope coordinates:</p>
+ * <b>Sample:</b> <a href="source-samples-vis-Shader---Spectrogram.js.html">Shader - Spectrogram.js</a>.
+ *
+ * <h4>Vectorscope</h4>
+ * <b>t0</b> and <b>t1</b> contain synchronized left/right PCM samples. Read the same index from both, then convert the pair to vectorscope coordinates:
+ *
  * ```hlsl
  * Texture2D<float> Left  : register(t0);
  * Texture2D<float> Right : register(t1);
@@ -1453,12 +1945,13 @@
  * float2 xy = float2((L - R) * 0.5, (L + R) * 0.5);
  * ```
  * <table class="vis-settings" style="table-layout:fixed;width:100%"><colgroup><col style="width:20%"><col style="width:26%"><col style="width:54%"></colgroup><thead><tr><th>Input</th><th>Layout</th><th>Contents</th></tr></thead><tbody>
- * <tr><td><b>t0</b></td><td>pointCount × 1 R32F</td><td>Signed PCM samples from the selected left channel, approximately −1 to 1.</td></tr>
- * <tr><td><b>t1</b></td><td>pointCount × 1 R32F</td><td>Corresponding samples from the selected right channel.</td></tr>
+ * <tr><td><b>t0</b></td><td><b>pointCount</b> × 1 R32F</td><td>Signed PCM samples from the selected left channel, approximately −1 to 1.</td></tr>
+ * <tr><td><b>t1</b></td><td><b>pointCount</b> × 1 R32F</td><td>Corresponding samples from the selected right channel.</td></tr>
  * <tr><td><b>t2</b></td><td>9 × 1 R32F when enabled</td><td>Relative and absolute bass/mid/treble analysis; see below.</td></tr>
- * <tr><td><b>b0 count</b></td><td>pointCount</td><td>Number of synchronized stereo sample pairs.</td></tr>
+ * <tr><td><b>b0 count</b></td><td><b>pointCount</b></td><td>Number of synchronized stereo sample pairs.</td></tr>
  * </tbody></table>
- * <p>With <b>relativeBandAnalysis: true</b> in the Vectorscope source settings, <b>t2</b> is also bound:</p>
+ * With <b>relativeBandAnalysis: true</b> in the Vectorscope source settings, <b>t2</b> is also bound:
+ *
  * ```hlsl
  * Texture2D<float> Bands : register(t2);
  * float bass = Bands.Load(int3(0, 0, 0)).r;
@@ -1466,163 +1959,138 @@
  * float treb = Bands.Load(int3(2, 0, 0)).r;
  * float bassAtt = Bands.Load(int3(3, 0, 0)).r;
  * ```
- * <p>Indices 0–2 are the immediate <b>bass</b>, <b>mid</b> and <b>treb</b> levels relative to their long-term averages; 3–5 are the attack/release-smoothed versions. A value of 1 matches the adaptive long-term reference level, and the relative values are not clamped to 0–1. Indices 6–8 contain the corresponding immediate absolute magnitude sums.</p>
- * <p>A pixel shader that plots many PCM points may be considerably more expensive than the built-in Vectorscope renderer because each output pixel can examine multiple source samples.</p>
- * <p><b>Sample:</b> <a href="source-samples-vis-Shader---Vectorscope.js.html">Shader - Vectorscope.js</a>.</p>
- * <h2>Shader pipeline</h2>
- * <p>A single source shader is enough for many effects. To process its finished image, add <b>post</b>; to carry part of an image into later frames, add <b>feedback</b>. Each additional shader execution is called a <b>pass</b>. Both options work with all six sources, and you can use either one or both.</p>
- * <p>JSplitter connects the passes, creates the intermediate images, composites the source and maintains feedback history. You supply the shaders and their configuration; there is no need to copy the screen into a bitmap on every paint or maintain a pair of history images in JavaScript.</p>
- * <figure class="vis-figure vis-diagram"><img src="assets/vis/pipeline.svg" alt="Rendering flow: audio source to main shader; previous saved history through feedback; compositing; history saved for the next frame; post passes to the screen"><figcaption>The saved history feeds the next feedback step. Post-processing changes only the displayed image.</figcaption></figure>
- * <h3>Adding a post pass</h3>
- * <p>A <b>post</b> shader reads the completed image at <b>t0</b>. Its input is RGBA pixels, rather than the audio values used by the main shader. Declare <b>Texture2D</b> for that image and a <b>SamplerState</b> at <b>s0</b> for filtered reads. The additional <b>TEXEL_POS</b> input provides coordinates for sampling the image. The following example swaps red and blue while keeping transparency unchanged.</p>
- * <p>Keep the Peak Meter <b>shader</b> from step 3 and replace its creation call with:</p>
- * ```js
- * const colorPost = `
- * Texture2D InputImage : register(t0);
- * SamplerState InputSampler : register(s0);
- * struct PSInput {
- *     float4 clipSpacePos : SV_POSITION;
- *     float4 sceneSpacePos : SCENE_POS;
- *     float4 texelSpacePos : TEXEL_POS;
- * };
- * float4 main(PSInput p) : SV_Target {
- *     float4 color = InputImage.SampleLevel(InputSampler, p.texelSpacePos.xy, 0);
- *     return float4(color.b, color.g, color.r, color.a);
- * }`;
+ * Indices 0–2 are the immediate <b>bass</b>, <b>mid</b> and <b>treb</b> levels relative to their long-term averages. Indices 3–5 are the attack/release-smoothed versions. A value of 1 matches the adaptive long-term reference level, and the relative values are not clamped to 0–1. Indices 6–8 contain the corresponding immediate absolute magnitude sums.
  *
- * vis.CreateAsync(VisSourceType.PeakMeter, null, {
- *     shader,
- *     post: colorPost
- * })
- *     .then(v => { visual = v; window.Repaint(); })
- *     .catch(e => console.log("Visualization creation failed: " + e));
- * ```
- * <p><b>SampleLevel()</b> samples the image through <b>s0</b>; <b>texelSpacePos.xy</b> provides the corresponding input texture coordinates. Unlike an audio-texture <b>Load()</b>, this can interpolate between neighboring pixels. Returning the sampled color unchanged makes an image pass do nothing; here, only the output color channels change.</p>
- * <p><b>post</b> accepts one pass or an array of one to four passes. They run in array order, and each reads the preceding pass's output. A post pass cannot read the original source or an earlier pass separately unless that information is carried through its input image.</p>
- * <p><b>Sample:</b> <a href="source-samples-vis-Shader---Image-Post.js.html">Shader - Image Post.js</a> demonstrates a complete visualization with an independent post effect.</p>
- * <h3>Adding feedback</h3>
- * <p><b>feedback</b> reads the previously saved history at <b>t0</b>. It can fade, move or distort that image. JSplitter then draws the current source image over the result and saves the combined image as the next history. Post-processing, if present, runs after that save and never returns to the loop.</p>
- * <p>For simple fading trails, sample history and reduce its brightness. This pass also reads <b>frameStep</b> from <b>b0</b>: one history step in 60-Hz units, approximately 1 at 60 updates per second and 2 at 30. Using it in the exponent makes the fade account for elapsed time. The preceding <b>viewportSize</b> and <b>time</b> fields keep <b>frameStep</b> at the required fourth-float position, even though this shader does not use them.</p>
+ * <b>Sample:</b> <a href="source-samples-vis-Shader---Vectorscope.js.html">Shader - Vectorscope.js</a>.
+ * <h3 id="source-drawing">Drawing the source</h3>
+ * Start with the data for a single draw. If several shapes need the same calculation, prepare it once in compute. Draw a rectangle, individual shapes or both. The three sections below use the same meter to show where the work happens.
+ * <h4 id="compute-pass">Compute pass</h4>
+ * A <b>compute shader</b> runs a group of GPU threads to fill a buffer before drawing. For example, smooth many audio samples once, then read the results in several drawing programs. The compute program uses the same source constants and audio textures. It writes an array of four-float entries through writable slot <b>u0</b>. The source pixel shader and both geometry stages read this array at <b>t3</b>.
+ *
+ * In <a href="source-samples-vis-HLSL-04-Meter.js.html">04-Meter.js</a>, replace <b>const renderer = { shader };</b> with this block. It squares the meter level, so an input of 0.5 now fills one quarter of the width. One thread writes one entry. For a single multiplication, the step 4 shader alone is cheaper.
  * ```js
- * const fadeFeedback = `
- * Texture2D InputImage : register(t0);
- * SamplerState InputSampler : register(s0);
+ * const prepare = `
+ * Texture2D<float> Level : register(t0);
+ * RWStructuredBuffer<float4> Result : register(u0);
+ * [numthreads(1, 1, 1)]
+ * void main() {
+ *     float v = Level.Load(int3(0, 0, 0));
+ *     Result[0] = float4(v * v, 0, 0, 1);
+ * }`;
+ * const drawLevel = `
+ * StructuredBuffer<float4> Result : register(t3);
+ * cbuffer Params : register(b0) { float2 viewportSize; };
+ * struct PS { float4 pos : SV_POSITION; float4 scene : SCENE_POS; };
+ * float4 main(PS p) : SV_Target {
+ *     float a = p.scene.x < viewportSize.x * Result[0].x ? 1.0 : 0.0;
+ *     return float4(0.4, 0.9, 0.6, 1.0) * a;
+ * }`;
+ * const renderer = { compute: { shader: prepare, count: 1 }, shader: drawLevel };
+ * ```
+ * The host launches the compute program once per source render. A launch is called a <b>dispatch</b>. {@link VisualizationComputePass.count count} sets the number of buffer entries, independent of the number of threads. JSplitter clears the buffer before each dispatch. It holds no persistent state.
+ * <table class="vis-settings"><colgroup><col style="width:29%"><col style="width:71%"></colgroup><thead><tr><th>Property</th><th>Meaning</th></tr></thead><tbody>
+ * <tr><td>{@link VisualizationComputePass.shader shader}</td><td>Required program with [numthreads(X, 1, 1)], where X is 1–1024. Write RWStructuredBuffer&lt;float4&gt; at u0.</td></tr>
+ * <tr><td>{@link VisualizationComputePass.count count}</td><td>Required integer from 1 to 1,048,576. Each entry occupies 16 bytes on the GPU.</td></tr>
+ * <tr><td>{@link VisualizationComputePass.groups groups}</td><td>Integer from 1 to 65,535. The default is {@link VisualizationComputePass.count count} divided by X, rounded up. If this exceeds the limit, increase X or explicitly distribute the work over fewer {@link VisualizationComputePass.groups groups}.</td></tr>
+ * </tbody></table>
+ * For an element per thread, take <b>uint3 id : SV_DispatchThreadID</b> in <b>main</b> and return when <b>id.x</b> reaches the entry count. A partial last group still launches all its threads. If a calculation depends on the previous element, one thread can loop over the entries. Setting <b>groups: 1</b> launches one whole group.
+ *
+ * Compute needs Direct3D feature level 11.0 or later. Only the listed resources and the optional <a href="#compute-history">saved image</a> are available. Read audio with <b>Load</b>. See <a href="source-samples-vis-Shader---Compute.js.html">Shader - Compute.js</a> for a stereo example.
+ * <h4 id="source-pixel-shader">Source pixel shader</h4>
+ * The {@link VisualizationShaderRenderer.shader shader} property selects the pixel program for the whole drawing rectangle. The host supplies the corners. The same program runs at each output pixel and returns its color and opacity. In the example above, <b>drawLevel</b> reads the value at <b>Result[0].x</b>. A pixel to the left of the bar end returns green. A pixel to the right returns transparent black.
+ *
+ * To see the difference, restore <b>const renderer = { shader };</b> in the meter. Now the original program reads the level directly from the audio texture and an input of 0.5 fills half the width. In both versions even the transparent region runs the pixel shader. That is a good fit for a gradient or a fractal. For a few narrow shapes, the next example limits the work to the area they cover.
+ * <h4 id="geometry-passes">Geometry passes</h4>
+ * A geometry pass pairs a <b>vertex shader</b>, which positions the corners of a shape, with a <b>pixel shader</b>, which colors its covered pixels. The {@link VisualizationGeometryPass.topology topology} tells the GPU how to connect the vertices. An <b>instance</b> is one repetition of the shape. JSplitter issues one <b>DrawInstanced</b> call per pass. There is no {@link VisualizationGeometryPass.vertex vertex} buffer or separate HLSL geometry-shader stage.
+ *
+ * Start again from <a href="source-samples-vis-HLSL-04-Meter.js.html">04-Meter.js</a> and replace only the renderer declaration with this block. It draws the meter as a four-vertex strip of two triangles. It reads the level in the vertex shader. The GPU supplies <b>SV_VertexID</b> from 0 to 3. The low bit selects left or right, and the next bit selects bottom or top. In clip space the visible X and Y range is −1 to +1 when W is 1.
+ * ```js
+ * const meterStrip = {
+ *     topology: "triangle-strip",
+ *     vertexCount: 4,
+ *     vertex: `
+ * Texture2D<float> Level : register(t0);
+ * float4 main(uint id : SV_VertexID) : SV_POSITION {
+ *     float level = Level.Load(int3(0, 0, 0));
+ *     float x = float(id & 1u) * level;
+ *     float y = float(id >> 1u);
+ *     return float4(2.0 * x - 1.0, 2.0 * y - 1.0, 0.0, 1.0);
+ * }`,
+ *     pixel: `
+ * float4 main() : SV_Target {
+ *     return float4(0.4, 0.9, 0.6, 1.0);
+ * }`
+ * };
+ * const renderer = { geometry: meterStrip };
+ * ```
+ * Both programs can read the same audio textures and constants. Generate vertex positions from <b>SV_VertexID</b> and, for repeated shapes, <b>SV_InstanceID</b>. Both start at zero. Match any extra vertex outputs to the pixel inputs. Both triangle winding orders are visible.
+ * <table class="vis-settings"><colgroup><col style="width:29%"><col style="width:71%"></colgroup><thead><tr><th>Property</th><th>Meaning</th></tr></thead><tbody>
+ * <tr><td>{@link VisualizationGeometryPass.vertex vertex}, {@link VisualizationGeometryPass.pixel pixel}</td><td>Required programs for the two stages. Both have entry point main when supplied as text.</td></tr>
+ * <tr><td>{@link VisualizationGeometryPass.topology topology}</td><td>Required. Choose point-list, line-list, line-strip, triangle-list or triangle-strip.</td></tr>
+ * <tr><td>{@link VisualizationGeometryPass.vertexCount vertexCount}</td><td>Required number of vertices per instance, 1–4,294,967,295.</td></tr>
+ * <tr><td>{@link VisualizationGeometryPass.instanceCount instanceCount}</td><td>Number of instances, 1–4,294,967,295. Default 1. Both counts are fixed at creation. Check the live source count before reading a variable-length source.</td></tr>
+ * <tr><td>{@link VisualizationGeometryPass.blend blend}</td><td>Default "normal" draws the new color over the existing one according to alpha. "additive" sums RGBA in the source target. Direct drawing over history requires "normal".</td></tr>
+ * </tbody></table>
+ * Supply one descriptor or an array of 1–4. If present, {@link VisualizationShaderRenderer.shader shader} fills the rectangle first. Geometry then draws in array order. With geometry alone the separate source image starts transparent. With direct feedback the shapes go over the warp instead.
+ *
+ * See <a href="source-samples-vis-Shader---Geometry.js.html">Shader - Geometry.js</a> for separate instances driven by stereo samples.
+ * <h3>The image-pass interface</h3>
+ * Switching from audio to an image changes the meaning of the slots. In the next examples <b>t0</b> holds an RGBA image. A <b>texel</b> is one stored pixel of a texture. A <b>sampler</b> defines how to read between pixels and at the boundary. Linear filtering blends neighboring texels. Clamping extends the nearest edge beyond the image. Bind it at <b>s0</b>. <b>SampleLevel</b> uses this sampler at a specified mip level. Use level 0 here. Use <b>Load</b> for an exact integer texel instead.
+ *
+ * Use this shared header for the image examples below. Return to the original <a href="source-samples-vis-HLSL-04-Meter.js.html">04-Meter.js</a> and insert it once, before the <b>renderer</b> declaration. JavaScript concatenates the header and each new <b>main</b> function into a separate shader.
+ * ```js
+ * const imageHeader = `
+ * Texture2D<float4> Image : register(t0);
+ * SamplerState ImageSampler : register(s0);
  * cbuffer ImageConstants : register(b0) {
  *     float2 viewportSize;
  *     float time;
  *     float frameStep;
  * };
- * struct PSInput {
- *     float4 clipSpacePos : SV_POSITION;
- *     float4 sceneSpacePos : SCENE_POS;
- *     float4 texelSpacePos : TEXEL_POS;
+ * struct Pixel {
+ *     float4 pos : SV_POSITION;
+ *     float4 scene : SCENE_POS;
+ *     float4 tex : TEXEL_POS;
  * };
- * float4 main(PSInput p) : SV_Target {
- *     float4 history = InputImage.SampleLevel(InputSampler, p.texelSpacePos.xy, 0);
- *     history.rgb *= pow(0.96, frameStep);
- *     return history;
- * }`;
+ * `;
  * ```
- * <p>Use <b>fadeFeedback</b> as <b>feedback</b> in the creation call. This keeps 96% of the history color per 60 Hz time unit, gradually darkening older traces. The current meter bar is added by the engine after the fade; you do not draw it again in the feedback shader.</p>
- * ```js
- * // Use this renderer object in the preceding creation call:
- * const renderer = {
- *     shader,
- *     feedback: fadeFeedback,
- *     post: colorPost
- * };
- * ```
- * <p><b>Source transparency matters:</b> an opaque source covers the transformed history. The meter shader from step 3 returns transparent pixels outside the bar, so older, fading levels remain visible when the current level falls. The source is composited over history using its alpha; it is not automatically added to the previous RGB values.</p>
- * <p>Each visualization owns its own history, initially black. By default that background is opaque. Set <b>feedbackTransparent: true</b> to start with transparent black and retain meaningful alpha in the accumulated image, for example when the visualization should reveal the panel beneath it. In every pass, return <b>premultiplied RGBA</b>: when you change alpha, keep RGB multiplied by that alpha too.</p>
- * <p><b>Sample:</b> <a href="source-samples-vis-Shader---Feedback-and-Two-Posts.js.html">Shader - Feedback and Two Posts.js</a> combines a history effect with two ordered post passes.</p>
- * <h3 id="feedback-interval-ms">Feedback update rate</h3>
- * <p>By default, every {@link Visualization#Draw Draw} call advances feedback history once. Set <b>feedbackIntervalMs</b> to request a different history cadence. The source and feedback then advance together only when a history step is due; between steps, the last completed history is shown through the post passes.</p>
- * ```js
- * // Add this property to a renderer that already has a feedback pass:
- * const renderer = {
- *     shader,
- *     feedback: fadeFeedback,
- *     post: colorPost,
- *     feedbackIntervalMs: 1000 / 30 // Request about 30 history steps per second.
- * };
- * ```
- * <p>This setting does not create a timer. A history step can run only when the script calls {@link Visualization#Draw Draw}; repaint often enough to support the requested cadence. Missed steps are skipped rather than replayed with old audio. Post shaders can still animate on every repaint even when history is unchanged.</p>
- * <p><b>time</b> describes the animation clock, while <b>frameStep</b> describes one rendering step. For per-draw feedback and all post passes, <b>frameStep</b> is the elapsed draw interval multiplied by 60, clamped to 0.001–6. With a positive <b>feedbackIntervalMs</b>, feedback and the non-spectrogram source shader instead receive the configured interval multiplied by 0.06, clamped to 0.001–60. Spectrogram's main shader has its own constant layout and no <b>frameStep</b> field.</p>
- * <p>To turn a rate expressed per second into a per-step change, multiply it by <b>frameStep / 60</b>. For a time-scaled formula designed around 30 FPS, use <b>frameStep / 2</b> as the step multiplier. The fading example uses an exponential factor so the intended fade rate follows step time.</p>
- * <p>This does not make every effect independent of FPS: repeated resampling, source opacity, and nonlinear operations can still change the accumulated image. Increasing only the repaint rate does not increase a separately limited history rate.</p>
- * <p>The read/write <b>FeedbackIntervalMs</b> property changes this cadence on an existing shader visualization without recompilation or loss of history. It accepts 0 or a finite number from 1 to 1000 milliseconds, including fractional values. A positive value requires a feedback pass; without feedback, the property reads 0 and accepts only 0. Invalid values throw an error. The next eligible {@link Visualization#Draw Draw} uses the new schedule; assigning the same value leaves it intact. Changing the property does not request a repaint.</p>
- * ```js
- * visual.FeedbackIntervalMs = 1000 / 120; // Fixed history step at 120 FPS.
- * const interval = visual.FeedbackIntervalMs; // Read the current setting.
- * visual.FeedbackIntervalMs = 0;              // Return to per-Draw history.
- * // The repaint timer is separate; keep it fast enough for the desired cadence.
- * ```
- * <h3>The image-pass interface</h3>
- * <p>Feedback and post shaders use the same image interface, shown in full in <b>fadeFeedback</b>. Declare the inputs needed by your shader; <b>colorPost</b> does not need the constant buffer. Their bindings have different meanings from the main source shader's bindings:</p>
- * <table class="vis-settings"><thead><tr><th>Input</th><th>Contents</th></tr></thead><tbody>
- * <tr><td><b>t0 / s0</b></td><td>The image being processed and its sampler. Feedback receives previous history; the first post receives the completed current image; later posts receive the preceding post output.</td></tr>
- * <tr><td><b>b0: float2 viewportSize</b></td><td>Current output width and height in pixels.</td></tr>
- * <tr><td><b>b0: float time</b></td><td>Animation time in seconds since the first usable draw; it restarts when the underlying Direct2D device changes.</td></tr>
- * <tr><td><b>b0: float frameStep</b></td><td>Time step in 60 Hz frame units. Here it is the fourth float, in place of the source shader's element count.</td></tr>
- * <tr><td><b>sceneSpacePos.xy</b></td><td>Local output pixel position; divide by <b>viewportSize</b> for a logical position in the drawing rectangle.</td></tr>
- * <tr><td><b>texelSpacePos.xy</b></td><td>Coordinates for sampling the preceding image. Use these for a direct image read.</td></tr>
- * <tr><td><b>t1–t3 / s1–s3</b></td><td>Optional image files attached to this pass, described below. These are not the main shader's audio textures.</td></tr>
+ * <table class="vis-settings"><colgroup><col style="width:29%"><col style="width:71%"></colgroup><thead><tr><th>Input</th><th>Meaning</th></tr></thead><tbody>
+ * <tr><td>t0, s0</td><td>Primary image and sampler. Feedback reads saved history. Post starts with the frame being displayed. An offscreen shader reads its selected input.</td></tr>
+ * <tr><td>b0, floats 1–2</td><td>Width and height of this pass’s output in pixels.</td></tr>
+ * <tr><td>b0, floats 3–4</td><td>Animation time in seconds and <b>frameStep</b> in 60 Hz units. Image passes have no <b>sourceCount</b>. Their step is float 4, compared with float 5 for most source shaders.</td></tr>
+ * <tr><td>SCENE_POS</td><td>Output position in local pixels, available as <b>p.scene.xy</b> in the example.</td></tr>
+ * <tr><td>TEXEL_POS</td><td>Input sampling coordinates, available as <b>p.tex.xy</b>.</td></tr>
  * </tbody></table>
- * <p>Image passes do not receive the source's audio textures or arbitrary JavaScript uniforms. Keep audio-driven drawing in the main shader, or encode information needed by later passes in the image it produces.</p>
- * <div class="doc-note"><b>When changing sample coordinates:</b> logical output coordinates and input texture coordinates need not cover the same 0–1 range. In a chain, an input image may occupy only part of its backing texture. Use <b>texelSpacePos</b> for input sampling and map any logical offsets into that coordinate space; do not assume that replacing it with <b>sceneSpacePos / viewportSize</b> always reads the same pixel.</div>
- * <h3>Adding image files to a pass</h3>
- * <p>To use a noise texture, mask or other image alongside history, replace that pass's HLSL string with an object containing <b>shader</b> and <b>textures</b>. The preceding image remains at <b>t0</b>; one to three files bind in array order at <b>t1</b> through <b>t3</b>, with matching samplers at <b>s1</b> through <b>s3</b>.</p>
- * <p>This example applies a grayscale opacity mask after the earlier color post effect. Supply an existing mask file and adjust the path: white keeps the image, black makes it transparent. The shader stretches the mask over the drawing rectangle using local output coordinates, while reading the preceding image with its own texture coordinates. Multiplying all four color components preserves premultiplied alpha.</p>
+ * <div class="doc-note"><b>Two coordinate systems.</b> Use <b>p.tex.xy</b> to read the supplied image. Use <b>p.scene.xy / viewportSize</b> to locate the output pixel in the drawing rectangle. A Direct2D image can occupy only part of its backing texture. For a one-texel offset, get the input dimensions with <b>Image.GetDimensions(w, h)</b> and divide the offset by <b>float2(w, h)</b>. Direct3D offscreen images cover the normalized 0–1 range.</div>
+ * <h4 id="adding-feedback">Feedback and history</h4>
+ * Keep <b>shader</b> and <a href="#the-image-pass-interface">imageHeader</a>. Replace the renderer line with this block. The feedback shader reads the previous saved frame. Multiplying all four components by the same factor fades both color and coverage. At 60 updates per second each step keeps about 96% of the previous image. At 30 it keeps about 92% (0.96 squared).
  * ```js
- * const texturedPost = `
- * Texture2D InputImage : register(t0);
- * SamplerState InputSampler : register(s0);
- * Texture2D Mask : register(t1);
- * SamplerState MaskSampler : register(s1);
- * cbuffer ImageConstants : register(b0) {
- *     float2 viewportSize;
- * };
- * struct PSInput {
- *     float4 clipSpacePos : SV_POSITION;
- *     float4 sceneSpacePos : SCENE_POS;
- *     float4 texelSpacePos : TEXEL_POS;
- * };
- * float4 main(PSInput p) : SV_Target {
- *     float4 color = InputImage.SampleLevel(InputSampler, p.texelSpacePos.xy, 0);
- *     float2 maskUV = p.sceneSpacePos.xy / max(viewportSize, 1.0);
- *     float opacity = Mask.SampleLevel(MaskSampler, saturate(maskUV), 0).r;
- *     return color * opacity;
+ * const fadeFeedback = imageHeader + `
+ * float4 main(Pixel p) : SV_Target {
+ *     float4 old = Image.SampleLevel(ImageSampler, p.tex.xy, 0);
+ *     return old * pow(0.96, frameStep);
  * }`;
- * // Use this renderer object in the earlier CreateAsync call.
- * const renderer = {
- *     shader,
- *     feedback: fadeFeedback,
- *     post: [colorPost, {
- *         shader: texturedPost,
- *         textures: ["images/mask.png"] // Supply an existing image file.
- *     }]
- * };
+ * const renderer = { shader, feedback: fadeFeedback };
  * ```
- * <p>The object form is available for <b>feedback</b> and for each <b>post</b> pass. Attach an image to the pass that samples it: textures are not shared automatically between passes, and the main <b>shader</b> uses its source-defined audio bindings.</p>
- * <p>Paths follow the usual script image-path rules. JSplitter reads and decodes the files during asynchronous creation and retains those pixels. If the graphics device is recreated, its textures are uploaded again from the retained data without rereading the files. Create a new visualization to load changed image files. During rendering they are fixed inputs, not additional history images. Define wrapping explicitly in HLSL, for example by applying <b>frac()</b> to the coordinates used for an auxiliary texture.</p>
- * <h3>Shader renderer settings</h3>
- * <p>The third argument to {@link vis.CreateAsync CreateAsync} accepts the following shader renderer settings. See {@link VisualizationShaderRenderer} for the complete reference.</p>
- * <table class="vis-settings"><thead><tr><th>Setting</th><th>Runtime</th><th>Default</th><th>Description</th></tr></thead><tbody>
- * <tr><td><b>shader</b></td><td>—</td><td>Required</td><td>Non-empty HLSL text or compiled DXBC. Generates the source image.</td></tr>
- * <tr><td><b>feedback</b></td><td>—</td><td>Omitted</td><td>One image pass, or null to omit it. Transforms saved history before the source is composited.</td></tr>
- * <tr><td><b>post</b></td><td>—</td><td>Omitted</td><td>One image pass, an array of 1–4 passes, or null. Processes only the displayed result.</td></tr>
- * <tr><td><b>feedbackIntervalMs</b></td><td><a href="#feedback-interval-ms">FeedbackIntervalMs</a></td><td>0</td><td>0 for every draw, or a finite number from 1 to 1000 ms, including fractional values. A positive value requires feedback.</td></tr>
- * <tr><td><b>feedbackTransparent</b></td><td>—</td><td>false</td><td>Use transparent history instead of an opaque black background; true requires feedback.</td></tr>
- * <tr><td><b>stopOnPause</b></td><td>—</td><td>false</td><td>Freeze the completed image, including post effects, when playback is paused.</td></tr>
- * </tbody></table>
- * <p>An image pass may be a direct HLSL/DXBC value or a {@link VisualizationImagePass} object with <b>shader</b> and optional <b>textures</b>. HLSL and DXBC can be mixed within a pipeline; compilation options are covered at the end of this article.</p>
- * <h3>Pause, resizing and history lifetime</h3>
- * <p>With the default <b>stopOnPause: false</b>, shaders continue to run on pause using the source's retained audio data; feedback can keep evolving. Set it to true to display the last completed image until playback resumes. This freezes rendering, not native audio analysis. In either case, the script remains responsible for requesting repaints.</p>
- * <p>For a visualization with feedback, while the drawing size is changing JSplitter temporarily scales a snapshot of the last completed image. Once the size settles, it resizes the saved history once and resumes the pipeline. Without feedback, an active source/post pipeline renders directly at the new size. A paused, frozen image is simply scaled without reprocessing it.</p>
- * <p>Feedback supports drawing areas up to <b>4096 pixels per side</b> and <b>4,194,304 pixels in total</b>. History belongs to the visualization instance; creating another instance starts a new history, and a graphics-device change resets it. Switching between panel and bitmap graphics on the same Direct2D device preserves history.</p>
- * <p>If a Waveform or Vectorscope source temporarily has no PCM, its source image is not added to feedback. Existing history can still advance through feedback and post, which lets trails continue between tracks. This is separate from the paused-playback behavior above.</p>
- * <h3 id="inject-feedback">Injecting a bitmap into feedback history</h3>
- * <p>Use <b>visual.InjectFeedback(bitmap)</b> when an image should become part of recursive feedback rather than a normal overlay. This method is available only on shader visualizations with a <b>feedback</b> pass.</p>
+ * On the first step there is no history. The engine clears the destination and skips the feedback shader. Later it draws the transformed history onto the cleared background and composites the current source over it. Each full step saves the result before post.
+ *
+ * The bar leaves a trail when the level drops because pixels outside the bar are transparent. An opaque full-screen source hides the warp. Default history has an opaque black background. Set {@link VisualizationShaderRenderer.feedbackTransparent feedbackTransparent}: <b>true</b> for transparent black if you want the panel to show through. See <a href="source-samples-vis-Shader---Feedback-and-Two-Posts.js.html">Shader - Feedback and Two Posts.js</a>.
+ * <h4 id="adding-a-post-pass">Post-processing</h4>
+ * Keep <b>shader</b>, <b>imageHeader</b> and <a href="#adding-feedback">fadeFeedback</a>. Replace just the renderer line again. This shader swaps the red and blue channels while preserving opacity. Watch the trail as the bar shrinks. Both the bar and its trail change color together because the swap happens once on display. If the swap went into feedback instead, the same saved pixels would switch colors on successive steps.
+ * ```js
+ * const colorPost = imageHeader + `
+ * float4 main(Pixel p) : SV_Target {
+ *     return Image.SampleLevel(ImageSampler, p.tex.xy, 0).bgra;
+ * }`;
+ * const renderer = { shader, feedback: fadeFeedback, post: colorPost };
+ * ```
+ * The first post reads the finished frame. With an array of posts each later one reads the preceding result. The ordinary path accepts one to four posts. The <a href="#direct-feedback">direct paths</a> accept at most one. See <a href="source-samples-vis-Shader---Image-Post.js.html">Shader - Image Post.js</a>.
+ *
+ * For a color change without a trail, remove {@link VisualizationShaderRenderer.feedback feedback}: <b>fadeFeedback</b> from the object. Post still runs on the current frame.
+ * <h3 id="hlsl-external-images">Bitmaps and external textures</h3>
+ * To make an image fade and move with a trail, inject it once. To use the same image on every draw, give the shader a file texture.
+ * <h4 id="inject-feedback">Injecting a bitmap into feedback history</h4>
+ * Use the meter with feedback for this example. To leave a title in the trail, queue a {@link D2DBitmap} once after the feedback visualization is ready. Put the following statements inside the creation callback after assigning <b>visual</b>. For a title that stays sharp and never enters history, draw it after {@link Visualization#Draw Visualization.Draw} on each repaint instead.
  * ```js
  * // 'visual' was created with vis.CreateAsync() and feedback enabled.
  * const w = 640, h = 128;
@@ -1636,31 +2104,212 @@
  * }
  * visual.InjectFeedback(bitmap);
  * ```
- * <p><b>InjectFeedback</b> copies the bitmap to the GPU and queues it for the next feedback-history update. At that update, JSplitter processes the previous history through the feedback pass, composites the current source image, then alpha-composites the injected bitmap and saves the result. Any post pass runs afterwards for presentation.</p>
- * <p>If <b>feedbackIntervalMs</b> postpones the next history update, the bitmap remains pending until that update occurs. Calling <b>InjectFeedback</b> again before then replaces the pending bitmap. The method returns no value and does not request a repaint or force an early history update.</p>
- * <p><b>bitmap</b> must be a {@link D2DBitmap} from the <b>same D2D device</b> as the visualization; GDI bitmaps are not accepted. Its dimensions must not exceed <b>4096 pixels</b> per side or <b>4,194,304 pixels</b> in total. Invalid input or missing feedback throws an error. The bitmap is copied when the method is called, so it may then be changed or released. A graphics-device reset may discard a pending injection. Injected images are scaled to the feedback surface, so use a suitable aspect ratio. To draw graphics outside feedback history, draw them after {@link Visualization#Draw visual.Draw} in {@link module:Callbacks.on_paint on_paint}.</p>
- * <p><b>Preset hand-off:</b> <a href="source-samples-vis-Shader---MilkDrop-ALL.js.html">Shader - MilkDrop ALL.js</a> captures the outgoing preset into an offscreen D2D bitmap and injects it once into the incoming preset. The incoming feedback shader then controls how that image is distorted and faded; no second visualization is kept running for a screen-space crossfade.</p>
- * <h3>Complete MilkDrop example and preset browser</h3>
- * <p><b>Standalone sample:</b> <a href="source-samples-vis-Shader---MilkDrop-0101.js.html">Shader - MilkDrop 0101.js</a> contains a complete, runnable port in a single file. It defines the Vectorscope source settings and all three HLSL stages (<b>shader</b>, <b>feedback</b> and <b>post</b>) before passing them directly to {@link vis.CreateAsync CreateAsync}. It is a good starting point for studying or modifying the full pipeline without loading separate preset files.</p>
- * <p><b>Preset browser:</b> <a href="source-samples-vis-Shader---MilkDrop-ALL.js.html">Shader - MilkDrop ALL.js</a> discovers readable JavaScript preset files in <b>samples/vis/MilkDrop</b>, including 0101. Each numbered file contains commented HLSL strings and a factory that returns its source settings and renderer object for the selected FPS. The browser offers 30, 60 and 120 FPS buttons and accepts integer targets from 30 to 1000; these are repaint requests, not a guaranteed rendering rate. Add another four-digit <b>.js</b> file and reload the panel to make it available.</p>
- * <p>The browser loads trusted preset files through {@link include include}, compiles their shaders with {@link vis.CreateAsync CreateAsync}, hands the outgoing frame to the incoming feedback via <a href="#inject-feedback">InjectFeedback</a>, and displays live native cache statistics.</p>
- * <p>Changing FPS preserves the active visualization and its history. Most presets advance history on every draw; a preset that opts into fixed cadence through <b>feedbackIntervalMs</b>, such as 0176, has its factory interval re-evaluated and applied through <a href="#feedback-interval-ms">FeedbackIntervalMs</a>. Audio analysis cadence and the PCM window remain separate from display FPS. Both samples use the public visualization API and need no MilkDrop-specific native API.</p>
- * <h2>Compilation and shader reuse</h2>
- * <p>For normal use, pass HLSL directly to {@link vis.CreateAsync CreateAsync}. JSplitter compiles each HLSL stage asynchronously and caches the resulting DXBC; no explicit compilation is required.</p>
- * <h3>Automatic compilation and shader cache</h3>
- * <p>{@link vis.ShaderTarget} selects the shader profile used by {@link vis.CreateAsync CreateAsync}, and {@link vis.ShaderFlags} selects the compiler flags. The defaults are <b>ps_4_0</b> and <b>0x8008</b> (optimization level 3 with row-major matrix packing). Each creation call captures these settings for all of its HLSL stages; later changes affect only subsequent calls.</p>
- * <p>Compiled HLSL is stored in a process-wide, in-memory <b>LRU cache</b> shared by JSplitter panels. Cache entries are keyed by the exact HLSL source text, shader profile and compiler flags. Each stage is looked up separately, so identical HLSL can reuse the same entry across stages and panels. The cache is discarded when foobar2000 exits.</p>
- * <p>{@link vis.ShaderCacheMaxEntries} (default <b>128</b>, allowed 0–4096) and {@link vis.ShaderCacheMaxBytes} (default <b>16 MiB</b>, allowed 0–1 GiB) limit the cache independently. Setting either limit to zero disables caching; lowering a limit immediately evicts least-recently-used entries as needed. The limits are process-wide and are not saved across restarts. {@link vis.ShaderCacheMaxBytes} measures approximate CPU memory retained for source text, profiles and bytecode, not GPU memory.</p>
- * <p>{@link vis.ShaderCacheStats} returns a fresh {@link ShaderCacheStats} snapshot:</p>
+ * {@link Visualization#InjectFeedback Visualization.InjectFeedback} copies the pixels immediately on the GPU. You can change or release the original bitmap afterwards. The method returns no value. It neither draws nor requests a repaint. A second call replaces the pending copy.
+ *
+ * On the next <b>full</b> step, the engine scales the bitmap to the whole drawing rectangle and composites it over the source before saving. Match the aspect ratio to avoid stretching. Previews leave it pending. Use a nonempty bitmap from the same Direct2D device, up to 4096 pixels on each side and 4,194,304 pixels in total. A GDI bitmap, an invalid size or missing feedback causes an error. A device change can discard a pending copy.
+ * <h4>Adding image files to a pass</h4>
+ * For a mask that stays attached to a shader, use the object form <b>{ shader, textures }</b> of {@link VisualizationShaderRenderer.feedback feedback} or {@link VisualizationShaderRenderer.post post}. The file is a separate texture. The main image remains at <b>t0</b>. Start with the <a href="#adding-feedback">fading meter</a>. Keep {@link VisualizationImagePass.shader shader}, <b>imageHeader</b> and <b>fadeFeedback</b> and replace the renderer declaration. Supply an existing mask file. White keeps the picture, black hides it.
+ * ```js
+ * const maskPost = imageHeader + `
+ * Texture2D<float4> Mask : register(t1);
+ * SamplerState MaskFilter : register(s1);
+ * float4 main(Pixel p) : SV_Target {
+ *     float4 c = Image.SampleLevel(ImageSampler, p.tex.xy, 0);
+ *     float2 uv = p.scene.xy / max(viewportSize, 1.0);
+ *     return c * Mask.SampleLevel(MaskFilter, uv, 0).r;
+ * }`;
+ * const renderer = {
+ *     shader, feedback: fadeFeedback,
+ *     post: { shader: maskPost, textures: ["images/mask.png"] }
+ * };
+ * ```
+ * List one to three nonempty paths per image pass. They follow the script image-path rules and bind in list order at <b>t1–t3</b> with samplers <b>s1–s3</b>. Omit {@link VisualizationImagePass.textures textures} or use <b>null</b> for no files. Each pass sees only its own list. When using direct feedback without offscreen passes, omit file textures. See the <a href="#direct-feedback">path table</a> for the combinations that support them.
+ *
+ * JSplitter reads and decodes files during asynchronous creation. Each file must fit the 64 MiB file limit and the 64 MiB decoded-image limit. A device change reuses the decoded data. Recreate the visualization to pick up edited files. To repeat an image, apply <b>frac</b> to its coordinates in HLSL.
+ * <h3 id="offscreen-passes">Offscreen passes</h3>
+ * Use {@link VisualizationShaderRenderer.passes renderer.passes} when several pixels or stages need the same expensive intermediate image, for example a blurred copy. A pass writes to its own texture. The full-size picture continues unchanged until a shader explicitly samples the extra result. Reducing {@link VisualizationOffscreenPass.scale scale} saves work in that pass only.
+ *
+ * Provide an array of 1–8 {@link VisualizationOffscreenPass} objects. Each reads one image at <b>t0</b> through a sampler with linear filtering and clamped edges at <b>s0</b>. Each has its own <a href="#the-image-pass-interface">image constants</a> and destination size. There are two capture points.
+ * <div class="hlsl-flow"><figure class="vis-figure vis-diagram"><a href="assets/vis/offscreen.svg" title="Open the full-size diagram"><img src="assets/vis/offscreen.svg" alt="Warp passes see the background alone. Frame passes see the source and any injected bitmap before post."></a><figcaption>Choose <b>warp</b> to filter just the background or <b>frame</b> to include the new drawing. Both captures precede post-processing.</figcaption></figure></div>
+ * <table class="vis-settings"><colgroup><col style="width:29%"><col style="width:71%"></colgroup><thead><tr><th>Pass input</th><th>Image supplied at t0</th></tr></thead><tbody>
+ * <tr><td>"warp"</td><td>Warped history before drawing the source and before bitmap injection. Requires feedback.</td></tr>
+ * <tr><td>"frame" (default)</td><td>Completed frame after source drawing and any injection, before post. Works with or without feedback.</td></tr>
+ * <tr><td>Earlier index</td><td>Output of that pass at its own resolution. For example, input: 0 reads the first descriptor’s result.</td></tr>
+ * </tbody></table>
+ * A numeric {@link VisualizationOffscreenPass.input input} selects an earlier element by its zero-based index. It inherits that element's capture point. Within each capture point the engine runs passes in array order. A warp chain runs before source drawing even when a frame descriptor appears earlier in the array. On the first draw a warp chain sees the cleared background.
+ *
+ * The singular {@link VisualizationOffscreenPass.input input} picks what one offscreen pass reads. The plural {@link VisualizationImagePass.inputs inputs} lists which results a feedback or post shader receives in addition to its normal image. Start again from <a href="source-samples-vis-HLSL-04-Meter.js.html">04-Meter.js</a> with just <a href="#the-image-pass-interface">imageHeader</a> added. Replace the renderer line. It builds a soft red-channel mask with two small filters and adds a glow behind the bar.
+ * ```js
+ * const horizontal = imageHeader + `
+ * float main(Pixel p) : SV_Target {
+ *     uint w, h;
+ *     Image.GetDimensions(w, h);
+ *     float2 dx = float2(2.0 / w, 0);
+ *     float2 uv = p.tex.xy;
+ *     return 0.25 * Image.SampleLevel(ImageSampler, uv - dx, 0).r
+ *          + 0.50 * Image.SampleLevel(ImageSampler, uv, 0).r
+ *          + 0.25 * Image.SampleLevel(ImageSampler, uv + dx, 0).r;
+ * }`;
+ * const vertical = imageHeader + `
+ * float main(Pixel p) : SV_Target {
+ *     uint w, h;
+ *     Image.GetDimensions(w, h);
+ *     float2 dy = float2(0, 2.0 / h);
+ *     float2 uv = p.tex.xy;
+ *     return 0.25 * Image.SampleLevel(ImageSampler, uv - dy, 0).r
+ *          + 0.50 * Image.SampleLevel(ImageSampler, uv, 0).r
+ *          + 0.25 * Image.SampleLevel(ImageSampler, uv + dy, 0).r;
+ * }`;
+ * const glow = imageHeader + `
+ * Texture2D<float> Soft : register(t4);
+ * float4 main(Pixel p) : SV_Target {
+ *     float4 c = Image.SampleLevel(ImageSampler, p.tex.xy, 0);
+ *     float a = saturate(Soft.SampleLevel(ImageSampler, p.tex.xy, 0));
+ *     return c + (1.0 - c.a) * a * float4(0.3, 0.8, 0.6, 1);
+ * }`;
+ * const renderer = {
+ *     shader,
+ *     passes: [
+ *         { shader: horizontal, input: "frame", scale: 0.5, format: "r32f" },
+ *         { shader: vertical, input: 0, scale: 0.5, format: "r32f" }
+ *     ],
+ *     post: { shader: glow, inputs: [1] }
+ * };
+ * ```
+ * The horizontal pass reads the full frame. The vertical pass reads result 0. Both write 960 × 540 at a 1920 × 1080 output. Post still receives the sharp full-size frame at <b>t0</b>. The first entry of {@link VisualizationImagePass.inputs inputs} binds result 1 at <b>t4</b>. To check the result, temporarily return <b>float4(a, a, a, 1)</b> from <b>glow</b>. The edge should be soft. Restore the original return statement to see the sharp bar over its glow.
+ * <h4 id="offscreen-bindings">Binding results and retaining history</h4>
+ * At least one result must appear in {@link VisualizationImagePass.inputs feedback.inputs} or {@link VisualizationImagePass.inputs post.inputs}. Supply 1–8 valid integer indices for each list you use. Binding order follows the list, so {@link VisualizationImagePass.inputs inputs}: <b>[5, 1]</b> maps result 5 to <b>t4</b> and result 1 to <b>t5</b>. The last possible slot is <b>t11</b>. Reuse <b>s0</b> to sample these textures. The image files keep their separate slots.
+ * <table class="vis-settings"><colgroup><col style="width:29%"><col style="width:71%"></colgroup><thead><tr><th>Consumer</th><th>Which result it sees</th></tr></thead><tbody>
+ * <tr><td>{@link VisualizationImagePass.inputs feedback.inputs}</td><td>Selected outputs retained with the last saved frame. Read them alongside the previous frame at t0.</td></tr>
+ * <tr><td>{@link VisualizationImagePass.inputs post.inputs}</td><td>Selected outputs for the frame being displayed. Read them alongside the current frame at t0.</td></tr>
+ * </tbody></table>
+ * For a full step, feedback can use only <b>previously saved</b> results because the new ones do not yet exist. Post uses the <b>current</b> results, including temporary preview results. A draw that only presents history reuses the saved frame and its results. After a resize the engine reconstructs the initial inputs from transferred color history.
+ *
+ * See <a href="source-samples-vis-MilkDrop-0267.js.html">samples/vis/MilkDrop/0267.js</a> for two single-channel filters rooted at <b>warp</b>. In <a href="source-samples-vis-MilkDrop-0380.js.html">0380.js</a> the fractal runs at one third of each dimension, the next pass returns to full size and post uses {@link VisualizationImagePass.inputs inputs}: <b>[5, 1]</b> together with an image file.
+ * <h4 id="offscreen-storage">Dimensions, format and memory</h4>
+ * {@link VisualizationOffscreenPass.scale scale} defaults to 1 and must be greater than 0 and at most 1. Multiply each full target dimension by the scale, round up and use at least one pixel. Chaining two half-scale passes keeps both at half size. For quarter size set the second scale to 0.25. Read input dimensions from <b>t0</b> and use <b>viewportSize</b> for the destination.
+ *
+ * <b>rgba16f</b> (default) holds four half-precision channels, 8 bytes per pixel. <b>r32f</b> holds one 32-bit float, 4 bytes per pixel. Write a scalar or use the red channel. Read it with <b>Texture2D&lt;float&gt;</b> or <b>.r</b>.
+ *
+ * The combined offscreen output budget is <b>128 MiB</b>. For each pass multiply its width, height and bytes per pixel. Count it twice if referenced by {@link VisualizationImagePass.inputs feedback.inputs}, since the saved and working textures coexist. A post-only result needs one texture. Sum across all passes. This limit is separate from the size limit for feedback history. With no feedback the full source surface must fit the device's maximum bitmap size.
+ * <h3 id="direct-feedback">Choosing a rendering path</h3>
+ * In the ordinary feedback path, JSplitter first prepares a separate source image. It draws that image over the warped history using <b>source-over</b> blending. The visible color is the premultiplied source color plus the underlying color times one minus source alpha.
+ *
+ * The <b>direct</b> path uses Direct3D 11 to draw the source into the same target as the warp. It avoids a separate source image and its 8-bit rounding. Overlapping primitives can therefore produce slightly different colors. Direct image sampling uses linear interpolation with clamped edges. Geometry and compute on their own do not select direct feedback.
+ * <table class="vis-settings"><colgroup><col style="width:26%"><col style="width:39%"><col style="width:35%"></colgroup><thead><tr><th>Renderer</th><th>Source and blending</th><th>Images</th></tr></thead><tbody>
+ * <tr><td>Ordinary</td><td>{@link VisualizationShaderRenderer.shader shader}, {@link VisualizationShaderRenderer.geometry geometry} or both. An optional compute program runs before the source. Feedback is optional.</td><td>Up to 4 posts. Feedback and each {@link VisualizationShaderRenderer.post post} can have up to 3 files.</td></tr>
+ * <tr><td>{@link VisualizationShaderRenderer.directFeedback directFeedback}: true without {@link VisualizationShaderRenderer.passes passes}</td><td>Requires {@link VisualizationShaderRenderer.feedback feedback} and 1–4 normal {@link VisualizationShaderRenderer.geometry geometry} draws. Omit {@link VisualizationShaderRenderer.shader shader}. Compute is optional.</td><td>At most 1 {@link VisualizationShaderRenderer.post post}. No image files.</td></tr>
+ * <tr><td>{@link VisualizationShaderRenderer.passes passes} with {@link VisualizationShaderRenderer.feedback feedback}</td><td>Direct drawing is automatic. {@link VisualizationShaderRenderer.shader shader}, {@link VisualizationShaderRenderer.geometry geometry} or both. Geometry must use normal blending. Compute is optional.</td><td>At most 1 {@link VisualizationShaderRenderer.post post}. Files allowed. Both warp and frame captures are available.</td></tr>
+ * <tr><td>{@link VisualizationShaderRenderer.passes passes} without {@link VisualizationShaderRenderer.feedback feedback}</td><td>{@link VisualizationShaderRenderer.shader shader}, {@link VisualizationShaderRenderer.geometry geometry} or both. Additive {@link VisualizationShaderRenderer.geometry geometry} is allowed. Omit {@link VisualizationShaderRenderer.directFeedback directFeedback} or set it to false.</td><td>Frame captures only. Supply one {@link VisualizationShaderRenderer.post post} with {@link VisualizationImagePass.inputs inputs} to consume the results. Files are allowed.</td></tr>
+ * </tbody></table>
+ * To try direct feedback, start with <a href="#geometry-passes">meterStrip</a>. Add just the declarations for <a href="#the-image-pass-interface">imageHeader</a>, <a href="#adding-feedback">fadeFeedback</a> and <a href="#adding-a-post-pass">colorPost</a>. Replace the renderer declaration with the following object.
+ * ```js
+ * const renderer = {
+ *     geometry: meterStrip,
+ *     feedback: fadeFeedback,
+ *     directFeedback: true,
+ *     post: colorPost
+ * };
+ * ```
+ * <h4 id="compute-history">Reading saved history in compute</h4>
+ * Direct feedback lets compute read the previous saved image before the warp. The compiler must find an actual read at <b>t3</b> in the compute program. A declaration that gets optimized away does not enable this binding. The engine reports <b>computeHistory=true</b> in {@link Visualization#DebugInfo Visualization.DebugInfo}. This is a diagnostic flag, not a renderer option.
+ * <table class="vis-settings"><colgroup><col style="width:29%"><col style="width:71%"></colgroup><thead><tr><th>Program</th><th>Binding at t3</th></tr></thead><tbody>
+ * <tr><td>Compute</td><td>Texture2D&lt;float4&gt; containing the previous saved frame, available only with direct feedback. Use Load. The current output goes to u0.</td></tr>
+ * <tr><td>Source and geometry</td><td>StructuredBuffer&lt;float4&gt; containing the current compute output whenever compute is present.</td></tr>
+ * <tr><td>Feedback</td><td>The same structured buffer only when compute reads saved history. Otherwise this slot is available to a third file where supported.</td></tr>
+ * <tr><td>Post</td><td>A third file if supplied and supported. No structured buffer.</td></tr>
+ * </tbody></table>
+ * For example, compute can read the brightness of a state pixel, write a new parameter to <b>Result[0]</b> and let feedback use that parameter immediately. The first compute read has no saved image and returns zero. The first warp is skipped. Previews read the saved image, never another preview. If missing audio skips compute, the warp receives no compute buffer for that draw. Keep persistent values in history if they must survive a dispatch.
+ *
+ * Feedback can use at most two file textures when its <b>t3</b> carries the compute result. Post has its own file slots and cannot read the compute buffer. In <a href="source-samples-vis-MilkDrop-0119.js.html">samples/vis/MilkDrop/0119.js</a> two reserved texels carry the zoom control and its marker. Keep control pixels out of visible sampling and check their values after a resize or injection.
+ * <h3 id="feedback-interval-ms">Feedback timing and previews</h3>
+ * Three clocks affect a moving picture. {@link vis.UpdateIntervalMs} requests audio analysis. Your repaint logic determines when {@link Visualization#Draw Visualization.Draw} runs. {@link VisualizationShaderRenderer.feedbackIntervalMs feedbackIntervalMs} determines when a draw can advance history. None of these clocks starts a repaint timer for the others.
+ *
+ * By default (<b>0</b>) every eligible draw advances history. For a fixed interval use a finite number from 1 to 1000 milliseconds, including fractions. A positive value requires feedback. Keep <a href="#adding-a-post-pass">colorPost</a> and <a href="#adding-feedback">fadeFeedback</a> from the fading meter with post-processing, then replace the renderer declaration. Here the history runs at about 30 Hz. To see previews, also change the timer delay at the bottom of 04-Meter.js to <b>1000 / 120</b>.
+ * ```js
+ * const renderer = {
+ *     shader, feedback: fadeFeedback, post: colorPost,
+ *     feedbackIntervalMs: 1000 / 30,
+ *     feedbackPreview: true
+ * };
+ * ```
+ * <table class="vis-settings"><colgroup><col style="width:29%"><col style="width:71%"></colgroup><thead><tr><th>Draw</th><th>Work and result</th></tr></thead><tbody>
+ * <tr><td>Full step</td><td>Render the source and background, include any queued bitmap, save history, then show the frame through any post shader.</td></tr>
+ * <tr><td>Between steps, previews off</td><td>Reuse the saved frame. Skip compute, source drawing, feedback and offscreen work. Post can still animate.</td></tr>
+ * <tr><td>Between steps, previews on</td><td>Render from the last save into a temporary target with the latest available audio. Run the applicable offscreen passes and post. Do not consume a queued bitmap or replace the save.</td></tr>
+ * </tbody></table>
+ * No update occurs until a draw. When the panel falls behind, the engine skips missed ticks. It can reuse an unchanged audio snapshot on a scheduled step. {@link VisualizationShaderRenderer.feedbackPreview feedbackPreview} defaults to false and requires feedback when true. It has no effect at interval zero. Enabling previews costs another render on each intermediate draw.
+ * <h4 id="step-units">Using time and <b>frameStep</b></h4>
+ * <b>time</b> is the animation clock in seconds. Use it for an absolute phase. <b>frameStep</b> describes a duration in 60 Hz units. Multiply a rate per second by <b>frameStep / 60</b>, or a change designed for 30 Hz by <b>frameStep / 2</b>. Spectrogram has its own source layout without this field.
+ * <table class="vis-settings"><colgroup><col style="width:29%"><col style="width:71%"></colgroup><thead><tr><th>Stage or draw</th><th>Value of <b>frameStep</b></th></tr></thead><tbody>
+ * <tr><td>Display</td><td>Elapsed milliseconds between draws × 0.06, clamped to 0.001–6. Post always receives this value. It also drives rendering without feedback and per-draw feedback.</td></tr>
+ * <tr><td>Fixed full step</td><td>Configured interval in milliseconds × 0.06, clamped to 0.001–60. Used by the source stages, feedback and offscreen passes where the layout provides a step.</td></tr>
+ * <tr><td>Preview</td><td>Milliseconds since the last scheduled boundary × 0.06, clamped to 0.001 through the full step. Each preview uses the full elapsed fraction since that boundary.</td></tr>
+ * </tbody></table>
+ * At steady 120 Hz with 30 Hz history, the source and warp receive approximately <b>0.5, 1, 1.5, 2</b>. The first three renders all start from the same saved image. The fourth saves the next one. Post receives approximately <b>0.5</b> each time. Other rates work too. At 75 Hz, expect different numbers of intermediate draws from one interval to the next.
+ *
+ * Use previews when the shader can express partial motion. Scale displacement and fading with the step. Drawing a fresh, full-strength audio trace on each preview can cause flicker even when the background moves smoothly. Compare with previews off and check the saved frames separately. Nonlinear feedback and repeated filtering can change the look when the history rate changes.
+ *
+ * Change the running schedule with {@link Visualization#FeedbackIntervalMs Visualization.FeedbackIntervalMs}. This keeps history, queued injection and the animation clock. A different value resets the schedule on the next eligible draw. Assigning the same value leaves it intact. This property does not request a repaint. Without feedback it reads zero and accepts only zero.
+ * ```js
+ * // Run after creation, for example in a command handler.
+ * visual.FeedbackIntervalMs = 1000 / 60;
+ * console.log(visual.FeedbackIntervalMs);
+ * visual.FeedbackIntervalMs = 0; // Follow each Draw again.
+ * ```
+ * <h4>Pause, resizing and history lifetime</h4>
+ * With {@link VisualizationShaderRenderer.stopOnPause stopOnPause}: <b>false</b>, draws can keep advancing feedback using retained data. With <b>true</b>, pause freezes the completed picture including post. {@link Visualization#Active Visualization.Active} controls analysis independently. Stop repainting a hidden panel if you also want to stop GPU work.
+ *
+ * During a live resize with feedback the engine temporarily scales the last picture. Once the size settles it transfers the saved history to the new surface and resumes. With no feedback an unfrozen visualization draws directly at its new size. A frozen frame simply scales. Feedback surfaces must fit both limits, 4096 pixels per side and 4,194,304 pixels total.
+ *
+ * Each visualization owns its history. Panel and bitmap graphics on the same Direct2D device share that instance's state. Creating a new instance or changing device starts fresh. If Waveform or Vectorscope temporarily lacks audio samples, the engine skips source drawing and compute. Existing history can still evolve.
+ * <h3>Shader renderer settings</h3>
+ * Use {@link VisualizationShaderRenderer} as the third argument of {@link vis.CreateAsync}. At least one of {@link VisualizationShaderRenderer.shader shader} and {@link VisualizationShaderRenderer.geometry geometry} is required. Omit unused optional stages. An empty array is invalid wherever a nonempty list is required. Configure these settings at creation. Only the history interval below has a corresponding writable renderer property.
+ * <table class="vis-settings"><colgroup><col style="width:27%"><col style="width:14%"><col style="width:59%"></colgroup><thead><tr><th>Setting</th><th>Default</th><th>Contract</th></tr></thead><tbody>
+ * <tr><td><a href="#source-pixel-shader">shader</a></td><td>Omitted</td><td>One full-rectangle source pixel program. Required without {@link VisualizationShaderRenderer.geometry geometry}.</td></tr>
+ * <tr><td><a href="#compute-pass">compute</a></td><td>Omitted</td><td>One {@link VisualizationComputePass} producing the shared drawing buffer.</td></tr>
+ * <tr><td><a href="#geometry-passes">geometry</a></td><td>Omitted</td><td>One {@link VisualizationGeometryPass} or an ordered array of 1–4.</td></tr>
+ * <tr><td><a href="#adding-feedback">feedback</a></td><td>Off</td><td>One image program or {@link VisualizationImagePass}. Omit or use null to disable it.</td></tr>
+ * <tr><td><a href="#offscreen-passes">passes</a></td><td>Omitted</td><td>Array of 1–8 {@link VisualizationOffscreenPass} descriptors. At least one output must be referenced. Selects the direct image path.</td></tr>
+ * <tr><td><a href="#adding-a-post-pass">post</a></td><td>Off</td><td>One image program or descriptor, or an array of 1–4. Direct paths allow at most one. Omit or use null to disable it.</td></tr>
+ * <tr><td><a href="#direct-feedback">directFeedback</a></td><td>false</td><td>Enables direct composition with {@link VisualizationShaderRenderer.feedback feedback}. Automatic when {@link VisualizationShaderRenderer.passes passes} and {@link VisualizationShaderRenderer.feedback feedback} are both present. Check the path table above.</td></tr>
+ * <tr><td>{@link VisualizationShaderRenderer.feedbackTransparent feedbackTransparent}</td><td>false</td><td>True requires {@link VisualizationShaderRenderer.feedback feedback}. Changes background alpha from opaque to transparent.</td></tr>
+ * <tr><td><a href="#feedback-interval-ms">feedbackIntervalMs</a></td><td>0</td><td>Every draw at 0, or 1–1000 ms with {@link VisualizationShaderRenderer.feedback feedback}. Runtime property {@link Visualization#FeedbackIntervalMs Visualization.FeedbackIntervalMs}.</td></tr>
+ * <tr><td>{@link VisualizationShaderRenderer.feedbackPreview feedbackPreview}</td><td>false</td><td>True requires {@link VisualizationShaderRenderer.feedback feedback}. Only a positive interval can produce previews.</td></tr>
+ * <tr><td><a href="#pause-resizing-and-history-lifetime">stopOnPause</a></td><td>false</td><td>Freeze the completed picture on pause when true.</td></tr>
+ * </tbody></table>
+ * <h3>Compilation and shader reuse</h3>
+ * A shader stage accepts HLSL source text or compiled Direct3D bytecode (<b>DXBC</b>). Start with HLSL. {@link vis.CreateAsync} compiles it asynchronously and rejects the Promise on compilation errors. Use a supported profile, the compiler's choice of shader stage and shader model.
+ * <h4>Automatic compilation and shader cache</h4>
+ * Each call captures {@link vis.ShaderTarget} (default <b>ps_4_0</b>) and {@link vis.ShaderFlags} (default <b>0x8008</b>, optimization level 3 and row-major matrices). Profile prefixes <b>ps</b>, <b>vs</b> and <b>cs</b> mean pixel, vertex and compute respectively.
+ * <table class="vis-settings"><colgroup><col style="width:29%"><col style="width:71%"></colgroup><thead><tr><th>HLSL stage</th><th>Profile used by {@link vis.CreateAsync}</th></tr></thead><tbody>
+ * <tr><td>Source and geometry pixels</td><td>Selected ps_4_0, ps_4_1 or ps_5_0. With compute, ps_5_0.</td></tr>
+ * <tr><td>Geometry vertices</td><td>Matching vs_4_0, vs_4_1 or vs_5_0. With compute, vs_5_0.</td></tr>
+ * <tr><td>Compute</td><td>cs_5_0. Precompiled compute programs must retain reflection data so the host can inspect bindings and group size.</td></tr>
+ * <tr><td>Feedback</td><td>Selected pixel profile. If compute reads history, the warp uses ps_5_0 for the structured buffer.</td></tr>
+ * <tr><td>Offscreen and post</td><td>Selected pixel profile, including when compute is present.</td></tr>
+ * </tbody></table>
+ * {@link vis.CreateAsync CreateAsync} uses one in-memory <b>least recently used (LRU) cache</b> for HLSL and precompiled DXBC across all JSplitter panels. Each entry holds one distinct DXBC program and its reflection data. Identical bytecode shares an entry across stages, panels and presets.
+ *
+ * HLSL lookup uses the exact source, profile and compiler flags. A new source must be compiled once, even if its output matches cached DXBC. In that case the new key points to the existing program. Supplied DXBC is matched by content, so renaming or moving a preset has no effect on reuse.
+ *
+ * {@link vis.ShaderCacheMaxEntries} (default <b>1024</b>, integers from 0 to 4294967295) and {@link vis.ShaderCacheMaxBytes} (default <b>16 MiB</b>, allowed 0–1 GiB) limit the cache independently. Setting either limit to zero disables caching. Lowering a limit immediately evicts least-recently-used entries as needed. The limits are process-wide and are not saved across restarts. {@link vis.ShaderCacheMaxBytes} measures approximate CPU memory retained for HLSL keys and bytecode. GPU memory is excluded.
+ *
+ * {@link vis.ShaderCacheStats} returns a fresh {@link ShaderCacheStats} snapshot:
+ *
  * ```js
  * const { Entries, Bytes, Hits, Misses, Evictions } = vis.ShaderCacheStats;
- * console.log(`HLSL cache: ${Entries}/${vis.ShaderCacheMaxEntries} entries, ` +
+ * console.log(`Shader cache: ${Entries}/${vis.ShaderCacheMaxEntries} entries, ` +
  *     `${Bytes}/${vis.ShaderCacheMaxBytes} bytes; ${Hits} hits, ` +
  *     `${Misses} misses, ${Evictions} evictions`);
  * ```
- * <p>The cache is used only by automatic HLSL compilation in {@link vis.CreateAsync CreateAsync}. Precompiled DXBC bypasses it, and {@link d2d.Compile} / {@link d2d.CompileAsync} do not use it and compile on every call. {@link vis.ShaderCacheStats} therefore reports only automatic {@link vis.CreateAsync CreateAsync} compilation. Cache limits affect future reuse only; visualizations that are already running are unchanged.</p>
- * <h3>Explicit compilation and DXBC reuse</h3>
- * <p>Use {@link d2d.CompileAsync d2d.CompileAsync} when you want to compile HLSL explicitly and keep the resulting DXBC for reuse. It returns the same {@link D2DCompileInfo} result as synchronous {@link d2d.Compile d2d.Compile}, but runs without blocking the calling JavaScript thread. Both methods default to entry point <b>main</b> and profile <b>ps_4_0</b>, and take their own profile and flags arguments.</p>
+ * Each stage lookup counts once. Concurrent requests for the same HLSL share one compilation, but each request that arrives before the result is ready counts as a miss. {@link d2d.Compile} and {@link d2d.CompileAsync} always compile explicitly. Their output participates in the cache when passed to {@link vis.CreateAsync CreateAsync}.
+ *
+ * Eviction removes the program and all its keys from the cache. Running visualizations keep their programs until released. The cache is discarded when foobar2000 exits.
+ *
+ * <h4>Explicit compilation and DXBC reuse</h4>
+ * Use {@link d2d.CompileAsync d2d.CompileAsync} when you want to compile HLSL explicitly and keep the resulting DXBC for reuse. It returns the same {@link D2DCompileInfo} result as synchronous {@link d2d.Compile d2d.Compile}, but runs without blocking the calling JavaScript thread. Both methods default to entry point <b>main</b> and profile <b>ps_4_0</b>, and take their own profile and flags arguments.
+ *
  * ```js
  * async function createCompiledMeter(hlsl) {
  *     const compiled = await d2d.CompileAsync(hlsl);
@@ -1671,8 +2320,119 @@
  *     });
  * }
  * ```
- * <p>{@link vis.CreateAsync CreateAsync} accepts precompiled DXBC as a Uint8Array or ArrayBuffer anywhere an HLSL shader stage is accepted, so HLSL and DXBC stages can be mixed in the same pipeline. Supported bytecode profiles are <b>ps_4_0</b>, <b>ps_4_1</b> and <b>ps_5_0</b>; the selected profile must be supported by the GPU and the shader must follow the same source or image-pass input contract as HLSL.</p>
- * <p>An HLSL compiler error from {@link d2d.CompileAsync d2d.CompileAsync} is returned in {@link D2DCompileInfo#Error D2DCompileInfo.Error}; other setup or task failures can reject the Promise. Synchronous {@link d2d.Compile d2d.Compile} is also available, but a large compilation can block the UI. Compatible DXBC produced by an external HLSL compiler can be used in the same way.</p>
- * <p>The runnable visualization samples are in component/samples/vis and are available through the <b>vis</b> sample category in the panel configurator. The links in this article open their corresponding source files in the generated API documentation.</p>
+ * {@link vis.CreateAsync CreateAsync} accepts precompiled DXBC as a nonempty Uint8Array or <b>ArrayBuffer</b> with attached, non-shared storage anywhere an HLSL shader stage is accepted, so HLSL and DXBC stages can be mixed in the same pipeline. Supported profiles are ps_4_0, ps_4_1, ps_5_0, their matching vertex profiles and cs_5_0 with reflection data. The selected profile must be supported by the GPU and the shader must follow the same source or image-pass input contract as HLSL.
+ *
+ * An HLSL compiler error from {@link d2d.CompileAsync d2d.CompileAsync} is returned in {@link D2DCompileInfo#Error D2DCompileInfo.Error}. Other setup or task failures can reject the Promise. Synchronous {@link d2d.Compile d2d.Compile} is also available, but a large compilation can block the UI. Compatible DXBC produced by an external HLSL compiler can be used in the same way.
+ * <h3 id="performance-considerations">Performance considerations</h3>
+ * At 60 FPS you have about 16.7 ms between frames. At 120 FPS you have 8.3 ms. That time also has to cover the rest of the panel and the player. Two renderers can both reach the target while one leaves much more GPU time free. Start by asking how often each calculation runs.
+ *
+ * <h4 id="hlsl-work">Choose where to do the work</h4>
+ * At 1920 × 1080 a full-rectangle shader covers 2,073,600 pixels. Testing 400 shapes at every pixel would take more than 829 million shape tests per draw. Most of those tests fail if each shape covers only a small area.
+ * <table class="vis-settings"><colgroup><col style="width:29%"><col style="width:36%"><col style="width:35%"></colgroup><thead><tr><th>Repeated work</th><th>First change to try</th><th>What to check</th></tr></thead><tbody>
+ * <tr><td>The same filter runs on audio samples at every pixel.</td><td>Prepare one value per sample in <a href="#compute-pass">compute</a>. Share the buffer with the drawing stages.</td><td>A dispatch and a buffer clear cost time. Leave a single cheap read or multiplication in the pixel shader.</td></tr>
+ * <tr><td>A thin line or a small shape covers little of the screen.</td><td>Draw a strip or repeated instances with <a href="#geometry-passes">geometry</a>. Include the soft edges in the shape bounds.</td><td>Many overlapping shapes can still shade the same pixel repeatedly. Check joins, clipping and draw order.</td></tr>
+ * <tr><td>Every pixel searches a long list of shapes.</td><td>Divide the image into rectangular <b>tiles</b>. In the shader, build a list or bit mask of shapes that might touch each tile.</td><td>Compare with all shapes enabled. Allow for stroke width and soft edges. Small lists may cost less to scan directly.</td></tr>
+ * <tr><td>A wide blur is evaluated at several nearby positions.</td><td>Store a filtered texture in <a href="#offscreen-passes">passes</a>. If the filter separates into two directions, run one horizontal and one vertical pass.</td><td>Extra texture reads and writes cost time. Compare with the inline filter at the actual output size.</td></tr>
+ * <tr><td>The script creates a renderer on every repaint.</td><td>Create it once. Keep the instance, change animation through time and audio, and stop the repaint timer when hidden.</td><td>The <a href="#automatic-compilation-and-shader-cache">shader cache</a> reuses bytecode. Recreating the renderer still loses its history.</td></tr>
+ * </tbody></table>
+ * <b>Example.</b> In <a href="source-samples-vis-MilkDrop-0140.js.html">0140.js</a>, compute projects 410 translucent polygons once per pose. The vertex shader combines row and column masks for a grid of 64 × 64 tiles. Each tile checks only possible contributors, in the original blending order. This is a technique implemented by the preset. There is no tile setting to enable in JSplitter.
+ *
+ * <h4 id="hlsl-resolution">Reduce the expensive part first</h4>
+ * A scale of 0.5 halves both dimensions, leaving one quarter of the pixels. At 1/3 the pass processes about one ninth. A full-size pass after it can combine the smaller result with sharp lines and text. It cannot recover fine details that were never sampled.
+ *
+ * <div class="doc-note"><b>Try it in <a href="source-samples-vis-HLSL-11-Glow.js.html">11-Glow.js</a>.</b> At 1920 × 1080, change the blur pass from {@link VisualizationOffscreenPass.scale scale}: <b>0.25</b> to {@link VisualizationOffscreenPass.scale scale}: <b>0.5</b>. The blur grows from 480 × 270 to 960 × 540, four times as many output pixels. The sharp line stays at full size. Why does the glow get narrower? The shader uses <b>1.0 / viewportSize</b> as the sampling offset. One pixel of the smaller image spans four screen pixels at quarter scale and two at half scale. At half scale try <b>2.0 / viewportSize</b> to restore the original sampling distance. The two images can still differ because the sampling grids have changed.</div>
+ *
+ * In <a href="source-samples-vis-MilkDrop-0380.js.html">0380.js</a>, follow <b>field</b> and <b>resolve</b> in the passes array. The fractal runs at one third of each dimension. The next pass returns to full size. Subsequent passes make progressively smaller blurred images. The post shader can read both the full-size result and a soft version.
+ * <table class="vis-settings"><thead><tr><th>Fractal scale per axis</th><th>Pixels in the fractal pass</th><th>Observed foobar2000 GPU usage at 60 FPS</th></tr></thead><tbody>
+ * <tr><td>100%</td><td>100%</td><td>25.1%</td></tr>
+ * <tr><td>87.5%</td><td>76.6%</td><td>19.9%</td></tr>
+ * <tr><td>75%</td><td>56.3%</td><td>15.1%</td></tr>
+ * <tr><td>2/3</td><td>44.4%</td><td>12.4%</td></tr>
+ * <tr><td>1/2</td><td>25%</td><td>7.8%</td></tr>
+ * <tr><td>1/3</td><td>11.1%</td><td>4.7%</td></tr>
+ * </tbody></table>
+ * These are individual Task Manager readings from a development experiment on one system. The middle column shows the approximate share of full-resolution pixels. The last column includes the rest of the player. Scenes varied between captures. Use the trend to choose scales to try on your own hardware.
+ *
+ * <b>Judge the result in motion.</b> Look for shimmering edges, lost texture and changes in perceived speed. The smaller field worked well in 0380. In the tunnel in <a href="source-samples-vis-MilkDrop-0011.js.html">0011.js</a>, even the first reduction changed the look. That preset keeps all 50 marching steps and seven octaves at full resolution and prepares its shared mesh in compute.
+ *
+ * <h4 id="hlsl-filter-cost">Budget each extra texture</h4>
+ * Choose the capture point before optimizing the filter. Blurring <b>warp</b> leaves new marks out of the blur until a later step. Blurring <b>frame</b> includes them immediately. To test the difference, start with empty history and draw one bright mark. Display only the blur. A warp blur should still be dark on that first draw.
+ *
+ * In <a href="source-samples-vis-MilkDrop-0267.js.html">0267.js</a> only the filtered green channel is needed. The horizontal pass writes that value into a single-channel <b>r32f</b> texture. The vertical pass reads it through the red component (<b>.r</b>). At 1920 × 1080 the two outputs take (960 × 540 + 480 × 270) × 4 = 2,592,000 bytes before allocation overhead. Only post requests the result, so neither output needs a second retained copy.
+ *
+ * In <a href="source-samples-vis-MilkDrop-0204.js.html">0204.js</a> the same idea feeds two consumers. Post reads the current results 1 and 3. Feedback reads the previous result 1. Only result 1 counts twice toward the <a href="#offscreen-storage">offscreen budget</a>. List only the results each consumer actually uses.
+ *
+ * In an early 0267 comparison at 1920 × 1080 and 60 Hz, the mean time per draw fell from 1.032 ms with inline filtering to 0.420 ms with two passes. This measured the two complete variants over 48 pairs, including a synchronous one-pixel readback. It illustrates when an extra pass can pay for itself. It does not predict the cost of a particular filter.
+ *
+ * <h4 id="hlsl-history-cost">Keep history stable while speeding up previews</h4>
+ * At 120 draws per second with 30 history updates, previews can account for 90 draws. For example, saving 0.2 ms on each preview saves 18 ms of work per second. The same saving on full steps alone gives 6 ms per second. Saving less often only saves substantial work if the intermediate draws are cheap. First try previews off. If the motion looks stepped, enable them and identify what can move without introducing a fresh trace.
+ *
+ * In <a href="source-samples-vis-MilkDrop-0131.js.html">0131.js</a> a full step deposits the dot cloud. Intermediate draws animate the background and the final image. In <a href="source-samples-vis-MilkDrop-0119.js.html">0119.js</a> the wave follows live audio between saves while zoom stays fixed for that interval. Pick the behavior that suits the effect. A moving background can look smooth even while an unrelated new waveform flashes over it.
+ *
+ * <b>Check for accumulated error.</b> A small rounding or sampling difference in feedback can return on every step. A change confined to post cannot alter the saved frame. In a development test of preset 0141, we replaced manual interpolation with hardware filtering in one stage at a time. We counted pixels where any RGB channel differed from the all-manual version by more than 2 on a 0–255 scale.
+ * <table class="vis-settings"><thead><tr><th>Change at 512 × 256</th><th>First displayed frame</th><th>Tenth displayed frame</th></tr></thead><tbody>
+ * <tr><td>Hardware filtering in feedback only</td><td>0.00%</td><td>12.45%</td></tr>
+ * <tr><td>Hardware filtering in post only</td><td>0.82%</td><td>0.34%</td></tr>
+ * </tbody></table>
+ * The first frame alone would have favored the change to feedback. Always inspect a sequence. If a faster approximation is acceptable only between saves, keep the original calculation on full steps. Check for a visible jump when the next full step arrives.
+ *
+ * <h4 id="hlsl-measure">Compare two versions fairly</h4>
+ * <b>1. Fix the inputs.</b> Use the same output rectangle, audio, starting image, time and random seed for both versions. Warm up each renderer before timing. To compare pictures, restart both from the same state. Change one thing at a time.
+ *
+ * <b>2. Check the stages separately.</b> Compare the frame with post disabled, then apply each post to the same input. For a feedback test, run a second copy with previews disabled. With identical audio and time at every full step, inserting previews should leave saved frames unchanged. Compare previews at the same fraction of a step. Try silence, a strong beat, a resize and an injected image.
+ *
+ * <b>3. Measure a sequence.</b> Alternate which version goes first. Try equal blocks in the order A, B, B, A and then B, A, A, B. Record the median (p50) for a typical draw and the 95th percentile (p95) for slower draws. Keep full steps and previews separate, then time each version running alone. Record the output size and count draws per second. Check <b>feedbackMissedTicks</b> in {@link Visualization#DebugInfo Visualization.DebugInfo} for missed history updates.
+ *
+ * <b>4. State what the timer includes.</b> A timer around a drawing call can stop while the GPU is still working. Reading one pixel back from the finished target forces a wait and adds its own cost. Use the same method for both versions. Keep readbacks out of normal painting. Process GPU usage, elapsed time including a wait and GPU execution time answer different questions.
+ *
+ * <b>5. Watch the result.</b> Check 30, 60 and 120 FPS, then try 75 or 144 FPS to expose assumptions about the number of previews. Look at both still details and motion. A faster version that flashes on every save needs another pass through the <a href="#step-units">timing rules</a>.
+ * <h3 id="hlsl-troubleshooting">Troubleshooting a draw</h3>
+ * Handle a rejected creation Promise and errors from {@link Visualization#Draw Visualization.Draw} separately. Some GPU resources are created on the first draw or recreated at a new size. Log {@link Visualization#DebugInfo Visualization.DebugInfo} after a draw to inspect the configuration and feedback counters.
+ * <table class="vis-settings"><colgroup><col style="width:29%"><col style="width:71%"></colgroup><thead><tr><th>Symptom</th><th>What to check</th></tr></thead><tbody>
+ * <tr><td>Blank output</td><td>Check Direct2D, playback and the paint rectangle. Try the constant color from step 1. Check the source count and texture slots before restoring the rest of the pipeline.</td></tr>
+ * <tr><td>Trails vanish</td><td>Return transparent black outside the source shape. Check the feedback shader separately and confirm <b>feedbackUpdates</b> increases.</td></tr>
+ * <tr><td>Motion jumps between saves</td><td>Compare <b>feedbackMode</b>, <b>feedbackIntervalMs</b>, <b>feedbackUpdates</b>, <b>feedbackPreviews</b> and <b>feedbackMissedTicks</b>. Scale preview motion from the last save.</td></tr>
+ * <tr><td>Queued bitmap has no effect</td><td>Inspect <b>injectionPending</b>. The bitmap waits for a full step. An opaque source can cover it again on a later step.</td></tr>
+ * <tr><td>Wrong auxiliary image</td><td>Compare <b>imagePasses</b> and <b>postPasses</b> with the configuration. Check the order of inputs, the capture point and whether the consumer reads saved or current results.</td></tr>
+ * <tr><td>Unexpected compute values</td><td>Check <b>computeCount</b>, <b>computeGroups</b> and <b>computeHistory</b>. Verify u0, thread bounds and the meaning of t3 in each stage.</td></tr>
+ * <tr><td>Failure only at large sizes</td><td>Check both history dimensions, the total pixel count and the offscreen budget including retained copies. Device limits still apply.</td></tr>
+ * </tbody></table>
+ * <h3>Complete MilkDrop example and preset browser</h3>
+ * <a href="source-samples-vis-Shader---MilkDrop-0101.js.html">Shader - MilkDrop 0101.js</a> is a panel script. It includes <b>MilkDrop/0101.js</b> from the adjacent folder. Keep both files together in that layout. The factory in the numbered file builds a Vectorscope renderer with compute, instanced geometry, direct feedback at 30 Hz, fractional previews and a final post. The panel requests 60 FPS and manages visibility separately.
+ * <h4 id="hlsl-trace-0101">Trace the spiral in 0101.js</h4>
+ * Open <a href="source-samples-vis-MilkDrop-0101.js.html">0101.js</a> beside the <a href="#shader-pipeline">pipeline diagram</a>. Begin at the return statement at the bottom. The <b>renderer</b> object names each stage. Follow those names up to their HLSL strings. The order of declarations in the file does not determine execution order.
+ * <table class="vis-settings"><colgroup><col style="width:26%"><col style="width:74%"></colgroup><thead><tr><th>Find in the code</th><th>Follow the data</th></tr></thead><tbody>
+ * <tr><td>source</td><td>Vectorscope requests a 40 ms window of stereo samples and relative band levels. The panel sets the analysis interval to 17 ms. The 40 ms window tells you how much audio one analysis covers.</td></tr>
+ * <tr><td>compute</td><td>One group of 256 threads shares 2,055 output entries. The program prepares sampling coordinates for a 48 × 36 grid of cells. The grid has 49 × 37 vertices. On full steps it also prepares the spiral from the audio.</td></tr>
+ * <tr><td>feedback</td><td>On subsequent draws, the shader reads the saved image at t0 and the computed grid at t3. It interpolates the coordinates within each triangle, samples the old picture and fades it.</td></tr>
+ * <tr><td>vertex0 and pixel0</td><td>Each of 478 instances connects two adjacent points of the 479-point spiral. Four vertices form a narrow strip over the transformed background. No full-rectangle source shader is needed.</td></tr>
+ * <tr><td>post</td><td>The display combines the frame with a displaced copy whose red and blue channels are swapped. Only the unmodified frame continues into the next feedback step.</td></tr>
+ * </tbody></table>
+ * <b>Check your understanding.</b> On a steady 60 FPS display, which part of the spiral moves between two 30 Hz saves? Look for <b>if(frameStep&lt;2.0)return;</b> in compute. The preview prepares the grid, then returns before adding a fresh audio trace. The old trail still moves. The threshold of 2 follows from this preset’s 30 Hz interval. Recalculate it if you change the interval.
+ * <h4 id="hlsl-preset-browser">Run a collection of presets</h4>
+ * <a href="source-samples-vis-Shader---MilkDrop-ALL.js.html">Shader - MilkDrop ALL.js</a> discovers four-digit JavaScript files under <b>samples/vis/MilkDrop</b>. Add only trusted files and reload the panel. A factory returns the audio settings and renderer for the selected FPS. The browser offers 30, 60 and 120 FPS and accepts integer targets from 30 to 1000. It can change {@link Visualization#FeedbackIntervalMs Visualization.FeedbackIntervalMs} without resetting the effect.
+ *
+ * For a transition the browser can capture the outgoing picture and inject it into the incoming feedback visualization. Presets that store private controls in history can opt out with <b>seedFeedback: false</b> on the factory result. This is a browser convention outside the renderer object.
+ * The runnable visualization samples are in component/samples/vis and are available through the <b>vis</b> sample category in the panel configurator. The links in this article open their corresponding source files in the generated API documentation.
+ * @sourceFile ../../component/samples/vis/MilkDrop/0011.js
+ * @sourceFile ../../component/samples/vis/MilkDrop/0101.js
+ * @sourceFile ../../component/samples/vis/MilkDrop/0119.js
+ * @sourceFile ../../component/samples/vis/MilkDrop/0131.js
+ * @sourceFile ../../component/samples/vis/MilkDrop/0140.js
+ * @sourceFile ../../component/samples/vis/MilkDrop/0204.js
+ * @sourceFile ../../component/samples/vis/MilkDrop/0267.js
+ * @sourceFile ../../component/samples/vis/MilkDrop/0380.js
+ * @sourceFile ../../component/samples/vis/HLSL/01-Fill.js
+ * @sourceFile ../../component/samples/vis/HLSL/02-Gradient.js
+ * @sourceFile ../../component/samples/vis/HLSL/03-Circle.js
+ * @sourceFile ../../component/samples/vis/HLSL/04-Meter.js
+ * @sourceFile ../../component/samples/vis/HLSL/05-Waveform.js
+ * @sourceFile ../../component/samples/vis/HLSL/06-Color.js
+ * @sourceFile ../../component/samples/vis/HLSL/07-Trail.js
+ * @sourceFile ../../component/samples/vis/HLSL/08-Motion.js
+ * @sourceFile ../../component/samples/vis/HLSL/09-Timing.js
+ * @sourceFile ../../component/samples/vis/HLSL/10a-Geometry.js
+ * @sourceFile ../../component/samples/vis/HLSL/10b-Compute.js
+ * @sourceFile ../../component/samples/vis/HLSL/11-Glow.js
  * @module Visualizations
  */

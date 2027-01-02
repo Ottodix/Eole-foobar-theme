@@ -8,22 +8,22 @@ include(`${fb.ComponentPath}\\docs\\Matrix.js`);
 
 const img = d2d.Image(`${fb.ComponentPath}\\samples\\d2d\\images\\Flowers.jpg`);
 
-const chromakey = d2d.Effect(Effects.ChromaKey.ID);
-chromakey.SetValue(Effects.ChromaKey.Color, new Float32Array([0, 0, 0]));
-chromakey.SetValue(Effects.ChromaKey.Tolerance, 0.4);
-chromakey.SetValue(Effects.ChromaKey.Feather, true);
-chromakey.SetInput(0, img);
+const chromakey = d2d.Effect(Effects.ChromaKey.ID)
+    .SetValue(Effects.ChromaKey.Color, new Float32Array([0, 0, 0]))
+    .SetValue(Effects.ChromaKey.Tolerance, 0.4)
+    .SetValue(Effects.ChromaKey.Feather, true)
+    .SetInput(0, img);
 
-const shadow = d2d.Effect(Effects.Shadow.ID);
-shadow.SetInputEffect(0, chromakey);
+const shadow = d2d.Effect(Effects.Shadow.ID)
+    .SetInputEffect(0, chromakey);
 
-const affineTransform = d2d.Effect(Effects.AffineTransform.ID);
-affineTransform.SetInputEffect(0, shadow);
-affineTransform.SetValue(Effects.AffineTransform.TransformMatrix, Matrix3x2.Translation(20, 20));
+const affineTransform = d2d.Effect(Effects.AffineTransform.ID)
+    .SetInputEffect(0, shadow)
+    .SetValue(Effects.AffineTransform.TransformMatrix, Matrix3x2.Translation(20, 20));
 
-const composite = d2d.Effect(Effects.Composite.ID);
-composite.SetInputEffect(0, affineTransform);
-composite.SetInputEffect(1, chromakey);
+const composite = d2d.Effect(Effects.Composite.ID)
+    .SetInputEffect(0, affineTransform)
+    .SetInputEffect(1, chromakey);
 
 let ww = 0, wh = 0;
 function on_size(width, height) {

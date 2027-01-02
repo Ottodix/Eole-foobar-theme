@@ -1609,7 +1609,7 @@ oScrollbar = function(themed) {
     };
 };
 
-oGroup = function(index, start, handle, groupkey, sortkey) {
+oGroup = function(index, start, handle, groupkey, sortkey, sourceList) {
 	this.index = index;
 	this.start = start;
 	this.count = 1;
@@ -1624,7 +1624,7 @@ oGroup = function(index, start, handle, groupkey, sortkey) {
                 this.cachekey = process_cachekey(handle);
                 break;
             case 2:
-                this.cachekey = process_cachekey(handle,properties.tf_crc_artist);
+                this.cachekey = process_cachekey(handle,properties.tf_crc_artist) + 'artistv2';
                 this.cachekey_album = process_cachekey(handle);
                 break;
             case 3:
@@ -1645,10 +1645,14 @@ oGroup = function(index, start, handle, groupkey, sortkey) {
 	this.cover_formated = false;
 	this.tra = [];
 	this.traIndex = [];
-	this.pl = new FbMetadbHandleList;
+	this._sourceList = sourceList || null;
+	this._indices = sourceList ? [start] : null;
+	this._pl = sourceList ? null : new FbMetadbHandleList();
     this.finalize = function(count, tracks, handles) {
         this.tra = tracks.slice(0);
-        this.pl = handles.Clone();
+        this._pl = handles.Clone();
+        this._sourceList = null;
+        this._indices = null;
         this.count = count;
 		if(properties.removePrefix) this.removePrefix();
     };
@@ -1657,6 +1661,27 @@ oGroup = function(index, start, handle, groupkey, sortkey) {
 		this.sortkeyNoPrefix = this.sortkey.replace(substr, '');
 	};
 };
+Object.defineProperty(oGroup.prototype, 'pl', {
+	get: function() {
+		if (!this._pl) {
+			var pl = new FbMetadbHandleList();
+			if (this._sourceList && this._indices) {
+				for (var i = 0; i < this._indices.length; i++) {
+					pl.Add(this._sourceList[this._indices[i]]);
+				}
+			}
+			this._pl = pl;
+			this._sourceList = null;
+			this._indices = null;
+		}
+		return this._pl;
+	},
+	set: function(value) {
+		this._pl = value;
+		this._sourceList = null;
+		this._indices = null;
+	}
+});
 
 oBrowser = function(name) {
     this.name = name;
@@ -1802,10 +1827,9 @@ oBrowser = function(name) {
         };
 	}
     this.update = function(keepAllCover) {
-		var previousCoverWidth = cover.max_w;
 		this.get_metrics();
 
-		if (!keepAllCover || previousCoverWidth !== cover.max_w) {
+		if (!keepAllCover) {
 			this.cover_img_all_finished = false;
 			this.cover_img_all_mask = false;
 			this.cover_img_all = false;
@@ -1998,10 +2022,9 @@ oBrowser = function(name) {
         var arr = [];
         var total = this.list.Count;
         var t_all = 0;
-        var tr_all = [];
-        var pl_all = new FbMetadbHandleList();
-        var flag = [];
-		var default_grouping = false;
+        var str_filter = process_string(filter_text);
+        var has_filter = str_filter.length > 0;
+        var pl_all = properties.showAllItem ? (has_filter ? new FbMetadbHandleList() : this.list.Clone()) : null;
 		this.groups.splice(0, this.groups.length);
         switch(properties.tagMode) {
             case 1: // album
@@ -2014,86 +2037,66 @@ oBrowser = function(name) {
                 var tf = fb.TitleFormat(properties.tf_groupkey_genre);
                 break;
         };
-        var str_filter = process_string(filter_text);
-		var previous_item_genre = "123456789";
 
 		var tf_album = fb.TitleFormat('%album%');
 		var tf_artist = fb.TitleFormat('%artist%');
 		var tf_date = fb.TitleFormat('%date%');
 		var tf_title = fb.TitleFormat('%title%');
 
-		var groupcache = [];
+		var rawKeys = total > 0 && typeof tf.EvalWithMetadbs === "function" ? tf.EvalWithMetadbs(this.list) : null;
+		var groupMap = Object.create(null);
+
 		for(var i = 0; i < total; i++) {
-			handle = this.list[i];
-			arr = tf.EvalWithMetadb(handle).split(";");
+			handle = null;
+			var rawKey = rawKeys ? rawKeys[i] : (handle = this.list[i], tf.EvalWithMetadb(handle));
+			arr = rawKey.indexOf(";") !== -1 ? rawKey.split(";") : [rawKey];
 			var added = false;
 
 			for (var j = 0; j < arr.length; j++) {
-				//Get index  containing the non-1st genre, use groupcache rather than this.groups for performance
-				var dest = groupcache.indexOf(arr[j]);
+				var key = arr[j];
 
-				//Apply search filter if given
-				if (str_filter.length > 0)
-				{
-					//If current item (set to lower case for matching) does not contain str_filter, continue to next item without adding
-					if (arr[j].toLowerCase().search(str_filter) == -1) continue;
-				}
-				if (dest == -1) { //If returns index of -1, group does not exist; create
-					//Push group to groupcache and sort array
-					groupcache.push(arr[j]);
-					groupcache.sort();
-					dest = groupcache.indexOf(arr[j]);
-					//Create new group at sorted index
-					this.groups.splice(dest, 0, new oGroup(g, i, handle, arr[j], arr[j]));
-					//Add song to group playlist
-					this.groups[dest].pl.Add(handle);
-					//Add to aggregate item, 'added' used to prevent duplicate entries on multiple value tags
-					if (added == false) {
-						if(properties.showAllItem) {
-							tr_all.push(arr[j]);
-							pl_all.Add(handle);
-						}
+				if (has_filter && key.toLowerCase().search(str_filter) == -1) continue;
+
+				var group = groupMap[key];
+				if (!group) {
+					if (!handle) handle = this.list[i];
+					group = new oGroup(g, i, handle, key, key, this.list);
+					groupMap[key] = group;
+					this.groups.push(group);
+					if (!added) {
+						if (has_filter && pl_all) pl_all.Add(handle);
 						t_all++;
 						added = true;
 					}
-					//Set group date, artist, album, and add track titles to array
-					this.groups[dest].date = tf_date.EvalWithMetadb(handle);
-					this.groups[dest].artist_name = tf_artist.EvalWithMetadb(handle);
-					this.groups[dest].album = tf_album.EvalWithMetadb(handle);
-					this.groups[dest].tra.push(tf_title.EvalWithMetadb(handle));
-					this.groups[dest].traIndex.push(i);
-                    //Update group count
+					group.date = tf_date.EvalWithMetadb(handle);
+					group.artist_name = tf_artist.EvalWithMetadb(handle);
+					group.album = tf_album.EvalWithMetadb(handle);
+					group.tra.push(tf_title.EvalWithMetadb(handle));
+					group.traIndex.push(i);
 					g++;
-				} else { //Add track to group if the group exists
-                    //Compare track index against group index, allows for sorting based on group sorting while
-                    //being much faster overall compared to the OrderByFormat function
-					if (this.groups[dest].traIndex[0] > i) {
-						this.groups[dest].pl.Insert(0, handle);
-						this.groups[dest].start = i;
-					} else {
-						this.groups[dest].pl.Insert(this.groups[dest].count, handle);
-					}
-					//Add to aggregate item
-					if (added == false) {
-						if(properties.showAllItem) {
-							tr_all.push(arr[j]);
+				} else {
+					group._indices.push(i);
+					if (!added) {
+						if (has_filter && pl_all) {
+							if (!handle) handle = this.list[i];
 							pl_all.Add(handle);
 						}
 						t_all++;
 						added = true;
 					}
-					//Add title to array
-					this.groups[dest].tra.push(tf_title.EvalWithMetadb(handle));
-					//Update group item count
-					this.groups[dest].count += 1;
+					group.count += 1;
 				}
 			}
 		};
 
-        //Update group metadb & index (needed for correct 1st item thumbnail) and remove prefixes if set
+		// Preserve the exact UTF-16 lexicographical order previously maintained by groupcache.sort().
+		this.groups.sort(function (a, b) {
+			return a.groupkey < b.groupkey ? -1 : (a.groupkey > b.groupkey ? 1 : 0);
+		});
+
+        //Update group index & cachekey and remove prefixes if set
 		for (var i = 0; i < g; i++) {
 			this.groups[i].index = i;
-			this.groups[i].metadb = this.groups[i].pl[0];
 			if (properties.tagMode != 2) {
 				this.groups[i].cachekey = process_cachekey(this.groups[i].metadb);
 			}
@@ -2103,15 +2106,12 @@ oBrowser = function(name) {
 		// add 1st group ("ALL" item)
 		if(properties.showAllItem && g > 1) {
 			this.groups.unshift(new oGroup(0, 0, null, null,""));
-			this.groups[0].finalize(t_all, tr_all, pl_all);
+			this.groups[0].finalize(t_all, [], pl_all);
 		};
 
 		if(properties.removePrefix) this.sort();
         // free memory
-        tr_all.splice(0, tr_all.length);
-        flag.splice(0, flag.length);
-		groupcache.splice(0, groupcache.length);
-        pl_all.RemoveAll();
+        if (pl_all) pl_all.RemoveAll();
 		//console.log("Group populate finished time:"+gTime_group.Time);
     };
 	this.sort = function() {
@@ -3107,16 +3107,20 @@ oBrowser = function(name) {
 						var ii_y2 = ii_y1 + ii_h;
 						var lim = this.groups.length;
 						if(lim > 5) lim = 5;
-						if(!this.cover_img_all_finished){
+						var previousAll = this.cover_img_all, previousAllMask = this.cover_img_all_mask, previousAllFinished = this.cover_img_all_finished;
+						if(!this.cover_img_all_finished || !this.cover_img_all || this.cover_img_all.Width !== all_w || this.cover_img_all.Height !== all_h){
 							var All_img = gdi.CreateImage(all_w, all_h);
 							gb = All_img.GetGraphics();
 							var nb_of_drawn_cover = 0;
 							for(var ii=1; ii < lim; ii++) {
 								if(this.groups[ii].cover_img) {
+									var collageCover = this.groups[ii].cover_img;
+									var cachedCover = g_image_cache.cachelist[this.groups[ii].cachekey];
+									if(isImage(cachedCover) && Math.max(cachedCover.Width, cachedCover.Height) > Math.max(collageCover.Width, collageCover.Height)) collageCover = cachedCover;
 									switch(ii) {
 										case 1:
 											try{
-												gb.DrawImage(this.groups[ii].cover_img, ii_x1, ii_y1, ii_w, ii_h, 0, 0, this.groups[ii].cover_img.Width, this.groups[ii].cover_img.Height);
+												gb.DrawImage(collageCover, ii_x1, ii_y1, ii_w, ii_h, 0, 0, collageCover.Width, collageCover.Height);
 											} catch (e) {
 												console.log("DrawImage: invalid image ");
 											}
@@ -3124,7 +3128,7 @@ oBrowser = function(name) {
 											break;
 										case 2:
 											try{
-												gb.DrawImage(this.groups[ii].cover_img, ii_x2, ii_y1, ii_w, ii_h, 0, 0, this.groups[ii].cover_img.Width, this.groups[ii].cover_img.Height);
+												gb.DrawImage(collageCover, ii_x2, ii_y1, ii_w, ii_h, 0, 0, collageCover.Width, collageCover.Height);
 											} catch (e) {
 												console.log("DrawImage: invalid image ");
 											}
@@ -3132,7 +3136,7 @@ oBrowser = function(name) {
 											break;
 										case 3:
 											try{
-												gb.DrawImage(this.groups[ii].cover_img, ii_x1, ii_y2, ii_w, ii_h, 0, 0, this.groups[ii].cover_img.Width, this.groups[ii].cover_img.Height);
+												gb.DrawImage(collageCover, ii_x1, ii_y2, ii_w, ii_h, 0, 0, collageCover.Width, collageCover.Height);
 											} catch (e) {
 												console.log("DrawImage: invalid image ");
 											}
@@ -3140,7 +3144,7 @@ oBrowser = function(name) {
 											break;
 										case 4:
 											try{
-												gb.DrawImage(this.groups[ii].cover_img, ii_x2, ii_y2, ii_w, ii_h, 0, 0, this.groups[ii].cover_img.Width, this.groups[ii].cover_img.Height);
+												gb.DrawImage(collageCover, ii_x2, ii_y2, ii_w, ii_h, 0, 0, collageCover.Width, collageCover.Height);
 											} catch (e) {
 												console.log("DrawImage: invalid image ");
 											}
@@ -3163,7 +3167,11 @@ oBrowser = function(name) {
 
 							if(nb_of_drawn_cover==lim-1) {
 								this.cover_img_all_finished = true;
-								brw.repaint();
+								gr.DrawImage(image_to_draw, all_x, all_y, all_w, all_h, 0, 0, image_to_draw.Width, image_to_draw.Height, 0, 255);
+							} else {
+								this.cover_img_all = previousAll;
+								this.cover_img_all_mask = previousAllMask;
+								this.cover_img_all_finished = previousAllFinished;
 							}
 						} else {
 							if(properties.circleMode && (properties.displayMode == 1 || properties.displayMode == 2)) {
@@ -3561,18 +3569,19 @@ oBrowser = function(name) {
 		}, globalProperties.refreshRate);
 	}
     this.timerScript = function() {
+        if(!window.IsVisible) {
+            window_visible = false;
+            return;
+        }
         if(!g_first_populate_launched) {
             if(isNaN(scroll) || isNaN(scroll_)) {
                 scroll = scroll_ = 0;
             };
             g_first_populate_launched = true;
+            g_active_playlist = plman.ActivePlaylist;
+            Update_Required_function = "";
             brw.launch_populate();
-        }
-        if(!window.IsVisible) {
-            window_visible = false;
-            return;
-        }
-		if(Update_Required_function!="") {
+        } else if(Update_Required_function!="") {
 			eval(Update_Required_function);
 			Update_Required_function = "";
 		}
@@ -4809,9 +4818,8 @@ function get_metrics() {
     if(properties.MinNumberOfColumns<1) properties.MinNumberOfColumns=1;
 
     if(properties.showHeaderBar) {
-        properties.headerBarHeight = Math.round(properties.defaultHeaderBarHeight * g_zoom_percent / 100);
-        properties.headerBarHeight = Math.floor(properties.headerBarHeight / 2) != properties.headerBarHeight / 2 ? properties.headerBarHeight : properties.headerBarHeight - 1;
-        properties.headerBarHeight = filterPx(properties.headerBarHeight);
+        var headerTotalHeight = Math.round(properties.defaultHeaderBarHeight * g_zoom_percent / 100);
+        properties.headerBarHeight = Math.max(1, filterPx(headerTotalHeight) - 1);
     } else {
         properties.headerBarHeight = 0;
     };
@@ -5168,7 +5176,7 @@ function on_char(code) {
         if(g_filterbox.inputbox.edit) {
             //g_filterbox.on_char(code);
         } else {
-            if(brw.list.Count > 0) {
+            if(brw.list && brw.list.Count > 0) {
                 brw.tt_x = ((brw.w) / 2) - (((cList.search_string.length*13)+(10*2)) / 2);
                 brw.tt_y = brw.y + Math.floor((brw.h / 2) - 30);
                 brw.tt_w = ((cList.search_string.length*13)+(10*2));
@@ -5573,7 +5581,8 @@ function on_notify_data(name, info) {
 						break;
 				};
 				get_metrics();
-				brw.populate(true,1);
+				if(window.IsVisible) brw.populate(true,1);
+				else set_update_function("brw.populate(true,1)");
 			}
 			break;
         case "refresh_filters":
@@ -5745,7 +5754,8 @@ function updateIndividualFilterState(){
 	else properties.showPanelToggleButtons=true;
 	if((!filter1_state.isActive() && properties.filterOrder==1) || (!filter1_state.isActive() && !filter2_state.isActive() && properties.filterOrder==2)) {
 		browser_refresh_required=true;
-		brw.populate(is_first_populate = true,17);
+		if(window.IsVisible) brw.populate(is_first_populate = true,17);
+		else set_update_function("brw.populate(true,17)");
 	}
 }
 
