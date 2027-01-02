@@ -35,7 +35,7 @@ let window = {
      * let ww = 0;
      * let wh = 0;
      * 
-     * const alphabet = 'г‚ўг‚Ўг‚«г‚µг‚їгѓЉгѓЏгѓћгѓ¤гѓЈгѓ©гѓЇг‚¬г‚¶гѓЂгѓђгѓ‘г‚¤г‚Јг‚­г‚·гѓЃгѓ‹гѓ’гѓџгѓЄгѓ°г‚®г‚ёгѓ‚гѓ“гѓ”г‚¦г‚Ґг‚Їг‚№гѓ„гѓЊгѓ•гѓ гѓ¦гѓҐгѓ«г‚°г‚єгѓ–гѓ…гѓ—г‚Ёг‚§г‚±г‚»гѓ†гѓЌгѓ�гѓЎгѓ¬гѓ±г‚Іг‚јгѓ‡гѓ™гѓљг‚Єг‚©г‚іг‚Ѕгѓ€гѓЋгѓ›гѓўгѓЁгѓ§гѓ­гѓІг‚ґг‚ѕгѓ‰гѓњгѓќгѓґгѓѓгѓіABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*';
+     * const alphabet = 'アァカサタナハマヤャラワガザダバパイィキシチニヒミリヰギジヂビピウゥクスツヌフムユュルグズブヅプエェケセテネヘメレヱゲゼデベペオォコソトノホモヨョロヲゴゾドボポヴッンABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*';
      * const fontSize = 16;
      * const font = gdi.Font("Consolas", fontSize, 1);
      * const drops = [];
@@ -72,13 +72,46 @@ let window = {
     EraseOnRepaint: true, // (read, write)
 
     /**
+     * Fills newly exposed panel areas while the drawing buffers resize, after the first paint.
+     * Growing either dimension is enough, even if the other shrinks. The existing content stays in place
+     * until the next frame. Both Direct2D and GDI use the RGB channels of the ARGB value and ignore alpha.<br>
+     * The default is <b>null</b> on each script load. Assign <b>null</b> to disable the fill. Setting the property
+     * does not request a repaint and is independent of {@link window.EraseOnRepaint EraseOnRepaint}.
+     *
+     * @type {?number}
+     * @sourceFile ../../component/samples/basic/Paint Rectangles.js
+     * @example
+     * window.ResizeBackgroundColor = 0xff101825;
+     */
+    ResizeBackgroundColor: null, // (read, write)
+
+    /**
+     * Set to <b>true</b> to receive the update rectangles as the sixth argument of
+     * {@link module:Callbacks.on_paint on_paint}. The default is <b>false</b> for each script load.
+     * Changes apply to the next paint and do not request a repaint.<br>
+     * When enabled, use the rectangles to skip unaffected content and restrict background fills
+     * to the areas being updated. Direct2D clips script drawing to the bounding rectangle,
+     * so a full-panel fill can overwrite pixels between separate updates.
+     *
+     * @type {boolean}
+     * @example
+     * window.UseUpdateRegion = true;
+     *
+     * function on_paint(gr, x, y, width, height, rects) {
+     *     for (const r of rects)
+     *         gr.FillSolidRect(r.x, r.y, r.width, r.height, 0xff182430);
+     * }
+     */
+    UseUpdateRegion: false, // (read, write)
+
+    /**
      * Current graphics rendering mode.<br>
      * 0 (default) - GDI+<br>
      * 1 - Direct2D<br>
      * <b>IMPORTANT</b>: After switching the rendering mode, all drawing objects created for the other mode will be unavailable for use in the current mode.<br>
      * Therefore, the developer should create all drawing objects only after changing the mode.<br>
      * Ideally, the mode change should be made in the VERY first line of the main script to avoid accidentally creating objects of the wrong type.<br>
-     * Also, calling any of d2d.* methods for creating objects like fonts, bitmaps or effects, will cause a script crash until the {@link window.DrawMode DrawMode} is set to 1 at least once (in this case, the resources required for D2D operation are initialized).
+     * Also, calling any of the {@link d2d} methods for creating objects like fonts, bitmaps or effects, will cause a script crash until the {@link window.DrawMode DrawMode} is set to 1 at least once (in this case, the resources required for D2D operation are initialized).
      * D2D rendering may differ from GDI and methods for both backends can not be expected to be 100% pixel equivalent.
      * @type {number}
      */
@@ -93,7 +126,7 @@ let window = {
     ID: undefined, // (read) (uintptr_t)
 
     /**
-     * You need this to determine which GetFontXXX and GetColourXXX methods to use, assuming you want to support both interfaces.<br>
+     * You need this to determine whether to use {@link window.GetFontDUI} and {@link window.GetColourDUI} or {@link window.GetFontCUI} and {@link window.GetColourCUI}, assuming you want to support both interfaces.<br>
      * See {@link module:Flags.UIInstanceType UIInstanceType}<br>
      * 0 - if using Columns UI<br>
      * 1 - if using default UI.
@@ -102,6 +135,25 @@ let window = {
      * @readonly
      */
     InstanceType: undefined, // (uint)
+
+    /**
+     * <b>true</b> when the foobar2000 interface hosting the panel uses dark mode,
+     * <b>false</b> when it uses light mode. This reflects the dark mode setting
+     * of Default UI or Columns UI, regardless of the panel's background colour.
+     *
+     * If you cache colours, read this property again in
+     * {@link module:Callbacks.on_colours_changed on_colours_changed} to update your palette.
+     *
+     * @type {boolean}
+     * @readonly
+     * @sourceFile ../../component/samples/basic/Network.js
+     * @example
+     * function on_paint(gr) {
+     *     const background = window.IsDark ? 0xff181b20 : 0xffeff1f4;
+     *     gr.FillSolidRect(0, 0, window.Width, window.Height, background);
+     * }
+     */
+    IsDark: undefined, // (boolean) (read)
 
     /**
      * Indicates whether this JSplitter panel is hosted as a toolbar item in Columns UI.<br>
@@ -134,25 +186,27 @@ let window = {
     IsTransparent: undefined, // (boolean) (read)
 
     /**
+     * Effective visibility of the panel, including its parent windows. Minimizing the main window alone does not change this state.
+     * See {@link module:Callbacks.on_visibility_changed on_visibility_changed} for visibility changes.
      * @type {boolean}
      * @readonly
      */
     IsVisible: undefined, // (boolean) (read)
 
     /**
-    * Memory statistics for one Worker created by the current panel.
+    * Memory statistics for one {@link Worker} created by the current panel.
     *
     * Related GC settings are under <b>Advanced &gt; JSplitter &gt; Performance: restart is required &gt; GC</b>.
     *
     * @typedef {Object} JsWorkerMemoryStats
     * @property {string} Name
-    *    The Worker's immutable constructor name, identical to Worker-global <b>self.name</b>. The value is an empty string if no name was supplied. The same identity is used by unhandled Worker exception diagnostics, where an empty name is displayed as <b>&lt;unnamed&gt;</b>.
+    *    The {@link Worker}'s immutable constructor name, identical to {@link WorkerGlobalScope#name WorkerGlobalScope.name}. The value is an empty string if no name was supplied. The same identity is used by unhandled {@link Worker} exception diagnostics, where an empty name is displayed as <b>&lt;unnamed&gt;</b>.
     * @property {number} HeapUsage
-    *    SpiderMonkey heap usage of this Worker (in bytes). The per-Worker heap limit is configured by
+    *    SpiderMonkey heap usage of this {@link Worker} (in bytes). The per-{@link Worker} heap limit is configured by
     *    <b>Worker maximum heap size (in MB, per Worker)</b>; see {@link JsMemoryStats.WorkerHeapLimit JsMemoryStats.WorkerHeapLimit}.
     *    Automatic GC based on heap growth is controlled by <b>Heap growth before GC (in MB)</b>.
     * @property {number} ExternalUsage
-    *    Tracked native/external memory retained by this Worker (in bytes). This is an accounting estimate,
+    *    Tracked native/external memory retained by this {@link Worker} (in bytes). This is an accounting estimate,
     *    not process working set or physical RAM/VRAM residency. Automatic GC based on external-memory growth is
     *    controlled by <b>External memory growth before GC (in MB)</b>.
     */
@@ -161,7 +215,7 @@ let window = {
     * Return value of {@link window.JsMemoryStats}.<br>
     * <br>
     * Panel scripts run on the main thread and share one SpiderMonkey heap. Per-panel heap usage is therefore
-    * not available. Native/external memory is tracked separately for the current panel. Each Worker has its own
+    * not available. Native/external memory is tracked separately for the current panel. Each {@link Worker} has its own
     * SpiderMonkey context and is reported separately in {@link JsMemoryStats.Workers Workers}.<br>
     * <br>
     * Related GC settings are under <b>Advanced &gt; JSplitter &gt; Performance: restart is required &gt; GC</b>.
@@ -176,15 +230,15 @@ let window = {
     *    toward this limit. This value reflects <b>Main thread maximum heap size (in MB)</b>.
     * @property {number} WorkerHeapLimit
     *    <span id="JsMemoryStats-WorkerHeapLimit"></span>Maximum SpiderMonkey heap size for each Worker (in bytes).
-    *    The limit is shared as one setting value by all Workers, but applies independently to each Worker.
+    *    The limit is shared as one setting value by all Workers, but applies independently to each {@link Worker}.
     *    This value reflects <b>Worker maximum heap size (in MB, per Worker)</b>.
     * @property {number} CurrentPanelExternalUsage
     *    Tracked native/external memory retained by the current panel (in bytes). This is an accounting estimate,
     *    not process working set or physical RAM/VRAM residency. Automatic GC based on external-memory growth is
     *    controlled by <b>External memory growth before GC (in MB)</b>.
     * @property {JsWorkerMemoryStats[]} Workers
-    *    <span id="JsMemoryStats-Workers"></span>Memory snapshots for Workers created by the current panel. Worker snapshots are published by each Worker
-    *    thread without blocking the panel and may lag while a Worker is executing a long-running task.
+    *    <span id="JsMemoryStats-Workers"></span>Memory snapshots for Workers created by the current panel. {@link Worker} snapshots are published by each {@link Worker}
+    *    thread without blocking the panel and may lag while a {@link Worker} is executing a long-running task.
     */
     /**
      * SpiderMonkey heap and native/external memory statistics.
@@ -320,7 +374,7 @@ let window = {
      * @param {string=} [options.author=''] Script author
      * @param {string=} [options.version=''] Script version
      * @param {object=} [options.features=undefined] Additional script features
-     * @param {boolean=} [options.features.drag_n_drop=false] Indicates if drag_n_drop functionality should be enabled
+     * @param {boolean=} [options.features.drag_n_drop=false] Indicates if <b>drag_n_drop</b> functionality should be enabled
      */
     DefinePanel: function (name, options) { }, // (void)
 
@@ -333,7 +387,7 @@ let window = {
      * @param {string=} [options.author=''] Script author
      * @param {string=} [options.version=''] Script version
      * @param {object=} [options.features=undefined] Additional script features
-     * @param {boolean=} [options.features.drag_n_drop=false] Indicates if drag_n_drop functionality should be enabled
+     * @param {boolean=} [options.features.drag_n_drop=false] Indicates if <b>drag_n_drop</b> functionality should be enabled
      * @param {boolean=} [options.features.grab_focus=true] Indicates if panel should grab mouse focus
      * @throws {Error} If called for a package script, called more than once, or <b>options</b> / <b>options.features</b> is not an object.
      */
@@ -375,7 +429,7 @@ let window = {
      * Note: a single panel can have only a single tooltip object.
      * Creating a new tooltip will replace the previous one.<br>
      * <br>
-     * Deprecated: use {@link window.Tooltip Tooltip} and {@link FbTooltip#SetFont SetFont} instead.
+     * Deprecated: use {@link window.Tooltip Tooltip} and {@link FbTooltip#SetFont FbTooltip.SetFont} instead.
      *
      * @deprecated
      * 
@@ -393,16 +447,16 @@ let window = {
      * <div class="table-wrap"><table>
      * <thead><tr><th>Client</th><th>Client GUID</th></tr></thead>
      * <tbody>
-     * <tr><td>NG Playlist</td><td><code>{C882D3AC-C014-44DF-9C7E-2DADF37645A0}</code></td></tr>
-     * <tr><td>Columns Playlist</td><td><code>{0CF29D60-1262-4F55-A6E1-BC4AE6579D19}</code></td></tr>
-     * <tr><td>Item Details</td><td><code>{4E20CEED-42F6-4743-8EB3-610454457E19}</code></td></tr>
-     * <tr><td>Album List</td><td><code>{DA66E8F3-D210-4AD2-89D4-9B2CC58D0235}</code></td></tr>
-     * <tr><td>Filter Panel</td><td><code>{4D6774AF-C292-44AC-8A8F-3B0855DCBDF4}</code></td></tr>
-     * <tr><td>Biography View</td><td><code>{1CE33A5C-1D79-48F7-82EF-089EC49A9CA3}</code></td></tr>
-     * <tr><td>Artwork View</td><td><code>{E32DCBA9-A2BF-4901-AB43-228628071410}</code></td></tr>
-     * <tr><td>Playlist Switcher</td><td><code>{EB38A997-3B5F-4126-8746-262AA9C1F94B}</code></td></tr>
-     * <tr><td>Item Properties</td><td><code>{862F8A37-16E0-4A74-B27E-2B73DB567D0F}</code></td></tr>
-     * <tr><td>JSplitter</td><td><code>{E1F81EB4-63D0-4ADE-99C2-E653A8C9858F}</code></td></tr>
+     * <tr><td>NG Playlist</td><td><b>{C882D3AC-C014-44DF-9C7E-2DADF37645A0}</b></td></tr>
+     * <tr><td>Columns Playlist</td><td><b>{0CF29D60-1262-4F55-A6E1-BC4AE6579D19}</b></td></tr>
+     * <tr><td>Item Details</td><td><b>{4E20CEED-42F6-4743-8EB3-610454457E19}</b></td></tr>
+     * <tr><td>Album List</td><td><b>{DA66E8F3-D210-4AD2-89D4-9B2CC58D0235}</b></td></tr>
+     * <tr><td>Filter Panel</td><td><b>{4D6774AF-C292-44AC-8A8F-3B0855DCBDF4}</b></td></tr>
+     * <tr><td>Biography View</td><td><b>{1CE33A5C-1D79-48F7-82EF-089EC49A9CA3}</b></td></tr>
+     * <tr><td>Artwork View</td><td><b>{E32DCBA9-A2BF-4901-AB43-228628071410}</b></td></tr>
+     * <tr><td>Playlist Switcher</td><td><b>{EB38A997-3B5F-4126-8746-262AA9C1F94B}</b></td></tr>
+     * <tr><td>Item Properties</td><td><b>{862F8A37-16E0-4A74-B27E-2B73DB567D0F}</b></td></tr>
+     * <tr><td>JSplitter</td><td><b>{E1F81EB4-63D0-4ADE-99C2-E653A8C9858F}</b></td></tr>
      * </tbody>
      * </table></div>
      *
@@ -427,25 +481,25 @@ let window = {
      * <div class="table-wrap"><table>
      * <thead><tr><th>Client</th><th>Client GUID</th></tr></thead>
      * <tbody>
-     * <tr><td>Album List</td><td><code>{06B856CC-86E7-4459-A75C-2DAB5B33B8BB}</code></td></tr>
-     * <tr><td>Item Properties: Group Titles</td><td><code>{AF5A96A6-96ED-468F-8BA1-C22533C53491}</code></td></tr>
-     * <tr><td>Columns Playlist: Items</td><td><code>{82196D79-69BC-4041-8E2A-E3B4406BB6FC}</code></td></tr>
-     * <tr><td>NG Playlist: Group Titles</td><td><code>{FB127FFA-1B35-4572-9C1A-4B96A5C5D537}</code></td></tr>
-     * <tr><td>NG Playlist: Column Titles</td><td><code>{30FBD64C-2031-4F0B-A937-F21671A2E195}</code></td></tr>
-     * <tr><td>Playlist Switcher</td><td><code>{70A5C273-67AB-4BB6-B61C-F7975A6871FD}</code></td></tr>
-     * <tr><td>Filter Panel: Column Titles</td><td><code>{FCA8752B-C064-41C4-9BE3-E125C7C7FC34}</code></td></tr>
-     * <tr><td>Columns Playlist: Column Titles</td><td><code>{C0D3B76C-324D-46D3-BB3C-E81C7D3BCB85}</code></td></tr>
-     * <tr><td>Tab Stack</td><td><code>{6F000FC4-3F86-4FC5-80EA-F7AA4D9551E6}</code></td></tr>
-     * <tr><td>Console</td><td><code>{26059FEB-488B-4CE1-824E-4DF113B4558E}</code></td></tr>
-     * <tr><td>Biography View</td><td><code>{F692FE36-D0CB-40A9-A53E-1492D6EFAC65}</code></td></tr>
-     * <tr><td>NG Playlist: Items</td><td><code>{19F8E0B3-E822-4F07-B200-D4A67E4872F9}</code></td></tr>
-     * <tr><td>Playlist Tabs</td><td><code>{942C36A4-4E28-4CEA-9644-F223C9A838EC}</code></td></tr>
-     * <tr><td>Status Bar</td><td><code>{B9D5EA18-5827-40BE-A896-302A71BCAA9C}</code></td></tr>
-     * <tr><td>Item Details</td><td><code>{77F3FA70-E39C-46F8-8E8A-6ECC64DDE234}</code></td></tr>
-     * <tr><td>Item Properties: Column Titles</td><td><code>{7B9DF268-4ECC-4E10-A308-E145DA9692A5}</code></td></tr>
-     * <tr><td>Item Properties: Items</td><td><code>{755FBB3D-A8D4-46F3-B0BA-005B0A10A01A}</code></td></tr>
-     * <tr><td>Filter Panel: Items</td><td><code>{D93F1EF3-4AEE-4632-B5BF-0220CEC76DED}</code></td></tr>
-     * <tr><td>JSplitter</td><td><code>{CB659888-6550-4CC8-8410-78177A9E5E73}</code></td></tr>
+     * <tr><td>Album List</td><td><b>{06B856CC-86E7-4459-A75C-2DAB5B33B8BB}</b></td></tr>
+     * <tr><td>Item Properties: Group Titles</td><td><b>{AF5A96A6-96ED-468F-8BA1-C22533C53491}</b></td></tr>
+     * <tr><td>Columns Playlist: Items</td><td><b>{82196D79-69BC-4041-8E2A-E3B4406BB6FC}</b></td></tr>
+     * <tr><td>NG Playlist: Group Titles</td><td><b>{FB127FFA-1B35-4572-9C1A-4B96A5C5D537}</b></td></tr>
+     * <tr><td>NG Playlist: Column Titles</td><td><b>{30FBD64C-2031-4F0B-A937-F21671A2E195}</b></td></tr>
+     * <tr><td>Playlist Switcher</td><td><b>{70A5C273-67AB-4BB6-B61C-F7975A6871FD}</b></td></tr>
+     * <tr><td>Filter Panel: Column Titles</td><td><b>{FCA8752B-C064-41C4-9BE3-E125C7C7FC34}</b></td></tr>
+     * <tr><td>Columns Playlist: Column Titles</td><td><b>{C0D3B76C-324D-46D3-BB3C-E81C7D3BCB85}</b></td></tr>
+     * <tr><td>Tab Stack</td><td><b>{6F000FC4-3F86-4FC5-80EA-F7AA4D9551E6}</b></td></tr>
+     * <tr><td>Console</td><td><b>{26059FEB-488B-4CE1-824E-4DF113B4558E}</b></td></tr>
+     * <tr><td>Biography View</td><td><b>{F692FE36-D0CB-40A9-A53E-1492D6EFAC65}</b></td></tr>
+     * <tr><td>NG Playlist: Items</td><td><b>{19F8E0B3-E822-4F07-B200-D4A67E4872F9}</b></td></tr>
+     * <tr><td>Playlist Tabs</td><td><b>{942C36A4-4E28-4CEA-9644-F223C9A838EC}</b></td></tr>
+     * <tr><td>Status Bar</td><td><b>{B9D5EA18-5827-40BE-A896-302A71BCAA9C}</b></td></tr>
+     * <tr><td>Item Details</td><td><b>{77F3FA70-E39C-46F8-8E8A-6ECC64DDE234}</b></td></tr>
+     * <tr><td>Item Properties: Column Titles</td><td><b>{7B9DF268-4ECC-4E10-A308-E145DA9692A5}</b></td></tr>
+     * <tr><td>Item Properties: Items</td><td><b>{755FBB3D-A8D4-46F3-B0BA-005B0A10A01A}</b></td></tr>
+     * <tr><td>Filter Panel: Items</td><td><b>{D93F1EF3-4AEE-4632-B5BF-0220CEC76DED}</b></td></tr>
+     * <tr><td>JSplitter</td><td><b>{CB659888-6550-4CC8-8410-78177A9E5E73}</b></td></tr>
      * </tbody>
      * </table></div>
      *
@@ -486,8 +540,8 @@ let window = {
 
     /**
      * Get value of property.<br>
-     * If property does not exist and default_val is not undefined and not null,
-     * it will be created with the value of default_val.<br>
+     * If property does not exist and <b>default_val</b> is not undefined and not null,
+     * it will be created with the value of <b>default_val</b>.<br>
      * <br>
      * Note: leading and trailing whitespace are removed from property name.
      *
@@ -510,22 +564,26 @@ let window = {
     ImportProperties: function (fileName, reload_panel) { },
 
     /**
-     * This will <b>synchronously</b> trigger {@link module:Callbacks.on_notify_data on_notify_data}(name, info) in other panels.<br>
-     * <b>!!! Beware !!!</b>: data passed via <b>info</b> argument must NOT be used or modified in the source panel after invoking this method.
-     * <div class="doc-note warning">
-     * <b>Legacy compatibility API</b><br>Existing scripts can keep using {@link window.NotifyOthers NotifyOthers} unchanged. For new asynchronous structured-clone messaging between panels and Workers, prefer {@link BroadcastChannel}.<br></div>
+     * Calls {@link module:Callbacks.on_notify_data on_notify_data} <b>synchronously</b> in other panels.
+     * Each callback runs before {@link window.NotifyOthers NotifyOthers} returns.
      *
-     * @param {string} name
-     * @param {*} info
-     * 
+     * <div class="doc-note warning">
+     *     <b>Migration required</b><br>
+     *     Update both senders and receivers. {@link BroadcastChannel} delivers messages asynchronously and gives each receiver its own copy of the data.
+     *     Code that relies on a reply before {@link window.NotifyOthers NotifyOthers} returns must handle the reply asynchronously.<br>
+     *     <b>Shared data in existing scripts</b><br>
+     *     All receivers share the same <b>info</b> value. Do not modify it in a receiving panel or reuse it in the sending panel after the call.
+     *     If a receiver needs the data later, copy it before {@link module:Callbacks.on_notify_data on_notify_data} returns.
+     * </div>
+     *
+     * @deprecated A future release of JSplitter will remove {@link window.NotifyOthers window.NotifyOthers}, {@link module:Callbacks.on_notify_data on_notify_data} and the underlying synchronous notification mechanism.
+     * Do not use this API in new scripts. Migrate existing scripts to {@link BroadcastChannel}.
+     * @param {string} name Notification name.
+     * @param {*} info Data shared with the receiving panels.
      * @example
-     * let data = { 
-     *    // some data
-     * };
-     * window.NotifyOthers('have_some_data', data);
-     * 
-     * data = null; // stop using the object immediately
-     * // AddSomeAdditionalValues(data); // don't try to modify it, since it will affect the object in the other panel as well
+     * // Send a notification using BroadcastChannel.
+     * const channel = new BroadcastChannel('titleChanged');
+     * channel.postMessage({ title: 'Example' });
      */
     NotifyOthers: function (name, info) { }, // (void)
 
@@ -608,7 +666,7 @@ let window = {
 
     /**
      * Set property value.<br>
-     * Property will be removed, if val is undefined or null.<br>
+     * Property will be removed, if <b>val</b> is undefined or null.<br>
      * <br>
      * Property values are saved per panel instance and are remembered between foobar2000 restarts.<br>
      * Exception: properties in a {@link ScriptDialog} belong to its temporary panel configuration. They survive development reloads but are discarded when the dialog closes and are not saved automatically between sessions.<br>
@@ -624,8 +682,8 @@ let window = {
      * Sets panel shortcut filter.<br>
      *
      * @param {boolean=} [enabled=true] If true filter is enabled. Suppresses player shortcuts depending on the following two parameters
-     * @param {boolean=} [type_only=true] If true suppresses only shortcuts that identified as user input (keyboard_shortcut_manager::is_typing_message from SDK used). If false ALL shortcuts are disabled for panel
-     * @param {boolean=} [suppress_children=false] If true suppresses also shortcuts for all JSplitter's children. Takes into account the parameter type_only only for DUI. For CUI alwas disables ALL shortcuts
+     * @param {boolean=} [type_only=true] If true suppresses only shortcuts that identified as user input (<b>keyboard_shortcut_manager</b>::<b>is_typing_message</b> from SDK used). If false ALL shortcuts are disabled for panel
+     * @param {boolean=} [suppress_children=false] If true suppresses also shortcuts for all JSplitter's children. Takes into account the parameter <b>type_only</b> only for DUI. For CUI alwas disables ALL shortcuts
      */
     SetShortcutFilter: function (enabled, type_only, suppress_children) { }, // (uint)
 
@@ -695,10 +753,10 @@ let window = {
 
     /**
      * Creates a button in the splitter. 
-     * The button will be created in the root of the window and will be placed at the coordinates (x, y). 
-     * The function is also passed images to set the appearance of the button. 
+     * The button will be created in the root of the window and will be placed at the coordinates (<b>x</b>, <b>y</b>). 
+     * The function is also passed <b>images</b> to set the appearance of the button. 
      * The number of states the button can take will depend on the number of images passed to the function. 
-     * hover_images - button images displayed when the mouse cursor hovers over the button. 
+     * <b>hover_images</b> - button images displayed when the mouse cursor hovers over the button. 
      * The function is flexible enough to create different types of buttons
      * @param {string} x
      * @param {string} y
@@ -721,7 +779,7 @@ let window = {
     CreateButton: function (x, y, images, hover_images) { }, // (ButtonObject)
 
     /**
-     * Get a button by its {@link ButtonObject#ID ID}
+     * Get a button by its {@link ButtonObject#ID ButtonObject.ID}
      * @param {number} id
      * @return {ButtonObject}
      */
@@ -759,8 +817,8 @@ let window = {
     /**
      * Enables tracking of the mouse cursor entering/exiting the panel area. By default = false.<br>
      * The following functions are used to handle events:<br>
-     * {@link module:Callbacks.on_panel_mouse_enter on_panel_mouse_enter}(name) - cursor entering the panel area, name is the panel name<br>
-     * {@link module:Callbacks.on_panel_mouse_leave on_panel_mouse_leave}(name) - cursor leaving the panel area, name is the panel name
+     * {@link module:Callbacks.on_panel_mouse_enter on_panel_mouse_enter} receives the panel <b>name</b> when the cursor enters the panel area.<br>
+     * {@link module:Callbacks.on_panel_mouse_leave on_panel_mouse_leave} receives the panel <b>name</b> when the cursor leaves the panel area.
      *
      * @type {boolean}
      */
@@ -769,7 +827,7 @@ let window = {
     /**
      * Enables tracking of the mouse cursor position within the panel area.<br>
      * By default = false . The following function is used to handle the event:<br>
-     * {@link module:Callbacks.on_panel_mouse_move on_panel_mouse_move}(name, x, y, mask): the event of moving the cursor within the panel area, name is the name of the panel, x, y are the coordinates of the point on the panel.
+     * {@link module:Callbacks.on_panel_mouse_move on_panel_mouse_move} receives the panel <b>name</b>, panel coordinates <b>x</b> and <b>y</b>, and the mouse state <b>mask</b>.
      *
      * @type {boolean}
      */

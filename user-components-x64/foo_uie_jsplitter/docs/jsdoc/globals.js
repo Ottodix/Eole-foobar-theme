@@ -3,14 +3,14 @@
  */
 
 /**
- * Evaluates JavaScript from a file in the current panel or Worker realm.<br>
+ * Evaluates JavaScript from a file in the current panel or {@link Worker} realm.<br>
  * Evaluates the text loaded by {@link utils.ReadTextFile} and provides additional features:<br>
  * - Has <b>include guards</b> - a file is evaluated only once per realm unless <b>always_evaluate</b> is used.<br>
- * - Panel-side includes also use compiled-script caching; Worker includes keep their own per-Worker include guard.<br>
+ * - Panel-side includes also use compiled-script caching; {@link Worker} includes keep their own per-{@link Worker} include guard.<br>
  * - Has better error reporting.<br>
  * <br>
  * Relative filesystem paths are resolved as described in {@link utils.ReadTextFile}. The currently executing script file is tried first when available.<br>
- * For a file-backed Worker, this makes its own directory the natural root for nested relative {@link include} calls.<br>
+ * For a file-backed {@link Worker}, this makes its own directory the natural root for nested relative {@link include} calls.<br>
  * Configured panel/package script roots are then considered where applicable.<br>
  * {@link fb.ComponentPath} is the final fallback.
  * @worker

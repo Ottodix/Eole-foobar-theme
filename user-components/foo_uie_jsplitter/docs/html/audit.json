@@ -1,0 +1,43 @@
+{
+  "stats": {
+    "files": 37,
+    "items": 1348,
+    "sourceFiles": 178,
+    "uniqueSourceFiles": 95
+  },
+  "duplicateCanonicalNames": [],
+  "brokenSourceFiles": [],
+  "sourceCaseMismatches": [],
+  "unresolvedLinks": [],
+  "unresolvedLinkOccurrences": [],
+  "unknownTags": {},
+  "capabilityTagIssues": [],
+  "largeInlineExamples": [
+    {
+      "symbol": "module:Effects",
+      "lines": 41
+    },
+    {
+      "symbol": "module:Effects.Effects",
+      "lines": 42
+    },
+    {
+      "symbol": "d2d.Compile",
+      "lines": 41
+    },
+    {
+      "symbol": "fb.GetOutputDevices",
+      "lines": 39
+    },
+    {
+      "symbol": "utils.GetWaveformAsync",
+      "lines": 55
+    },
+    {
+      "symbol": "window.EraseOnRepaint",
+      "lines": 40
+    }
+  ],
+  "legacyEnumMarkup": [],
+  "orphanJsDocBlocks": []
+}

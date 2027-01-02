@@ -4,229 +4,487 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Flags — JSplitter API</title>
+    <script>try { var mode = localStorage.getItem('jsplitter-docgen-theme'); if (mode === 'dark' || mode === 'light') document.documentElement.dataset.theme = mode; } catch (_) {}</script>
     <link rel="stylesheet" href="assets/style.css">
+    <script defer src="assets/search-data.js"></script>
+    <script src="assets/sidebar.js"></script>
+    <noscript><style>.search-box { display: none; }</style></noscript>
 </head>
-<body>
+<body id="top">
     <aside class="sidebar">
-        <a class="brand" href="index.html">JSplitter API</a>
+        <div class="brand-row">
+            <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#08776f"/><path d="M7 14v4m4.5-9v14M16 6v20m4.5-15v10M25 14v4" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>JSplitter <span>API</span></a>
+            <button class="theme" type="button" hidden aria-label="Change color theme"></button>
+            <button class="menu-toggle" type="button" hidden aria-label="Navigation" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h16M2 10h16M2 16h16"/></svg></button>
+        </div>
         <div class="search-box">
-            <input id="doc-search" type="search" placeholder="Search API" autocomplete="off">
+            <svg class="search-icon" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5"/></svg>
+            <input id="doc-search" type="search" placeholder="Search API" aria-label="Search API" aria-controls="search-results" autocomplete="off" spellcheck="false"><kbd hidden>/</kbd>
             <div id="search-results" class="search-results" hidden></div>
         </div>
-        <nav class="nav-groups">
+        <nav class="nav-groups" aria-label="API navigation">
             <div class="nav-page-tree" data-nav-root="__globals__">
-        <a class="nav-link nav-page-link" href="globals.html">Globals</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Globals members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="globals.html">Globals</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div>
             <div class="nav-group"><div class="nav-title">Namespaces</div><div class="nav-page-tree" data-nav-root="console">
-        <a class="nav-link nav-page-link" href="console.html">console</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle console members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="console.html">console</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="d2d">
-        <a class="nav-link nav-page-link" href="d2d.html">d2d</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle d2d members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="d2d.html">d2d</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="fb">
-        <a class="nav-link nav-page-link" href="fb.html">fb</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle fb members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="fb.html">fb</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="gdi">
-        <a class="nav-link nav-page-link" href="gdi.html">gdi</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle gdi members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="gdi.html">gdi</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="http">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle http members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="http.html">http</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="performance">
-        <a class="nav-link nav-page-link" href="performance.html">performance</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle performance members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="performance.html">performance</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="plman">
-        <a class="nav-link nav-page-link" href="plman.html">plman</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle plman members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="plman.html">plman</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="utils">
-        <a class="nav-link nav-page-link" href="utils.html">utils</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle utils members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="utils.html">utils</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="vis">
-        <a class="nav-link nav-page-link" href="vis.html">vis</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle vis members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="vis.html">vis</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="window">
-        <a class="nav-link nav-page-link" href="window.html">window</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle window members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="window.html">window</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="zip">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle zip members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="zip.html">zip</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div></div><div class="nav-group"><div class="nav-title">Classes</div><div class="nav-page-tree" data-nav-root="ActiveXObject">
-        <a class="nav-link nav-page-link" href="ActiveXObject.html">ActiveXObject</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ActiveXObject members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ActiveXObject.html">ActiveXObject</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="BinaryReader">
-        <a class="nav-link nav-page-link" href="BinaryReader.html">BinaryReader</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle BinaryReader members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="BinaryReader.html">BinaryReader</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="BinaryWriter">
-        <a class="nav-link nav-page-link" href="BinaryWriter.html">BinaryWriter</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle BinaryWriter members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="BinaryWriter.html">BinaryWriter</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="BroadcastChannel">
-        <a class="nav-link nav-page-link" href="BroadcastChannel.html">BroadcastChannel</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle BroadcastChannel members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="BroadcastChannel.html">BroadcastChannel</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="ButtonObject">
-        <a class="nav-link nav-page-link" href="ButtonObject.html">ButtonObject</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ButtonObject members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ButtonObject.html">ButtonObject</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="ContextMenuManager">
-        <a class="nav-link nav-page-link" href="ContextMenuManager.html">ContextMenuManager</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ContextMenuManager members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ContextMenuManager.html">ContextMenuManager</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="D2DBitmap">
-        <a class="nav-link nav-page-link" href="D2DBitmap.html">D2DBitmap</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DBitmap members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DBitmap.html">D2DBitmap</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="D2DBrush">
-        <a class="nav-link nav-page-link" href="D2DBrush.html">D2DBrush</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DBrush members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DBrush.html">D2DBrush</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="D2DCompileInfo">
-        <a class="nav-link nav-page-link" href="D2DCompileInfo.html">D2DCompileInfo</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DCompileInfo members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DCompileInfo.html">D2DCompileInfo</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="D2DEffect">
-        <a class="nav-link nav-page-link" href="D2DEffect.html">D2DEffect</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DEffect members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DEffect.html">D2DEffect</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="D2DFont">
-        <a class="nav-link nav-page-link" href="D2DFont.html">D2DFont</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DFont members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DFont.html">D2DFont</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="D2DGraphics">
-        <a class="nav-link nav-page-link" href="D2DGraphics.html">D2DGraphics</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DGraphics members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DGraphics.html">D2DGraphics</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="D2DStrokeStyle">
-        <a class="nav-link nav-page-link" href="D2DStrokeStyle.html">D2DStrokeStyle</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DStrokeStyle members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DStrokeStyle.html">D2DStrokeStyle</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DTextLayout">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DTextLayout members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DTextLayout.html">D2DTextLayout</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="DriveInfo">
-        <a class="nav-link nav-page-link" href="DriveInfo.html">DriveInfo</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle DriveInfo members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="DriveInfo.html">DriveInfo</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="DropTargetAction">
-        <a class="nav-link nav-page-link" href="DropTargetAction.html">DropTargetAction</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle DropTargetAction members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="DropTargetAction.html">DropTargetAction</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="Enumerator">
-        <a class="nav-link nav-page-link" href="Enumerator.html">Enumerator</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Enumerator members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="Enumerator.html">Enumerator</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="ErrorEvent">
-        <a class="nav-link nav-page-link" href="ErrorEvent.html">ErrorEvent</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ErrorEvent members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ErrorEvent.html">ErrorEvent</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="Event">
-        <a class="nav-link nav-page-link" href="Event.html">Event</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Event members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="Event.html">Event</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="EventTarget">
-        <a class="nav-link nav-page-link" href="EventTarget.html">EventTarget</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle EventTarget members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="EventTarget.html">EventTarget</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbAudioChunk">
-        <a class="nav-link nav-page-link" href="FbAudioChunk.html">FbAudioChunk</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbAudioChunk members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbAudioChunk.html">FbAudioChunk</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbFileInfo">
-        <a class="nav-link nav-page-link" href="FbFileInfo.html">FbFileInfo</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbFileInfo members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbFileInfo.html">FbFileInfo</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbMetadbHandle">
-        <a class="nav-link nav-page-link" href="FbMetadbHandle.html">FbMetadbHandle</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbMetadbHandle members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbMetadbHandle.html">FbMetadbHandle</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbMetadbHandleList">
-        <a class="nav-link nav-page-link" href="FbMetadbHandleList.html">FbMetadbHandleList</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbMetadbHandleList members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbMetadbHandleList.html">FbMetadbHandleList</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbPlaybackQueueItem">
-        <a class="nav-link nav-page-link" href="FbPlaybackQueueItem.html">FbPlaybackQueueItem</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbPlaybackQueueItem members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbPlaybackQueueItem.html">FbPlaybackQueueItem</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbPlayingItemLocation">
-        <a class="nav-link nav-page-link" href="FbPlayingItemLocation.html">FbPlayingItemLocation</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbPlayingItemLocation members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbPlayingItemLocation.html">FbPlayingItemLocation</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbPlaylistRecycler">
-        <a class="nav-link nav-page-link" href="FbPlaylistRecycler.html">FbPlaylistRecycler</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbPlaylistRecycler members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbPlaylistRecycler.html">FbPlaylistRecycler</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbProfiler">
-        <a class="nav-link nav-page-link" href="FbProfiler.html">FbProfiler</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbProfiler members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbProfiler.html">FbProfiler</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbTitleFormat">
-        <a class="nav-link nav-page-link" href="FbTitleFormat.html">FbTitleFormat</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbTitleFormat members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbTitleFormat.html">FbTitleFormat</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbTooltip">
-        <a class="nav-link nav-page-link" href="FbTooltip.html">FbTooltip</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbTooltip members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbTooltip.html">FbTooltip</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbUiSelectionHolder">
-        <a class="nav-link nav-page-link" href="FbUiSelectionHolder.html">FbUiSelectionHolder</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbUiSelectionHolder members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbUiSelectionHolder.html">FbUiSelectionHolder</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbWindow">
-        <a class="nav-link nav-page-link" href="FbWindow.html">FbWindow</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbWindow members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbWindow.html">FbWindow</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="GdiBitmap">
-        <a class="nav-link nav-page-link" href="GdiBitmap.html">GdiBitmap</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiBitmap members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiBitmap.html">GdiBitmap</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="GdiBrush">
-        <a class="nav-link nav-page-link" href="GdiBrush.html">GdiBrush</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiBrush members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiBrush.html">GdiBrush</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="GdiFont">
-        <a class="nav-link nav-page-link" href="GdiFont.html">GdiFont</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiFont members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiFont.html">GdiFont</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="GdiGraphics">
-        <a class="nav-link nav-page-link" href="GdiGraphics.html">GdiGraphics</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiGraphics members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiGraphics.html">GdiGraphics</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="GdiRawBitmap">
-        <a class="nav-link nav-page-link" href="GdiRawBitmap.html">GdiRawBitmap</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiRawBitmap members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiRawBitmap.html">GdiRawBitmap</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="HtmlDocument">
-        <a class="nav-link nav-page-link" href="HtmlDocument.html">HtmlDocument</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle HtmlDocument members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="HtmlDocument.html">HtmlDocument</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="HtmlNode">
-        <a class="nav-link nav-page-link" href="HtmlNode.html">HtmlNode</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle HtmlNode members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="HtmlNode.html">HtmlNode</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HttpTask">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle HttpTask members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="HttpTask.html">HttpTask</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="MainMenuManager">
-        <a class="nav-link nav-page-link" href="MainMenuManager.html">MainMenuManager</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle MainMenuManager members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="MainMenuManager.html">MainMenuManager</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="MenuObject">
-        <a class="nav-link nav-page-link" href="MenuObject.html">MenuObject</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle MenuObject members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="MenuObject.html">MenuObject</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="MessageEvent">
-        <a class="nav-link nav-page-link" href="MessageEvent.html">MessageEvent</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle MessageEvent members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="MessageEvent.html">MessageEvent</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="PanelObject">
-        <a class="nav-link nav-page-link" href="PanelObject.html">PanelObject</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle PanelObject members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="PanelObject.html">PanelObject</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="PerformanceObserver">
-        <a class="nav-link nav-page-link" href="PerformanceObserver.html">PerformanceObserver</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle PerformanceObserver members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="PerformanceObserver.html">PerformanceObserver</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="PerformanceObserverEntryList">
-        <a class="nav-link nav-page-link" href="PerformanceObserverEntryList.html">PerformanceObserverEntryList</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle PerformanceObserverEntryList members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="PerformanceObserverEntryList.html">PerformanceObserverEntryList</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="PromiseRejectionEvent">
-        <a class="nav-link nav-page-link" href="PromiseRejectionEvent.html">PromiseRejectionEvent</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle PromiseRejectionEvent members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="PromiseRejectionEvent.html">PromiseRejectionEvent</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="RunResult">
-        <a class="nav-link nav-page-link" href="RunResult.html">RunResult</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle RunResult members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="RunResult.html">RunResult</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="ScriptDialog">
-        <a class="nav-link nav-page-link" href="ScriptDialog.html">ScriptDialog</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ScriptDialog members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ScriptDialog.html">ScriptDialog</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="SQLiteDatabase">
-        <a class="nav-link nav-page-link" href="SQLiteDatabase.html">SQLiteDatabase</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle SQLiteDatabase members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="SQLiteDatabase.html">SQLiteDatabase</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="SQLiteStatement">
-        <a class="nav-link nav-page-link" href="SQLiteStatement.html">SQLiteStatement</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle SQLiteStatement members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="SQLiteStatement.html">SQLiteStatement</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="TextReader">
-        <a class="nav-link nav-page-link" href="TextReader.html">TextReader</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle TextReader members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="TextReader.html">TextReader</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="TextWriter">
-        <a class="nav-link nav-page-link" href="TextWriter.html">TextWriter</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle TextWriter members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="TextWriter.html">TextWriter</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="ThemeManager">
-        <a class="nav-link nav-page-link" href="ThemeManager.html">ThemeManager</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ThemeManager members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ThemeManager.html">ThemeManager</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="Visualization">
-        <a class="nav-link nav-page-link" href="Visualization.html">Visualization</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Visualization members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="Visualization.html">Visualization</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="Worker">
-        <a class="nav-link nav-page-link" href="Worker.html">Worker</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Worker members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="Worker.html">Worker</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="WorkerGlobalScope">
-        <a class="nav-link nav-page-link" href="WorkerGlobalScope.html">WorkerGlobalScope</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle WorkerGlobalScope members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="WorkerGlobalScope.html">WorkerGlobalScope</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ZipArchive">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ZipArchive members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ZipArchive.html">ZipArchive</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ZipTask">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ZipTask members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ZipTask.html">ZipTask</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div></div><div class="nav-group"><div class="nav-title">Modules</div><div class="nav-page-tree" data-nav-root="module:Callbacks">
-        <a class="nav-link nav-page-link" href="module-Callbacks.html">Callbacks</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Callbacks members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Callbacks.html">Callbacks</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="module:Codepages">
-        <a class="nav-link nav-page-link" href="module-Codepages.html">Codepages</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Codepages members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Codepages.html">Codepages</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="module:Effects">
-        <a class="nav-link nav-page-link" href="module-Effects.html">Effects</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Effects members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Effects.html">Effects</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><a class="nav-link" href="module-ESModules.html">ESModules</a><div class="nav-page-tree" data-nav-root="module:Flags">
-        <a class="nav-link nav-page-link active" href="module-Flags.html">Flags</a>
+        <div class="nav-page-row active">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Flags members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link active" href="module-Flags.html">Flags</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="module:Helpers">
-        <a class="nav-link nav-page-link" href="module-Helpers.html">Helpers</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Helpers members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Helpers.html">Helpers</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="module:Matrix">
-        <a class="nav-link nav-page-link" href="module-Matrix.html">Matrix</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Matrix members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Matrix.html">Matrix</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><a class="nav-link" href="module-TitleFormatting.html">TitleFormatting</a><a class="nav-link" href="module-Visualizations.html">Visualizations</a><a class="nav-link" href="module-WebAssembly.html">WebAssembly</a></div>
             <div class="nav-group"><div class="nav-title">Tools</div><a class="nav-link " href="audit.html">Documentation audit</a></div>
@@ -244,7 +502,7 @@
         </header>
         
         
-        <div class="description"></div>
+        <div class="description"><p>For Columns UI client GUIDs, see <a href="window.html#GetColourCUI">window.GetColourCUI</a> and <a href="window.html#GetFontCUI">window.GetFontCUI</a>.</p></div>
         
         
         
@@ -257,12 +515,12 @@
     </article>
         
     <article class="api-item" id="AlbumArtId" data-kind="enum" data-name="albumartid">
-        <header class="api-item-header">
+        <header class="api-item-header" id="group-enums">
             <div>
                 <div class="eyebrow"><span class="kind kind-enum">enum</span></div>
                 <h2><a class="anchor" href="#AlbumArtId">AlbumArtId</a></h2>
             </div>
-            <div class="source-location">Flags.js:968</div>
+            <div class="source-location">Flags.js:969</div>
         </header>
         
         
@@ -291,11 +549,11 @@
                 <div class="eyebrow"><span class="kind kind-enum">enum</span></div>
                 <h2><a class="anchor" href="#AttachImage2Codec">AttachImage2Codec</a></h2>
             </div>
-            <div class="source-location">Flags.js:1436</div>
+            <div class="source-location">Flags.js:1437</div>
         </header>
         
         
-        <div class="description"><p>Image codecs used in <a href="FbMetadbHandleList.html#AttachImage2">AttachImage2</a><br></p></div>
+        <div class="description"><p>Image codecs used in <a href="FbMetadbHandleList.html#AttachImage2">FbMetadbHandleList.AttachImage2</a><br></p></div>
         
         
         
@@ -320,7 +578,7 @@
                 <div class="eyebrow"><span class="kind kind-enum">enum</span></div>
                 <h2><a class="anchor" href="#BrushType">BrushType</a></h2>
             </div>
-            <div class="source-location">Flags.js:1328</div>
+            <div class="source-location">Flags.js:1329</div>
         </header>
         
         
@@ -349,7 +607,7 @@
                 <div class="eyebrow"><span class="kind kind-enum">enum</span></div>
                 <h2><a class="anchor" href="#BrushWrapMode">BrushWrapMode</a></h2>
             </div>
-            <div class="source-location">Flags.js:1340</div>
+            <div class="source-location">Flags.js:1341</div>
         </header>
         
         
@@ -378,11 +636,11 @@
                 <div class="eyebrow"><span class="kind kind-enum">enum</span></div>
                 <h2><a class="anchor" href="#CapStyle">CapStyle</a></h2>
             </div>
-            <div class="source-location">Flags.js:1248</div>
+            <div class="source-location">Flags.js:1249</div>
         </header>
         
         
-        <div class="description"><p>Direct2D line cap style used by <a href="d2d.html#StrokeStyle">d2d.StrokeStyle</a>. The legacy <a href="D2DGraphics.html#DrawLine">DrawLine</a> startCap/endCap parameters use the same values.</p></div>
+        <div class="description"><p>Direct2D line cap style used by <a href="d2d.html#StrokeStyle">d2d.StrokeStyle</a>. The legacy <a href="D2DGraphics.html#DrawLine">D2DGraphics.DrawLine</a> <b>startCap</b>/<b>endCap</b> parameters use the same values.</p></div>
         
         
         
@@ -407,7 +665,7 @@
                 <div class="eyebrow"><span class="kind kind-enum">enum</span></div>
                 <h2><a class="anchor" href="#ColourTypeCUI">ColourTypeCUI</a></h2>
             </div>
-            <div class="source-location">Flags.js:981</div>
+            <div class="source-location">Flags.js:982</div>
         </header>
         
         
@@ -436,7 +694,7 @@
                 <div class="eyebrow"><span class="kind kind-enum">enum</span></div>
                 <h2><a class="anchor" href="#ColourTypeDUI">ColourTypeDUI</a></h2>
             </div>
-            <div class="source-location">Flags.js:1006</div>
+            <div class="source-location">Flags.js:1007</div>
         </header>
         
         
@@ -465,11 +723,11 @@
                 <div class="eyebrow"><span class="kind kind-enum">enum</span></div>
                 <h2><a class="anchor" href="#CompositeMode">CompositeMode</a></h2>
             </div>
-            <div class="source-location">Flags.js:1307</div>
+            <div class="source-location">Flags.js:1308</div>
         </header>
         
         
-        <div class="description"><p>Composition mode flags for <a href="D2DGraphics.html#DrawEffect">DrawEffect</a></p></div>
+        <div class="description"><p>Composition mode flags for <a href="D2DGraphics.html#DrawEffect">D2DGraphics.DrawEffect</a></p></div>
         
         
         
@@ -494,7 +752,7 @@
                 <div class="eyebrow"><span class="kind kind-enum">enum</span></div>
                 <h2><a class="anchor" href="#D2DCompileFlags">D2DCompileFlags</a></h2>
             </div>
-            <div class="source-location">Flags.js:1273</div>
+            <div class="source-location">Flags.js:1274</div>
         </header>
         
         
@@ -517,17 +775,104 @@
         
     </article>
 
+    <article class="api-item" id="D2DLineSpacingMethod" data-kind="enum" data-name="d2dlinespacingmethod">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-enum">enum</span></div>
+                <h2><a class="anchor" href="#D2DLineSpacingMethod">D2DLineSpacingMethod</a></h2>
+            </div>
+            <div class="source-location">Flags.js:1610</div>
+        </header>
+        
+        
+        <div class="description"><p>Line-spacing mode accepted by <a href="D2DTextLayout.html#SetLineSpacing">D2DTextLayout.SetLineSpacing</a> and returned in <a href="globals.html#D2DLineSpacingInfo">D2DLineSpacingInfo</a>.</p></div>
+        
+        
+        
+        <section class="member-section enum-section">
+            <h3>Values <span class="enum-type">number</span></h3>
+            <div class="table-wrap"><table class="enum-table">
+                <thead><tr><th>Name</th><th>Value</th><th>Description</th></tr></thead>
+                <tbody><tr id="D2DLineSpacingMethod.Default"><td><code>Default</code></td><td><code>0</code></td><td><p>Uses DirectWrite default line spacing.</p></td></tr><tr id="Uniform"><td><code>Uniform</code></td><td><code>1</code></td><td><p>Uses the specified uniform spacing and baseline.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="D2DTextAlignment" data-kind="enum" data-name="d2dtextalignment">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-enum">enum</span></div>
+                <h2><a class="anchor" href="#D2DTextAlignment">D2DTextAlignment</a></h2>
+            </div>
+            <div class="source-location">Flags.js:1576</div>
+        </header>
+        
+        
+        <div class="description"><p>Paragraph alignment used by <a href="D2DTextLayout.html#TextAlignment">D2DTextLayout.TextAlignment</a>.</p></div>
+        
+        
+        
+        <section class="member-section enum-section">
+            <h3>Values <span class="enum-type">number</span></h3>
+            <div class="table-wrap"><table class="enum-table">
+                <thead><tr><th>Name</th><th>Value</th><th>Description</th></tr></thead>
+                <tbody><tr id="Leading"><td><code>Leading</code></td><td><code>0</code></td><td><p>Aligns to the leading edge according to the text reading direction.</p></td></tr><tr id="Trailing"><td><code>Trailing</code></td><td><code>1</code></td><td><p>Aligns to the trailing edge according to the text reading direction.</p></td></tr><tr id="D2DTextAlignment.Center"><td><code>Center</code></td><td><code>2</code></td><td><p>Centers the text.</p></td></tr><tr id="Justified"><td><code>Justified</code></td><td><code>3</code></td><td><p>Justifies the text.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="D2DWordWrapping" data-kind="enum" data-name="d2dwordwrapping">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-enum">enum</span></div>
+                <h2><a class="anchor" href="#D2DWordWrapping">D2DWordWrapping</a></h2>
+            </div>
+            <div class="source-location">Flags.js:1592</div>
+        </header>
+        
+        
+        <div class="description"><p>Word wrapping mode used by <a href="D2DTextLayout.html#WordWrapping">D2DTextLayout.WordWrapping</a>.</p></div>
+        
+        
+        
+        <section class="member-section enum-section">
+            <h3>Values <span class="enum-type">number</span></h3>
+            <div class="table-wrap"><table class="enum-table">
+                <thead><tr><th>Name</th><th>Value</th><th>Description</th></tr></thead>
+                <tbody><tr id="Wrap"><td><code>Wrap</code></td><td><code>0</code></td><td><p>Wraps at available word boundaries.</p></td></tr><tr id="D2DWordWrapping.NoWrap"><td><code>NoWrap</code></td><td><code>1</code></td><td><p>Does not wrap text.</p></td></tr><tr id="EmergencyBreak"><td><code>EmergencyBreak</code></td><td><code>2</code></td><td><p>Wraps at word boundaries, breaking words when necessary.</p></td></tr><tr id="WholeWord"><td><code>WholeWord</code></td><td><code>3</code></td><td><p>Wraps at word boundaries without breaking words.</p></td></tr><tr id="D2DWordWrapping.Character"><td><code>Character</code></td><td><code>4</code></td><td><p>Allows wrapping between characters.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+    </article>
+
     <article class="api-item" id="DashStyle" data-kind="enum" data-name="dashstyle">
         <header class="api-item-header">
             <div>
                 <div class="eyebrow"><span class="kind kind-enum">enum</span></div>
                 <h2><a class="anchor" href="#DashStyle">DashStyle</a></h2>
             </div>
-            <div class="source-location">Flags.js:1230</div>
+            <div class="source-location">Flags.js:1231</div>
         </header>
         
         
-        <div class="description"><p>Direct2D dash style. A value can be passed directly to D2D drawing methods as a shorthand, or used as the <b>dashStyle</b> option of <a href="globals.html#D2DStrokeStyleOptions">D2DStrokeStyleOptions</a> when creating a reusable <a href="D2DStrokeStyle.html#D2DStrokeStyle">D2DStrokeStyle</a>.<br><b>Dot visibility:</b> Direct2D uses zero-length dash segments for <a href="module-Flags.html#Dot">Dot</a> and the dot portions of <a href="module-Flags.html#DashDot">DashDot</a>/<a href="module-Flags.html#DashDotDot">DashDotDot</a>. JSplitter therefore uses <a href="module-Flags.html#CapStyle">CapStyle</a>.Round as the implicit dash cap for those predefined styles, both for the numeric drawing-method shorthand and for <a href="d2d.html#StrokeStyle">d2d.StrokeStyle</a> when <b>dashCap</b> is omitted. An explicit <b>dashCap</b> always overrides this default. See <a href="https://learn.microsoft.com/en-us/windows/win32/api/d2d1/ne-d2d1-d2d1_dash_style" target="_blank" rel="noreferrer">Microsoft: D2D1_DASH_STYLE</a> and <a href="https://learn.microsoft.com/en-us/windows/win32/api/d2d1/ne-d2d1-d2d1_cap_style" target="_blank" rel="noreferrer">Microsoft: D2D1_CAP_STYLE</a>.<br> <a href="module-Flags.html#Custom">Custom</a> requires a non-empty <b>dashes</b> array and is intended for <a href="d2d.html#StrokeStyle">d2d.StrokeStyle</a>; do not pass <a href="module-Flags.html#Custom">Custom</a> directly to a drawing method.</p></div>
+        <div class="description"><p>Direct2D dash style. A value can be passed directly to D2D drawing methods as a shorthand, or used as the <a href="globals.html#dashStyle">dashStyle</a> option of <a href="globals.html#D2DStrokeStyleOptions">D2DStrokeStyleOptions</a> when creating a reusable <a href="D2DStrokeStyle.html#D2DStrokeStyle">D2DStrokeStyle</a>.<br><b>Dot visibility:</b> Direct2D uses zero-length dash segments for <a href="module-Flags.html#Dot">Dot</a> and the dot portions of <a href="module-Flags.html#DashDot">DashDot</a>/<a href="module-Flags.html#DashDotDot">DashDotDot</a>. JSplitter therefore uses <a href="module-Flags.html#CapStyle">CapStyle</a>.Round as the implicit dash cap for those predefined styles, both for the numeric drawing-method shorthand and for <a href="d2d.html#StrokeStyle">d2d.StrokeStyle</a> when <a href="globals.html#dashCap">dashCap</a> is omitted. An explicit <a href="globals.html#dashCap">dashCap</a> always overrides this default. See <a href="https://learn.microsoft.com/en-us/windows/win32/api/d2d1/ne-d2d1-d2d1_dash_style" target="_blank" rel="noreferrer">Microsoft: D2D1_DASH_STYLE</a> and <a href="https://learn.microsoft.com/en-us/windows/win32/api/d2d1/ne-d2d1-d2d1_cap_style" target="_blank" rel="noreferrer">Microsoft: D2D1_CAP_STYLE</a>.<br> <a href="module-Flags.html#Custom">Custom</a> requires a non-empty <a href="globals.html#dashes">dashes</a> array and is intended for <a href="d2d.html#StrokeStyle">d2d.StrokeStyle</a>; do not pass <a href="module-Flags.html#Custom">Custom</a> directly to a drawing method.</p></div>
         
         
         
@@ -552,7 +897,7 @@
                 <div class="eyebrow"><span class="kind kind-enum">enum</span></div>
                 <h2><a class="anchor" href="#DialogResult">DialogResult</a></h2>
             </div>
-            <div class="source-location">Flags.js:1417</div>
+            <div class="source-location">Flags.js:1418</div>
         </header>
         
         
@@ -581,7 +926,7 @@
                 <div class="eyebrow"><span class="kind kind-enum">enum</span></div>
                 <h2><a class="anchor" href="#FontStyle">FontStyle</a></h2>
             </div>
-            <div class="source-location">Flags.js:832</div>
+            <div class="source-location">Flags.js:833</div>
         </header>
         
         
@@ -610,7 +955,7 @@
                 <div class="eyebrow"><span class="kind kind-enum">enum</span></div>
                 <h2><a class="anchor" href="#FontTypeCUI">FontTypeCUI</a></h2>
             </div>
-            <div class="source-location">Flags.js:996</div>
+            <div class="source-location">Flags.js:997</div>
         </header>
         
         
@@ -639,7 +984,7 @@
                 <div class="eyebrow"><span class="kind kind-enum">enum</span></div>
                 <h2><a class="anchor" href="#FontTypeDUI">FontTypeDUI</a></h2>
             </div>
-            <div class="source-location">Flags.js:1018</div>
+            <div class="source-location">Flags.js:1019</div>
         </header>
         
         
@@ -668,11 +1013,11 @@
                 <div class="eyebrow"><span class="kind kind-enum">enum</span></div>
                 <h2><a class="anchor" href="#FrameStyle">FrameStyle</a></h2>
             </div>
-            <div class="source-location">Flags.js:1209</div>
+            <div class="source-location">Flags.js:1210</div>
         </header>
         
         
-        <div class="description"><p>Native frame style used by <a href="FbWindow.html#FrameStyle">fb.Window.FrameStyle</a>.</p></div>
+        <div class="description"><p>Native frame style used by <a href="FbWindow.html#FrameStyle">FbWindow.FrameStyle</a>.</p></div>
         
         
         
@@ -691,17 +1036,104 @@
         
     </article>
 
+    <article class="api-item" id="HttpMethod" data-kind="enum" data-name="httpmethod">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-enum">enum</span></div>
+                <h2><a class="anchor" href="#HttpMethod">HttpMethod</a></h2>
+            </div>
+            <div class="source-location">Flags.js:1622</div>
+        </header>
+        
+        
+        <div class="description"><p>HTTP methods accepted by the <a href="globals.html#Method">Method</a> property of <a href="globals.html#HttpOptions">HttpOptions</a>. Input is case-insensitive; <a href="module-Flags.html#Head">HEAD</a> is supported only by <a href="http.html#RequestAsync">http.RequestAsync</a>.</p></div>
+        
+        
+        
+        <section class="member-section enum-section">
+            <h3>Values <span class="enum-type">string</span></h3>
+            <div class="table-wrap"><table class="enum-table">
+                <thead><tr><th>Name</th><th>Value</th><th>Description</th></tr></thead>
+                <tbody><tr id="Get"><td><code>Get</code></td><td><code>&quot;GET&quot;</code></td><td><p>Retrieves a resource.</p></td></tr><tr id="Head"><td><code>Head</code></td><td><code>&quot;HEAD&quot;</code></td><td><p>Retrieves headers without a response body.</p></td></tr><tr id="Post"><td><code>Post</code></td><td><code>&quot;POST&quot;</code></td><td><p>Submits request data.</p></td></tr><tr id="Put"><td><code>Put</code></td><td><code>&quot;PUT&quot;</code></td><td><p>Replaces a resource.</p></td></tr><tr id="Patch"><td><code>Patch</code></td><td><code>&quot;PATCH&quot;</code></td><td><p>Applies partial updates.</p></td></tr><tr id="Delete"><td><code>Delete</code></td><td><code>&quot;DELETE&quot;</code></td><td><p>Deletes a resource.</p></td></tr><tr id="Options"><td><code>Options</code></td><td><code>&quot;OPTIONS&quot;</code></td><td><p>Requests supported communication options.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="HttpResponseType" data-kind="enum" data-name="httpresponsetype">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-enum">enum</span></div>
+                <h2><a class="anchor" href="#HttpResponseType">HttpResponseType</a></h2>
+            </div>
+            <div class="source-location">Flags.js:1644</div>
+        </header>
+        
+        
+        <div class="description"><p>Response body formats accepted by the <a href="globals.html#ResponseType">ResponseType</a> property of <a href="globals.html#HttpOptions">HttpOptions</a> for <a href="http.html#RequestAsync">http.RequestAsync</a>.</p></div>
+        
+        
+        
+        <section class="member-section enum-section">
+            <h3>Values <span class="enum-type">string</span></h3>
+            <div class="table-wrap"><table class="enum-table">
+                <thead><tr><th>Name</th><th>Value</th><th>Description</th></tr></thead>
+                <tbody><tr id="Text"><td><code>Text</code></td><td><code>&quot;text&quot;</code></td><td><p>Decodes the body as UTF-8 text.</p></td></tr><tr id="Binary"><td><code>Binary</code></td><td><code>&quot;binary&quot;</code></td><td><p>Returns the body as a Uint8Array.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="HttpTaskState" data-kind="enum" data-name="httptaskstate">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-enum">enum</span></div>
+                <h2><a class="anchor" href="#HttpTaskState">HttpTaskState</a></h2>
+            </div>
+            <div class="source-location">Flags.js:1656</div>
+        </header>
+        
+        
+        <div class="description"><p>Native operation states returned by <a href="HttpTask.html#State">HttpTask.State</a>. The <a href="HttpTask.html#Result">HttpTask.Result</a> Promise determines JavaScript completion.</p></div>
+        
+        
+        
+        <section class="member-section enum-section">
+            <h3>Values <span class="enum-type">string</span></h3>
+            <div class="table-wrap"><table class="enum-table">
+                <thead><tr><th>Name</th><th>Value</th><th>Description</th></tr></thead>
+                <tbody><tr id="Pending"><td><code>Pending</code></td><td><code>&quot;pending&quot;</code></td><td><p>Waiting for execution.</p></td></tr><tr id="Running"><td><code>Running</code></td><td><code>&quot;running&quot;</code></td><td><p>Executing, including the final non-cancellable file commit.</p></td></tr><tr id="Aborting"><td><code>Aborting</code></td><td><code>&quot;aborting&quot;</code></td><td><p>Cancellation requested, not yet finished.</p></td></tr><tr id="Completed"><td><code>Completed</code></td><td><code>&quot;completed&quot;</code></td><td><p>Native operation completed successfully.</p></td></tr><tr id="Failed"><td><code>Failed</code></td><td><code>&quot;failed&quot;</code></td><td><p>Native operation failed.</p></td></tr><tr id="Aborted"><td><code>Aborted</code></td><td><code>&quot;aborted&quot;</code></td><td><p>Native operation cancelled.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+    </article>
+
     <article class="api-item" id="InterpolationMode" data-kind="enum" data-name="interpolationmode">
         <header class="api-item-header">
             <div>
                 <div class="eyebrow"><span class="kind kind-enum">enum</span></div>
                 <h2><a class="anchor" href="#InterpolationMode">InterpolationMode</a></h2>
             </div>
-            <div class="source-location">Flags.js:877</div>
+            <div class="source-location">Flags.js:878</div>
         </header>
         
         
-        <div class="description"><p>Used in <a href="GdiGraphics.html#SetInterpolationMode">SetInterpolationMode</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms534141(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms534141(VS.85).aspx</a></p></div>
+        <div class="description"><p>Used in <a href="GdiGraphics.html#SetInterpolationMode">GdiGraphics.SetInterpolationMode</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms534141(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms534141(VS.85).aspx</a></p></div>
         
         
         
@@ -726,7 +1158,7 @@
                 <div class="eyebrow"><span class="kind kind-enum">enum</span></div>
                 <h2><a class="anchor" href="#LineJoin">LineJoin</a></h2>
             </div>
-            <div class="source-location">Flags.js:1261</div>
+            <div class="source-location">Flags.js:1262</div>
         </header>
         
         
@@ -755,7 +1187,7 @@
                 <div class="eyebrow"><span class="kind kind-enum">enum</span></div>
                 <h2><a class="anchor" href="#MessageBoxButtons">MessageBoxButtons</a></h2>
             </div>
-            <div class="source-location">Flags.js:1360</div>
+            <div class="source-location">Flags.js:1361</div>
         </header>
         
         
@@ -784,7 +1216,7 @@
                 <div class="eyebrow"><span class="kind kind-enum">enum</span></div>
                 <h2><a class="anchor" href="#MessageBoxDefaultButton">MessageBoxDefaultButton</a></h2>
             </div>
-            <div class="source-location">Flags.js:1404</div>
+            <div class="source-location">Flags.js:1405</div>
         </header>
         
         
@@ -813,7 +1245,7 @@
                 <div class="eyebrow"><span class="kind kind-enum">enum</span></div>
                 <h2><a class="anchor" href="#MessageBoxIcon">MessageBoxIcon</a></h2>
             </div>
-            <div class="source-location">Flags.js:1383</div>
+            <div class="source-location">Flags.js:1384</div>
         </header>
         
         
@@ -842,7 +1274,7 @@
                 <div class="eyebrow"><span class="kind kind-enum">enum</span></div>
                 <h2><a class="anchor" href="#PlaybackOrder">PlaybackOrder</a></h2>
             </div>
-            <div class="source-location">Flags.js:1032</div>
+            <div class="source-location">Flags.js:1033</div>
         </header>
         
         
@@ -871,7 +1303,7 @@
                 <div class="eyebrow"><span class="kind kind-enum">enum</span></div>
                 <h2><a class="anchor" href="#PlaybackStartCmd">PlaybackStartCmd</a></h2>
             </div>
-            <div class="source-location">Flags.js:1058</div>
+            <div class="source-location">Flags.js:1059</div>
         </header>
         
         
@@ -900,7 +1332,7 @@
                 <div class="eyebrow"><span class="kind kind-enum">enum</span></div>
                 <h2><a class="anchor" href="#PlaybackStopReason">PlaybackStopReason</a></h2>
             </div>
-            <div class="source-location">Flags.js:1073</div>
+            <div class="source-location">Flags.js:1074</div>
         </header>
         
         
@@ -929,7 +1361,7 @@
                 <div class="eyebrow"><span class="kind kind-enum">enum</span></div>
                 <h2><a class="anchor" href="#QueueChangeOrigin">QueueChangeOrigin</a></h2>
             </div>
-            <div class="source-location">Flags.js:1047</div>
+            <div class="source-location">Flags.js:1048</div>
         </header>
         
         
@@ -958,7 +1390,7 @@
                 <div class="eyebrow"><span class="kind kind-enum">enum</span></div>
                 <h2><a class="anchor" href="#ReplayGainMode">ReplayGainMode</a></h2>
             </div>
-            <div class="source-location">Flags.js:1085</div>
+            <div class="source-location">Flags.js:1086</div>
         </header>
         
         
@@ -987,11 +1419,11 @@
                 <div class="eyebrow"><span class="kind kind-enum">enum</span></div>
                 <h2><a class="anchor" href="#RotateFlipType">RotateFlipType</a></h2>
             </div>
-            <div class="source-location">Flags.js:895</div>
+            <div class="source-location">Flags.js:896</div>
         </header>
         
         
-        <div class="description"><p>Used in <a href="GdiBitmap.html#RotateFlip">RotateFlip</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms534171(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms534171(VS.85).aspx</a></p></div>
+        <div class="description"><p>Used in <a href="GdiBitmap.html#RotateFlip">GdiBitmap.RotateFlip</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms534171(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms534171(VS.85).aspx</a></p></div>
         
         
         
@@ -1016,7 +1448,7 @@
                 <div class="eyebrow"><span class="kind kind-enum">enum</span></div>
                 <h2><a class="anchor" href="#RunVerb">RunVerb</a></h2>
             </div>
-            <div class="source-location">Flags.js:1482</div>
+            <div class="source-location">Flags.js:1483</div>
         </header>
         
         
@@ -1028,7 +1460,7 @@
             <h3>Values <span class="enum-type">string</span></h3>
             <div class="table-wrap"><table class="enum-table">
                 <thead><tr><th>Name</th><th>Value</th><th>Description</th></tr></thead>
-                <tbody><tr id="RunVerb.Default"><td><code>Default</code></td><td><code>&quot;&quot;</code></td><td></td></tr><tr id="Open"><td><code>Open</code></td><td><code>&quot;open&quot;</code></td><td><p>Opens the file specified by the lpFile parameter. The file can be an executable file, a document file, or a folder.</p></td></tr><tr id="Edit"><td><code>Edit</code></td><td><code>&quot;edit&quot;</code></td><td><p>Launches an editor and opens the document for editing. If <b>target</b> is not a document file, the function will fail.</p></td></tr><tr id="Explore"><td><code>Explore</code></td><td><code>&quot;explore&quot;</code></td><td><p>Explores the folder specified by lpFile.</p></td></tr><tr id="Find"><td><code>Find</code></td><td><code>&quot;find&quot;</code></td><td><p>Initiates a search starting from the specified directory.</p></td></tr><tr id="OpenAs"><td><code>OpenAs</code></td><td><code>&quot;openas&quot;</code></td><td><p>Launches a picker UI allowing the user to select an app with which to open the file specified by the <b>target</b> parameter.</p></td></tr><tr id="Print"><td><code>Print</code></td><td><code>&quot;print&quot;</code></td><td><p>Prints the document file specified by lpFile. If lpFile is not a document file, the function will fail.</p></td></tr><tr id="Properties"><td><code>Properties</code></td><td><code>&quot;properties&quot;</code></td><td><p>Displays the file or folder's properties.</p></td></tr><tr id="RunAs"><td><code>RunAs</code></td><td><code>&quot;runas&quot;</code></td><td><p>Launches an application as Administrator. User Account Control (UAC) will prompt the user for consent to run the application elevated or enter the credentials of an administrator account used to run the application.</p></td></tr></tbody>
+                <tbody><tr id="RunVerb.Default"><td><code>Default</code></td><td><code>&quot;&quot;</code></td><td></td></tr><tr id="Open"><td><code>Open</code></td><td><code>&quot;open&quot;</code></td><td><p>Opens the file specified by the <b>lpFile</b> parameter. The file can be an executable file, a document file, or a folder.</p></td></tr><tr id="Edit"><td><code>Edit</code></td><td><code>&quot;edit&quot;</code></td><td><p>Launches an editor and opens the document for editing. If <b>target</b> is not a document file, the function will fail.</p></td></tr><tr id="Explore"><td><code>Explore</code></td><td><code>&quot;explore&quot;</code></td><td><p>Explores the folder specified by <b>lpFile</b>.</p></td></tr><tr id="Find"><td><code>Find</code></td><td><code>&quot;find&quot;</code></td><td><p>Initiates a search starting from the specified directory.</p></td></tr><tr id="OpenAs"><td><code>OpenAs</code></td><td><code>&quot;openas&quot;</code></td><td><p>Launches a picker UI allowing the user to select an app with which to open the file specified by the <b>target</b> parameter.</p></td></tr><tr id="Print"><td><code>Print</code></td><td><code>&quot;print&quot;</code></td><td><p>Prints the document file specified by <b>lpFile</b>. If <b>lpFile</b> is not a document file, the function will fail.</p></td></tr><tr id="Properties"><td><code>Properties</code></td><td><code>&quot;properties&quot;</code></td><td><p>Displays the file or folder's properties.</p></td></tr><tr id="RunAs"><td><code>RunAs</code></td><td><code>&quot;runas&quot;</code></td><td><p>Launches an application as Administrator. User Account Control (UAC) will prompt the user for consent to run the application elevated or enter the credentials of an administrator account used to run the application.</p></td></tr></tbody>
             </table></div>
         </section>
         
@@ -1045,7 +1477,7 @@
                 <div class="eyebrow"><span class="kind kind-enum">enum</span></div>
                 <h2><a class="anchor" href="#SelectionType">SelectionType</a></h2>
             </div>
-            <div class="source-location">Flags.js:1097</div>
+            <div class="source-location">Flags.js:1098</div>
         </header>
         
         
@@ -1074,7 +1506,7 @@
                 <div class="eyebrow"><span class="kind kind-enum">enum</span></div>
                 <h2><a class="anchor" href="#ShowWindow">ShowWindow</a></h2>
             </div>
-            <div class="source-location">Flags.js:1450</div>
+            <div class="source-location">Flags.js:1451</div>
         </header>
         
         
@@ -1103,11 +1535,11 @@
                 <div class="eyebrow"><span class="kind kind-enum">enum</span></div>
                 <h2><a class="anchor" href="#SmoothingMode">SmoothingMode</a></h2>
             </div>
-            <div class="source-location">Flags.js:862</div>
+            <div class="source-location">Flags.js:863</div>
         </header>
         
         
-        <div class="description"><p>Used in <a href="GdiGraphics.html#SetSmoothingMode">SetSmoothingMode</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms534173(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms534173(VS.85).aspx</a></p></div>
+        <div class="description"><p>Used in <a href="GdiGraphics.html#SetSmoothingMode">GdiGraphics.SetSmoothingMode</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms534173(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms534173(VS.85).aspx</a></p></div>
         
         
         
@@ -1132,11 +1564,11 @@
                 <div class="eyebrow"><span class="kind kind-enum">enum</span></div>
                 <h2><a class="anchor" href="#StringAlignment">StringAlignment</a></h2>
             </div>
-            <div class="source-location">Flags.js:923</div>
+            <div class="source-location">Flags.js:924</div>
         </header>
         
         
-        <div class="description"><p>h_align/v_align:<br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms534177(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms534177(VS.85).aspx</a></p></div>
+        <div class="description"><p><b>h_align</b>/<b>v_align</b>:<br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms534177(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms534177(VS.85).aspx</a></p></div>
         
         
         
@@ -1161,11 +1593,11 @@
                 <div class="eyebrow"><span class="kind kind-enum">enum</span></div>
                 <h2><a class="anchor" href="#StringFormatFlags">StringFormatFlags</a></h2>
             </div>
-            <div class="source-location">Flags.js:950</div>
+            <div class="source-location">Flags.js:951</div>
         </header>
         
         
-        <div class="description"><p>flags for StringFormat (helpers) can be combined of:<br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms534181(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms534181(VS.85).aspx</a></p></div>
+        <div class="description"><p>Combine the following flags for <a href="module-Helpers.html#StringFormat">StringFormat</a>.<br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms534181(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms534181(VS.85).aspx</a></p></div>
         
         
         
@@ -1190,7 +1622,7 @@
                 <div class="eyebrow"><span class="kind kind-enum">enum</span></div>
                 <h2><a class="anchor" href="#StringTrimming">StringTrimming</a></h2>
             </div>
-            <div class="source-location">Flags.js:935</div>
+            <div class="source-location">Flags.js:936</div>
         </header>
         
         
@@ -1219,11 +1651,11 @@
                 <div class="eyebrow"><span class="kind kind-enum">enum</span></div>
                 <h2><a class="anchor" href="#TextRenderingHint">TextRenderingHint</a></h2>
             </div>
-            <div class="source-location">Flags.js:847</div>
+            <div class="source-location">Flags.js:848</div>
         </header>
         
         
-        <div class="description"><p>Used in <a href="GdiGraphics.html#SetTextRenderingHint">SetTextRenderingHint</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms534404(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms534404(VS.85).aspx</a></p></div>
+        <div class="description"><p>Used in <a href="GdiGraphics.html#SetTextRenderingHint">GdiGraphics.SetTextRenderingHint</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms534404(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms534404(VS.85).aspx</a></p></div>
         
         
         
@@ -1248,7 +1680,7 @@
                 <div class="eyebrow"><span class="kind kind-enum">enum</span></div>
                 <h2><a class="anchor" href="#UIInstanceType">UIInstanceType</a></h2>
             </div>
-            <div class="source-location">Flags.js:1220</div>
+            <div class="source-location">Flags.js:1221</div>
         </header>
         
         
@@ -1277,7 +1709,7 @@
                 <div class="eyebrow"><span class="kind kind-enum">enum</span></div>
                 <h2><a class="anchor" href="#VisRendererType">VisRendererType</a></h2>
             </div>
-            <div class="source-location">Flags.js:1563</div>
+            <div class="source-location">Flags.js:1564</div>
         </header>
         
         
@@ -1306,7 +1738,7 @@
                 <div class="eyebrow"><span class="kind kind-enum">enum</span></div>
                 <h2><a class="anchor" href="#VisSourceType">VisSourceType</a></h2>
             </div>
-            <div class="source-location">Flags.js:1549</div>
+            <div class="source-location">Flags.js:1550</div>
         </header>
         
         
@@ -1330,12 +1762,12 @@
     </article>
 
     <article class="api-item" id="DLGC_BUTTON" data-kind="constant" data-name="dlgc_button">
-        <header class="api-item-header">
+        <header class="api-item-header" id="group-constants">
             <div>
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#DLGC_BUTTON">DLGC_BUTTON</a></h2>
             </div>
-            <div class="source-location">Flags.js:667</div>
+            <div class="source-location">Flags.js:668</div>
         </header>
         <pre class="signature"><code>const DLGC_BUTTON = 0x2000</code></pre>
         
@@ -1361,7 +1793,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#DLGC_DEFPUSHBUTTON">DLGC_DEFPUSHBUTTON</a></h2>
             </div>
-            <div class="source-location">Flags.js:627</div>
+            <div class="source-location">Flags.js:628</div>
         </header>
         <pre class="signature"><code>const DLGC_DEFPUSHBUTTON = 0x0010</code></pre>
         
@@ -1387,7 +1819,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#DLGC_HASSETSEL">DLGC_HASSETSEL</a></h2>
             </div>
-            <div class="source-location">Flags.js:619</div>
+            <div class="source-location">Flags.js:620</div>
         </header>
         <pre class="signature"><code>const DLGC_HASSETSEL = 0x0008</code></pre>
         
@@ -1413,7 +1845,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#DLGC_RADIOBUTTON">DLGC_RADIOBUTTON</a></h2>
             </div>
-            <div class="source-location">Flags.js:643</div>
+            <div class="source-location">Flags.js:644</div>
         </header>
         <pre class="signature"><code>const DLGC_RADIOBUTTON = 0x0040</code></pre>
         
@@ -1439,7 +1871,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#DLGC_STATIC">DLGC_STATIC</a></h2>
             </div>
-            <div class="source-location">Flags.js:659</div>
+            <div class="source-location">Flags.js:660</div>
         </header>
         <pre class="signature"><code>const DLGC_STATIC = 0x0100</code></pre>
         
@@ -1465,7 +1897,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#DLGC_UNDEFPUSHBUTTON">DLGC_UNDEFPUSHBUTTON</a></h2>
             </div>
-            <div class="source-location">Flags.js:635</div>
+            <div class="source-location">Flags.js:636</div>
         </header>
         <pre class="signature"><code>const DLGC_UNDEFPUSHBUTTON = 0x0020</code></pre>
         
@@ -1491,7 +1923,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#DLGC_WANTALLKEYS">DLGC_WANTALLKEYS</a></h2>
             </div>
-            <div class="source-location">Flags.js:603</div>
+            <div class="source-location">Flags.js:604</div>
         </header>
         <pre class="signature"><code>const DLGC_WANTALLKEYS = 0x0004</code></pre>
         
@@ -1517,7 +1949,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#DLGC_WANTARROWS">DLGC_WANTARROWS</a></h2>
             </div>
-            <div class="source-location">Flags.js:587</div>
+            <div class="source-location">Flags.js:588</div>
         </header>
         <pre class="signature"><code>const DLGC_WANTARROWS = 0x0001</code></pre>
         
@@ -1543,7 +1975,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#DLGC_WANTCHARS">DLGC_WANTCHARS</a></h2>
             </div>
-            <div class="source-location">Flags.js:651</div>
+            <div class="source-location">Flags.js:652</div>
         </header>
         <pre class="signature"><code>const DLGC_WANTCHARS = 0x0080</code></pre>
         
@@ -1569,7 +2001,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#DLGC_WANTMESSAGE">DLGC_WANTMESSAGE</a></h2>
             </div>
-            <div class="source-location">Flags.js:611</div>
+            <div class="source-location">Flags.js:612</div>
         </header>
         <pre class="signature"><code>const DLGC_WANTMESSAGE = 0x0004</code></pre>
         
@@ -1595,7 +2027,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#DLGC_WANTTAB">DLGC_WANTTAB</a></h2>
             </div>
-            <div class="source-location">Flags.js:595</div>
+            <div class="source-location">Flags.js:596</div>
         </header>
         <pre class="signature"><code>const DLGC_WANTTAB = 0x0002</code></pre>
         
@@ -1621,11 +2053,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#DT_BOTTOM">DT_BOTTOM</a></h2>
             </div>
-            <div class="source-location">Flags.js:40</div>
+            <div class="source-location">Flags.js:41</div>
         </header>
         <pre class="signature"><code>const DT_BOTTOM = 0x00000008</code></pre>
         
-        <div class="description"><p>Flag used with <a href="GdiGraphics.html#GdiDrawText">GdiDrawText</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx</a></p></div>
+        <div class="description"><p>Flag used with <a href="GdiGraphics.html#GdiDrawText">GdiGraphics.GdiDrawText</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx</a></p></div>
         
         
         
@@ -1647,11 +2079,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#DT_CALCRECT">DT_CALCRECT</a></h2>
             </div>
-            <div class="source-location">Flags.js:89</div>
+            <div class="source-location">Flags.js:90</div>
         </header>
         <pre class="signature"><code>const DT_CALCRECT = 0x00000400</code></pre>
         
-        <div class="description"><p>Flag used with <a href="GdiGraphics.html#GdiDrawText">GdiDrawText</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx</a></p></div>
+        <div class="description"><p>Flag used with <a href="GdiGraphics.html#GdiDrawText">GdiGraphics.GdiDrawText</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx</a></p></div>
         
         
         
@@ -1673,11 +2105,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#DT_CENTER">DT_CENTER</a></h2>
             </div>
-            <div class="source-location">Flags.js:19</div>
+            <div class="source-location">Flags.js:20</div>
         </header>
         <pre class="signature"><code>const DT_CENTER = 0x00000001</code></pre>
         
-        <div class="description"><p>Flag used with <a href="GdiGraphics.html#GdiDrawText">GdiDrawText</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx</a></p></div>
+        <div class="description"><p>Flag used with <a href="GdiGraphics.html#GdiDrawText">GdiGraphics.GdiDrawText</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx</a></p></div>
         
         
         
@@ -1699,11 +2131,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#DT_EDITCONTROL">DT_EDITCONTROL</a></h2>
             </div>
-            <div class="source-location">Flags.js:111</div>
+            <div class="source-location">Flags.js:112</div>
         </header>
         <pre class="signature"><code>const DT_EDITCONTROL = 0x00002000</code></pre>
         
-        <div class="description"><p>Flag used with <a href="GdiGraphics.html#GdiDrawText">GdiDrawText</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx</a></p></div>
+        <div class="description"><p>Flag used with <a href="GdiGraphics.html#GdiDrawText">GdiGraphics.GdiDrawText</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx</a></p></div>
         
         
         
@@ -1725,11 +2157,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#DT_END_ELLIPSIS">DT_END_ELLIPSIS</a></h2>
             </div>
-            <div class="source-location">Flags.js:125</div>
+            <div class="source-location">Flags.js:126</div>
         </header>
         <pre class="signature"><code>const DT_END_ELLIPSIS = 0x00008000</code></pre>
         
-        <div class="description"><p>Flag used with <a href="GdiGraphics.html#GdiDrawText">GdiDrawText</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx</a></p></div>
+        <div class="description"><p>Flag used with <a href="GdiGraphics.html#GdiDrawText">GdiGraphics.GdiDrawText</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx</a></p></div>
         
         
         
@@ -1751,11 +2183,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#DT_EXPANDTABS">DT_EXPANDTABS</a></h2>
             </div>
-            <div class="source-location">Flags.js:61</div>
+            <div class="source-location">Flags.js:62</div>
         </header>
         <pre class="signature"><code>const DT_EXPANDTABS = 0x00000040</code></pre>
         
-        <div class="description"><p>Flag used with <a href="GdiGraphics.html#GdiDrawText">GdiDrawText</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx</a></p></div>
+        <div class="description"><p>Flag used with <a href="GdiGraphics.html#GdiDrawText">GdiGraphics.GdiDrawText</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx</a></p></div>
         
         
         
@@ -1777,11 +2209,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#DT_EXTERNALLEADING">DT_EXTERNALLEADING</a></h2>
             </div>
-            <div class="source-location">Flags.js:82</div>
+            <div class="source-location">Flags.js:83</div>
         </header>
         <pre class="signature"><code>const DT_EXTERNALLEADING = 0x00000200</code></pre>
         
-        <div class="description"><p>Flag used with <a href="GdiGraphics.html#GdiDrawText">GdiDrawText</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx</a></p></div>
+        <div class="description"><p>Flag used with <a href="GdiGraphics.html#GdiDrawText">GdiGraphics.GdiDrawText</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx</a></p></div>
         
         
         
@@ -1803,11 +2235,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#DT_HIDEPREFIX">DT_HIDEPREFIX</a></h2>
             </div>
-            <div class="source-location">Flags.js:161</div>
+            <div class="source-location">Flags.js:162</div>
         </header>
         <pre class="signature"><code>const DT_HIDEPREFIX = 0x00100000</code></pre>
         
-        <div class="description"><p>Flag used with <a href="GdiGraphics.html#GdiDrawText">GdiDrawText</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx</a></p></div>
+        <div class="description"><p>Flag used with <a href="GdiGraphics.html#GdiDrawText">GdiGraphics.GdiDrawText</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx</a></p></div>
         
         
         
@@ -1829,11 +2261,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#DT_INTERNAL">DT_INTERNAL</a></h2>
             </div>
-            <div class="source-location">Flags.js:104</div>
+            <div class="source-location">Flags.js:105</div>
         </header>
         <pre class="signature"><code>const DT_INTERNAL = 0x00001000</code></pre>
         
-        <div class="description"><p>Flag used with <a href="GdiGraphics.html#GdiDrawText">GdiDrawText</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx</a></p></div>
+        <div class="description"><p>Flag used with <a href="GdiGraphics.html#GdiDrawText">GdiGraphics.GdiDrawText</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx</a></p></div>
         
         
         
@@ -1855,11 +2287,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#DT_LEFT">DT_LEFT</a></h2>
             </div>
-            <div class="source-location">Flags.js:12</div>
+            <div class="source-location">Flags.js:13</div>
         </header>
         <pre class="signature"><code>const DT_LEFT = 0x00000000</code></pre>
         
-        <div class="description"><p>Flag used with <a href="GdiGraphics.html#GdiDrawText">GdiDrawText</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx</a></p></div>
+        <div class="description"><p>Flag used with <a href="GdiGraphics.html#GdiDrawText">GdiGraphics.GdiDrawText</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx</a></p></div>
         
         
         
@@ -1881,11 +2313,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#DT_MODIFYSTRING">DT_MODIFYSTRING</a></h2>
             </div>
-            <div class="source-location">Flags.js:132</div>
+            <div class="source-location">Flags.js:133</div>
         </header>
         <pre class="signature"><code>const DT_MODIFYSTRING = 0x00010000</code></pre>
         
-        <div class="description"><p>Flag used with <a href="GdiGraphics.html#GdiDrawText">GdiDrawText</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx</a><br> DO NOT USE</p></div>
+        <div class="description"><p>Flag used with <a href="GdiGraphics.html#GdiDrawText">GdiGraphics.GdiDrawText</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx</a><br> DO NOT USE</p></div>
         
         
         
@@ -1907,11 +2339,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#DT_NOCLIP">DT_NOCLIP</a></h2>
             </div>
-            <div class="source-location">Flags.js:75</div>
+            <div class="source-location">Flags.js:76</div>
         </header>
         <pre class="signature"><code>const DT_NOCLIP = 0x00000100</code></pre>
         
-        <div class="description"><p>Flag used with <a href="GdiGraphics.html#GdiDrawText">GdiDrawText</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx</a></p></div>
+        <div class="description"><p>Flag used with <a href="GdiGraphics.html#GdiDrawText">GdiGraphics.GdiDrawText</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx</a></p></div>
         
         
         
@@ -1933,11 +2365,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#DT_NOFULLWIDTHCHARBREAK">DT_NOFULLWIDTHCHARBREAK</a></h2>
             </div>
-            <div class="source-location">Flags.js:154</div>
+            <div class="source-location">Flags.js:155</div>
         </header>
         <pre class="signature"><code>const DT_NOFULLWIDTHCHARBREAK = 0x00080000</code></pre>
         
-        <div class="description"><p>Flag used with <a href="GdiGraphics.html#GdiDrawText">GdiDrawText</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx</a></p></div>
+        <div class="description"><p>Flag used with <a href="GdiGraphics.html#GdiDrawText">GdiGraphics.GdiDrawText</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx</a></p></div>
         
         
         
@@ -1959,11 +2391,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#DT_NOPREFIX">DT_NOPREFIX</a></h2>
             </div>
-            <div class="source-location">Flags.js:96</div>
+            <div class="source-location">Flags.js:97</div>
         </header>
         <pre class="signature"><code>const DT_NOPREFIX = 0x00000800</code></pre>
         
-        <div class="description"><p>Flag used with <a href="GdiGraphics.html#GdiDrawText">GdiDrawText</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx</a><br> NOTE: Please use this flag, or a '&' character will become an underline '_'</p></div>
+        <div class="description"><p>Flag used with <a href="GdiGraphics.html#GdiDrawText">GdiGraphics.GdiDrawText</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx</a><br> NOTE: Please use this flag, or a '&' character will become an underline '_'</p></div>
         
         
         
@@ -1985,11 +2417,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#DT_PATH_ELLIPSIS">DT_PATH_ELLIPSIS</a></h2>
             </div>
-            <div class="source-location">Flags.js:118</div>
+            <div class="source-location">Flags.js:119</div>
         </header>
         <pre class="signature"><code>const DT_PATH_ELLIPSIS = 0x00004000</code></pre>
         
-        <div class="description"><p>Flag used with <a href="GdiGraphics.html#GdiDrawText">GdiDrawText</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx</a></p></div>
+        <div class="description"><p>Flag used with <a href="GdiGraphics.html#GdiDrawText">GdiGraphics.GdiDrawText</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx</a></p></div>
         
         
         
@@ -2011,11 +2443,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#DT_PREFIXONLY">DT_PREFIXONLY</a></h2>
             </div>
-            <div class="source-location">Flags.js:168</div>
+            <div class="source-location">Flags.js:169</div>
         </header>
         <pre class="signature"><code>const DT_PREFIXONLY = 0x00200000</code></pre>
         
-        <div class="description"><p>Flag used with <a href="GdiGraphics.html#GdiDrawText">GdiDrawText</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx</a></p></div>
+        <div class="description"><p>Flag used with <a href="GdiGraphics.html#GdiDrawText">GdiGraphics.GdiDrawText</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx</a></p></div>
         
         
         
@@ -2037,11 +2469,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#DT_RIGHT">DT_RIGHT</a></h2>
             </div>
-            <div class="source-location">Flags.js:26</div>
+            <div class="source-location">Flags.js:27</div>
         </header>
         <pre class="signature"><code>const DT_RIGHT = 0x00000002</code></pre>
         
-        <div class="description"><p>Flag used with <a href="GdiGraphics.html#GdiDrawText">GdiDrawText</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx</a></p></div>
+        <div class="description"><p>Flag used with <a href="GdiGraphics.html#GdiDrawText">GdiGraphics.GdiDrawText</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx</a></p></div>
         
         
         
@@ -2063,11 +2495,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#DT_RTLREADING">DT_RTLREADING</a></h2>
             </div>
-            <div class="source-location">Flags.js:140</div>
+            <div class="source-location">Flags.js:141</div>
         </header>
         <pre class="signature"><code>const DT_RTLREADING = 0x00020000</code></pre>
         
-        <div class="description"><p>Flag used with <a href="GdiGraphics.html#GdiDrawText">GdiDrawText</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx</a></p></div>
+        <div class="description"><p>Flag used with <a href="GdiGraphics.html#GdiDrawText">GdiGraphics.GdiDrawText</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx</a></p></div>
         
         
         
@@ -2089,11 +2521,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#DT_SINGLELINE">DT_SINGLELINE</a></h2>
             </div>
-            <div class="source-location">Flags.js:54</div>
+            <div class="source-location">Flags.js:55</div>
         </header>
         <pre class="signature"><code>const DT_SINGLELINE = 0x00000020</code></pre>
         
-        <div class="description"><p>Flag used with <a href="GdiGraphics.html#GdiDrawText">GdiDrawText</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx</a></p></div>
+        <div class="description"><p>Flag used with <a href="GdiGraphics.html#GdiDrawText">GdiGraphics.GdiDrawText</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx</a></p></div>
         
         
         
@@ -2115,11 +2547,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#DT_TABSTOP">DT_TABSTOP</a></h2>
             </div>
-            <div class="source-location">Flags.js:68</div>
+            <div class="source-location">Flags.js:69</div>
         </header>
         <pre class="signature"><code>const DT_TABSTOP = 0x00000080</code></pre>
         
-        <div class="description"><p>Flag used with <a href="GdiGraphics.html#GdiDrawText">GdiDrawText</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx</a></p></div>
+        <div class="description"><p>Flag used with <a href="GdiGraphics.html#GdiDrawText">GdiGraphics.GdiDrawText</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx</a></p></div>
         
         
         
@@ -2141,11 +2573,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#DT_TOP">DT_TOP</a></h2>
             </div>
-            <div class="source-location">Flags.js:5</div>
+            <div class="source-location">Flags.js:6</div>
         </header>
         <pre class="signature"><code>const DT_TOP = 0x00000000</code></pre>
         
-        <div class="description"><p>Flag used with <a href="GdiGraphics.html#GdiDrawText">GdiDrawText</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx</a></p></div>
+        <div class="description"><p>Flag used with <a href="GdiGraphics.html#GdiDrawText">GdiGraphics.GdiDrawText</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx</a></p></div>
         
         
         
@@ -2167,11 +2599,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#DT_VCENTER">DT_VCENTER</a></h2>
             </div>
-            <div class="source-location">Flags.js:33</div>
+            <div class="source-location">Flags.js:34</div>
         </header>
         <pre class="signature"><code>const DT_VCENTER = 0x00000004</code></pre>
         
-        <div class="description"><p>Flag used with <a href="GdiGraphics.html#GdiDrawText">GdiDrawText</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx</a></p></div>
+        <div class="description"><p>Flag used with <a href="GdiGraphics.html#GdiDrawText">GdiGraphics.GdiDrawText</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx</a></p></div>
         
         
         
@@ -2193,11 +2625,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#DT_WORD_ELLIPSIS">DT_WORD_ELLIPSIS</a></h2>
             </div>
-            <div class="source-location">Flags.js:147</div>
+            <div class="source-location">Flags.js:148</div>
         </header>
         <pre class="signature"><code>const DT_WORD_ELLIPSIS = 0x00040000</code></pre>
         
-        <div class="description"><p>Flag used with <a href="GdiGraphics.html#GdiDrawText">GdiDrawText</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx</a></p></div>
+        <div class="description"><p>Flag used with <a href="GdiGraphics.html#GdiDrawText">GdiGraphics.GdiDrawText</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx</a></p></div>
         
         
         
@@ -2219,11 +2651,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#DT_WORDBREAK">DT_WORDBREAK</a></h2>
             </div>
-            <div class="source-location">Flags.js:47</div>
+            <div class="source-location">Flags.js:48</div>
         </header>
         <pre class="signature"><code>const DT_WORDBREAK = 0x00000010</code></pre>
         
-        <div class="description"><p>Flag used with <a href="GdiGraphics.html#GdiDrawText">GdiDrawText</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx</a></p></div>
+        <div class="description"><p>Flag used with <a href="GdiGraphics.html#GdiDrawText">GdiGraphics.GdiDrawText</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx</a></p></div>
         
         
         
@@ -2245,7 +2677,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#FILE_ATTRIBUTE_ARCHIVE">FILE_ATTRIBUTE_ARCHIVE</a></h2>
             </div>
-            <div class="source-location">Flags.js:523</div>
+            <div class="source-location">Flags.js:524</div>
         </header>
         <pre class="signature"><code>const FILE_ATTRIBUTE_ARCHIVE = 0x00000020</code></pre>
         
@@ -2271,7 +2703,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#FILE_ATTRIBUTE_COMPRESSED">FILE_ATTRIBUTE_COMPRESSED</a></h2>
             </div>
-            <div class="source-location">Flags.js:558</div>
+            <div class="source-location">Flags.js:559</div>
         </header>
         <pre class="signature"><code>const FILE_ATTRIBUTE_COMPRESSED = 0x00000800</code></pre>
         
@@ -2297,7 +2729,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#FILE_ATTRIBUTE_DIRECTORY">FILE_ATTRIBUTE_DIRECTORY</a></h2>
             </div>
-            <div class="source-location">Flags.js:516</div>
+            <div class="source-location">Flags.js:517</div>
         </header>
         <pre class="signature"><code>const FILE_ATTRIBUTE_DIRECTORY = 0x00000010</code></pre>
         
@@ -2323,7 +2755,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#FILE_ATTRIBUTE_ENCRYPTED">FILE_ATTRIBUTE_ENCRYPTED</a></h2>
             </div>
-            <div class="source-location">Flags.js:579</div>
+            <div class="source-location">Flags.js:580</div>
         </header>
         <pre class="signature"><code>const FILE_ATTRIBUTE_ENCRYPTED = 0x00004000</code></pre>
         
@@ -2349,7 +2781,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#FILE_ATTRIBUTE_HIDDEN">FILE_ATTRIBUTE_HIDDEN</a></h2>
             </div>
-            <div class="source-location">Flags.js:502</div>
+            <div class="source-location">Flags.js:503</div>
         </header>
         <pre class="signature"><code>const FILE_ATTRIBUTE_HIDDEN = 0x00000002</code></pre>
         
@@ -2375,7 +2807,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#FILE_ATTRIBUTE_NORMAL">FILE_ATTRIBUTE_NORMAL</a></h2>
             </div>
-            <div class="source-location">Flags.js:530</div>
+            <div class="source-location">Flags.js:531</div>
         </header>
         <pre class="signature"><code>const FILE_ATTRIBUTE_NORMAL = 0x00000080</code></pre>
         
@@ -2401,7 +2833,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#FILE_ATTRIBUTE_NOT_CONTENT_INDEXED">FILE_ATTRIBUTE_NOT_CONTENT_INDEXED</a></h2>
             </div>
-            <div class="source-location">Flags.js:572</div>
+            <div class="source-location">Flags.js:573</div>
         </header>
         <pre class="signature"><code>const FILE_ATTRIBUTE_NOT_CONTENT_INDEXED = 0x00002000</code></pre>
         
@@ -2427,7 +2859,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#FILE_ATTRIBUTE_OFFLINE">FILE_ATTRIBUTE_OFFLINE</a></h2>
             </div>
-            <div class="source-location">Flags.js:565</div>
+            <div class="source-location">Flags.js:566</div>
         </header>
         <pre class="signature"><code>const FILE_ATTRIBUTE_OFFLINE = 0x00001000</code></pre>
         
@@ -2453,7 +2885,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#FILE_ATTRIBUTE_READONLY">FILE_ATTRIBUTE_READONLY</a></h2>
             </div>
-            <div class="source-location">Flags.js:495</div>
+            <div class="source-location">Flags.js:496</div>
         </header>
         <pre class="signature"><code>const FILE_ATTRIBUTE_READONLY = 0x00000001</code></pre>
         
@@ -2479,7 +2911,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#FILE_ATTRIBUTE_REPARSE_POINT">FILE_ATTRIBUTE_REPARSE_POINT</a></h2>
             </div>
-            <div class="source-location">Flags.js:551</div>
+            <div class="source-location">Flags.js:552</div>
         </header>
         <pre class="signature"><code>const FILE_ATTRIBUTE_REPARSE_POINT = 0x00000400</code></pre>
         
@@ -2505,7 +2937,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#FILE_ATTRIBUTE_SPARSE_FILE">FILE_ATTRIBUTE_SPARSE_FILE</a></h2>
             </div>
-            <div class="source-location">Flags.js:544</div>
+            <div class="source-location">Flags.js:545</div>
         </header>
         <pre class="signature"><code>const FILE_ATTRIBUTE_SPARSE_FILE = 0x00000200</code></pre>
         
@@ -2531,7 +2963,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#FILE_ATTRIBUTE_SYSTEM">FILE_ATTRIBUTE_SYSTEM</a></h2>
             </div>
-            <div class="source-location">Flags.js:509</div>
+            <div class="source-location">Flags.js:510</div>
         </header>
         <pre class="signature"><code>const FILE_ATTRIBUTE_SYSTEM = 0x00000004</code></pre>
         
@@ -2557,7 +2989,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#FILE_ATTRIBUTE_TEMPORARY">FILE_ATTRIBUTE_TEMPORARY</a></h2>
             </div>
-            <div class="source-location">Flags.js:537</div>
+            <div class="source-location">Flags.js:538</div>
         </header>
         <pre class="signature"><code>const FILE_ATTRIBUTE_TEMPORARY = 0x00000100</code></pre>
         
@@ -2583,7 +3015,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#IDC_APPSTARTING">IDC_APPSTARTING</a></h2>
             </div>
-            <div class="source-location">Flags.js:473</div>
+            <div class="source-location">Flags.js:474</div>
         </header>
         <pre class="signature"><code>const IDC_APPSTARTING = 32650</code></pre>
         
@@ -2609,7 +3041,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#IDC_ARROW">IDC_ARROW</a></h2>
             </div>
-            <div class="source-location">Flags.js:382</div>
+            <div class="source-location">Flags.js:383</div>
         </header>
         <pre class="signature"><code>const IDC_ARROW = 32512</code></pre>
         
@@ -2635,7 +3067,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#IDC_CROSS">IDC_CROSS</a></h2>
             </div>
-            <div class="source-location">Flags.js:403</div>
+            <div class="source-location">Flags.js:404</div>
         </header>
         <pre class="signature"><code>const IDC_CROSS = 32515</code></pre>
         
@@ -2661,7 +3093,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#IDC_HAND">IDC_HAND</a></h2>
             </div>
-            <div class="source-location">Flags.js:480</div>
+            <div class="source-location">Flags.js:481</div>
         </header>
         <pre class="signature"><code>const IDC_HAND = 32649</code></pre>
         
@@ -2687,7 +3119,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#IDC_HELP">IDC_HELP</a></h2>
             </div>
-            <div class="source-location">Flags.js:487</div>
+            <div class="source-location">Flags.js:488</div>
         </header>
         <pre class="signature"><code>const IDC_HELP = 32651</code></pre>
         
@@ -2713,7 +3145,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#IDC_IBEAM">IDC_IBEAM</a></h2>
             </div>
-            <div class="source-location">Flags.js:389</div>
+            <div class="source-location">Flags.js:390</div>
         </header>
         <pre class="signature"><code>const IDC_IBEAM = 32513</code></pre>
         
@@ -2739,7 +3171,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#IDC_ICON">IDC_ICON</a></h2>
             </div>
-            <div class="source-location">Flags.js:424</div>
+            <div class="source-location">Flags.js:425</div>
         </header>
         <pre class="signature"><code>const IDC_ICON = 32641</code></pre>
         
@@ -2765,7 +3197,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#IDC_NO">IDC_NO</a></h2>
             </div>
-            <div class="source-location">Flags.js:466</div>
+            <div class="source-location">Flags.js:467</div>
         </header>
         <pre class="signature"><code>const IDC_NO = 32648</code></pre>
         
@@ -2791,7 +3223,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#IDC_SIZE">IDC_SIZE</a></h2>
             </div>
-            <div class="source-location">Flags.js:417</div>
+            <div class="source-location">Flags.js:418</div>
         </header>
         <pre class="signature"><code>const IDC_SIZE = 32640</code></pre>
         
@@ -2817,7 +3249,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#IDC_SIZEALL">IDC_SIZEALL</a></h2>
             </div>
-            <div class="source-location">Flags.js:459</div>
+            <div class="source-location">Flags.js:460</div>
         </header>
         <pre class="signature"><code>const IDC_SIZEALL = 32646</code></pre>
         
@@ -2843,7 +3275,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#IDC_SIZENESW">IDC_SIZENESW</a></h2>
             </div>
-            <div class="source-location">Flags.js:438</div>
+            <div class="source-location">Flags.js:439</div>
         </header>
         <pre class="signature"><code>const IDC_SIZENESW = 32643</code></pre>
         
@@ -2869,7 +3301,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#IDC_SIZENS">IDC_SIZENS</a></h2>
             </div>
-            <div class="source-location">Flags.js:452</div>
+            <div class="source-location">Flags.js:453</div>
         </header>
         <pre class="signature"><code>const IDC_SIZENS = 32645</code></pre>
         
@@ -2895,7 +3327,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#IDC_SIZENWSE">IDC_SIZENWSE</a></h2>
             </div>
-            <div class="source-location">Flags.js:431</div>
+            <div class="source-location">Flags.js:432</div>
         </header>
         <pre class="signature"><code>const IDC_SIZENWSE = 32642</code></pre>
         
@@ -2921,7 +3353,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#IDC_SIZEWE">IDC_SIZEWE</a></h2>
             </div>
-            <div class="source-location">Flags.js:445</div>
+            <div class="source-location">Flags.js:446</div>
         </header>
         <pre class="signature"><code>const IDC_SIZEWE = 32644</code></pre>
         
@@ -2947,7 +3379,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#IDC_UPARROW">IDC_UPARROW</a></h2>
             </div>
-            <div class="source-location">Flags.js:410</div>
+            <div class="source-location">Flags.js:411</div>
         </header>
         <pre class="signature"><code>const IDC_UPARROW = 32516</code></pre>
         
@@ -2973,7 +3405,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#IDC_WAIT">IDC_WAIT</a></h2>
             </div>
-            <div class="source-location">Flags.js:396</div>
+            <div class="source-location">Flags.js:397</div>
         </header>
         <pre class="signature"><code>const IDC_WAIT = 32514</code></pre>
         
@@ -2999,7 +3431,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#LCMAP_BYTEREV">LCMAP_BYTEREV</a></h2>
             </div>
-            <div class="source-location">Flags.js:1144</div>
+            <div class="source-location">Flags.js:1145</div>
         </header>
         <pre class="signature"><code>const LCMAP_BYTEREV = 0x00000800</code></pre>
         
@@ -3025,7 +3457,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#LCMAP_FULLWIDTH">LCMAP_FULLWIDTH</a></h2>
             </div>
-            <div class="source-location">Flags.js:1176</div>
+            <div class="source-location">Flags.js:1177</div>
         </header>
         <pre class="signature"><code>const LCMAP_FULLWIDTH = 0x00800000</code></pre>
         
@@ -3051,7 +3483,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#LCMAP_HALFWIDTH">LCMAP_HALFWIDTH</a></h2>
             </div>
-            <div class="source-location">Flags.js:1168</div>
+            <div class="source-location">Flags.js:1169</div>
         </header>
         <pre class="signature"><code>const LCMAP_HALFWIDTH = 0x00400000</code></pre>
         
@@ -3077,7 +3509,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#LCMAP_HIRAGANA">LCMAP_HIRAGANA</a></h2>
             </div>
-            <div class="source-location">Flags.js:1152</div>
+            <div class="source-location">Flags.js:1153</div>
         </header>
         <pre class="signature"><code>const LCMAP_HIRAGANA = 0x00100000</code></pre>
         
@@ -3103,7 +3535,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#LCMAP_KATAKANA">LCMAP_KATAKANA</a></h2>
             </div>
-            <div class="source-location">Flags.js:1160</div>
+            <div class="source-location">Flags.js:1161</div>
         </header>
         <pre class="signature"><code>const LCMAP_KATAKANA = 0x00200000</code></pre>
         
@@ -3129,7 +3561,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#LCMAP_LINGUISTIC_CASING">LCMAP_LINGUISTIC_CASING</a></h2>
             </div>
-            <div class="source-location">Flags.js:1184</div>
+            <div class="source-location">Flags.js:1185</div>
         </header>
         <pre class="signature"><code>const LCMAP_LINGUISTIC_CASING = 0x01000000</code></pre>
         
@@ -3155,7 +3587,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#LCMAP_LOWERCASE">LCMAP_LOWERCASE</a></h2>
             </div>
-            <div class="source-location">Flags.js:1112</div>
+            <div class="source-location">Flags.js:1113</div>
         </header>
         <pre class="signature"><code>const LCMAP_LOWERCASE = 0x00000100</code></pre>
         
@@ -3181,7 +3613,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#LCMAP_SIMPLIFIED_CHINESE">LCMAP_SIMPLIFIED_CHINESE</a></h2>
             </div>
-            <div class="source-location">Flags.js:1192</div>
+            <div class="source-location">Flags.js:1193</div>
         </header>
         <pre class="signature"><code>const LCMAP_SIMPLIFIED_CHINESE = 0x02000000</code></pre>
         
@@ -3207,7 +3639,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#LCMAP_SORTKEY">LCMAP_SORTKEY</a></h2>
             </div>
-            <div class="source-location">Flags.js:1136</div>
+            <div class="source-location">Flags.js:1137</div>
         </header>
         <pre class="signature"><code>const LCMAP_SORTKEY = 0x00000400</code></pre>
         
@@ -3233,7 +3665,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#LCMAP_TITLECASE">LCMAP_TITLECASE</a></h2>
             </div>
-            <div class="source-location">Flags.js:1128</div>
+            <div class="source-location">Flags.js:1129</div>
         </header>
         <pre class="signature"><code>const LCMAP_TITLECASE = 0x00000300</code></pre>
         
@@ -3259,7 +3691,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#LCMAP_TRADITIONAL_CHINESE">LCMAP_TRADITIONAL_CHINESE</a></h2>
             </div>
-            <div class="source-location">Flags.js:1200</div>
+            <div class="source-location">Flags.js:1201</div>
         </header>
         <pre class="signature"><code>const LCMAP_TRADITIONAL_CHINESE = 0x04000000</code></pre>
         
@@ -3285,7 +3717,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#LCMAP_UPPERCASE">LCMAP_UPPERCASE</a></h2>
             </div>
-            <div class="source-location">Flags.js:1120</div>
+            <div class="source-location">Flags.js:1121</div>
         </header>
         <pre class="signature"><code>const LCMAP_UPPERCASE = 0x00000200</code></pre>
         
@@ -3311,11 +3743,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#MF_CHECKED">MF_CHECKED</a></h2>
             </div>
-            <div class="source-location">Flags.js:211</div>
+            <div class="source-location">Flags.js:212</div>
         </header>
         <pre class="signature"><code>const MF_CHECKED = 0x00000008</code></pre>
         
-        <div class="description"><p>Used in <a href="MenuObject.html#AppendMenuItem">AppendMenuItem</a> and <a href="MenuObject.html#AppendTo">AppendTo</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms647616(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms647616(VS.85).aspx</a></p></div>
+        <div class="description"><p>Used in <a href="MenuObject.html#AppendMenuItem">MenuObject.AppendMenuItem</a> and <a href="MenuObject.html#AppendTo">MenuObject.AppendTo</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms647616(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms647616(VS.85).aspx</a></p></div>
         
         
         
@@ -3337,11 +3769,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#MF_DISABLED">MF_DISABLED</a></h2>
             </div>
-            <div class="source-location">Flags.js:197</div>
+            <div class="source-location">Flags.js:198</div>
         </header>
         <pre class="signature"><code>const MF_DISABLED = 0x00000002</code></pre>
         
-        <div class="description"><p>Used in <a href="MenuObject.html#AppendMenuItem">AppendMenuItem</a> and <a href="MenuObject.html#AppendTo">AppendTo</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms647616(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms647616(VS.85).aspx</a></p></div>
+        <div class="description"><p>Used in <a href="MenuObject.html#AppendMenuItem">MenuObject.AppendMenuItem</a> and <a href="MenuObject.html#AppendTo">MenuObject.AppendTo</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms647616(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms647616(VS.85).aspx</a></p></div>
         
         
         
@@ -3363,11 +3795,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#MF_ENABLED">MF_ENABLED</a></h2>
             </div>
-            <div class="source-location">Flags.js:183</div>
+            <div class="source-location">Flags.js:184</div>
         </header>
         <pre class="signature"><code>const MF_ENABLED = 0x00000000</code></pre>
         
-        <div class="description"><p>Used in <a href="MenuObject.html#AppendMenuItem">AppendMenuItem</a> and <a href="MenuObject.html#AppendTo">AppendTo</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms647616(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms647616(VS.85).aspx</a></p></div>
+        <div class="description"><p>Used in <a href="MenuObject.html#AppendMenuItem">MenuObject.AppendMenuItem</a> and <a href="MenuObject.html#AppendTo">MenuObject.AppendTo</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms647616(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms647616(VS.85).aspx</a></p></div>
         
         
         
@@ -3389,11 +3821,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#MF_GRAYED">MF_GRAYED</a></h2>
             </div>
-            <div class="source-location">Flags.js:190</div>
+            <div class="source-location">Flags.js:191</div>
         </header>
         <pre class="signature"><code>const MF_GRAYED = 0x00000001</code></pre>
         
-        <div class="description"><p>Used in <a href="MenuObject.html#AppendMenuItem">AppendMenuItem</a> and <a href="MenuObject.html#AppendTo">AppendTo</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms647616(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms647616(VS.85).aspx</a></p></div>
+        <div class="description"><p>Used in <a href="MenuObject.html#AppendMenuItem">MenuObject.AppendMenuItem</a> and <a href="MenuObject.html#AppendTo">MenuObject.AppendTo</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms647616(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms647616(VS.85).aspx</a></p></div>
         
         
         
@@ -3415,11 +3847,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#MF_MENUBARBREAK">MF_MENUBARBREAK</a></h2>
             </div>
-            <div class="source-location">Flags.js:225</div>
+            <div class="source-location">Flags.js:226</div>
         </header>
         <pre class="signature"><code>const MF_MENUBARBREAK = 0x00000020</code></pre>
         
-        <div class="description"><p>Used in <a href="MenuObject.html#AppendMenuItem">AppendMenuItem</a> and <a href="MenuObject.html#AppendTo">AppendTo</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms647616(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms647616(VS.85).aspx</a></p></div>
+        <div class="description"><p>Used in <a href="MenuObject.html#AppendMenuItem">MenuObject.AppendMenuItem</a> and <a href="MenuObject.html#AppendTo">MenuObject.AppendTo</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms647616(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms647616(VS.85).aspx</a></p></div>
         
         
         
@@ -3441,11 +3873,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#MF_MENUBREAK">MF_MENUBREAK</a></h2>
             </div>
-            <div class="source-location">Flags.js:232</div>
+            <div class="source-location">Flags.js:233</div>
         </header>
         <pre class="signature"><code>const MF_MENUBREAK = 0x00000040</code></pre>
         
-        <div class="description"><p>Used in <a href="MenuObject.html#AppendMenuItem">AppendMenuItem</a> and <a href="MenuObject.html#AppendTo">AppendTo</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms647616(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms647616(VS.85).aspx</a></p></div>
+        <div class="description"><p>Used in <a href="MenuObject.html#AppendMenuItem">MenuObject.AppendMenuItem</a> and <a href="MenuObject.html#AppendTo">MenuObject.AppendTo</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms647616(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms647616(VS.85).aspx</a></p></div>
         
         
         
@@ -3467,11 +3899,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#MF_SEPARATOR">MF_SEPARATOR</a></h2>
             </div>
-            <div class="source-location">Flags.js:176</div>
+            <div class="source-location">Flags.js:177</div>
         </header>
         <pre class="signature"><code>const MF_SEPARATOR = 0x00000800</code></pre>
         
-        <div class="description"><p>Used in <a href="MenuObject.html#AppendMenuItem">AppendMenuItem</a> and <a href="MenuObject.html#AppendTo">AppendTo</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms647616(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms647616(VS.85).aspx</a></p></div>
+        <div class="description"><p>Used in <a href="MenuObject.html#AppendMenuItem">MenuObject.AppendMenuItem</a> and <a href="MenuObject.html#AppendTo">MenuObject.AppendTo</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms647616(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms647616(VS.85).aspx</a></p></div>
         
         
         
@@ -3493,11 +3925,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#MF_STRING">MF_STRING</a></h2>
             </div>
-            <div class="source-location">Flags.js:218</div>
+            <div class="source-location">Flags.js:219</div>
         </header>
         <pre class="signature"><code>const MF_STRING = 0x00000000</code></pre>
         
-        <div class="description"><p>Used in <a href="MenuObject.html#AppendMenuItem">AppendMenuItem</a> and <a href="MenuObject.html#AppendTo">AppendTo</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms647616(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms647616(VS.85).aspx</a></p></div>
+        <div class="description"><p>Used in <a href="MenuObject.html#AppendMenuItem">MenuObject.AppendMenuItem</a> and <a href="MenuObject.html#AppendTo">MenuObject.AppendTo</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms647616(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms647616(VS.85).aspx</a></p></div>
         
         
         
@@ -3519,11 +3951,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#MF_UNCHECKED">MF_UNCHECKED</a></h2>
             </div>
-            <div class="source-location">Flags.js:204</div>
+            <div class="source-location">Flags.js:205</div>
         </header>
         <pre class="signature"><code>const MF_UNCHECKED = 0x00000000</code></pre>
         
-        <div class="description"><p>Used in <a href="MenuObject.html#AppendMenuItem">AppendMenuItem</a> and <a href="MenuObject.html#AppendTo">AppendTo</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms647616(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms647616(VS.85).aspx</a></p></div>
+        <div class="description"><p>Used in <a href="MenuObject.html#AppendMenuItem">MenuObject.AppendMenuItem</a> and <a href="MenuObject.html#AppendTo">MenuObject.AppendTo</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms647616(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms647616(VS.85).aspx</a></p></div>
         
         
         
@@ -3545,11 +3977,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#MK_CONTROL">MK_CONTROL</a></h2>
             </div>
-            <div class="source-location">Flags.js:357</div>
+            <div class="source-location">Flags.js:358</div>
         </header>
         <pre class="signature"><code>const MK_CONTROL = 0x0008</code></pre>
         
-        <div class="description"><p>Mask for mouse callbacks (on_mouse_*)</p></div>
+        <div class="description"><p>Mask for mouse callbacks (<b>on_mouse_*</b>)</p></div>
         
         
         
@@ -3571,11 +4003,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#MK_LBUTTON">MK_LBUTTON</a></h2>
             </div>
-            <div class="source-location">Flags.js:339</div>
+            <div class="source-location">Flags.js:340</div>
         </header>
         <pre class="signature"><code>const MK_LBUTTON = 0x0001</code></pre>
         
-        <div class="description"><p>Mask for mouse callbacks (on_mouse_*)</p></div>
+        <div class="description"><p>Mask for mouse callbacks (<b>on_mouse_*</b>)</p></div>
         
         
         
@@ -3597,11 +4029,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#MK_MBUTTON">MK_MBUTTON</a></h2>
             </div>
-            <div class="source-location">Flags.js:363</div>
+            <div class="source-location">Flags.js:364</div>
         </header>
         <pre class="signature"><code>const MK_MBUTTON = 0x0010</code></pre>
         
-        <div class="description"><p>Mask for mouse callbacks (on_mouse_*)</p></div>
+        <div class="description"><p>Mask for mouse callbacks (<b>on_mouse_*</b>)</p></div>
         
         
         
@@ -3623,11 +4055,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#MK_RBUTTON">MK_RBUTTON</a></h2>
             </div>
-            <div class="source-location">Flags.js:345</div>
+            <div class="source-location">Flags.js:346</div>
         </header>
         <pre class="signature"><code>const MK_RBUTTON = 0x0002</code></pre>
         
-        <div class="description"><p>Mask for mouse callbacks (on_mouse_*)</p></div>
+        <div class="description"><p>Mask for mouse callbacks (<b>on_mouse_*</b>)</p></div>
         
         
         
@@ -3649,11 +4081,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#MK_SHIFT">MK_SHIFT</a></h2>
             </div>
-            <div class="source-location">Flags.js:351</div>
+            <div class="source-location">Flags.js:352</div>
         </header>
         <pre class="signature"><code>const MK_SHIFT = 0x0004</code></pre>
         
-        <div class="description"><p>Mask for mouse callbacks (on_mouse_*)</p></div>
+        <div class="description"><p>Mask for mouse callbacks (<b>on_mouse_*</b>)</p></div>
         
         
         
@@ -3675,11 +4107,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#MK_XBUTTON1">MK_XBUTTON1</a></h2>
             </div>
-            <div class="source-location">Flags.js:369</div>
+            <div class="source-location">Flags.js:370</div>
         </header>
         <pre class="signature"><code>const MK_XBUTTON1 = 0x0020</code></pre>
         
-        <div class="description"><p>Mask for mouse callbacks (on_mouse_*)</p></div>
+        <div class="description"><p>Mask for mouse callbacks (<b>on_mouse_*</b>)</p></div>
         
         
         
@@ -3701,11 +4133,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#MK_XBUTTON2">MK_XBUTTON2</a></h2>
             </div>
-            <div class="source-location">Flags.js:375</div>
+            <div class="source-location">Flags.js:376</div>
         </header>
         <pre class="signature"><code>const MK_XBUTTON2 = 0x0040</code></pre>
         
-        <div class="description"><p>Mask for mouse callbacks (on_mouse_*)</p></div>
+        <div class="description"><p>Mask for mouse callbacks (<b>on_mouse_*</b>)</p></div>
         
         
         
@@ -3727,11 +4159,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#TPM_BOTTOMALIGN">TPM_BOTTOMALIGN</a></h2>
             </div>
-            <div class="source-location">Flags.js:275</div>
+            <div class="source-location">Flags.js:276</div>
         </header>
         <pre class="signature"><code>const TPM_BOTTOMALIGN = 0x0020</code></pre>
         
-        <div class="description"><p>Used in <a href="MenuObject.html#TrackPopupMenu">TrackPopupMenu</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx</a></p></div>
+        <div class="description"><p>Used in <a href="MenuObject.html#TrackPopupMenu">MenuObject.TrackPopupMenu</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx</a></p></div>
         
         
         
@@ -3753,11 +4185,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#TPM_CENTERALIGN">TPM_CENTERALIGN</a></h2>
             </div>
-            <div class="source-location">Flags.js:247</div>
+            <div class="source-location">Flags.js:248</div>
         </header>
         <pre class="signature"><code>const TPM_CENTERALIGN = 0x0004</code></pre>
         
-        <div class="description"><p>Used in <a href="MenuObject.html#TrackPopupMenu">TrackPopupMenu</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx</a></p></div>
+        <div class="description"><p>Used in <a href="MenuObject.html#TrackPopupMenu">MenuObject.TrackPopupMenu</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx</a></p></div>
         
         
         
@@ -3779,11 +4211,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#TPM_HORIZONTAL">TPM_HORIZONTAL</a></h2>
             </div>
-            <div class="source-location">Flags.js:282</div>
+            <div class="source-location">Flags.js:283</div>
         </header>
         <pre class="signature"><code>const TPM_HORIZONTAL = 0x0000</code></pre>
         
-        <div class="description"><p>Used in <a href="MenuObject.html#TrackPopupMenu">TrackPopupMenu</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx</a></p></div>
+        <div class="description"><p>Used in <a href="MenuObject.html#TrackPopupMenu">MenuObject.TrackPopupMenu</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx</a></p></div>
         
         
         
@@ -3805,11 +4237,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#TPM_HORNEGANIMATION">TPM_HORNEGANIMATION</a></h2>
             </div>
-            <div class="source-location">Flags.js:306</div>
+            <div class="source-location">Flags.js:307</div>
         </header>
         <pre class="signature"><code>const TPM_HORNEGANIMATION = 0x0800</code></pre>
         
-        <div class="description"><p>Animations Used in <a href="MenuObject.html#TrackPopupMenu">TrackPopupMenu</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx</a></p></div>
+        <div class="description"><p>Animations Used in <a href="MenuObject.html#TrackPopupMenu">MenuObject.TrackPopupMenu</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx</a></p></div>
         
         
         
@@ -3831,11 +4263,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#TPM_HORPOSANIMATION">TPM_HORPOSANIMATION</a></h2>
             </div>
-            <div class="source-location">Flags.js:298</div>
+            <div class="source-location">Flags.js:299</div>
         </header>
         <pre class="signature"><code>const TPM_HORPOSANIMATION = 0x0400</code></pre>
         
-        <div class="description"><p>Animations Used in <a href="MenuObject.html#TrackPopupMenu">TrackPopupMenu</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx</a></p></div>
+        <div class="description"><p>Animations Used in <a href="MenuObject.html#TrackPopupMenu">MenuObject.TrackPopupMenu</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx</a></p></div>
         
         
         
@@ -3857,11 +4289,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#TPM_LEFTALIGN">TPM_LEFTALIGN</a></h2>
             </div>
-            <div class="source-location">Flags.js:240</div>
+            <div class="source-location">Flags.js:241</div>
         </header>
         <pre class="signature"><code>const TPM_LEFTALIGN = 0x0000</code></pre>
         
-        <div class="description"><p>Used in <a href="MenuObject.html#TrackPopupMenu">TrackPopupMenu</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx</a></p></div>
+        <div class="description"><p>Used in <a href="MenuObject.html#TrackPopupMenu">MenuObject.TrackPopupMenu</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx</a></p></div>
         
         
         
@@ -3883,11 +4315,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#TPM_NOANIMATION">TPM_NOANIMATION</a></h2>
             </div>
-            <div class="source-location">Flags.js:330</div>
+            <div class="source-location">Flags.js:331</div>
         </header>
         <pre class="signature"><code>const TPM_NOANIMATION = 0x4000</code></pre>
         
-        <div class="description"><p>Animations Used in <a href="MenuObject.html#TrackPopupMenu">TrackPopupMenu</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx</a></p></div>
+        <div class="description"><p>Animations Used in <a href="MenuObject.html#TrackPopupMenu">MenuObject.TrackPopupMenu</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx</a></p></div>
         
         
         
@@ -3909,11 +4341,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#TPM_RIGHTALIGN">TPM_RIGHTALIGN</a></h2>
             </div>
-            <div class="source-location">Flags.js:254</div>
+            <div class="source-location">Flags.js:255</div>
         </header>
         <pre class="signature"><code>const TPM_RIGHTALIGN = 0x0008</code></pre>
         
-        <div class="description"><p>Used in <a href="MenuObject.html#TrackPopupMenu">TrackPopupMenu</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx</a></p></div>
+        <div class="description"><p>Used in <a href="MenuObject.html#TrackPopupMenu">MenuObject.TrackPopupMenu</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx</a></p></div>
         
         
         
@@ -3935,11 +4367,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#TPM_TOPALIGN">TPM_TOPALIGN</a></h2>
             </div>
-            <div class="source-location">Flags.js:261</div>
+            <div class="source-location">Flags.js:262</div>
         </header>
         <pre class="signature"><code>const TPM_TOPALIGN = 0x0000</code></pre>
         
-        <div class="description"><p>Used in <a href="MenuObject.html#TrackPopupMenu">TrackPopupMenu</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx</a></p></div>
+        <div class="description"><p>Used in <a href="MenuObject.html#TrackPopupMenu">MenuObject.TrackPopupMenu</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx</a></p></div>
         
         
         
@@ -3961,11 +4393,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#TPM_VCENTERALIGN">TPM_VCENTERALIGN</a></h2>
             </div>
-            <div class="source-location">Flags.js:268</div>
+            <div class="source-location">Flags.js:269</div>
         </header>
         <pre class="signature"><code>const TPM_VCENTERALIGN = 0x0010</code></pre>
         
-        <div class="description"><p>Used in <a href="MenuObject.html#TrackPopupMenu">TrackPopupMenu</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx</a></p></div>
+        <div class="description"><p>Used in <a href="MenuObject.html#TrackPopupMenu">MenuObject.TrackPopupMenu</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx</a></p></div>
         
         
         
@@ -3987,11 +4419,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#TPM_VERNEGANIMATION">TPM_VERNEGANIMATION</a></h2>
             </div>
-            <div class="source-location">Flags.js:322</div>
+            <div class="source-location">Flags.js:323</div>
         </header>
         <pre class="signature"><code>const TPM_VERNEGANIMATION = 0x2000</code></pre>
         
-        <div class="description"><p>Animations Used in <a href="MenuObject.html#TrackPopupMenu">TrackPopupMenu</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx</a></p></div>
+        <div class="description"><p>Animations Used in <a href="MenuObject.html#TrackPopupMenu">MenuObject.TrackPopupMenu</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx</a></p></div>
         
         
         
@@ -4013,11 +4445,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#TPM_VERPOSANIMATION">TPM_VERPOSANIMATION</a></h2>
             </div>
-            <div class="source-location">Flags.js:314</div>
+            <div class="source-location">Flags.js:315</div>
         </header>
         <pre class="signature"><code>const TPM_VERPOSANIMATION = 0x1000</code></pre>
         
-        <div class="description"><p>Animations Used in <a href="MenuObject.html#TrackPopupMenu">TrackPopupMenu</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx</a></p></div>
+        <div class="description"><p>Animations Used in <a href="MenuObject.html#TrackPopupMenu">MenuObject.TrackPopupMenu</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx</a></p></div>
         
         
         
@@ -4039,11 +4471,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#TPM_VERTICAL">TPM_VERTICAL</a></h2>
             </div>
-            <div class="source-location">Flags.js:289</div>
+            <div class="source-location">Flags.js:290</div>
         </header>
         <pre class="signature"><code>const TPM_VERTICAL = 0x0040</code></pre>
         
-        <div class="description"><p>Used in <a href="MenuObject.html#TrackPopupMenu">TrackPopupMenu</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx</a><br> NOTE: Vert alignment matters more</p></div>
+        <div class="description"><p>Used in <a href="MenuObject.html#TrackPopupMenu">MenuObject.TrackPopupMenu</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/ms648002(VS.85).aspx</a><br> NOTE: Vert alignment matters more</p></div>
         
         
         
@@ -4065,11 +4497,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#TTDT_AUTOMATIC">TTDT_AUTOMATIC</a></h2>
             </div>
-            <div class="source-location">Flags.js:803</div>
+            <div class="source-location">Flags.js:804</div>
         </header>
         <pre class="signature"><code>const TTDT_AUTOMATIC = 0</code></pre>
         
-        <div class="description"><p>Used in <a href="FbTooltip.html#GetDelayTime">GetDelayTime</a> and <a href="FbTooltip.html#SetDelayTime">SetDelayTime</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/bb760404(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/bb760404(VS.85).aspx</a></p></div>
+        <div class="description"><p>Used in <a href="FbTooltip.html#GetDelayTime">FbTooltip.GetDelayTime</a> and <a href="FbTooltip.html#SetDelayTime">FbTooltip.SetDelayTime</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/bb760404(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/bb760404(VS.85).aspx</a></p></div>
         
         
         
@@ -4091,11 +4523,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#TTDT_AUTOPOP">TTDT_AUTOPOP</a></h2>
             </div>
-            <div class="source-location">Flags.js:817</div>
+            <div class="source-location">Flags.js:818</div>
         </header>
         <pre class="signature"><code>const TTDT_AUTOPOP = 2</code></pre>
         
-        <div class="description"><p>Used in <a href="FbTooltip.html#GetDelayTime">GetDelayTime</a> and <a href="FbTooltip.html#SetDelayTime">SetDelayTime</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/bb760404(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/bb760404(VS.85).aspx</a></p></div>
+        <div class="description"><p>Used in <a href="FbTooltip.html#GetDelayTime">FbTooltip.GetDelayTime</a> and <a href="FbTooltip.html#SetDelayTime">FbTooltip.SetDelayTime</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/bb760404(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/bb760404(VS.85).aspx</a></p></div>
         
         
         
@@ -4117,11 +4549,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#TTDT_INITIAL">TTDT_INITIAL</a></h2>
             </div>
-            <div class="source-location">Flags.js:824</div>
+            <div class="source-location">Flags.js:825</div>
         </header>
         <pre class="signature"><code>const TTDT_INITIAL = 3</code></pre>
         
-        <div class="description"><p>Used in <a href="FbTooltip.html#GetDelayTime">GetDelayTime</a> and <a href="FbTooltip.html#SetDelayTime">SetDelayTime</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/bb760404(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/bb760404(VS.85).aspx</a></p></div>
+        <div class="description"><p>Used in <a href="FbTooltip.html#GetDelayTime">FbTooltip.GetDelayTime</a> and <a href="FbTooltip.html#SetDelayTime">FbTooltip.SetDelayTime</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/bb760404(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/bb760404(VS.85).aspx</a></p></div>
         
         
         
@@ -4143,11 +4575,11 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#TTDT_RESHOW">TTDT_RESHOW</a></h2>
             </div>
-            <div class="source-location">Flags.js:810</div>
+            <div class="source-location">Flags.js:811</div>
         </header>
         <pre class="signature"><code>const TTDT_RESHOW = 1</code></pre>
         
-        <div class="description"><p>Used in <a href="FbTooltip.html#GetDelayTime">GetDelayTime</a> and <a href="FbTooltip.html#SetDelayTime">SetDelayTime</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/bb760404(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/bb760404(VS.85).aspx</a></p></div>
+        <div class="description"><p>Used in <a href="FbTooltip.html#GetDelayTime">FbTooltip.GetDelayTime</a> and <a href="FbTooltip.html#SetDelayTime">FbTooltip.SetDelayTime</a><br> For more information, see: <a href="http://msdn.microsoft.com/en-us/library/bb760404(VS.85).aspx" target="_blank" rel="noreferrer">http://msdn.microsoft.com/en-us/library/bb760404(VS.85).aspx</a></p></div>
         
         
         
@@ -4169,7 +4601,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#VK_ALT">VK_ALT</a></h2>
             </div>
-            <div class="source-location">Flags.js:711</div>
+            <div class="source-location">Flags.js:712</div>
         </header>
         <pre class="signature"><code>const VK_ALT = 0x12</code></pre>
         
@@ -4195,7 +4627,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#VK_BACK">VK_BACK</a></h2>
             </div>
-            <div class="source-location">Flags.js:676</div>
+            <div class="source-location">Flags.js:677</div>
         </header>
         <pre class="signature"><code>const VK_BACK = 0x08</code></pre>
         
@@ -4221,7 +4653,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#VK_CONTROL">VK_CONTROL</a></h2>
             </div>
-            <div class="source-location">Flags.js:704</div>
+            <div class="source-location">Flags.js:705</div>
         </header>
         <pre class="signature"><code>const VK_CONTROL = 0x11</code></pre>
         
@@ -4247,7 +4679,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#VK_DELETE">VK_DELETE</a></h2>
             </div>
-            <div class="source-location">Flags.js:788</div>
+            <div class="source-location">Flags.js:789</div>
         </header>
         <pre class="signature"><code>const VK_DELETE = 0x2E</code></pre>
         
@@ -4273,7 +4705,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#VK_DOWN">VK_DOWN</a></h2>
             </div>
-            <div class="source-location">Flags.js:774</div>
+            <div class="source-location">Flags.js:775</div>
         </header>
         <pre class="signature"><code>const VK_DOWN = 0x28</code></pre>
         
@@ -4299,7 +4731,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#VK_END">VK_END</a></h2>
             </div>
-            <div class="source-location">Flags.js:739</div>
+            <div class="source-location">Flags.js:740</div>
         </header>
         <pre class="signature"><code>const VK_END = 0x23</code></pre>
         
@@ -4325,7 +4757,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#VK_ESCAPE">VK_ESCAPE</a></h2>
             </div>
-            <div class="source-location">Flags.js:718</div>
+            <div class="source-location">Flags.js:719</div>
         </header>
         <pre class="signature"><code>const VK_ESCAPE = 0x1B</code></pre>
         
@@ -4351,7 +4783,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#VK_HOME">VK_HOME</a></h2>
             </div>
-            <div class="source-location">Flags.js:746</div>
+            <div class="source-location">Flags.js:747</div>
         </header>
         <pre class="signature"><code>const VK_HOME = 0x24</code></pre>
         
@@ -4377,7 +4809,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#VK_INSERT">VK_INSERT</a></h2>
             </div>
-            <div class="source-location">Flags.js:781</div>
+            <div class="source-location">Flags.js:782</div>
         </header>
         <pre class="signature"><code>const VK_INSERT = 0x2D</code></pre>
         
@@ -4403,7 +4835,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#VK_LEFT">VK_LEFT</a></h2>
             </div>
-            <div class="source-location">Flags.js:753</div>
+            <div class="source-location">Flags.js:754</div>
         </header>
         <pre class="signature"><code>const VK_LEFT = 0x25</code></pre>
         
@@ -4429,7 +4861,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#VK_PGDN">VK_PGDN</a></h2>
             </div>
-            <div class="source-location">Flags.js:732</div>
+            <div class="source-location">Flags.js:733</div>
         </header>
         <pre class="signature"><code>const VK_PGDN = 0x22</code></pre>
         
@@ -4455,7 +4887,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#VK_PGUP">VK_PGUP</a></h2>
             </div>
-            <div class="source-location">Flags.js:725</div>
+            <div class="source-location">Flags.js:726</div>
         </header>
         <pre class="signature"><code>const VK_PGUP = 0x21</code></pre>
         
@@ -4481,7 +4913,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#VK_RETURN">VK_RETURN</a></h2>
             </div>
-            <div class="source-location">Flags.js:690</div>
+            <div class="source-location">Flags.js:691</div>
         </header>
         <pre class="signature"><code>const VK_RETURN = 0x0D</code></pre>
         
@@ -4507,7 +4939,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#VK_RIGHT">VK_RIGHT</a></h2>
             </div>
-            <div class="source-location">Flags.js:767</div>
+            <div class="source-location">Flags.js:768</div>
         </header>
         <pre class="signature"><code>const VK_RIGHT = 0x27</code></pre>
         
@@ -4533,7 +4965,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#VK_SHIFT">VK_SHIFT</a></h2>
             </div>
-            <div class="source-location">Flags.js:697</div>
+            <div class="source-location">Flags.js:698</div>
         </header>
         <pre class="signature"><code>const VK_SHIFT = 0x10</code></pre>
         
@@ -4559,7 +4991,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#VK_SPACEBAR">VK_SPACEBAR</a></h2>
             </div>
-            <div class="source-location">Flags.js:795</div>
+            <div class="source-location">Flags.js:796</div>
         </header>
         <pre class="signature"><code>const VK_SPACEBAR = 0x20</code></pre>
         
@@ -4585,7 +5017,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#VK_TAB">VK_TAB</a></h2>
             </div>
-            <div class="source-location">Flags.js:683</div>
+            <div class="source-location">Flags.js:684</div>
         </header>
         <pre class="signature"><code>const VK_TAB = 0x09</code></pre>
         
@@ -4611,7 +5043,7 @@
                 <div class="eyebrow"><span class="kind kind-constant">constant</span></div>
                 <h2><a class="anchor" href="#VK_UP">VK_UP</a></h2>
             </div>
-            <div class="source-location">Flags.js:760</div>
+            <div class="source-location">Flags.js:761</div>
         </header>
         <pre class="signature"><code>const VK_UP = 0x26</code></pre>
         
@@ -4629,7 +5061,7 @@
         
         
         
-    </article></main>
-    <script src="assets/search-data.js"></script><script src="assets/app.js"></script>
+    </article><footer class="page-footer"><a href="index.html">JSplitter API</a><a href="#top">Back to top ↑</a></footer></main>
+    <script src="assets/app.js"></script>
 </body>
 </html>

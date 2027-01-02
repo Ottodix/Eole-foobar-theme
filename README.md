@@ -1,7 +1,7 @@
-# Eole Foobar theme - x64 HiDPI version
+# Eole Foobar theme - HiDPI version
 
 This is a community-maintained skin for the [foobar2000](https://www.foobar2000.org) audio player. 
-This theme requires Foobar2000 64-bit, version 2.26 or newer.
+This theme requires foobar2000 2.26 or newer; both 32-bit and 64-bit builds are supported.
 Follow the [instructions below](https://github.com/Ottodix/Eole-foobar-theme#installation) to install it properly.
 
 ## Contribute to the theme
@@ -17,7 +17,9 @@ Just open an issue ticket, share the code, or create a pull request.
 
 0. Close foobar.
 
-1. Download this [github repository](https://github.com/Ottodix/Eole-foobar-theme/zipball/master/) and copy each folder into your foobar profile directory (`user-components-x64`, `themes`, and `milkdrop2`).
+1. Download this [github repository](https://github.com/Ottodix/Eole-foobar-theme/zipball/master/) and copy the matching folders into your foobar profile directory (`themes` and `milkdrop2`, plus the component folder for your architecture):
+   - 64-bit foobar2000: `user-components-x64`
+   - 32-bit foobar2000: `user-components`
    - STANDARD foobar2000 installation: your foobar profile directory is in here: `%AppData%\foobar2000` or `%AppData%\foobar2000-v2`
    - PORTABLE foobar2000 installation: your foobar profile directory is in a folder named "`profile`" inside your installation directory.
 

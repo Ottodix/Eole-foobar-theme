@@ -1,5 +1,4 @@
 ﻿'use strict';
-//29/10/24
 
 window.DefineScript('Last.fm Similar Artists + User Charts + Recent Tracks', {author:'marc2003 & regorxxx'});
 include(fb.ComponentPath + 'samples\\complete\\js\\lodash.min.js');
@@ -8,15 +7,12 @@ include(fb.ComponentPath + 'samples\\complete\\js\\panel.js');
 include(fb.ComponentPath + 'samples\\complete\\js\\list.js');
 include(fb.ComponentPath + 'samples\\complete\\js\\lastfm.js');
 
+// All views use the Last.fm API. Enter your own valid key in the context menu.
 let panel = new _panel();
 let lastfm = new _lastfm();
 let list = new _list('lastfm_info', LM, TM, 0, 0);
 
 panel.item_focus_change();
-
-function on_http_request_done(task_id, success, response_text) {
-	list.http_request_done(task_id, success, response_text);
-}
 
 function on_notify_data(name, data) {
 	lastfm.notify_data(name, data);

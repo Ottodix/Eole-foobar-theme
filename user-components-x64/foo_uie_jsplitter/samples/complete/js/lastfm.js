@@ -1,5 +1,4 @@
 ﻿'use strict';
-//29/10/24
 
 function _lastfm() {
 	this.notify_data = (name, data) => {
@@ -27,7 +26,7 @@ function _lastfm() {
 	}
 
 	this.get_base_url = () => {
-		return 'http://ws.audioscrobbler.com/2.0/?format=json&api_key=' + this.api_key.value;
+		return 'https://ws.audioscrobbler.com/2.0/?format=json&api_key=' + encodeURIComponent(this.api_key.value.trim());
 	}
 
 	this.read_ini = (k) => {
@@ -59,5 +58,4 @@ function _lastfm() {
 	this.api_key = new _p('2K3.LASTFM.APIKEY', '');
 	this.username = this.read_ini('username');
 	this.sk = this.read_ini('sk');
-	this.ua = 'jsplitter_lastfm';
 }

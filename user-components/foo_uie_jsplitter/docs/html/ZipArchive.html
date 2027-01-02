@@ -1,0 +1,1196 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>ZipArchive — JSplitter API</title>
+    <script>try { var mode = localStorage.getItem('jsplitter-docgen-theme'); if (mode === 'dark' || mode === 'light') document.documentElement.dataset.theme = mode; } catch (_) {}</script>
+    <link rel="stylesheet" href="assets/style.css">
+    <script defer src="assets/search-data.js"></script>
+    <script src="assets/sidebar.js"></script>
+    <noscript><style>.search-box { display: none; }</style></noscript>
+</head>
+<body id="top">
+    <aside class="sidebar">
+        <div class="brand-row">
+            <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#08776f"/><path d="M7 14v4m4.5-9v14M16 6v20m4.5-15v10M25 14v4" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>JSplitter <span>API</span></a>
+            <button class="theme" type="button" hidden aria-label="Change color theme"></button>
+            <button class="menu-toggle" type="button" hidden aria-label="Navigation" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h16M2 10h16M2 16h16"/></svg></button>
+        </div>
+        <div class="search-box">
+            <svg class="search-icon" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5"/></svg>
+            <input id="doc-search" type="search" placeholder="Search API" aria-label="Search API" aria-controls="search-results" autocomplete="off" spellcheck="false"><kbd hidden>/</kbd>
+            <div id="search-results" class="search-results" hidden></div>
+        </div>
+        <nav class="nav-groups" aria-label="API navigation">
+            <div class="nav-page-tree" data-nav-root="__globals__">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Globals members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="globals.html">Globals</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div>
+            <div class="nav-group"><div class="nav-title">Namespaces</div><div class="nav-page-tree" data-nav-root="console">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle console members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="console.html">console</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="d2d">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle d2d members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="d2d.html">d2d</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="fb">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle fb members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="fb.html">fb</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="gdi">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle gdi members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="gdi.html">gdi</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="http">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle http members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="http.html">http</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="performance">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle performance members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="performance.html">performance</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="plman">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle plman members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="plman.html">plman</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="utils">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle utils members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="utils.html">utils</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="vis">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle vis members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="vis.html">vis</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="window">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle window members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="window.html">window</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="zip">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle zip members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="zip.html">zip</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div></div><div class="nav-group"><div class="nav-title">Classes</div><div class="nav-page-tree" data-nav-root="ActiveXObject">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ActiveXObject members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ActiveXObject.html">ActiveXObject</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BinaryReader">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle BinaryReader members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="BinaryReader.html">BinaryReader</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BinaryWriter">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle BinaryWriter members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="BinaryWriter.html">BinaryWriter</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BroadcastChannel">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle BroadcastChannel members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="BroadcastChannel.html">BroadcastChannel</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ButtonObject">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ButtonObject members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ButtonObject.html">ButtonObject</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ContextMenuManager">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ContextMenuManager members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ContextMenuManager.html">ContextMenuManager</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DBitmap">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DBitmap members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DBitmap.html">D2DBitmap</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DBrush">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DBrush members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DBrush.html">D2DBrush</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DCompileInfo">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DCompileInfo members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DCompileInfo.html">D2DCompileInfo</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DEffect">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DEffect members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DEffect.html">D2DEffect</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DFont">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DFont members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DFont.html">D2DFont</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DGraphics">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DGraphics members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DGraphics.html">D2DGraphics</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DStrokeStyle">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DStrokeStyle members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DStrokeStyle.html">D2DStrokeStyle</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DTextLayout">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DTextLayout members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DTextLayout.html">D2DTextLayout</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="DriveInfo">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle DriveInfo members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="DriveInfo.html">DriveInfo</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="DropTargetAction">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle DropTargetAction members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="DropTargetAction.html">DropTargetAction</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Enumerator">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Enumerator members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="Enumerator.html">Enumerator</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ErrorEvent">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ErrorEvent members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ErrorEvent.html">ErrorEvent</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Event">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Event members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="Event.html">Event</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="EventTarget">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle EventTarget members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="EventTarget.html">EventTarget</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbAudioChunk">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbAudioChunk members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbAudioChunk.html">FbAudioChunk</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbFileInfo">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbFileInfo members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbFileInfo.html">FbFileInfo</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbMetadbHandle">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbMetadbHandle members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbMetadbHandle.html">FbMetadbHandle</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbMetadbHandleList">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbMetadbHandleList members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbMetadbHandleList.html">FbMetadbHandleList</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlaybackQueueItem">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbPlaybackQueueItem members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbPlaybackQueueItem.html">FbPlaybackQueueItem</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlayingItemLocation">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbPlayingItemLocation members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbPlayingItemLocation.html">FbPlayingItemLocation</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlaylistRecycler">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbPlaylistRecycler members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbPlaylistRecycler.html">FbPlaylistRecycler</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbProfiler">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbProfiler members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbProfiler.html">FbProfiler</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbTitleFormat">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbTitleFormat members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbTitleFormat.html">FbTitleFormat</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbTooltip">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbTooltip members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbTooltip.html">FbTooltip</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbUiSelectionHolder">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbUiSelectionHolder members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbUiSelectionHolder.html">FbUiSelectionHolder</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbWindow">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbWindow members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbWindow.html">FbWindow</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiBitmap">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiBitmap members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiBitmap.html">GdiBitmap</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiBrush">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiBrush members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiBrush.html">GdiBrush</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiFont">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiFont members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiFont.html">GdiFont</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiGraphics">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiGraphics members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiGraphics.html">GdiGraphics</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiRawBitmap">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiRawBitmap members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiRawBitmap.html">GdiRawBitmap</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HtmlDocument">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle HtmlDocument members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="HtmlDocument.html">HtmlDocument</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HtmlNode">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle HtmlNode members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="HtmlNode.html">HtmlNode</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HttpTask">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle HttpTask members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="HttpTask.html">HttpTask</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MainMenuManager">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle MainMenuManager members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="MainMenuManager.html">MainMenuManager</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MenuObject">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle MenuObject members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="MenuObject.html">MenuObject</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MessageEvent">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle MessageEvent members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="MessageEvent.html">MessageEvent</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PanelObject">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle PanelObject members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="PanelObject.html">PanelObject</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PerformanceObserver">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle PerformanceObserver members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="PerformanceObserver.html">PerformanceObserver</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PerformanceObserverEntryList">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle PerformanceObserverEntryList members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="PerformanceObserverEntryList.html">PerformanceObserverEntryList</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PromiseRejectionEvent">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle PromiseRejectionEvent members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="PromiseRejectionEvent.html">PromiseRejectionEvent</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="RunResult">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle RunResult members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="RunResult.html">RunResult</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ScriptDialog">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ScriptDialog members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ScriptDialog.html">ScriptDialog</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="SQLiteDatabase">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle SQLiteDatabase members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="SQLiteDatabase.html">SQLiteDatabase</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="SQLiteStatement">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle SQLiteStatement members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="SQLiteStatement.html">SQLiteStatement</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="TextReader">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle TextReader members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="TextReader.html">TextReader</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="TextWriter">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle TextWriter members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="TextWriter.html">TextWriter</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ThemeManager">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ThemeManager members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ThemeManager.html">ThemeManager</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Visualization">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Visualization members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="Visualization.html">Visualization</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Worker">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Worker members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="Worker.html">Worker</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="WorkerGlobalScope">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle WorkerGlobalScope members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="WorkerGlobalScope.html">WorkerGlobalScope</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ZipArchive">
+        <div class="nav-page-row active">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ZipArchive members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link active" href="ZipArchive.html">ZipArchive</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ZipTask">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ZipTask members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ZipTask.html">ZipTask</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div></div><div class="nav-group"><div class="nav-title">Modules</div><div class="nav-page-tree" data-nav-root="module:Callbacks">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Callbacks members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Callbacks.html">Callbacks</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Codepages">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Codepages members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Codepages.html">Codepages</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Effects">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Effects members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Effects.html">Effects</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><a class="nav-link" href="module-ESModules.html">ESModules</a><div class="nav-page-tree" data-nav-root="module:Flags">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Flags members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Flags.html">Flags</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Helpers">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Helpers members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Helpers.html">Helpers</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Matrix">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Matrix members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Matrix.html">Matrix</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><a class="nav-link" href="module-TitleFormatting.html">TitleFormatting</a><a class="nav-link" href="module-Visualizations.html">Visualizations</a><a class="nav-link" href="module-WebAssembly.html">WebAssembly</a></div>
+            <div class="nav-group"><div class="nav-title">Tools</div><a class="nav-link " href="audit.html">Documentation audit</a></div>
+        </nav></aside>
+    <main class="content">
+        <div class="page-top"><a href="index.html">Documentation</a><span>/</span><b>ZipArchive</b></div>
+        
+    <article class="api-item" id="ZipArchive" data-kind="class" data-name="ziparchive">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-class">class</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#ZipArchive">ZipArchive</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/zip.js:1</div>
+        </header>
+        
+        
+        <div class="description"><p>Created by <a href="zip.html#Create">zip.Create</a> or <a href="zip.html#Open">zip.Open</a>. Editing methods return the same archive for method chaining. Edits are queued in call order. <a href="ZipArchive.html#Count">Count</a>, <a href="ZipArchive.html#GetEntry">GetEntry</a>, <a href="ZipArchive.html#GetEntries">GetEntries</a>, reads, tests and extraction use the last saved contents until <a href="ZipArchive.html#SaveAsync">SaveAsync</a> succeeds. Each successful save replaces that snapshot and clears the queue.</p>
+<p>Only one task can run per archive. Wait for <a href="ZipTask.html#Result">ZipTask.Result</a> before editing, closing or starting another task. Examples below use <b>archive</b> for an open archive and <b>await</b> inside an async function.</p>
+<h3 id="entry-patterns">Entry patterns <a class="section-permalink" href="#entry-patterns" title="Copy section link" aria-label="Copy link to Entry patterns"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<p><a href="ZipArchive.html#GetEntries">GetEntries</a>, <a href="ZipArchive.html#Remove">Remove</a> and <a href="ZipArchive.html#ExtractAsync">ExtractAsync</a> match the entire path from the archive root. Matching is case-sensitive, so <b>*.txt</b> skips <b>README.TXT</b>. Both slash styles work. The JavaScript strings <b>'docs/**&#47;*.txt'</b> and <b>'docs\\**\\*.txt'</b> select the same files. Absolute paths and <b>..</b> are rejected.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Pattern</th><th>What it selects</th><th>Matching paths</th></tr></thead>
+<tbody>
+<tr><td><b>*.txt</b></td><td>Text files at the root. <b>*</b> matches zero or more characters within one name.</td><td><b>readme.txt</b></td></tr>
+<tr><td><b>docs/*.txt</b></td><td>Text files directly inside <b>docs</b>.</td><td><b>docs/a.txt</b>, <b>docs/notes.txt</b></td></tr>
+<tr><td><b>docs/?.txt</b></td><td>Exactly one Unicode character before <b>.txt</b>.</td><td><b>docs/a.txt</b>, <b>docs/Я.txt</b></td></tr>
+<tr><td><b>docs/**&#47;*.txt</b></td><td>Text files anywhere under <b>docs</b>. Only a standalone <b>**</b> path component spans zero or more directory levels.</td><td><b>docs/a.txt</b>, <b>docs/en/a.txt</b></td></tr>
+<tr><td><b>**&#47;cover.jpg</b></td><td>Files named <b>cover.jpg</b> at any depth, including the root.</td><td><b>cover.jpg</b>, <b>art/front/cover.jpg</b></td></tr>
+<tr><td><b>docs/</b></td><td>The directory entry, if present, and its entire subtree.</td><td><b>docs/</b>, <b>docs/en/</b>, <b>docs/en/logo.png</b></td></tr>
+<tr><td><b>**</b></td><td>Every entry, including explicit directories.</td><td><b>readme.txt</b>, <b>docs/</b>, <b>docs/en/a.txt</b></td></tr>
+</tbody>
+</table></div>
+<p>Pass a nonempty array to match any of its patterns. Overlapping patterns select each entry once. For example, <b>['docs/', 'docs/*.txt']</b> selects <b>docs/a.txt</b> once. Distinct entries with the same path keep their own indices.</p>
+<p>Use an exact path or a saved index for <a href="ZipArchive.html#GetEntry">GetEntry</a>, <a href="ZipArchive.html#ReadText">ReadText</a>, <a href="ZipArchive.html#ReadBinary">ReadBinary</a> and <a href="ZipArchive.html#Rename">Rename</a>.</p></div>
+        
+        
+        
+        
+        
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code><span class="tok-keyword">async</span> <span class="tok-keyword">function</span> example() {
+    <span class="tok-keyword">const</span> archive = zip.Create().Add(<span class="tok-string">&#39;docs/a.txt&#39;</span>, <span class="tok-string">&#39;Hello&#39;</span>).Add(<span class="tok-string">&#39;docs/en/b.txt&#39;</span>, <span class="tok-string">&#39;Hi&#39;</span>);
+    <span class="tok-keyword">await</span> archive.SaveAsync().Result;
+    console.log(archive.GetEntries(<span class="tok-string">&#39;docs/*.txt&#39;</span>).length); <span class="tok-comment">// 1</span>
+    console.log(archive.GetEntries(<span class="tok-string">&#39;docs/&#39;</span>).length);      <span class="tok-comment">// 2</span>
+    archive.Close();
+}</code></pre>
+        </section>
+        
+        
+    </article>
+        
+    <article class="api-item" id="Comment" data-kind="property" data-name="comment">
+        <header class="api-item-header" id="group-properties">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#Comment">Comment</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/zip.js:61</div>
+        </header>
+        <pre class="signature"><code>Comment: string = &#39;&#39;</code></pre>
+        
+        <div class="description"><p>Archive comment, including any pending edit. Up to 65,535 UTF-8 bytes.</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="Count" data-kind="property" data-name="count">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag">readonly</span></div>
+                <h2><a class="anchor" href="#Count">Count</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/zip.js:54</div>
+        </header>
+        <pre class="signature"><code>Count: number = 0</code></pre>
+        
+        <div class="description"><p>Saved entries, including explicit directory entries.</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="IsBusy" data-kind="property" data-name="isbusy">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag">readonly</span></div>
+                <h2><a class="anchor" href="#IsBusy">IsBusy</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/zip.js:67</div>
+        </header>
+        <pre class="signature"><code>IsBusy: boolean = false</code></pre>
+        
+        <div class="description"></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="IsClosed" data-kind="property" data-name="isclosed">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag">readonly</span></div>
+                <h2><a class="anchor" href="#IsClosed">IsClosed</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/zip.js:80</div>
+        </header>
+        <pre class="signature"><code>IsClosed: boolean = false</code></pre>
+        
+        <div class="description"></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="IsModified" data-kind="property" data-name="ismodified">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag">readonly</span></div>
+                <h2><a class="anchor" href="#IsModified">IsModified</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/zip.js:73</div>
+        </header>
+        <pre class="signature"><code>IsModified: boolean = false</code></pre>
+        
+        <div class="description"><p>True if operations are queued or the comment changed.</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="Path" data-kind="property" data-name="path">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag">readonly</span></div>
+                <h2><a class="anchor" href="#Path">Path</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/zip.js:47</div>
+        </header>
+        <pre class="signature"><code>Path: ?string = null</code></pre>
+        
+        <div class="description"><p>Current filesystem path, or null for an in-memory archive.</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="Add" data-kind="method" data-name="add">
+        <header class="api-item-header" id="group-methods">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability chainable" title="Returns the same instance for method chaining.">CHAINABLE</span></div>
+                <h2><a class="anchor" href="#Add">Add</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/zip.js:137</div>
+        </header>
+        <pre class="signature"><code>Add(path, data, options)</code></pre>
+        
+        <div class="description"><p>Queues data from memory. Strings are encoded and binary data is copied when you call this method. Use <a href="ZipArchive.html#AddFile">AddFile</a> to read a file from disk.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>path</code></td><td><code>string</code></td><td><p>Relative path inside the archive. End it with a slash to add a directory.</p></td></tr><tr><td><code>data = undefined</code><span class="mini-flag">optional</span></td><td><code>(string|<wbr>Uint8Array)</code></td><td><p>Required for files. Use an empty string for a zero-byte file. Omit <b>data</b> for a directory.</p></td></tr><tr><td><code>options = undefined</code><span class="mini-flag">optional</span></td><td><code><a class="type-link" href="globals.html#ZipAddOptions">ZipAddOptions</a></code></td><td><p>Entry settings. <a href="globals.html#ZipAddOptions.Codepage">Codepage</a> and <a href="globals.html#WriteBOM">WriteBOM</a> apply only to strings.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="ZipArchive.html#ZipArchive">ZipArchive</a></code> — <p>The same instance for method chaining.</p></div>
+        </section>
+        
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code>archive.Add(<span class="tok-string">&#39;readme.txt&#39;</span>, <span class="tok-string">&#39;Hello&#39;</span>).Add(<span class="tok-string">&#39;empty/&#39;</span>);</code></pre>
+        </section>
+        
+        
+    </article>
+
+    <article class="api-item" id="AddFile" data-kind="method" data-name="addfile">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability chainable" title="Returns the same instance for method chaining.">CHAINABLE</span></div>
+                <h2><a class="anchor" href="#AddFile">AddFile</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/zip.js:151</div>
+        </header>
+        <pre class="signature"><code>AddFile(filename, path, options)</code></pre>
+        
+        <div class="description"><p>Queues a file from disk. <a href="ZipArchive.html#SaveAsync">SaveAsync</a> reads the file. You can pass <b>options</b> in place of <b>path</b>.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>filename</code></td><td><code>string</code></td><td><p>Source file on disk.</p></td></tr><tr><td><code>path = &quot;&quot;</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td><p>Relative path inside the archive. An empty string uses the source file name at the archive root.</p></td></tr><tr><td><code>options = undefined</code><span class="mini-flag">optional</span></td><td><code><a class="type-link" href="globals.html#ZipAddOptions">ZipAddOptions</a></code></td><td><p>Only <a href="globals.html#ZipAddOptions.Overwrite">Overwrite</a> and <a href="globals.html#ZipAddOptions.Level">Level</a> apply.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="ZipArchive.html#ZipArchive">ZipArchive</a></code> — <p>The same instance for method chaining.</p></div>
+        </section>
+        
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code>archive.AddFile(<span class="tok-string">&#39;D:\\Music\\cover.jpg&#39;</span>, <span class="tok-string">&#39;images/front.jpg&#39;</span>);</code></pre>
+        </section>
+        
+        
+    </article>
+
+    <article class="api-item" id="AddFolder" data-kind="method" data-name="addfolder">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability chainable" title="Returns the same instance for method chaining.">CHAINABLE</span></div>
+                <h2><a class="anchor" href="#AddFolder">AddFolder</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/zip.js:164</div>
+        </header>
+        <pre class="signature"><code>AddFolder(folder, path, options)</code></pre>
+        
+        <div class="description"><p>Queues the contents of a directory. <a href="ZipArchive.html#SaveAsync">SaveAsync</a> walks it recursively and skips links. The destination prefix is a literal path. To exclude files before compression, call <a href="ZipArchive.html#Remove">Remove</a> after adding the folder and include the prefix in your patterns. You can pass <b>options</b> in place of <b>path</b>.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>folder</code></td><td><code>string</code></td><td><p>Source directory on disk.</p></td></tr><tr><td><code>path = &quot;&quot;</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td><p>Destination prefix. An empty string places the contents at the archive root.</p></td></tr><tr><td><code>options = undefined</code><span class="mini-flag">optional</span></td><td><code><a class="type-link" href="globals.html#ZipAddOptions">ZipAddOptions</a></code></td><td><p>Only <a href="globals.html#ZipAddOptions.Overwrite">Overwrite</a> and <a href="globals.html#ZipAddOptions.Level">Level</a> apply.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="ZipArchive.html#ZipArchive">ZipArchive</a></code> — <p>The same instance for method chaining.</p></div>
+        </section>
+        
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code>archive.AddFolder(<span class="tok-string">&#39;D:\\Music&#39;</span>, <span class="tok-string">&#39;music&#39;</span>)
+    .Remove([<span class="tok-string">&#39;music/cache/&#39;</span>, <span class="tok-string">&#39;music\\**\\*.tmp&#39;</span>]);</code></pre>
+        </section>
+        
+        
+    </article>
+
+    <article class="api-item" id="Close" data-kind="method" data-name="close">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#Close">Close</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/zip.js:268</div>
+        </header>
+        <pre class="signature"><code>Close()</code></pre>
+        
+        <div class="description"><p>Releases saved data and discards pending changes. Calling again is harmless.</p></div>
+        
+        
+        
+        
+        
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code>archive.Close();
+console.log(archive.IsClosed); <span class="tok-comment">// true</span></code></pre>
+        </section>
+        
+        
+    </article>
+
+    <article class="api-item" id="DiscardChanges" data-kind="method" data-name="discardchanges">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability chainable" title="Returns the same instance for method chaining.">CHAINABLE</span></div>
+                <h2><a class="anchor" href="#DiscardChanges">DiscardChanges</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/zip.js:212</div>
+        </header>
+        <pre class="signature"><code>DiscardChanges()</code></pre>
+        
+        <div class="description"><p>Clears queued edits and restores the saved comment.</p></div>
+        
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="ZipArchive.html#ZipArchive">ZipArchive</a></code> — <p>The same instance for method chaining.</p></div>
+        </section>
+        
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code>archive.Remove(<span class="tok-string">&#39;drafts/&#39;</span>);
+archive.DiscardChanges(); <span class="tok-comment">// Undo all pending edits</span></code></pre>
+        </section>
+        
+        
+    </article>
+
+    <article class="api-item" id="ExtractAsync" data-kind="method" data-name="extractasync">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#ExtractAsync">ExtractAsync</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/zip.js:239</div>
+        </header>
+        <pre class="signature"><code>ExtractAsync(destination, pattern, options)</code></pre>
+        
+        <div class="description"><p>Streams selected saved files to disk. Completed files remain if the operation is cancelled. Links are rejected. You can pass <b>options</b> in place of <b>pattern</b>. With <a href="globals.html#Flatten">Flatten</a> enabled, <a href="globals.html#ZipTaskOptions.Overwrite">Overwrite</a> also controls duplicate base names.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>destination</code></td><td><code>string</code></td><td><p>Output directory on disk. By default, files keep their full archive paths.</p></td></tr><tr><td><code>pattern = &quot;**&quot;</code><span class="mini-flag">optional</span></td><td><code>(string|<wbr>Array.&lt;string&gt;)</code></td><td><p>One <a href="#entry-patterns">entry pattern</a> or a nonempty array of patterns. Matching happens before flattening. Omit to extract all saved entries.</p></td></tr><tr><td><code>options = undefined</code><span class="mini-flag">optional</span></td><td><code><a class="type-link" href="globals.html#ZipTaskOptions">ZipTaskOptions</a></code></td><td><p>Extraction settings and progress callback.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="ZipTask.html#ZipTask">ZipTask</a></code> — <p><a href="ZipTask.html#Result">ZipTask.Result</a> resolves to <b>undefined</b>.</p></div>
+        </section>
+        
+        
+        
+        <section class="member-section">
+            <h3>Examples</h3>
+            <pre class="example"><code><span class="tok-comment">// Extract the docs subtree and every cover.jpg, preserving their paths.</span>
+<span class="tok-keyword">await</span> archive.ExtractAsync(<span class="tok-string">&#39;D:\\Export&#39;</span>, [<span class="tok-string">&#39;docs/&#39;</span>, <span class="tok-string">&#39;**\\cover.jpg&#39;</span>], { Overwrite: <span class="tok-literal">false</span> }).Result;</code></pre><pre class="example"><code><span class="tok-comment">// Copy PNG files at any depth under art directly into the output folder.</span>
+<span class="tok-keyword">const</span> options = { Flatten: <span class="tok-literal">true</span>, Overwrite: <span class="tok-literal">false</span> };
+<span class="tok-keyword">await</span> archive.ExtractAsync(<span class="tok-string">&#39;D:\\Images&#39;</span>, <span class="tok-string">&#39;art\\**\\*.png&#39;</span>, options).Result;</code></pre>
+        </section>
+        
+        
+    </article>
+
+    <article class="api-item" id="GetEntries" data-kind="method" data-name="getentries">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#GetEntries">GetEntries</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/zip.js:87</div>
+        </header>
+        <pre class="signature"><code>GetEntries(pattern)</code></pre>
+        
+        <div class="description"><p>Lists saved entries in archive order. Filtering preserves each <a href="globals.html#ZipEntry.Index">Index</a>. Editing returned metadata has no effect on the archive.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>pattern = &quot;**&quot;</code><span class="mini-flag">optional</span></td><td><code>(string|<wbr>Array.&lt;string&gt;)</code></td><td><p>One <a href="#entry-patterns">entry pattern</a> or a nonempty array of patterns. Omit to list all saved entries.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>Array.&lt;<a class="type-link" href="globals.html#ZipEntry">ZipEntry</a>&gt;</code></div>
+        </section>
+        
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code><span class="tok-keyword">const</span> paths = pattern =&gt; archive.GetEntries(pattern).map(e =&gt; e.Path);
+console.log(paths(<span class="tok-string">&#39;*.txt&#39;</span>));           <span class="tok-comment">// Root only</span>
+console.log(paths(<span class="tok-string">&#39;docs/?.txt&#39;</span>));      <span class="tok-comment">// docs/a.txt, but not docs/ab.txt</span>
+console.log(paths(<span class="tok-string">&#39;docs\\**\\*.txt&#39;</span>));  <span class="tok-comment">// docs/a.txt and docs/en/ab.txt</span>
+console.log(paths([<span class="tok-string">&#39;images/&#39;</span>, <span class="tok-string">&#39;*.md&#39;</span>])); <span class="tok-comment">// All images/ entries and root .md files</span></code></pre>
+        </section>
+        
+        
+    </article>
+
+    <article class="api-item" id="GetEntry" data-kind="method" data-name="getentry">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#GetEntry">GetEntry</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/zip.js:102</div>
+        </header>
+        <pre class="signature"><code>GetEntry(path_or_index)</code></pre>
+        
+        <div class="description"><p>Looks up a saved entry. When names repeat, the first matching entry wins. Use an index to select a specific occurrence.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>path_or_index</code></td><td><code>string|<wbr>number</code></td><td><p>Exact archive path or zero-based index in the saved directory.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>?<a class="type-link" href="globals.html#ZipEntry">ZipEntry</a></code> — <p>Null if missing.</p></div>
+        </section>
+        
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code><span class="tok-keyword">const</span> entry = archive.GetEntry(<span class="tok-string">&#39;docs/readme.txt&#39;</span>);
+<span class="tok-keyword">if</span> (entry) console.log(entry.Index, entry.Size);</code></pre>
+        </section>
+        
+        
+    </article>
+
+    <article class="api-item" id="ReadBinary" data-kind="method" data-name="readbinary">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#ReadBinary">ReadBinary</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/zip.js:126</div>
+        </header>
+        <pre class="signature"><code>ReadBinary(path_or_index)</code></pre>
+        
+        <div class="description"><p>Reads a complete file synchronously.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>path_or_index</code></td><td><code>string|<wbr>number</code></td><td><p>Exact archive path or zero-based index in the saved directory.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>Uint8Array</code></div>
+        </section>
+        
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code><span class="tok-keyword">const</span> cover = archive.ReadBinary(<span class="tok-string">&#39;images/cover.jpg&#39;</span>);
+console.log(cover.length);</code></pre>
+        </section>
+        
+        
+    </article>
+
+    <article class="api-item" id="ReadText" data-kind="method" data-name="readtext">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#ReadText">ReadText</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/zip.js:113</div>
+        </header>
+        <pre class="signature"><code>ReadText(path_or_index, codepage)</code></pre>
+        
+        <div class="description"><p>Reads a complete file synchronously. Use <a href="ZipArchive.html#ExtractAsync">ExtractAsync</a> to stream large files to disk.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>path_or_index</code></td><td><code>string|<wbr>number</code></td><td><p>Exact archive path or zero-based index in the saved directory.</p></td></tr><tr><td><code>codepage = 65001</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Defaults to UTF-8. Use 0 for automatic detection.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>string</code></div>
+        </section>
+        
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code><span class="tok-keyword">for</span> (<span class="tok-keyword">const</span> entry <span class="tok-keyword">of</span> archive.GetEntries(<span class="tok-string">&#39;lyrics\\**\\*.lrc&#39;</span>)) {
+    console.log(entry.Path, archive.ReadText(entry.Index));
+}</code></pre>
+        </section>
+        
+        
+    </article>
+
+    <article class="api-item" id="Remove" data-kind="method" data-name="remove">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability chainable" title="Returns the same instance for method chaining.">CHAINABLE</span></div>
+                <h2><a class="anchor" href="#Remove">Remove</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/zip.js:180</div>
+        </header>
+        <pre class="signature"><code>Remove(pattern_or_index)</code></pre>
+        
+        <div class="description"><p>Removes entries that match when the save operation reaches this edit. This includes earlier additions and renames. Later additions are unaffected. Missing entries are ignored.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>pattern_or_index</code></td><td><code>string|<wbr>Array.&lt;string&gt;|<wbr>number</code></td><td><p>One <a href="#entry-patterns">entry pattern</a>, a nonempty array of patterns or a zero-based saved index. A path matches all copies. An index selects one.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="ZipArchive.html#ZipArchive">ZipArchive</a></code> — <p>The same instance for method chaining.</p></div>
+        </section>
+        
+        
+        
+        <section class="member-section">
+            <h3>Examples</h3>
+            <pre class="example"><code>archive.Remove([<span class="tok-string">&#39;**\\*.tmp&#39;</span>, <span class="tok-string">&#39;cache/&#39;</span>]) <span class="tok-comment">// All .tmp files and the cache subtree at the root</span>
+    .Add(<span class="tok-string">&#39;cache/keep.txt&#39;</span>, <span class="tok-string">&#39;Keep me&#39;</span>); <span class="tok-comment">// Later additions are kept</span></code></pre><pre class="example"><code><span class="tok-comment">// Keep the first copy of readme.txt and remove any duplicates.</span>
+<span class="tok-keyword">for</span> (<span class="tok-keyword">const</span> entry <span class="tok-keyword">of</span> archive.GetEntries(<span class="tok-string">&#39;readme.txt&#39;</span>).slice(<span class="tok-number">1</span>)) archive.Remove(entry.Index);</code></pre>
+        </section>
+        
+        
+    </article>
+
+    <article class="api-item" id="Rename" data-kind="method" data-name="rename">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability chainable" title="Returns the same instance for method chaining.">CHAINABLE</span></div>
+                <h2><a class="anchor" href="#Rename">Rename</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/zip.js:197</div>
+        </header>
+        <pre class="signature"><code>Rename(path_or_index, new_path, overwrite)</code></pre>
+        
+        <div class="description"><p>Renames a file or moves a subtree when both paths end in a slash. An index selects just one entry. A missing source path or a directory target without a trailing slash fails at save time.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>path_or_index</code></td><td><code>string|<wbr>number</code></td><td><p>Exact path at this point in the queue or a zero-based saved index. Wildcards are not supported.</p></td></tr><tr><td><code>new_path</code></td><td><code>string</code></td><td><p>New path inside the archive.</p></td></tr><tr><td><code>overwrite = undefined</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>Inherits <a href="globals.html#Overwrite">ZipOptions.Overwrite</a> (true by default). When false, conflicting entries keep their names.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="ZipArchive.html#ZipArchive">ZipArchive</a></code> — <p>The same instance for method chaining.</p></div>
+        </section>
+        
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code>archive.Rename(<span class="tok-string">&#39;docs/&#39;</span>, <span class="tok-string">&#39;manual/&#39;</span>)
+    .Rename(<span class="tok-string">&#39;manual/start.txt&#39;</span>, <span class="tok-string">&#39;manual/index.txt&#39;</span>);</code></pre>
+        </section>
+        
+        
+    </article>
+
+    <article class="api-item" id="SaveAsync" data-kind="method" data-name="saveasync">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#SaveAsync">SaveAsync</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/zip.js:223</div>
+        </header>
+        <pre class="signature"><code>SaveAsync(destination, options)</code></pre>
+        
+        <div class="description"><p>Applies edits in the background. Existing entries are copied without recompression. File output is staged next to the destination and replaced after checking the new directory. Failure or cancellation before replacement keeps the old file and queued edits. The successful destination becomes the new source. You can pass <b>options</b> in place of <b>destination</b>. If another <a href="ZipArchive.html#ZipArchive">ZipArchive</a> replaces the source, saving a stale copy fails even with <a href="globals.html#ZipTaskOptions.Overwrite">Overwrite</a> enabled. Reopen the updated archive and reapply your edits before retrying.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>destination = undefined</code><span class="mini-flag">optional</span></td><td><code>?string</code></td><td><p>Omit to save to the current file or to memory if <a href="ZipArchive.html#Path">Path</a> is <b>null</b>. Pass <b>null</b> to force memory output.</p></td></tr><tr><td><code>options = undefined</code><span class="mini-flag">optional</span></td><td><code><a class="type-link" href="globals.html#ZipTaskOptions">ZipTaskOptions</a></code></td><td><p>Only <a href="globals.html#ZipTaskOptions.Overwrite">Overwrite</a> and <a href="globals.html#ZipTaskOptions.OnProgress">OnProgress</a> apply.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="ZipTask.html#ZipTask">ZipTask</a></code> — <p><a href="ZipTask.html#Result">ZipTask.Result</a> resolves to a <b>Uint8Array</b> for memory output or <b>undefined</b> for a file.</p></div>
+        </section>
+        
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code><span class="tok-keyword">const</span> bytes = <span class="tok-keyword">await</span> archive.Remove(<span class="tok-string">&#39;**\\*.bak&#39;</span>).SaveAsync(<span class="tok-literal">null</span>).Result;
+console.log(bytes.length); <span class="tok-comment">// The edited ZIP is now in memory</span></code></pre>
+        </section>
+        
+        
+    </article>
+
+    <article class="api-item" id="TestAsync" data-kind="method" data-name="testasync">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#TestAsync">TestAsync</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/zip.js:257</div>
+        </header>
+        <pre class="signature"><code>TestAsync(options)</code></pre>
+        
+        <div class="description"><p>Reads and verifies saved files in the background without extracting them.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>options = undefined</code><span class="mini-flag">optional</span></td><td><code><a class="type-link" href="globals.html#ZipTaskOptions">ZipTaskOptions</a></code></td><td><p>Only <a href="globals.html#ZipTaskOptions.OnProgress">OnProgress</a> applies.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="ZipTask.html#ZipTask">ZipTask</a></code> — <p><a href="ZipTask.html#Result">ZipTask.Result</a> resolves to <b>true</b> on success and rejects on failure.</p></div>
+        </section>
+        
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code><span class="tok-keyword">await</span> archive.TestAsync().Result;
+console.log(<span class="tok-string">&#39;All saved files passed verification.&#39;</span>);</code></pre>
+        </section>
+        
+        
+    </article><footer class="page-footer"><a href="index.html">JSplitter API</a><a href="#top">Back to top ↑</a></footer></main>
+    <script src="assets/app.js"></script>
+</body>
+</html>

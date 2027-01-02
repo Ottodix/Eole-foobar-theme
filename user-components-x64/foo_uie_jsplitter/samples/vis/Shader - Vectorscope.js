@@ -1,23 +1,9 @@
 ﻿include('docs/Flags.js');
 window.DrawMode = 1;
-// JSplitter vis sample: Vectorscope | HLSL shader pipeline.
-// An open, pixel-shader approximation of the built-in phosphor vectorscope.
-// No native compute shader or private GPU buffers are used.
-//
-// Pipeline:
-//   shader   - stereo PCM -> round pixel hits + radial glow, accumulated
-//              with the built-in CPU formulas within the current PCM frame.
-//   feedback - previous image -> time-based persistence (300 ms).
-//   post     - saved intensity -> DUI/CUI text color for display.
-//
-// The public shader interface exposes ps_4_0 image passes, not D3D11
-// compute/structured buffers. Every source-shader pixel must search PCM
-// samples, so this example bounds the search to 256 distributed stereo pairs
-// from the native source's default 1024. At larger panel sizes this can be
-// significantly more expensive than the built-in CPU or compute renderer.
-// The feedback history is one 8-bit premultiplied image; unlike the native
-// compute implementation it cannot separately retain full-precision core
-// and glow intensities. Pause/new-source-revision behavior can also differ.
+// Render one small quad per stereo pair, then fade and tint the history.
+// Source-over accumulates coincident hits and glow within the PCM window.
+// The 8-bit history combines both intensities, so very faint trails can
+// differ from the built-in vectorscope's higher precision compute path.
 
 vis.UpdateIntervalMs = 16; // Default: 16 ms; allowed: unsigned integer 1..4294967295 ms.
 
@@ -38,11 +24,9 @@ const colorComponent = shift => (((textColor >>> shift) & 255) / 255).toFixed(6)
 const tint = `float3(${colorComponent(16)}, ${colorComponent(8)}, ${colorComponent(0)})`;
 const themeAlpha = colorComponent(24);
 
-// Source pass: texture t0 = left PCM, t1 = right PCM (paired R32F rows).
-// Constants b0 = Draw width, height, effect time, available stereo pairs.
-// CPU-style core and radial halo are combined into premultiplied coverage
-// for a single PCM window; source-over blending accumulates the windows.
-const sourceShader = `
+// Each instance uses the same four corners. The 7 x 7 footprint contains
+// all pixel centers strictly inside the four-pixel glow radius.
+const vertex = `
 Texture2D<float> LeftPCM : register(t0);
 Texture2D<float> RightPCM : register(t1);
 cbuffer VisConstants : register(b0) {
@@ -50,46 +34,37 @@ cbuffer VisConstants : register(b0) {
     float time;
     float pointCount;
 };
-struct PSInput {
-    float4 clipSpacePos : SV_POSITION;
-    float4 sceneSpacePos : SCENE_POS;
+struct Output {
+    float4 position : SV_POSITION;
+    float2 delta : TEXCOORD0;
 };
-float4 main(PSInput input) : SV_Target {
-    float2 size = max(viewportSize, float2(1.0, 1.0));
-    float2 pixel = floor(input.sceneSpacePos.xy);
-    float2 center = size * 0.5;
-
-    // Corresponds to the built-in Vectorscope's default render settings.
-    const float pointSize = 1.0;
-    const float glowRadius = 4.0;
-    const float glowStrength = 0.4;
-    const float scale = 1.0;
-    float margin = max(1.0, pointSize * 0.5 + glowRadius + 1.0);
-    float2 radius = max(float2(0.0, 0.0), center - margin);
-    int splat = max(0, (int)ceil(pointSize * 0.5) - 1);
-
-    int count = max(0, (int)pointCount);
-    int plotted = min(count, 256); // Bounded per-pixel cost, not source.points.
-    float core = 0.0;
-    float glow = 0.0;
-    [loop]
-    for (int i = 0; i < plotted; ++i) {
-        int index = min(count - 1, (int)floor(
-            ((float)i + 0.5) * (float)count / (float)plotted));
-        float l = LeftPCM.Load(int3(index, 0, 0)).r;
-        float r = RightPCM.Load(int3(index, 0, 0)).r;
-        float2 spot = center + 0.5 * float2(l - r, -(l + r)) * radius * scale;
-        float2 delta = pixel - floor(spot + 0.5);
-        if (abs(delta.x) <= splat && abs(delta.y) <= splat)
-            core += 0.55 * (1.0 - core);
-        float d2 = dot(delta, delta) / (glowRadius * glowRadius);
-        if (d2 < 1.0) {
-            float weight = 1.0 - d2;
-            float contribution = 0.22 * glowStrength * weight * weight;
-            glow += contribution * (1.0 - glow);
-        }
+Output main(uint vertexId : SV_VertexID, uint pairId : SV_InstanceID) {
+    Output o;
+    if (pairId >= (uint)pointCount) {
+        o.position = float4(2, 2, 0, 1);
+        o.delta = 0;
+        return o;
     }
-    float coverage = saturate(core + glow * (1.0 - core));
+    float l = LeftPCM.Load(int3(pairId, 0, 0));
+    float r = RightPCM.Load(int3(pairId, 0, 0));
+    float2 center = viewportSize * 0.5;
+    float2 radius = max(0.0, center - 5.5);
+    float2 spot = center + 0.5 * float2(l - r, -(l + r)) * radius;
+    float2 snapped = floor(spot + 0.5) + 0.5;
+    float2 corner = float2(vertexId & 1, vertexId >> 1) * 2.0 - 1.0;
+    o.delta = corner * 3.5;
+    float2 uv = (snapped + o.delta) / viewportSize;
+    o.position = float4(uv * float2(2, -2) + float2(-1, 1), 0, 1);
+    return o;
+}`;
+
+const pixel = `
+float4 main(float4 position : SV_POSITION, float2 delta : TEXCOORD0) : SV_Target {
+    float d2 = dot(delta, delta);
+    float core = d2 < 0.25 ? 0.55 : 0.0;
+    float weight = saturate(1.0 - d2 / 16.0);
+    float glow = 0.22 * 0.4 * weight * weight;
+    float coverage = core + glow * (1.0 - core);
     return float4(coverage, coverage, coverage, coverage);
 }`;
 
@@ -155,7 +130,12 @@ const source = {
 
 let vectorscope = null;
 vis.CreateAsync(VisSourceType.Vectorscope, source, {
-    shader: sourceShader,
+    geometry: {
+        vertex, pixel,
+        topology: 'triangle-strip',
+        vertexCount: 4,
+        instanceCount: source.points
+    },
     feedback: feedbackShader,
     post: postShader,
     stopOnPause: true // Default: false; allowed: true or false. Freeze the accumulated vectorscope image on pause.

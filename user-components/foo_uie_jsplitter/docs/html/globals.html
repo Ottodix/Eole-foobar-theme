@@ -1,0 +1,1935 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Globals — JSplitter API</title>
+    <script>try { var mode = localStorage.getItem('jsplitter-docgen-theme'); if (mode === 'dark' || mode === 'light') document.documentElement.dataset.theme = mode; } catch (_) {}</script>
+    <link rel="stylesheet" href="assets/style.css">
+    <script defer src="assets/search-data.js"></script>
+    <script src="assets/sidebar.js"></script>
+    <noscript><style>.search-box { display: none; }</style></noscript>
+</head>
+<body id="top">
+    <aside class="sidebar">
+        <div class="brand-row">
+            <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#08776f"/><path d="M7 14v4m4.5-9v14M16 6v20m4.5-15v10M25 14v4" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>JSplitter <span>API</span></a>
+            <button class="theme" type="button" hidden aria-label="Change color theme"></button>
+            <button class="menu-toggle" type="button" hidden aria-label="Navigation" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h16M2 10h16M2 16h16"/></svg></button>
+        </div>
+        <div class="search-box">
+            <svg class="search-icon" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5"/></svg>
+            <input id="doc-search" type="search" placeholder="Search API" aria-label="Search API" aria-controls="search-results" autocomplete="off" spellcheck="false"><kbd hidden>/</kbd>
+            <div id="search-results" class="search-results" hidden></div>
+        </div>
+        <nav class="nav-groups" aria-label="API navigation">
+            <div class="nav-page-tree" data-nav-root="__globals__">
+        <div class="nav-page-row active">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Globals members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link active" href="globals.html">Globals</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div>
+            <div class="nav-group"><div class="nav-title">Namespaces</div><div class="nav-page-tree" data-nav-root="console">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle console members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="console.html">console</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="d2d">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle d2d members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="d2d.html">d2d</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="fb">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle fb members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="fb.html">fb</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="gdi">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle gdi members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="gdi.html">gdi</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="http">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle http members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="http.html">http</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="performance">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle performance members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="performance.html">performance</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="plman">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle plman members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="plman.html">plman</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="utils">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle utils members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="utils.html">utils</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="vis">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle vis members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="vis.html">vis</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="window">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle window members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="window.html">window</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="zip">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle zip members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="zip.html">zip</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div></div><div class="nav-group"><div class="nav-title">Classes</div><div class="nav-page-tree" data-nav-root="ActiveXObject">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ActiveXObject members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ActiveXObject.html">ActiveXObject</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BinaryReader">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle BinaryReader members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="BinaryReader.html">BinaryReader</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BinaryWriter">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle BinaryWriter members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="BinaryWriter.html">BinaryWriter</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BroadcastChannel">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle BroadcastChannel members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="BroadcastChannel.html">BroadcastChannel</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ButtonObject">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ButtonObject members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ButtonObject.html">ButtonObject</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ContextMenuManager">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ContextMenuManager members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ContextMenuManager.html">ContextMenuManager</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DBitmap">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DBitmap members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DBitmap.html">D2DBitmap</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DBrush">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DBrush members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DBrush.html">D2DBrush</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DCompileInfo">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DCompileInfo members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DCompileInfo.html">D2DCompileInfo</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DEffect">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DEffect members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DEffect.html">D2DEffect</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DFont">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DFont members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DFont.html">D2DFont</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DGraphics">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DGraphics members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DGraphics.html">D2DGraphics</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DStrokeStyle">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DStrokeStyle members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DStrokeStyle.html">D2DStrokeStyle</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DTextLayout">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DTextLayout members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DTextLayout.html">D2DTextLayout</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="DriveInfo">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle DriveInfo members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="DriveInfo.html">DriveInfo</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="DropTargetAction">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle DropTargetAction members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="DropTargetAction.html">DropTargetAction</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Enumerator">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Enumerator members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="Enumerator.html">Enumerator</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ErrorEvent">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ErrorEvent members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ErrorEvent.html">ErrorEvent</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Event">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Event members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="Event.html">Event</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="EventTarget">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle EventTarget members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="EventTarget.html">EventTarget</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbAudioChunk">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbAudioChunk members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbAudioChunk.html">FbAudioChunk</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbFileInfo">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbFileInfo members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbFileInfo.html">FbFileInfo</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbMetadbHandle">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbMetadbHandle members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbMetadbHandle.html">FbMetadbHandle</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbMetadbHandleList">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbMetadbHandleList members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbMetadbHandleList.html">FbMetadbHandleList</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlaybackQueueItem">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbPlaybackQueueItem members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbPlaybackQueueItem.html">FbPlaybackQueueItem</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlayingItemLocation">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbPlayingItemLocation members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbPlayingItemLocation.html">FbPlayingItemLocation</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlaylistRecycler">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbPlaylistRecycler members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbPlaylistRecycler.html">FbPlaylistRecycler</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbProfiler">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbProfiler members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbProfiler.html">FbProfiler</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbTitleFormat">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbTitleFormat members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbTitleFormat.html">FbTitleFormat</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbTooltip">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbTooltip members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbTooltip.html">FbTooltip</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbUiSelectionHolder">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbUiSelectionHolder members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbUiSelectionHolder.html">FbUiSelectionHolder</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbWindow">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbWindow members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbWindow.html">FbWindow</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiBitmap">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiBitmap members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiBitmap.html">GdiBitmap</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiBrush">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiBrush members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiBrush.html">GdiBrush</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiFont">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiFont members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiFont.html">GdiFont</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiGraphics">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiGraphics members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiGraphics.html">GdiGraphics</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiRawBitmap">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiRawBitmap members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiRawBitmap.html">GdiRawBitmap</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HtmlDocument">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle HtmlDocument members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="HtmlDocument.html">HtmlDocument</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HtmlNode">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle HtmlNode members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="HtmlNode.html">HtmlNode</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HttpTask">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle HttpTask members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="HttpTask.html">HttpTask</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MainMenuManager">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle MainMenuManager members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="MainMenuManager.html">MainMenuManager</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MenuObject">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle MenuObject members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="MenuObject.html">MenuObject</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MessageEvent">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle MessageEvent members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="MessageEvent.html">MessageEvent</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PanelObject">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle PanelObject members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="PanelObject.html">PanelObject</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PerformanceObserver">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle PerformanceObserver members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="PerformanceObserver.html">PerformanceObserver</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PerformanceObserverEntryList">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle PerformanceObserverEntryList members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="PerformanceObserverEntryList.html">PerformanceObserverEntryList</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PromiseRejectionEvent">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle PromiseRejectionEvent members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="PromiseRejectionEvent.html">PromiseRejectionEvent</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="RunResult">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle RunResult members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="RunResult.html">RunResult</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ScriptDialog">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ScriptDialog members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ScriptDialog.html">ScriptDialog</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="SQLiteDatabase">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle SQLiteDatabase members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="SQLiteDatabase.html">SQLiteDatabase</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="SQLiteStatement">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle SQLiteStatement members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="SQLiteStatement.html">SQLiteStatement</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="TextReader">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle TextReader members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="TextReader.html">TextReader</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="TextWriter">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle TextWriter members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="TextWriter.html">TextWriter</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ThemeManager">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ThemeManager members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ThemeManager.html">ThemeManager</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Visualization">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Visualization members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="Visualization.html">Visualization</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Worker">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Worker members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="Worker.html">Worker</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="WorkerGlobalScope">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle WorkerGlobalScope members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="WorkerGlobalScope.html">WorkerGlobalScope</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ZipArchive">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ZipArchive members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ZipArchive.html">ZipArchive</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ZipTask">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ZipTask members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ZipTask.html">ZipTask</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div></div><div class="nav-group"><div class="nav-title">Modules</div><div class="nav-page-tree" data-nav-root="module:Callbacks">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Callbacks members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Callbacks.html">Callbacks</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Codepages">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Codepages members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Codepages.html">Codepages</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Effects">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Effects members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Effects.html">Effects</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><a class="nav-link" href="module-ESModules.html">ESModules</a><div class="nav-page-tree" data-nav-root="module:Flags">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Flags members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Flags.html">Flags</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Helpers">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Helpers members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Helpers.html">Helpers</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Matrix">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Matrix members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Matrix.html">Matrix</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><a class="nav-link" href="module-TitleFormatting.html">TitleFormatting</a><a class="nav-link" href="module-Visualizations.html">Visualizations</a><a class="nav-link" href="module-WebAssembly.html">WebAssembly</a></div>
+            <div class="nav-group"><div class="nav-title">Tools</div><a class="nav-link " href="audit.html">Documentation audit</a></div>
+        </nav></aside>
+    <main class="content">
+        <div class="page-top"><a href="index.html">Documentation</a><span>/</span><b>Globals</b></div>
+        
+        <header class="page-header">
+            <div class="eyebrow">API</div>
+            <h1>Globals</h1>
+            <p>Global functions, callbacks, types and values that are not members of a class, namespace or module.</p>
+        </header>
+        
+    <article class="api-item" id="ArtPromiseResult" data-kind="typedef" data-name="artpromiseresult">
+        <header class="api-item-header" id="group-types">
+            <div>
+                <div class="eyebrow"><span class="kind kind-typedef">typedef</span></div>
+                <h2><a class="anchor" href="#ArtPromiseResult">ArtPromiseResult</a></h2>
+            </div>
+            <div class="source-location">jsdoc/utils.js:451</div>
+        </header>
+        
+        
+        <div class="description"></div>
+        
+        
+        <section class="member-section">
+            <h3>Properties</h3>
+            <div class="table-wrap"><table class="properties-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr id="image"><td><code>image</code></td><td><code>?<a class="type-link" href="GdiBitmap.html#GdiBitmap">GdiBitmap</a></code></td><td><p>(or <a href="D2DBitmap.html#D2DBitmap">D2DBitmap</a> if <a href="window.html#DrawMode">window.DrawMode</a> == 1). Null on failure</p></td></tr><tr id="path"><td><code>path</code></td><td><code>string</code></td><td><p>path to image file (or track file if image is embedded)</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="AudioChannelInfo" data-kind="typedef" data-name="audiochannelinfo">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-typedef">typedef</span></div>
+                <h2><a class="anchor" href="#AudioChannelInfo">AudioChannelInfo</a></h2>
+            </div>
+            <div class="source-location">jsdoc/vis.js:1</div>
+        </header>
+        
+        
+        <div class="description"><p>PCM channel entry contained in <a href="globals.html#AudioFormat">AudioFormat</a>.</p></div>
+        
+        
+        <section class="member-section">
+            <h3>Properties</h3>
+            <div class="table-wrap"><table class="properties-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr id="Index"><td><code>Index</code></td><td><code>number</code></td><td><p>Zero-based position of the channel in interleaved PCM samples. This value can be passed directly to visualization channel properties.</p></td></tr><tr id="Flag"><td><code>Flag</code></td><td><code>number</code></td><td><p>Speaker-position bit from <a href="globals.html#ChannelConfig">ChannelConfig</a>. Combining the flags of all channel entries produces the format's channel mask.</p></td></tr><tr id="Names"><td><code>Names</code></td><td><code>Array&lt;string&gt;</code></td><td><p>Known lower-case names for this speaker position. The first value is the canonical full name; subsequent values are short or familiar aliases. The array is empty for an unknown channel flag.</p>
+<table>
+   <thead><tr><th>Canonical name</th><th>Aliases</th></tr></thead>
+   <tbody>
+   <tr><td><b>front-left</b></td><td><b>fl</b>, <b>left</b></td></tr>
+   <tr><td><b>front-right</b></td><td><b>fr</b>, <b>right</b></td></tr>
+   <tr><td><b>front-center</b></td><td><b>fc</b>, <b>center</b></td></tr>
+   <tr><td><b>low-frequency-effects</b></td><td><b>lfe</b></td></tr>
+   <tr><td><b>back-left</b></td><td><b>bl</b>, <b>rear-left</b></td></tr>
+   <tr><td><b>back-right</b></td><td><b>br</b>, <b>rear-right</b></td></tr>
+   <tr><td><b>front-center-left</b></td><td><b>fcl</b></td></tr>
+   <tr><td><b>front-center-right</b></td><td><b>fcr</b></td></tr>
+   <tr><td><b>back-center</b></td><td><b>bc</b>, <b>rear-center</b></td></tr>
+   <tr><td><b>side-left</b></td><td><b>sl</b></td></tr>
+   <tr><td><b>side-right</b></td><td><b>sr</b></td></tr>
+   <tr><td><b>top-center</b></td><td><b>tc</b></td></tr>
+   <tr><td><b>top-front-left</b></td><td><b>tfl</b></td></tr>
+   <tr><td><b>top-front-center</b></td><td><b>tfc</b></td></tr>
+   <tr><td><b>top-front-right</b></td><td><b>tfr</b></td></tr>
+   <tr><td><b>top-back-left</b></td><td><b>tbl</b></td></tr>
+   <tr><td><b>top-back-center</b></td><td><b>tbc</b></td></tr>
+   <tr><td><b>top-back-right</b></td><td><b>tbr</b></td></tr>
+   </tbody>
+   </table></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="AudioFormat" data-kind="typedef" data-name="audioformat">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-typedef">typedef</span></div>
+                <h2><a class="anchor" href="#AudioFormat">AudioFormat</a></h2>
+            </div>
+            <div class="source-location">jsdoc/vis.js:36</div>
+        </header>
+        
+        
+        <div class="description"><p>Current visualization PCM-format snapshot returned by <a href="vis.html#AudioFormat">vis.AudioFormat</a>. It describes the post-processing stream received by visualizations and can therefore differ from the source file's format.</p></div>
+        
+        
+        <section class="member-section">
+            <h3>Properties</h3>
+            <div class="table-wrap"><table class="properties-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr id="SampleRate"><td><code>SampleRate</code></td><td><code>number</code></td><td><p>PCM sample rate in hertz.</p></td></tr><tr id="ChannelCount"><td><code>ChannelCount</code></td><td><code>number</code></td><td><p>Number of interleaved PCM channels.</p></td></tr><tr id="ChannelConfig"><td><code>ChannelConfig</code></td><td><code>number</code></td><td><p>foobar2000 channel-mask value describing the speaker positions in the stream.</p></td></tr><tr id="Channels"><td><code>Channels</code></td><td><code>Array&lt;<a class="type-link" href="globals.html#AudioChannelInfo">AudioChannelInfo</a>&gt;</code></td><td><p>Channel entries ordered by PCM index. The array contains <a href="globals.html#ChannelCount">ChannelCount</a> entries.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="AudioStreamInfo" data-kind="typedef" data-name="audiostreaminfo">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-typedef">typedef</span></div>
+                <h2><a class="anchor" href="#AudioStreamInfo">AudioStreamInfo</a></h2>
+            </div>
+            <div class="source-location">jsdoc/fb.js:1</div>
+        </header>
+        
+        
+        <div class="description"><p>Audio-stream descriptor returned by <a href="fb.html#GetAudioStreams">fb.GetAudioStreams</a>.</p></div>
+        
+        
+        <section class="member-section">
+            <h3>Properties</h3>
+            <div class="table-wrap"><table class="properties-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr id="index"><td><code>index</code></td><td><code>number</code></td><td><p>Zero-based stream index used by <a href="fb.html#SetAudioStream">fb.SetAudioStream</a>.</p></td></tr><tr id="info"><td><code>info</code></td><td><code><a class="type-link" href="FbFileInfo.html#FbFileInfo">FbFileInfo</a></code></td><td><p>Full metadata and technical information reported by the input decoder for this stream.</p></td></tr><tr id="default"><td><code>default</code></td><td><code>boolean</code></td><td><p>True when this is the input decoder's default stream.</p></td></tr><tr id="selected"><td><code>selected</code></td><td><code>boolean</code></td><td><p>True when this is the effective selected stream. A saved user preference takes precedence over the decoder default.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="BroadcastChannelMessageCallback" data-kind="callback" data-name="broadcastchannelmessagecallback">
+        <header class="api-item-header" id="group-callbacks">
+            <div>
+                <div class="eyebrow"><span class="kind kind-callback">callback</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#BroadcastChannelMessageCallback">BroadcastChannelMessageCallback</a></h2>
+            </div>
+            <div class="source-location">jsdoc/broadcast_channel.js:1</div>
+        </header>
+        <pre class="signature"><code>BroadcastChannelMessageCallback(event)</code></pre>
+        
+        <div class="description"><p>Callback used by <a href="BroadcastChannel.html#onmessage">BroadcastChannel.onmessage</a> and <a href="BroadcastChannel.html#onmessageerror">BroadcastChannel.onmessageerror</a>.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>event</code></td><td><code><a class="type-link" href="MessageEvent.html#MessageEvent">MessageEvent</a></code></td><td><p>Broadcast message or reconstruction-error event.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>void</code></div>
+        </section>
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="clearInterval" data-kind="function" data-name="clearinterval">
+        <header class="api-item-header" id="group-functions">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#clearInterval">clearInterval</a></h2>
+            </div>
+            <div class="source-location">jsdoc/globals.js:33</div>
+        </header>
+        <pre class="signature"><code>clearInterval(timerID)</code></pre>
+        
+        <div class="description"></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>timerID</code></td><td><code>number</code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="clearTimeout" data-kind="function" data-name="cleartimeout">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#clearTimeout">clearTimeout</a></h2>
+            </div>
+            <div class="source-location">jsdoc/globals.js:26</div>
+        </header>
+        <pre class="signature"><code>clearTimeout(timerID)</code></pre>
+        
+        <div class="description"></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>timerID</code></td><td><code>number</code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="D2DLineSpacingInfo" data-kind="typedef" data-name="d2dlinespacinginfo">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-typedef">typedef</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#D2DLineSpacingInfo">D2DLineSpacingInfo</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/d2d.js:1706</div>
+        </header>
+        
+        
+        <div class="description"><p>Line-spacing configuration returned by <a href="D2DTextLayout.html#GetLineSpacing">D2DTextLayout.GetLineSpacing</a>.</p></div>
+        
+        
+        <section class="member-section">
+            <h3>Properties</h3>
+            <div class="table-wrap"><table class="properties-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr id="D2DLineSpacingInfo.Method"><td><code>Method</code></td><td><code><a class="type-link" href="module-Flags.html#D2DLineSpacingMethod">D2DLineSpacingMethod</a></code></td><td><p>Line-spacing mode.</p></td></tr><tr id="Spacing"><td><code>Spacing</code></td><td><code>number</code></td><td><p>Line spacing.</p></td></tr><tr id="Baseline"><td><code>Baseline</code></td><td><code>number</code></td><td><p>Baseline offset.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="D2DStrokeStyleOptions" data-kind="typedef" data-name="d2dstrokestyleoptions">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-typedef">typedef</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#D2DStrokeStyleOptions">D2DStrokeStyleOptions</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/d2d.js:985</div>
+        </header>
+        
+        
+        <div class="description"><p>Options used by <a href="d2d.html#StrokeStyle">d2d.StrokeStyle</a>.</p></div>
+        
+        
+        <section class="member-section">
+            <h3>Properties</h3>
+            <div class="table-wrap"><table class="properties-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr id="startCap"><td><code>startCap = CapStyle.Flat</code><span class="mini-flag">optional</span></td><td><code><a class="type-link" href="module-Flags.html#CapStyle">CapStyle</a></code></td><td><p>Cap at the start of an open stroke.</p></td></tr><tr id="endCap"><td><code>endCap = CapStyle.Flat</code><span class="mini-flag">optional</span></td><td><code><a class="type-link" href="module-Flags.html#CapStyle">CapStyle</a></code></td><td><p>Cap at the end of an open stroke.</p></td></tr><tr id="dashCap"><td><code>dashCap</code><span class="mini-flag">optional</span></td><td><code><a class="type-link" href="module-Flags.html#CapStyle">CapStyle</a></code></td><td><p>Cap applied to each dash segment. If omitted, JSplitter uses <a href="module-Flags.html#Round">CapStyle.Round</a> for <a href="module-Flags.html#Dot">DashStyle.Dot</a>, <a href="module-Flags.html#DashDot">DashStyle.DashDot</a> and <a href="module-Flags.html#DashDotDot">DashStyle.DashDotDot</a> so their zero-length dot segments are visible; other dash styles use <a href="module-Flags.html#Flat">CapStyle.Flat</a>. An explicitly supplied <a href="globals.html#dashCap">dashCap</a> is always used as-is.</p></td></tr><tr id="lineJoin"><td><code>lineJoin = LineJoin.Miter</code><span class="mini-flag">optional</span></td><td><code><a class="type-link" href="module-Flags.html#LineJoin">LineJoin</a></code></td><td><p>Join used where consecutive line segments meet.</p></td></tr><tr id="miterLimit"><td><code>miterLimit = 10</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Positive miter limit used by miter-based joins.</p></td></tr><tr id="dashStyle"><td><code>dashStyle = DashStyle.Solid</code><span class="mini-flag">optional</span></td><td><code><a class="type-link" href="module-Flags.html#DashStyle">DashStyle</a></code></td><td><p>Dash pattern. <a href="module-Flags.html#Custom">DashStyle.Custom</a> requires a non-empty <a href="globals.html#dashes">dashes</a> array.</p></td></tr><tr id="dashOffset"><td><code>dashOffset = 0</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Offset into the dash sequence.</p></td></tr><tr id="dashes"><td><code>dashes</code><span class="mini-flag">optional</span></td><td><code>Array&lt;number&gt;</code></td><td><p>Custom dash lengths expressed as multiples of the stroke width. Supplying this array selects <a href="module-Flags.html#Custom">DashStyle.Custom</a> automatically.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="Error" data-kind="typedef" data-name="error">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-typedef">typedef</span></div>
+                <h2><a class="anchor" href="#Error">Error</a></h2>
+            </div>
+            <div class="source-location">jsdoc/globals.js:63</div>
+        </header>
+        
+        
+        <div class="description"><p>Standard JavaScript error object thrown by JSplitter API methods. Catch it with a regular JavaScript <b>try...catch</b> statement.</p></div>
+        
+        
+        <section class="member-section">
+            <h3>Properties</h3>
+            <div class="table-wrap"><table class="properties-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr id="name"><td><code>name</code></td><td><code>string</code></td><td><p>Error type name.</p></td></tr><tr id="message"><td><code>message</code></td><td><code>string</code></td><td><p>Human-readable error message.</p></td></tr><tr id="stack"><td><code>stack</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td><p>JavaScript stack trace when available.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="float" data-kind="typedef" data-name="float">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-typedef">typedef</span></div>
+                <h2><a class="anchor" href="#float">float</a></h2>
+            </div>
+            <div class="source-location">jsdoc/globals.js:1</div>
+        </header>
+        
+        
+        <div class="description"></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="HttpDownloadResponse" data-kind="typedef" data-name="httpdownloadresponse">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-typedef">typedef</span></div>
+                <h2><a class="anchor" href="#HttpDownloadResponse">HttpDownloadResponse</a></h2>
+            </div>
+            <div class="source-location">jsdoc/http.js:39</div>
+        </header>
+        
+        
+        <div class="description"><p>Response returned by <a href="http.html#DownloadAsync">http.DownloadAsync</a> through <a href="HttpTask.html#Result">HttpTask.Result</a> after a successful file commit.</p></div>
+        
+        
+        <section class="member-section">
+            <h3>Properties</h3>
+            <div class="table-wrap"><table class="properties-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr id="HttpDownloadResponse.Status"><td><code>Status</code></td><td><code>number</code></td><td><p>HTTP status code (2xx).</p></td></tr><tr id="HttpDownloadResponse.Url"><td><code>Url</code></td><td><code>string</code></td><td><p>Effective URL after redirects.</p></td></tr><tr id="HttpDownloadResponse.Headers"><td><code>Headers</code></td><td><code>Object.&lt;string, Array&lt;string&gt;&gt;</code></td><td><p>Response headers, keyed by lowercase name. Each value is an array of strings; repeated headers are preserved.</p></td></tr><tr id="Path"><td><code>Path</code></td><td><code>string</code></td><td><p>Resolved destination file path.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="HttpOptions" data-kind="typedef" data-name="httpoptions">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-typedef">typedef</span></div>
+                <h2><a class="anchor" href="#HttpOptions">HttpOptions</a></h2>
+            </div>
+            <div class="source-location">jsdoc/http.js:13</div>
+        </header>
+        
+        
+        <div class="description"><p>Optional settings for <a href="http.html#RequestAsync">http.RequestAsync</a> and <a href="http.html#DownloadAsync">http.DownloadAsync</a>. All property names are case-sensitive.</p></div>
+        
+        
+        <section class="member-section">
+            <h3>Properties</h3>
+            <div class="table-wrap"><table class="properties-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr id="Method"><td><code>Method = &quot;GET&quot;</code><span class="mini-flag">optional</span></td><td><code><a class="type-link" href="module-Flags.html#HttpMethod">HttpMethod</a></code></td><td><p>HTTP method (case-insensitive). HEAD is supported only by <a href="http.html#RequestAsync">RequestAsync</a>.</p></td></tr><tr id="Headers"><td><code>Headers</code><span class="mini-flag">optional</span></td><td><code>Object.&lt;string, string&gt;</code></td><td><p>HTTP header names and string values. The default User-Agent is JSplitter/&lt;version&gt;. Header names and values must be valid HTTP headers.</p></td></tr><tr id="Body"><td><code>Body</code><span class="mini-flag">optional</span></td><td><code>string|<wbr>Uint8Array</code></td><td><p>Request body. Strings are encoded as UTF-8; a non-shared Uint8Array supplies raw bytes. Not accepted for GET or HEAD. Set <b>Content-Type</b> in <a href="globals.html#Headers">Headers</a> as appropriate.</p></td></tr><tr id="Timeout"><td><code>Timeout = 60000</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Overall transfer timeout in milliseconds, excluding time spent waiting in the background task queue. 0 disables this timeout.</p></td></tr><tr id="ConnectTimeout"><td><code>ConnectTimeout = 15000</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Connection timeout in milliseconds. 0 uses the transport's default. Both timeout values must be non-negative integers no greater than 2,147,483,647.</p></td></tr><tr id="FollowRedirects"><td><code>FollowRedirects = true</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>Follow up to 10 HTTP(S) redirects. Redirect handling follows the underlying HTTP client's semantics, including for custom methods.</p></td></tr><tr id="ResponseType"><td><code>ResponseType = &quot;text&quot;</code><span class="mini-flag">optional</span></td><td><code><a class="type-link" href="module-Flags.html#HttpResponseType">HttpResponseType</a></code></td><td><p>Response body format for <a href="http.html#RequestAsync">RequestAsync</a>. This option must be omitted for <a href="http.html#DownloadAsync">DownloadAsync</a>.</p></td></tr><tr id="OnProgress"><td><code>OnProgress</code><span class="mini-flag">optional</span></td><td><code>function(<a class="type-link" href="globals.html#HttpProgress">HttpProgress</a>):void</code></td><td><p>Optional callback invoked in the JS context that started the operation. Notifications are throttled to approximately 100 ms and coalesced if that context is busy.<br> On successful completion the last actual progress sample, if available, is delivered before the <a href="HttpTask.html#Result">HttpTask.Result</a> Promise resolves; it may repeat the preceding sample. No synthetic 100% notification is generated. Pending progress is discarded on failure or cancellation; no progress is delivered after settlement.<br> Returning false does not cancel the operation. Call <a href="HttpTask.html#Abort">HttpTask.Abort</a> explicitly. If the callback throws, <a href="HttpTask.html#Result">HttpTask.Result</a> rejects with that exception and cancellation is attempted; the native operation may already have completed.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="HttpProgress" data-kind="typedef" data-name="httpprogress">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-typedef">typedef</span></div>
+                <h2><a class="anchor" href="#HttpProgress">HttpProgress</a></h2>
+            </div>
+            <div class="source-location">jsdoc/http.js:1</div>
+        </header>
+        
+        
+        <div class="description"><p>Transfer progress passed to <a href="globals.html#OnProgress">OnProgress</a>. All values are byte counts. Totals are <b>-1</b> when the server or transport has not reported a positive total. Counters can reset on redirects; compressed transfers may report wire-byte counts rather than decoded response size.</p></div>
+        
+        
+        <section class="member-section">
+            <h3>Properties</h3>
+            <div class="table-wrap"><table class="properties-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr id="Downloaded"><td><code>Downloaded</code></td><td><code>number</code></td><td><p>Bytes received.</p></td></tr><tr id="DownloadTotal"><td><code>DownloadTotal</code></td><td><code>number</code></td><td><p>Total download size, or -1 when unknown.</p></td></tr><tr id="Uploaded"><td><code>Uploaded</code></td><td><code>number</code></td><td><p>Bytes sent.</p></td></tr><tr id="UploadTotal"><td><code>UploadTotal</code></td><td><code>number</code></td><td><p>Total upload size, or -1 when unknown.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="HttpResponse" data-kind="typedef" data-name="httpresponse">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-typedef">typedef</span></div>
+                <h2><a class="anchor" href="#HttpResponse">HttpResponse</a></h2>
+            </div>
+            <div class="source-location">jsdoc/http.js:29</div>
+        </header>
+        
+        
+        <div class="description"><p>Response returned by <a href="http.html#RequestAsync">http.RequestAsync</a> through <a href="HttpTask.html#Result">HttpTask.Result</a>.</p></div>
+        
+        
+        <section class="member-section">
+            <h3>Properties</h3>
+            <div class="table-wrap"><table class="properties-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr id="Status"><td><code>Status</code></td><td><code>number</code></td><td><p>HTTP status code.</p></td></tr><tr id="Url"><td><code>Url</code></td><td><code>string</code></td><td><p>Effective URL after redirects.</p></td></tr><tr id="HttpResponse.Headers"><td><code>Headers</code></td><td><code>Object.&lt;string, Array&lt;string&gt;&gt;</code></td><td><p>Response headers, keyed by lowercase name. Each value is an array of strings, including for headers that occur only once. Repeated headers are preserved.</p></td></tr><tr id="HttpResponse.Body"><td><code>Body</code></td><td><code>string|<wbr>Uint8Array</code></td><td><p>Response body according to <a href="globals.html#ResponseType">ResponseType</a>.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="include" data-kind="function" data-name="include">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#include">include</a></h2>
+            </div>
+            <div class="source-location">jsdoc/globals.js:5</div>
+        </header>
+        <pre class="signature"><code>include(path, options)</code></pre>
+        
+        <div class="description"><p>Evaluates JavaScript from a file in the current panel or <a href="Worker.html#Worker">Worker</a> realm.<br> Evaluates the text loaded by <a href="utils.html#ReadTextFile">utils.ReadTextFile</a> and provides additional features:<br> - Has <b>include guards</b> - a file is evaluated only once per realm unless <b>always_evaluate</b> is used.<br> - Panel-side includes also use compiled-script caching; <a href="Worker.html#Worker">Worker</a> includes keep their own per-<a href="Worker.html#Worker">Worker</a> include guard.<br> - Has better error reporting.<br> <br> Relative filesystem paths are resolved as described in <a href="utils.html#ReadTextFile">utils.ReadTextFile</a>. The currently executing script file is tried first when available.<br> For a file-backed <a href="Worker.html#Worker">Worker</a>, this makes its own directory the natural root for nested relative <a href="globals.html#include">include</a> calls.<br> Configured panel/package script roots are then considered where applicable.<br> <a href="fb.html#ComponentPath">fb.ComponentPath</a> is the final fallback.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>path</code></td><td><code>string</code></td><td><p>Absolute or relative path to JavaScript file.</p></td></tr><tr><td><code>options = undefined</code><span class="mini-flag">optional</span></td><td><code>object</code></td><td></td></tr><tr><td><code>options.always_evaluate = false</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>If true, evaluates the script even if it was included before.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <div class="example-caption">Include some JS file</div><pre class="example"><code>include(<span class="tok-string">&#39;samples/complete/properties.js&#39;</span>)</code></pre>
+        </section>
+        
+        
+    </article>
+
+    <article class="api-item" id="JsMemoryStats" data-kind="typedef" data-name="jsmemorystats">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-typedef">typedef</span></div>
+                <h2><a class="anchor" href="#JsMemoryStats">JsMemoryStats</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:214</div>
+        </header>
+        
+        
+        <div class="description"><p>Return value of <a href="window.html#JsMemoryStats">window.JsMemoryStats</a>.<br> <br> Panel scripts run on the main thread and share one SpiderMonkey heap. Per-panel heap usage is therefore not available. Native/external memory is tracked separately for the current panel. Each <a href="Worker.html#Worker">Worker</a> has its own SpiderMonkey context and is reported separately in <a href="globals.html#Workers">Workers</a>.<br> <br> Related GC settings are under <b>Advanced &gt; JSplitter &gt; Performance: restart is required &gt; GC</b>.</p></div>
+        
+        
+        <section class="member-section">
+            <h3>Properties</h3>
+            <div class="table-wrap"><table class="properties-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr id="MainThreadHeapUsage"><td><code>MainThreadHeapUsage</code></td><td><code>number</code></td><td><p>SpiderMonkey heap usage shared by all JSplitter panel scripts running on the main thread (in bytes). The maximum is configured by <b>Main thread maximum heap size (in MB)</b>; see <a href="globals.html#MainThreadHeapLimit">MainThreadHeapLimit</a>. Automatic GC based on heap growth is controlled by <b>Heap growth before GC (in MB)</b>.</p></td></tr><tr id="MainThreadHeapLimit"><td><code>MainThreadHeapLimit</code></td><td><code>number</code></td><td><p>Maximum SpiderMonkey heap size for main-thread panel scripts (in bytes). External memory does not count toward this limit. This value reflects <b>Main thread maximum heap size (in MB)</b>.</p></td></tr><tr id="WorkerHeapLimit"><td><code>WorkerHeapLimit</code></td><td><code>number</code></td><td><p><span id="JsMemoryStats-WorkerHeapLimit"></span>Maximum SpiderMonkey heap size for each Worker (in bytes). The limit is shared as one setting value by all Workers, but applies independently to each <a href="Worker.html#Worker">Worker</a>. This value reflects <b>Worker maximum heap size (in MB, per Worker)</b>.</p></td></tr><tr id="CurrentPanelExternalUsage"><td><code>CurrentPanelExternalUsage</code></td><td><code>number</code></td><td><p>Tracked native/external memory retained by the current panel (in bytes). This is an accounting estimate, not process working set or physical RAM/VRAM residency. Automatic GC based on external-memory growth is controlled by <b>External memory growth before GC (in MB)</b>.</p></td></tr><tr id="Workers"><td><code>Workers</code></td><td><code><a class="type-link" href="globals.html#JsWorkerMemoryStats">JsWorkerMemoryStats</a>[]</code></td><td><p><span id="JsMemoryStats-Workers"></span>Memory snapshots for Workers created by the current panel. <a href="Worker.html#Worker">Worker</a> snapshots are published by each <a href="Worker.html#Worker">Worker</a> thread without blocking the panel and may lag while a <a href="Worker.html#Worker">Worker</a> is executing a long-running task.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="JsPackageDirs" data-kind="typedef" data-name="jspackagedirs">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-typedef">typedef</span></div>
+                <h2><a class="anchor" href="#JsPackageDirs">JsPackageDirs</a></h2>
+            </div>
+            <div class="source-location">jsdoc/utils.js:620</div>
+        </header>
+        
+        
+        <div class="description"><p>Note: returned directories are not guaranteed to exist.</p></div>
+        
+        
+        <section class="member-section">
+            <h3>Properties</h3>
+            <div class="table-wrap"><table class="properties-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr id="Root"><td><code>Root</code></td><td><code>string</code></td><td><p>Root directory of the package</p></td></tr><tr id="Assets"><td><code>Assets</code></td><td><code>string</code></td><td><p>Directory inside package folder that contains assets</p></td></tr><tr id="Scripts"><td><code>Scripts</code></td><td><code>string</code></td><td><p>Directory inside package folder that contains scripts</p></td></tr><tr id="Storage"><td><code>Storage</code></td><td><code>string</code></td><td><p>Persistent and unique directory inside foobar2000 profile folder that can be used to store runtime data (e.g. cache)</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="JsPackageInfo" data-kind="typedef" data-name="jspackageinfo">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-typedef">typedef</span></div>
+                <h2><a class="anchor" href="#JsPackageInfo">JsPackageInfo</a></h2>
+            </div>
+            <div class="source-location">jsdoc/utils.js:630</div>
+        </header>
+        
+        
+        <div class="description"><p>Return value of <a href="utils.html#GetPackageInfo">utils.GetPackageInfo</a>.<br></p></div>
+        
+        
+        <section class="member-section">
+            <h3>Properties</h3>
+            <div class="table-wrap"><table class="properties-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr id="Version"><td><code>Version</code></td><td><code>string</code></td><td><p>Package version</p></td></tr><tr id="Directories"><td><code>Directories</code></td><td><code><a class="type-link" href="globals.html#JsPackageDirs">JsPackageDirs</a></code></td><td><p>Package directories</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="JsWorkerMemoryStats" data-kind="typedef" data-name="jsworkermemorystats">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-typedef">typedef</span></div>
+                <h2><a class="anchor" href="#JsWorkerMemoryStats">JsWorkerMemoryStats</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:196</div>
+        </header>
+        
+        
+        <div class="description"><p>Memory statistics for one <a href="Worker.html#Worker">Worker</a> created by the current panel.</p>
+<p>Related GC settings are under <b>Advanced &gt; JSplitter &gt; Performance: restart is required &gt; GC</b>.</p></div>
+        
+        
+        <section class="member-section">
+            <h3>Properties</h3>
+            <div class="table-wrap"><table class="properties-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr id="Name"><td><code>Name</code></td><td><code>string</code></td><td><p>The <a href="Worker.html#Worker">Worker</a>'s immutable constructor name, identical to <a href="WorkerGlobalScope.html#name">WorkerGlobalScope.name</a>. The value is an empty string if no name was supplied. The same identity is used by unhandled <a href="Worker.html#Worker">Worker</a> exception diagnostics, where an empty name is displayed as <b>&lt;unnamed&gt;</b>.</p></td></tr><tr id="HeapUsage"><td><code>HeapUsage</code></td><td><code>number</code></td><td><p>SpiderMonkey heap usage of this <a href="Worker.html#Worker">Worker</a> (in bytes). The per-<a href="Worker.html#Worker">Worker</a> heap limit is configured by <b>Worker maximum heap size (in MB, per Worker)</b>; see <a href="globals.html#WorkerHeapLimit">JsMemoryStats.WorkerHeapLimit</a>. Automatic GC based on heap growth is controlled by <b>Heap growth before GC (in MB)</b>.</p></td></tr><tr id="ExternalUsage"><td><code>ExternalUsage</code></td><td><code>number</code></td><td><p>Tracked native/external memory retained by this <a href="Worker.html#Worker">Worker</a> (in bytes). This is an accounting estimate, not process working set or physical RAM/VRAM residency. Automatic GC based on external-memory growth is controlled by <b>External memory growth before GC (in MB)</b>.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="PerformanceEntry" data-kind="typedef" data-name="performanceentry">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-typedef">typedef</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#PerformanceEntry">PerformanceEntry</a></h2>
+            </div>
+            <div class="source-location">jsdoc/performance.js:1</div>
+        </header>
+        
+        
+        <div class="description"><p>Performance timeline entry created by <a href="performance.html#mark">performance.mark</a> or <a href="performance.html#measure">performance.measure</a>.</p></div>
+        
+        
+        <section class="member-section">
+            <h3>Properties</h3>
+            <div class="table-wrap"><table class="properties-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr id="entryType"><td><code>entryType</code></td><td><code>string</code></td><td><p>Entry type. JSplitter currently supports "mark" and "measure".</p></td></tr><tr id="PerformanceEntry.name"><td><code>name</code></td><td><code>string</code></td><td><p>User-defined entry name.</p></td></tr><tr id="startTime"><td><code>startTime</code></td><td><code>number</code></td><td><p>Start timestamp in milliseconds relative to <a href="performance.html#timeOrigin">performance.timeOrigin</a>.</p></td></tr><tr id="duration"><td><code>duration</code></td><td><code>number</code></td><td><p>Entry duration in milliseconds. Always 0 for marks; for measures it is <b>endTime</b> − <a href="globals.html#startTime">startTime</a> and may be negative.</p></td></tr><tr id="detail"><td><code>detail</code></td><td><code>*</code></td><td><p>Optional metadata associated with the entry. Defaults to null.<br> <b>JSplitter note:</b> unlike the Web User Timing specification, <a href="globals.html#detail">detail</a> is currently retained as the original JavaScript value and is not structured-cloned.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="PerformanceMarkOptions" data-kind="typedef" data-name="performancemarkoptions">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-typedef">typedef</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#PerformanceMarkOptions">PerformanceMarkOptions</a></h2>
+            </div>
+            <div class="source-location">jsdoc/performance.js:19</div>
+        </header>
+        
+        
+        <div class="description"><p>Options accepted by <a href="performance.html#mark">performance.mark</a>.</p></div>
+        
+        
+        <section class="member-section">
+            <h3>Properties</h3>
+            <div class="table-wrap"><table class="properties-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr id="PerformanceMarkOptions.detail"><td><code>detail = null</code><span class="mini-flag">optional</span></td><td><code>*</code></td><td><p>Arbitrary metadata associated with the mark.<br> <b>JSplitter note:</b> the value is not structured-cloned.</p></td></tr><tr id="PerformanceMarkOptions.startTime"><td><code>startTime</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Finite non-negative timestamp in milliseconds relative to <a href="performance.html#timeOrigin">performance.timeOrigin</a>. Defaults to <a href="performance.html#now">performance.now</a>.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="PerformanceMeasureOptions" data-kind="typedef" data-name="performancemeasureoptions">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-typedef">typedef</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#PerformanceMeasureOptions">PerformanceMeasureOptions</a></h2>
+            </div>
+            <div class="source-location">jsdoc/performance.js:31</div>
+        </header>
+        
+        
+        <div class="description"><p>Options accepted by the standard options form of <a href="performance.html#measure">performance.measure</a>.</p></div>
+        
+        
+        <section class="member-section">
+            <h3>Properties</h3>
+            <div class="table-wrap"><table class="properties-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr id="PerformanceMeasureOptions.detail"><td><code>detail = null</code><span class="mini-flag">optional</span></td><td><code>*</code></td><td><p>Arbitrary metadata associated with the measure.<br> <b>JSplitter note:</b> the value is not structured-cloned.</p></td></tr><tr id="start"><td><code>start</code><span class="mini-flag">optional</span></td><td><code>(string|<wbr>number)</code></td><td><p>Start mark name or finite non-negative timestamp in milliseconds.</p></td></tr><tr id="PerformanceMeasureOptions.duration"><td><code>duration</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Finite non-negative duration in milliseconds. May be used together with <a href="globals.html#start">start</a> or <a href="globals.html#end">end</a>, but not together with both.</p></td></tr><tr id="end"><td><code>end</code><span class="mini-flag">optional</span></td><td><code>(string|<wbr>number)</code></td><td><p>End mark name or finite non-negative timestamp in milliseconds.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="PerformanceObserverCallback" data-kind="callback" data-name="performanceobservercallback">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-callback">callback</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#PerformanceObserverCallback">PerformanceObserverCallback</a></h2>
+            </div>
+            <div class="source-location">jsdoc/performance.js:92</div>
+        </header>
+        <pre class="signature"><code>PerformanceObserverCallback(list, observer)</code></pre>
+        
+        <div class="description"><p>Callback invoked when observed performance entries are delivered.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>list</code></td><td><code><a class="type-link" href="PerformanceObserverEntryList.html#PerformanceObserverEntryList">PerformanceObserverEntryList</a></code></td><td><p>Entries delivered in this callback.</p></td></tr><tr><td><code>observer</code></td><td><code><a class="type-link" href="PerformanceObserver.html#PerformanceObserver">PerformanceObserver</a></code></td><td><p>Observer receiving the entries.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>void</code></div>
+        </section>
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="PerformanceObserverOptions" data-kind="typedef" data-name="performanceobserveroptions">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-typedef">typedef</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#PerformanceObserverOptions">PerformanceObserverOptions</a></h2>
+            </div>
+            <div class="source-location">jsdoc/performance.js:47</div>
+        </header>
+        
+        
+        <div class="description"><p>Options accepted by <a href="PerformanceObserver.html#observe">PerformanceObserver.observe</a>.</p></div>
+        
+        
+        <section class="member-section">
+            <h3>Properties</h3>
+            <div class="table-wrap"><table class="properties-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr id="entryTypes"><td><code>entryTypes</code><span class="mini-flag">optional</span></td><td><code>Array&lt;string&gt;</code></td><td><p>Entry types to observe. Unsupported types are ignored. Use either <a href="globals.html#entryTypes">entryTypes</a> or <a href="globals.html#type">type</a> for an observer, not both.</p></td></tr><tr id="type"><td><code>type</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td><p>A single entry type to observe. Unsupported types are ignored. Use either <a href="globals.html#type">type</a> or <a href="globals.html#entryTypes">entryTypes</a> for an observer, not both.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="ScriptDialogMessageCallback" data-kind="callback" data-name="scriptdialogmessagecallback">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-callback">callback</span></div>
+                <h2><a class="anchor" href="#ScriptDialogMessageCallback">ScriptDialogMessageCallback</a></h2>
+            </div>
+            <div class="source-location">jsdoc/script_dialog.js:1</div>
+        </header>
+        <pre class="signature"><code>ScriptDialogMessageCallback(event)</code></pre>
+        
+        <div class="description"><p>Callback invoked when a <a href="ScriptDialog.html#ScriptDialog">ScriptDialog</a> receives a message.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>event</code></td><td><code><a class="type-link" href="MessageEvent.html#MessageEvent">MessageEvent</a></code></td><td><p>The received message event.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="ScriptInfo" data-kind="typedef" data-name="scriptinfo">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-typedef">typedef</span></div>
+                <h2><a class="anchor" href="#ScriptInfo">ScriptInfo</a></h2>
+            </div>
+            <div class="source-location">jsdoc/window.js:303</div>
+        </header>
+        
+        
+        <div class="description"><p>Return value of <a href="window.html#ScriptInfo">window.ScriptInfo</a>.<br> <a href="globals.html#PackageId">PackageId</a> is only present when the panel script is an SMP package.</p>
+<p><a href="globals.html#ScriptInfo.Path">Path</a> is always present. It contains the full native filesystem path of the panel's main script: the selected file for a File script, the sample file in the component folder for a Sample script, or the actual entry file for a package (main.js for an SMP package). For a script stored in panel memory, it is an empty string. This is a filesystem path, not a file URL. The value always identifies the main script, including when read from an included file or an imported module. Relative filesystem paths used by supported methods are resolved from the calling file as described in <a href="utils.html#ReadTextFile">utils.ReadTextFile</a>; they do not necessarily use the directory of <a href="globals.html#ScriptInfo.Path">Path</a>.</p></div>
+        
+        
+        <section class="member-section">
+            <h3>Properties</h3>
+            <div class="table-wrap"><table class="properties-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr id="ScriptInfo.Name"><td><code>Name</code></td><td><code>string</code></td><td></td></tr><tr id="ScriptInfo.Path"><td><code>Path</code></td><td><code>string</code></td><td><p>Full native filesystem path of the main script, or an empty string for an in-memory script.</p></td></tr><tr id="Author"><td><code>Author</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td></td></tr><tr id="ScriptInfo.Version"><td><code>Version</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td></td></tr><tr id="PackageId"><td><code>PackageId</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="setInterval" data-kind="function" data-name="setinterval">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#setInterval">setInterval</a></h2>
+            </div>
+            <div class="source-location">jsdoc/globals.js:40</div>
+        </header>
+        <pre class="signature"><code>setInterval(func, delay, ...func_args)</code></pre>
+        
+        <div class="description"></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>func</code></td><td><code>function()</code></td><td></td></tr><tr><td><code>delay</code></td><td><code>number</code></td><td></td></tr><tr><td><code>func_args</code></td><td><code>...*</code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>number</code></div>
+        </section>
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="setTimeout" data-kind="function" data-name="settimeout">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#setTimeout">setTimeout</a></h2>
+            </div>
+            <div class="source-location">jsdoc/globals.js:50</div>
+        </header>
+        <pre class="signature"><code>setTimeout(func, delay, ...func_args)</code></pre>
+        
+        <div class="description"></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>func</code></td><td><code>function()</code></td><td></td></tr><tr><td><code>delay</code></td><td><code>number</code></td><td></td></tr><tr><td><code>func_args</code></td><td><code>...*</code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>number</code></div>
+        </section>
+        
+        
+        
+        
+        
+        <section class="member-section">
+            <h3>Example source</h3>
+            <div class="source-links"><a class="source-link" href="source-samples-basic-Timer.js.html"><span>samples/basic/Timer.js</span><small>open source</small></a></div>
+        </section>
+    </article>
+
+    <article class="api-item" id="ShaderCacheStats" data-kind="typedef" data-name="shadercachestats">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-typedef">typedef</span></div>
+                <h2><a class="anchor" href="#ShaderCacheStats">ShaderCacheStats</a></h2>
+            </div>
+            <div class="source-location">jsdoc/vis.js:51</div>
+        </header>
+        
+        
+        <div class="description"><p>Snapshot of the shared shader cache used by <a href="vis.html#CreateAsync">vis.CreateAsync</a>. Each unique DXBC program occupies one entry, whether compiled from HLSL or supplied as bytecode. Explicit <a href="d2d.html#Compile">d2d.Compile</a> and <a href="d2d.html#CompileAsync">d2d.CompileAsync</a> calls bypass the cache. <a href="globals.html#Hits">Hits</a>, <a href="globals.html#Misses">Misses</a> and <a href="globals.html#Evictions">Evictions</a> accumulate during the process lifetime.</p></div>
+        
+        
+        <section class="member-section">
+            <h3>Properties</h3>
+            <div class="table-wrap"><table class="properties-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr id="Entries"><td><code>Entries</code></td><td><code>number</code></td><td><p>Number of distinct DXBC programs retained in the cache.</p></td></tr><tr id="Bytes"><td><code>Bytes</code></td><td><code>number</code></td><td><p>Approximate CPU bytes retained for DXBC and HLSL keys. Excludes GPU memory and container overhead.</p></td></tr><tr id="Hits"><td><code>Hits</code></td><td><code>number</code></td><td><p>Requests that matched a cached HLSL key or identical DXBC.</p></td></tr><tr id="Misses"><td><code>Misses</code></td><td><code>number</code></td><td><p>Requests without a completed match. Concurrent requests can share a compilation and still count as separate misses.</p></td></tr><tr id="Evictions"><td><code>Evictions</code></td><td><code>number</code></td><td><p>Entries removed when limits are exceeded or reduced.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="SystemInfo" data-kind="typedef" data-name="systeminfo">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-typedef">typedef</span></div>
+                <h2><a class="anchor" href="#SystemInfo">SystemInfo</a></h2>
+            </div>
+            <div class="source-location">jsdoc/utils.js:30</div>
+        </header>
+        
+        
+        <div class="description"><p>System-information snapshot returned by <a href="utils.html#SystemInfo">utils.SystemInfo</a>.</p></div>
+        
+        
+        <section class="member-section">
+            <h3>Properties</h3>
+            <div class="table-wrap"><table class="properties-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr id="OS"><td><code>OS</code></td><td><code>string</code></td><td><p>Human-readable Windows product name including the edition when available, for example <b>Windows 11 Home</b> or <b>Windows 11 Pro</b>.</p></td></tr><tr id="Build"><td><code>Build</code></td><td><code>number</code></td><td><p>Windows NT build number.</p></td></tr><tr id="IsOS64Bit"><td><code>IsOS64Bit</code></td><td><code>boolean</code></td><td><p>True when the operating system architecture is 64-bit. This describes Windows itself, not the foobar2000 process architecture.</p></td></tr><tr id="RAM"><td><code>RAM</code></td><td><code><a class="type-link" href="globals.html#SystemMemoryInfo">SystemMemoryInfo</a></code></td><td><p>Physical-memory and foobar2000 private-working-set information.</p></td></tr><tr id="VRAM"><td><code>VRAM</code></td><td><code><a class="type-link" href="globals.html#SystemVideoMemoryInfo">SystemVideoMemoryInfo</a>|<wbr>null</code></td><td><p>Dedicated/local video-memory information for the selected graphics adapter, or null when the required video-memory query interface is unavailable.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="SystemMemoryInfo" data-kind="typedef" data-name="systemmemoryinfo">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-typedef">typedef</span></div>
+                <h2><a class="anchor" href="#SystemMemoryInfo">SystemMemoryInfo</a></h2>
+            </div>
+            <div class="source-location">jsdoc/utils.js:1</div>
+        </header>
+        
+        
+        <div class="description"><p>Physical-memory information returned in <a href="utils.html#SystemInfo">utils.SystemInfo</a>.</p></div>
+        
+        
+        <section class="member-section">
+            <h3>Properties</h3>
+            <div class="table-wrap"><table class="properties-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr id="Total"><td><code>Total</code></td><td><code>number</code></td><td><p>Total physical memory visible to Windows, in bytes. This can be lower than the installed RAM amount because hardware-reserved memory is not included.</p></td></tr><tr id="Available"><td><code>Available</code></td><td><code>number</code></td><td><p>Physical memory currently available to the system, in bytes. This is Windows' available-memory value and includes reclaimable standby/cache memory; it is more useful for capacity decisions than strictly free pages.</p></td></tr><tr id="Process"><td><code>Process</code></td><td><code>number</code></td><td><p>Private working set of the foobar2000 process, in bytes. This corresponds closely to the <b>Memory (active private working set)</b> value shown for foobar2000 in Windows Task Manager.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="SystemVideoMemoryInfo" data-kind="typedef" data-name="systemvideomemoryinfo">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-typedef">typedef</span></div>
+                <h2><a class="anchor" href="#SystemVideoMemoryInfo">SystemVideoMemoryInfo</a></h2>
+            </div>
+            <div class="source-location">jsdoc/utils.js:13</div>
+        </header>
+        
+        
+        <div class="description"><p>Dedicated/local video-memory information returned in <a href="utils.html#SystemInfo">utils.SystemInfo</a>.</p>
+<p>The selected adapter is the adapter on which the foobar2000 process currently has the highest local video-memory usage. If the process has no local video-memory usage yet, the adapter with the largest dedicated-memory size is selected instead.</p></div>
+        
+        
+        <section class="member-section">
+            <h3>Properties</h3>
+            <div class="table-wrap"><table class="properties-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr id="Adapter"><td><code>Adapter</code></td><td><code>string</code></td><td><p>Display name of the selected graphics adapter.</p></td></tr><tr id="SystemVideoMemoryInfo.Total"><td><code>Total</code></td><td><code>number|<wbr>null</code></td><td><p>Dedicated video-memory size of the selected adapter, in bytes. On 32-bit builds JSplitter avoids returning a truncated 32-bit value; if a safe 64-bit total cannot be obtained, this field is null.</p></td></tr><tr id="ProcessBudget"><td><code>ProcessBudget</code></td><td><code>number</code></td><td><p>Current local video-memory budget assigned to the foobar2000 process by Windows, in bytes. The budget is dynamic and is not a fixed hardware limit.</p></td></tr><tr id="SystemVideoMemoryInfo.Process"><td><code>Process</code></td><td><code>number</code></td><td><p>Current local video-memory usage attributed to the foobar2000 process, in bytes.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="unknown-168" data-kind="unknown" data-name="unknown@168">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-unknown">unknown</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag">static</span><span class="flag">readonly</span></div>
+                <h2><a class="anchor" href="#unknown-168">unknown@168</a></h2>
+            </div>
+            <div class="source-location">jsdoc/performance.js:168</div>
+        </header>
+        
+        
+        <div class="description"><p>Frozen array of entry types supported by <a href="PerformanceObserver.html#PerformanceObserver">PerformanceObserver</a>.<br> JSplitter currently returns <b>["mark", "measure"]</b>. Repeated reads return the same frozen array object.</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="VisualizationComputePass" data-kind="typedef" data-name="visualizationcomputepass">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-typedef">typedef</span></div>
+                <h2><a class="anchor" href="#VisualizationComputePass">VisualizationComputePass</a></h2>
+            </div>
+            <div class="source-location">jsdoc/vis.js:101</div>
+        </header>
+        
+        
+        <div class="description"><p>One compute dispatch before the source image is drawn. Requires D3D feature level 11.0.</p></div>
+        
+        
+        <section class="member-section">
+            <h3>Properties</h3>
+            <div class="table-wrap"><table class="properties-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr id="VisualizationComputePass.shader"><td><code>shader</code></td><td><code><a class="type-link" href="globals.html#VisualizationShaderCode">VisualizationShaderCode</a></code></td><td><p>HLSL or <b>cs_5_0</b> DXBC with reflection data. Write <b>RWStructuredBuffer&lt;float4&gt;</b> at u0 using [numthreads(X, 1, 1)]. With direct feedback (including feedback with passes), reading the previous saved image at compute t3 makes the current compute result available at warp t3.</p></td></tr><tr id="count"><td><code>count</code></td><td><code>number</code></td><td><p>Number of float4 elements in the output buffer, an integer from 1 to 1048576.</p></td></tr><tr id="groups"><td><code>groups</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Thread groups along X, an integer from 1 to 65535. Defaults to ceil(<a href="globals.html#count">count</a> / X).</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="VisualizationGeometryPass" data-kind="typedef" data-name="visualizationgeometrypass">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-typedef">typedef</span></div>
+                <h2><a class="anchor" href="#VisualizationGeometryPass">VisualizationGeometryPass</a></h2>
+            </div>
+            <div class="source-location">jsdoc/vis.js:109</div>
+        </header>
+        
+        
+        <div class="description"><p>One instanced draw. Both stages use the source audio textures and constants.</p></div>
+        
+        
+        <section class="member-section">
+            <h3>Properties</h3>
+            <div class="table-wrap"><table class="properties-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr id="vertex"><td><code>vertex</code></td><td><code><a class="type-link" href="globals.html#VisualizationShaderCode">VisualizationShaderCode</a></code></td><td><p>Vertex program. Inputs may use <b>SV_VertexID</b> and <b>SV_InstanceID</b>. Output must include <b>SV_POSITION</b> in clip space.</p></td></tr><tr id="pixel"><td><code>pixel</code></td><td><code><a class="type-link" href="globals.html#VisualizationShaderCode">VisualizationShaderCode</a></code></td><td><p>Pixel program with matching interpolated inputs and premultiplied RGBA output at <b>SV_Target</b>.</p></td></tr><tr id="topology"><td><code>topology</code></td><td><code>string</code></td><td><p>One of point-list, line-list, line-strip, triangle-list or triangle-strip.</p></td></tr><tr id="vertexCount"><td><code>vertexCount</code></td><td><code>number</code></td><td><p>Vertices per instance, a positive uint32 integer.</p></td></tr><tr id="instanceCount"><td><code>instanceCount = 1</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Instances per draw, a positive uint32 integer.</p></td></tr><tr id="blend"><td><code>blend = &quot;normal&quot;</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td><p>normal uses premultiplied source-over. additive sums RGBA within the source image.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="VisualizationImagePass" data-kind="typedef" data-name="visualizationimagepass">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-typedef">typedef</span></div>
+                <h2><a class="anchor" href="#VisualizationImagePass">VisualizationImagePass</a></h2>
+            </div>
+            <div class="source-location">jsdoc/vis.js:77</div>
+        </header>
+        
+        
+        <div class="description"><p>Optional object form for a <a href="globals.html#feedback">feedback</a> or <a href="globals.html#post">post</a> image pass. A pass may also be supplied directly as <a href="globals.html#VisualizationShaderCode">VisualizationShaderCode</a> when no image files or offscreen results are needed. The main <a href="globals.html#VisualizationShaderRenderer.shader">shader</a> stage does not use this object form.</p></div>
+        
+        
+        <section class="member-section">
+            <h3>Properties</h3>
+            <div class="table-wrap"><table class="properties-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr id="shader"><td><code>shader</code></td><td><code><a class="type-link" href="globals.html#VisualizationShaderCode">VisualizationShaderCode</a></code></td><td><p>Program that processes the preceding RGBA image at <b>t0</b> with sampler <b>s0</b>.</p></td></tr><tr id="inputs"><td><code>inputs</code><span class="mini-flag">optional</span></td><td><code>Array&lt;number&gt;</code></td><td><p>One to eight zero-based indices into <a href="globals.html#passes">passes</a>, bound in list order from t4 to t11. Use sampler s0. Feedback reads saved results and post reads current results. See <a href="module-Visualizations.html#offscreen-passes">Offscreen passes</a>.</p></td></tr><tr id="textures"><td><code>textures</code><span class="mini-flag">optional</span></td><td><code>Array&lt;string&gt;</code></td><td><p>One to three non-empty image-file paths, bound in order at <b>t1–t3</b> with samplers <b>s1–s3</b>. Omit this property or use null for no files. Empty arrays are invalid. Direct feedback without passes disallows files. With passes, feedback may use at most two files when compute reads history at t3. Paths use the usual script image-path resolution. Files are loaded during asynchronous creation and retained as decoded image data. After a graphics-device reset, GPU textures are recreated from that data; files are not read again. To load changed file contents, create a new visualization. Each pass sees only its own images.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="VisualizationOffscreenPass" data-kind="typedef" data-name="visualizationoffscreenpass">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-typedef">typedef</span></div>
+                <h2><a class="anchor" href="#VisualizationOffscreenPass">VisualizationOffscreenPass</a></h2>
+            </div>
+            <div class="source-location">jsdoc/vis.js:91</div>
+        </header>
+        
+        
+        <div class="description"><p>One intermediate image in <a href="module-Visualizations.html#offscreen-passes">Offscreen passes</a>. A feedback or post pass selects results through <a href="globals.html#inputs">inputs</a>.</p></div>
+        
+        
+        <section class="member-section">
+            <h3>Properties</h3>
+            <div class="table-wrap"><table class="properties-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr id="VisualizationOffscreenPass.shader"><td><code>shader</code></td><td><code><a class="type-link" href="globals.html#VisualizationShaderCode">VisualizationShaderCode</a></code></td><td><p>Pixel program. Read the selected image at t0 with linear clamp sampler s0. The b0 dimensions refer to this pass's output.</p></td></tr><tr id="input"><td><code>input = &quot;frame&quot;</code><span class="mini-flag">optional</span></td><td><code>string|<wbr>number</code></td><td><p>"frame" for the completed image including any injection, "warp" for the background before the source (requires feedback), or an earlier zero-based integer index to inherit its capture point.</p></td></tr><tr id="scale"><td><code>scale = 1</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Fraction of each full target dimension, greater than 0 and at most 1. Round each dimension up to at least one pixel.</p></td></tr><tr id="format"><td><code>format = &quot;rgba16f&quot;</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td><p>"rgba16f" stores four half-precision channels. "r32f" stores one float. The 128 MiB limit includes extra copies retained for feedback.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="VisualizationShaderCode" data-kind="typedef" data-name="visualizationshadercode">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-typedef">typedef</span></div>
+                <h2><a class="anchor" href="#VisualizationShaderCode">VisualizationShaderCode</a></h2>
+            </div>
+            <div class="source-location">jsdoc/vis.js:67</div>
+        </header>
+        
+        
+        <div class="description"><p>Shader program accepted by <a href="vis.html#CreateAsync">vis.CreateAsync</a> in any renderer stage. A string must contain non-empty HLSL with entry point <b>main</b>. Bytecode must be valid DXBC for the corresponding graphics stage (shader model 4.0, 4.1 or 5.0) or compute stage (<b>cs_5_0</b> with reflection data), in a non-empty, non-shared buffer that has not been detached. The GPU must support the chosen shader profile. Every program must follow the source or image-pass input layout described in <a href="module-Visualizations.html#Visualizations">Visualization API</a>.</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="VisualizationShaderRenderer" data-kind="typedef" data-name="visualizationshaderrenderer">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-typedef">typedef</span></div>
+                <h2><a class="anchor" href="#VisualizationShaderRenderer">VisualizationShaderRenderer</a></h2>
+            </div>
+            <div class="source-location">jsdoc/vis.js:120</div>
+        </header>
+        
+        
+        <div class="description"><p>Renderer configuration for <a href="vis.html#CreateAsync">vis.CreateAsync</a>. Source analysis settings belong in the second argument. Shader output uses premultiplied RGBA.</p></div>
+        
+        
+        <section class="member-section">
+            <h3>Properties</h3>
+            <div class="table-wrap"><table class="properties-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr id="VisualizationShaderRenderer.shader"><td><code>shader</code><span class="mini-flag">optional</span></td><td><code><a class="type-link" href="globals.html#VisualizationShaderCode">VisualizationShaderCode</a></code></td><td><p>Pixel <a href="globals.html#VisualizationShaderRenderer.shader">shader</a> for the source image. Required when <a href="globals.html#geometry">geometry</a> is omitted.</p></td></tr><tr id="compute"><td><code>compute</code><span class="mini-flag">optional</span></td><td><code><a class="type-link" href="globals.html#VisualizationComputePass">VisualizationComputePass</a></code></td><td><p>Prepare a shared GPU buffer for the source <a href="globals.html#VisualizationShaderRenderer.shader">shader</a> and <a href="globals.html#geometry">geometry</a>. Requires <a href="globals.html#VisualizationShaderRenderer.shader">shader</a>, <a href="globals.html#geometry">geometry</a> or both.</p></td></tr><tr id="geometry"><td><code>geometry</code><span class="mini-flag">optional</span></td><td><code><a class="type-link" href="globals.html#VisualizationGeometryPass">VisualizationGeometryPass</a>|<wbr>Array&lt;<a class="type-link" href="globals.html#VisualizationGeometryPass">VisualizationGeometryPass</a>&gt;</code></td><td><p>One draw or an array of 1–4 draws in order after the optional source shader. Direct feedback draws onto warped history and requires normal blending.</p></td></tr><tr id="feedback"><td><code>feedback</code><span class="mini-flag">optional</span></td><td><code><a class="type-link" href="globals.html#VisualizationShaderCode">VisualizationShaderCode</a>|<wbr><a class="type-link" href="globals.html#VisualizationImagePass">VisualizationImagePass</a></code></td><td><p>One image pass transforming previous history before the current source is composited over it. Omit or pass null to disable feedback.</p></td></tr><tr id="post"><td><code>post</code><span class="mini-flag">optional</span></td><td><code><a class="type-link" href="globals.html#VisualizationShaderCode">VisualizationShaderCode</a>|<wbr><a class="type-link" href="globals.html#VisualizationImagePass">VisualizationImagePass</a>|<wbr>Array&lt;<a class="type-link" href="globals.html#VisualizationShaderCode">VisualizationShaderCode</a>|<wbr><a class="type-link" href="globals.html#VisualizationImagePass">VisualizationImagePass</a>&gt;</code></td><td><p>One image pass or an array of 1–4 passes, executed in order after the current image is complete. Each reads the preceding image. With direct <a href="globals.html#feedback">feedback</a> or <a href="globals.html#passes">passes</a>, supply at most one <a href="globals.html#post">post</a>. Omit or pass null to disable <a href="globals.html#post">post</a>-processing.</p></td></tr><tr id="feedbackIntervalMs"><td><code>feedbackIntervalMs = 0</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Feedback-history interval: 0 for every <a href="Visualization.html#Draw">Visualization.Draw</a>, or a finite number from 1 to 1000 milliseconds. A positive value requires <a href="globals.html#feedback">feedback</a>. Change it later through <a href="Visualization.html#FeedbackIntervalMs">Visualization.FeedbackIntervalMs</a>. This setting does not create a timer; missed intervals are skipped and post passes still run on each draw.</p></td></tr><tr id="feedbackPreview"><td><code>feedbackPreview = false</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>Preview fractional source and warp steps between saved frames. Requires <a href="globals.html#feedback">feedback</a>. Only active with a positive <a href="globals.html#feedbackIntervalMs">feedbackIntervalMs</a>.</p></td></tr><tr id="passes"><td><code>passes</code><span class="mini-flag">optional</span></td><td><code>Array&lt;<a class="type-link" href="globals.html#VisualizationOffscreenPass">VisualizationOffscreenPass</a>&gt;</code></td><td><p>One to eight offscreen images. Reference at least one via <a href="globals.html#inputs">feedback.inputs</a> or <a href="globals.html#inputs">post.inputs</a>. With <a href="globals.html#feedback">feedback</a> this automatically selects direct drawing. Without <a href="globals.html#feedback">feedback</a> use frame <a href="globals.html#inputs">inputs</a> and one final <a href="globals.html#post">post</a>. See <a href="module-Visualizations.html#offscreen-passes">Offscreen passes</a>.</p></td></tr><tr id="directFeedback"><td><code>directFeedback = false</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>Draw directly over warped history. Requires <a href="globals.html#feedback">feedback</a>, normal <a href="globals.html#geometry">geometry</a> blending and at most one <a href="globals.html#post">post</a>. Without <a href="globals.html#passes">passes</a>, supply <a href="globals.html#geometry">geometry</a> and omit the source <a href="globals.html#VisualizationShaderRenderer.shader">shader</a> and file textures. With <a href="globals.html#passes">passes</a>, source shaders and files are supported. See <a href="module-Visualizations.html#direct-feedback">Rendering paths</a>.</p></td></tr><tr id="feedbackTransparent"><td><code>feedbackTransparent = false</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>Start and composite history over transparent black instead of opaque black, retaining shader alpha. A true value requires <a href="globals.html#feedback">feedback</a>.</p></td></tr><tr id="stopOnPause"><td><code>stopOnPause = false</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>Freeze the last completed image, including post effects, while playback is paused. A frozen image is scaled on resize without reprocessing. When false, shaders continue to run using retained audio data. This setting does not stop native audio analysis or schedule panel repaints.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="WorkerErrorCallback" data-kind="callback" data-name="workererrorcallback">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-callback">callback</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#WorkerErrorCallback">WorkerErrorCallback</a></h2>
+            </div>
+            <div class="source-location">jsdoc/worker.js:1126</div>
+        </header>
+        <pre class="signature"><code>WorkerErrorCallback(event)</code></pre>
+        
+        <div class="description"><p>Callback used for <a href="Worker.html#Worker">Worker</a> error handlers.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>event</code></td><td><code><a class="type-link" href="ErrorEvent.html#ErrorEvent">ErrorEvent</a></code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>void</code></div>
+        </section>
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="WorkerMessageCallback" data-kind="callback" data-name="workermessagecallback">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-callback">callback</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#WorkerMessageCallback">WorkerMessageCallback</a></h2>
+            </div>
+            <div class="source-location">jsdoc/worker.js:1117</div>
+        </header>
+        <pre class="signature"><code>WorkerMessageCallback(event)</code></pre>
+        
+        <div class="description"><p>Callback used for <a href="Worker.html#Worker">Worker</a> <b>message</b> and <b>messageerror</b> handlers.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>event</code></td><td><code><a class="type-link" href="MessageEvent.html#MessageEvent">MessageEvent</a></code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>void</code></div>
+        </section>
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="WorkerPromiseRejectionCallback" data-kind="callback" data-name="workerpromiserejectioncallback">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-callback">callback</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#WorkerPromiseRejectionCallback">WorkerPromiseRejectionCallback</a></h2>
+            </div>
+            <div class="source-location">jsdoc/worker.js:1135</div>
+        </header>
+        <pre class="signature"><code>WorkerPromiseRejectionCallback(event)</code></pre>
+        
+        <div class="description"><p>Callback used for <a href="Worker.html#Worker">Worker</a> Promise rejection handlers.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>event</code></td><td><code><a class="type-link" href="PromiseRejectionEvent.html#PromiseRejectionEvent">PromiseRejectionEvent</a></code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>void</code></div>
+        </section>
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="ZipAddOptions" data-kind="typedef" data-name="zipaddoptions">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-typedef">typedef</span></div>
+                <h2><a class="anchor" href="#ZipAddOptions">ZipAddOptions</a></h2>
+            </div>
+            <div class="source-location">jsdoc/zip.js:11</div>
+        </header>
+        
+        
+        <div class="description"></div>
+        
+        
+        <section class="member-section">
+            <h3>Properties</h3>
+            <div class="table-wrap"><table class="properties-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr id="ZipAddOptions.Overwrite"><td><code>Overwrite = undefined</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>Inherits <a href="globals.html#Overwrite">ZipOptions.Overwrite</a> (true by default). Set to false to keep an existing entry with the same path.</p></td></tr><tr id="ZipAddOptions.Level"><td><code>Level = undefined</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Inherits <a href="globals.html#Level">ZipOptions.Level</a> (6 by default). Use 0 to store files without compression or 1 to 9 for Deflate.</p></td></tr><tr id="ZipAddOptions.Codepage"><td><code>Codepage = 65001</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Encoding for string data in <a href="ZipArchive.html#Add">ZipArchive.Add</a>.</p></td></tr><tr id="WriteBOM"><td><code>WriteBOM = false</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>Prefix Unicode text with a byte order mark.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="ZipEntry" data-kind="typedef" data-name="zipentry">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-typedef">typedef</span></div>
+                <h2><a class="anchor" href="#ZipEntry">ZipEntry</a></h2>
+            </div>
+            <div class="source-location">jsdoc/zip.js:19</div>
+        </header>
+        
+        
+        <div class="description"></div>
+        
+        
+        <section class="member-section">
+            <h3>Properties</h3>
+            <div class="table-wrap"><table class="properties-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr id="ZipEntry.Index"><td><code>Index</code></td><td><code>number</code></td><td><p>Zero-based index in the last saved directory, even for filtered lists.</p></td></tr><tr id="ZipEntry.Path"><td><code>Path</code></td><td><code>string</code></td><td><p>Relative path with forward slashes. Directory paths end in a slash.</p></td></tr><tr id="ZipEntry.Name"><td><code>Name</code></td><td><code>string</code></td><td><p>Last component without the trailing slash.</p></td></tr><tr id="Size"><td><code>Size</code></td><td><code>number</code></td><td><p>Uncompressed bytes.</p></td></tr><tr id="CompressedSize"><td><code>CompressedSize</code></td><td><code>number</code></td><td><p>Stored bytes, including encryption overhead.</p></td></tr><tr id="ZipEntry.Method"><td><code>Method</code></td><td><code>string</code></td><td><p>"store", "deflate" or "unknown".</p></td></tr><tr id="CRC32"><td><code>CRC32</code></td><td><code>number</code></td><td><p>Unsigned checksum. May be zero for AES entries.</p></td></tr><tr id="Modified"><td><code>Modified</code></td><td><code>Date</code></td><td><p>Last modification time.</p></td></tr><tr id="IsDirectory"><td><code>IsDirectory</code></td><td><code>boolean</code></td><td></td></tr><tr id="IsEncrypted"><td><code>IsEncrypted</code></td><td><code>boolean</code></td><td></td></tr><tr id="Comment"><td><code>Comment</code></td><td><code>string</code></td><td><p>Entry comment.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="ZipOptions" data-kind="typedef" data-name="zipoptions">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-typedef">typedef</span></div>
+                <h2><a class="anchor" href="#ZipOptions">ZipOptions</a></h2>
+            </div>
+            <div class="source-location">jsdoc/zip.js:1</div>
+        </header>
+        
+        
+        <div class="description"><p>Defaults for a new or existing ZIP. Existing entries retain their original compression and encryption when copied.</p></div>
+        
+        
+        <section class="member-section">
+            <h3>Properties</h3>
+            <div class="table-wrap"><table class="properties-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr id="Level"><td><code>Level = 6</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>0 stores files without compression, 1 to 9 select Deflate compression.</p></td></tr><tr id="Overwrite"><td><code>Overwrite = true</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>Default for additions and renames inside the archive.</p></td></tr><tr id="Password"><td><code>Password = &quot;&quot;</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td><p>Password for reading protected entries and encrypting new files. An empty string leaves new files unencrypted.</p></td></tr><tr id="Encryption"><td><code>Encryption = &quot;aes256&quot;</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td><p>Encryption for new files with a password. Use "zipcrypto" only for compatibility with older readers.</p></td></tr><tr id="Codepage"><td><code>Codepage = 65001</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Filename code page for entries without a UTF-8 flag when opening an archive.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="ZipProgress" data-kind="typedef" data-name="zipprogress">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-typedef">typedef</span></div>
+                <h2><a class="anchor" href="#ZipProgress">ZipProgress</a></h2>
+            </div>
+            <div class="source-location">jsdoc/zip.js:34</div>
+        </header>
+        
+        
+        <div class="description"></div>
+        
+        
+        <section class="member-section">
+            <h3>Properties</h3>
+            <div class="table-wrap"><table class="properties-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr id="Stage"><td><code>Stage</code></td><td><code>string</code></td><td><p>"preparing", "writing", "extracting" or "testing".</p></td></tr><tr id="ZipProgress.Path"><td><code>Path</code></td><td><code>string</code></td><td><p>Current entry path, or an empty string before processing.</p></td></tr><tr id="Processed"><td><code>Processed</code></td><td><code>number</code></td><td><p>Bytes processed. Saving counts compressed bytes for raw copies and input bytes for new entries.</p></td></tr><tr id="ZipProgress.Total"><td><code>Total</code></td><td><code>number</code></td><td><p>Total bytes, or -1 while preparing.</p></td></tr><tr id="EntriesProcessed"><td><code>EntriesProcessed</code></td><td><code>number</code></td><td><p>Completed entries.</p></td></tr><tr id="EntriesTotal"><td><code>EntriesTotal</code></td><td><code>number</code></td><td><p>Number of selected entries once preparation is complete.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="ZipTaskOptions" data-kind="typedef" data-name="ziptaskoptions">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-typedef">typedef</span></div>
+                <h2><a class="anchor" href="#ZipTaskOptions">ZipTaskOptions</a></h2>
+            </div>
+            <div class="source-location">jsdoc/zip.js:44</div>
+        </header>
+        
+        
+        <div class="description"></div>
+        
+        
+        <section class="member-section">
+            <h3>Properties</h3>
+            <div class="table-wrap"><table class="properties-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr id="ZipTaskOptions.OnProgress"><td><code>OnProgress = undefined</code><span class="mini-flag">optional</span></td><td><code>function(<a class="type-link" href="globals.html#ZipProgress">ZipProgress</a>):void</code></td><td><p>No progress callback by default. The callback runs on the calling script thread. Updates are throttled and combined. An exception rejects <a href="ZipTask.html#Result">ZipTask.Result</a> and requests cancellation. Work already committed stays committed.</p></td></tr><tr id="ZipTaskOptions.Overwrite"><td><code>Overwrite = true</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>Controls files on disk independently of <a href="globals.html#ZipOptions">ZipOptions</a>. When <b>false</b>, <a href="ZipArchive.html#SaveAsync">ZipArchive.SaveAsync</a> rejects if the destination exists and <a href="ZipArchive.html#ExtractAsync">ZipArchive.ExtractAsync</a> skips existing files.</p></td></tr><tr id="Flatten"><td><code>Flatten = false</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>Set to true to extract files without their subdirectories.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+    </article><footer class="page-footer"><a href="index.html">JSplitter API</a><a href="#top">Back to top ↑</a></footer></main>
+    <script src="assets/app.js"></script>
+</body>
+</html>

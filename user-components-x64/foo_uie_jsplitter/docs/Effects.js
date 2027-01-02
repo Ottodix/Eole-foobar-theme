@@ -107,7 +107,7 @@
  * A 5x4 matrix of float values. The elements in the matrix are not bounded and are unitless. The default is the identity matrix.<br>
  * The default value is [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0]
  * @property {string} ColorMatrix.AlphaMode
- * Value type: <b>{@link module:Effects.ColorMatrixAlphaMode ColorMatrixAlphaMode}</b><br>
+ * Value type: {@link module:Effects.ColorMatrixAlphaMode ColorMatrixAlphaMode}<br>
  * The alpha mode of the output.<br>
  * The default value is {@link module:Effects.ColorMatrixAlphaMode ColorMatrixAlphaMode.Premultiplied}
  * @property {string} ColorMatrix.ClampOutput
@@ -127,7 +127,7 @@
  * Value type: <b>FLOAT</b><br>
  * The MaxCLL supported by the output target, in nits—typically set to the MaxCLL of the display.
  * @property {string} HdrToneMap.DisplayMode
- * Value type: <b>{@link module:Effects.HdrToneMapDisplayMode HdrToneMapDisplayMode}</b><br>
+ * Value type: {@link module:Effects.HdrToneMapDisplayMode HdrToneMapDisplayMode}<br>
  * When set to HDR, the tone mapping curve is adjusted to better fit the fit the behavior of common HDR displays.<br>
  * 
  * @property {Object} WhiteLevelAdjustment
@@ -168,7 +168,7 @@
  * @property {string} Blend.ID
  * CLSID of effect.
  * @property {string} Blend.Mode
- * Value type: <b>{@link module:Effects.BlendMode BlendMode}</b><br>
+ * Value type: {@link module:Effects.BlendMode BlendMode}<br>
  * The interpolation mode the effect uses to scale the image to the corresponding kernel unit length. There are six scale modes that range in quality and speed.<br>
  * The default value is {@link module:Effects.BlendMode BlendMode.Multiply}
  * 
@@ -178,7 +178,7 @@
  * @property {string} Composite.ID
  * CLSID of effect.
  * @property {string} Composite.Mode
- * Value type: <b>{@link module:Flags.CompositeMode CompositeMode}</b><br>
+ * Value type: {@link module:Flags.CompositeMode CompositeMode}<br>
  * The mode used for the effect.<br>
  * The default value is {@link module:Flags.CompositeMode CompositeMode.SourceOver}
  * 
@@ -202,7 +202,7 @@
  * The size of one unit in the kernel. The units are in (DIPs/kernel unit), where a kernel unit is the size of the element in the convolution kernel. A value of 1 (DIP/kernel unit) corresponds to one pixel in an image at 96 DPI.<br>
  * The default value is 1.0
  * @property {number} ConvolveMatrix.ScaleMode
- * Value type: <b>{@link module:Effects.ConvolveMatrixScaleMode ConvolveMatrixScaleMode}</b><br>
+ * Value type: {@link module:Effects.ConvolveMatrixScaleMode ConvolveMatrixScaleMode}<br>
  * The interpolation mode the effect uses to scale the image to the corresponding kernel unit length. There are six scale modes that range in quality and speed.<br>
  * The default value is {@link module:Effects.ConvolveMatrixScaleMode ConvolveMatrixScaleMode.Linear}
  * @property {number} ConvolveMatrix.KernelSizeX
@@ -215,7 +215,7 @@
  * The default value is 3
  * @property {number} ConvolveMatrix.KernelMatrix
  * Value type: <b>Float32Array(9)</b><br>
- * The kernel matrix to be applied to the image. The kernel elements aren't bounded and are specified as floats. The first set of KernelSizeX numbers in the FLOAT[] corresponds to the first row in the kernel. The second set of KernelSizeX numbers correspond to the second row, and so on up to KernelSizeY rows.<br>
+ * The kernel matrix to be applied to the image. The kernel elements aren't bounded and are specified as floats. The first set of {@link module:Effects.Effects.ConvolveMatrix.KernelSizeX KernelSizeX} numbers in the FLOAT[] corresponds to the first row in the kernel. The second set of {@link module:Effects.Effects.ConvolveMatrix.KernelSizeX KernelSizeX} numbers correspond to the second row, and so on up to {@link module:Effects.Effects.ConvolveMatrix.KernelSizeY KernelSizeY} rows.<br>
  * The default value is [0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0]
  * @property {number} ConvolveMatrix.Divisor
  * Value type: <b>FLOAT</b><br>
@@ -234,7 +234,7 @@
  * Specifies whether the convolution kernel is applied to the alpha channel or only the color channels. If you set this to TRUE the convolution kernel is applied only to the color channels. If you set this to FALSE the convolution kernel is applied to all channels.<br>
  * The default value is false.
  * @property {number} ConvolveMatrix.BorderMode
- * Value type: <b>{@link module:Effects.BorderMode BorderMode}</b><br>
+ * Value type: {@link module:Effects.BorderMode BorderMode}<br>
  * The mode used to calculate the border of the image, soft or hard.<br>
  * The default value is {@link module:Effects.BorderMode BorderMode.Soft}
  * @property {number} ConvolveMatrix.ClampOutput
@@ -256,11 +256,11 @@
  * The angle of the blur relative to the x-axis, in the counterclockwise direction. The units are specified in degrees. The blur kernel is first generated using the same process as for the Gaussian blur effect. The kernel values are then transformed according to the blur angle.<br>
  * The default value is 0.0
  * @property {number} DirectionalBlur.Optimization
- * Value type: <b>{@link module:Effects.DirectionalBlurOptimization DirectionalBlurOptimization}</b><br>
+ * Value type: {@link module:Effects.DirectionalBlurOptimization DirectionalBlurOptimization}<br>
  * The optimization mode.
  * The default value is  {@link module:Effects.DirectionalBlurOptimization DirectionalBlurOptimization.Balanced}
  * @property {number} DirectionalBlur.BorderMode
- * Value type: <b>{@link module:Effects.BorderMode BorderMode}</b><br>
+ * Value type: {@link module:Effects.BorderMode BorderMode}<br>
  * The mode used to calculate the border of the image, soft or hard.<br>
  * The default value is {@link module:Effects.BorderMode BorderMode.Soft}
  *
@@ -278,7 +278,7 @@
  * Value specifying the amount of blur to apply. Applying blur is used to remove high frequencies and reduce phantom edges. The allowed range is 0.0 to 10.0<br>
  * The default value is 0.0 (no blur applied).
  * @property {number} EdgeDetection.Mode
- * Value type: <b>{@link module:Effects.EdgeDetectionMode EdgeDetectionMode}</b><br>
+ * Value type: {@link module:Effects.EdgeDetectionMode EdgeDetectionMode}<br>
  * Value which mode to use for edge detection.
  * The default value is {@link module:Effects.EdgeDetectionMode EdgeDetectionMode.Sobel}
  * @property {number} EdgeDetection.OverlayEdges
@@ -286,7 +286,7 @@
  * Edge detection only applies to the RGB channels, the alpha channel is ignored for purposes of detecting edges. If is false, the output edges is fully opaque. If is true, the input opacity is preserved.<br>
  * The default value is false.
  * @property {number} EdgeDetection.AlphaMode
- * Value type: <b>{@link module:Effects.AlphaMode AlphaMode}</b><br>
+ * Value type: {@link module:Effects.AlphaMode AlphaMode}<br>
  * Value indicating the alpha mode of the input file. If the input is not opaque, this value is used to determine whether to unpremultiply the inputs. See the About Alpha Modes section of the {@link https://learn.microsoft.com/en-us/windows/desktop/Direct2D/supported-pixel-formats-and-alpha-modes Supported Pixel Formats and Alpha Modes} topic for additional information.<br>
  * The default value is {@link module:Effects.AlphaMode AlphaMode.Premultiplied}
  * 
@@ -301,11 +301,11 @@
  * The units of both the standard deviation and blur radius are DIPs. A value of zero DIPs disables this effect entirely.<br>
  * The default value is 3.0
  * @property {number} GaussianBlur.Optimization
- * Value type: <b>{@link module:Effects.GaussianBlurOptimization GaussianBlurOptimization}</b><br>
+ * Value type: {@link module:Effects.GaussianBlurOptimization GaussianBlurOptimization}<br>
  * The optimization mode.
  * The default value is  {@link module:Effects.GaussianBlurOptimization GaussianBlurOptimization.Balanced}
  * @property {number} GaussianBlur.BorderMode
- * Value type: <b>{@link module:Effects.BorderMode BorderMode}</b><br>
+ * Value type: {@link module:Effects.BorderMode BorderMode}<br>
  * The mode used to calculate the border of the image, soft or hard.<br>
  * The default value is {@link module:Effects.BorderMode BorderMode.Soft}
  *  
@@ -315,7 +315,7 @@
  * @property {string} Morphology.ID
  * CLSID of effect.
  * @property {number} Morphology.Mode
- * Value type: <b>{@link module:Effects.MorphologyMode MorphologyMode}</b><br>
+ * Value type: {@link module:Effects.MorphologyMode MorphologyMode}<br>
  * The morphology mode. The available modes are erode (flatten) and dilate (thicken).<br>
  * The default value is {@link module:Effects.MorphologyMode MorphologyMode.Erode}
  * @property {number} Morphology.Width
@@ -373,7 +373,7 @@
  * The color of the drop shadow. This property is a Float32Array(4) defined as: [R, G, B, A] (normalized in range [0.0, 1.0]). You must specify this color in straight alpha.<br>
  * The default value is [0.0, 0.0, 0.0, 1.0].<br>
  * @property {number} Shadow.Optimization
- * Value type: <b>{@link module:Effects.ShadowOptimization ShadowOptimization}</b><br>
+ * Value type: {@link module:Effects.ShadowOptimization ShadowOptimization}<br>
  * The level of performance optimization.
  * The default value is {@link module:Effects.ShadowOptimization ShadowOptimization.Balanced}
  * 
@@ -447,7 +447,7 @@
  * Value indicating how much to increase or decrease clarity. The allowed range is -1.0 to 1.0<br>
  * The default value is 0.0
  * @property {number} HighlightsShadows.InputGamma
- * Value type: <b>{@link module:Effects.InputGamma InputGamma}</b><br>
+ * Value type: {@link module:Effects.InputGamma InputGamma}<br>
  * Value indicating the gamma of the input image.<br>
  * The Highlights and Shadows effect works in linear gamma space, so if the input image is know to be linear, the {@link module:Effects.InputGamma InputGamma.Linear} value should be used to prevent sRGB to linear conversions from being performed.<br>
  * @property {number} HighlightsShadows.MaskBlurRadius
@@ -467,12 +467,12 @@
  * Specifies the number of bins used for the histogram. The range of intensity values that fall into a particular bucket depend on the number of specified buckets.
  * The default value is 256
  * @property {number} Histogram.ChannelSelect
- * Value type: <b>{@link module:Effects.ChannelSelector ChannelSelector}</b><br>
+ * Value type: {@link module:Effects.ChannelSelector ChannelSelector}<br>
  * Specifies the channel used to generate the histogram. This effect has a single data output corresponding to the specified channel. See Channel selectors for more info.
  * The default value is {@link module:Effects.ChannelSelector ChannelSelector.R}
  * @property {number} Histogram.HistogramOutput
  * Value type: <b>Float32Array (output property only!)</b><br> 
- * This effect outputs a Float32Array, with the number of elements corresponding to the number of specified NumBins.<br>
+ * This effect outputs a Float32Array, with the number of elements corresponding to the number of specified {@link module:Effects.Effects.Histogram.NumBins NumBins}.<br>
  * @example
  * //=========================== Histogram ========================================
  * 
@@ -510,7 +510,7 @@
  * Value indicating the intensity of the sepia effect. The allowed range is 0.0 to 1.0<br>
  * The default value is 0.5
  * @property {number} Sepia.AlphaMode
- * Value type: <b>{@link module:Effects.AlphaMode AlphaMode}</b><br>
+ * Value type: {@link module:Effects.AlphaMode AlphaMode}<br>
  * enumeration value indicating the alpha mode of the input file.<br>
  * The default value is {@link module:Effects.AlphaMode AlphaMode.Premultiplied}
  * 
@@ -542,7 +542,7 @@
  * Value that specifies whether the image will be scaled such that the original size is maintained without any invalid regions.<br>
  * The default value is false.
  * @property {number} Straighten.ScaleMode
- * Value type: <b>{@link module:Effects.StraightenScaleMode StraightenScaleMode}</b><br>
+ * Value type: {@link module:Effects.StraightenScaleMode StraightenScaleMode}<br>
  * Value indicating the scaling mode that should be used.
  * See {@link module:Effects.StraightenScaleMode}
  * 
@@ -617,7 +617,7 @@
  * The seed for the pseudo random generator. This property is unbounded.<br>
  * The default value is 0
  * @property {number} Turbulence.Noise
- * Value type: <b>{@link module:Effects.TurbulenceNoise TurbulenceNoise}</b><br>
+ * Value type: {@link module:Effects.TurbulenceNoise TurbulenceNoise}<br>
  * The turbulence noise mode. This property can be either fractal sum or turbulence. Indicates whether to generate a bitmap based on Fractal Noise or the Turbulence function.<br>
  * The default value is {@link module:Effects.TurbulenceNoise TurbulenceNoise.FractalSum}
  * @property {number} Turbulence.Stitchable
@@ -633,11 +633,11 @@
  * @property {string} AffineTransform.ID
  * CLSID of effect.
  * @property {number} AffineTransform.InterpolationMode
- * Value type: <b>{@link module:Effects.D2DAffinetransformInterpolationMode D2DAffinetransformInterpolationMode}</b><br>
+ * Value type: {@link module:Effects.D2DAffinetransformInterpolationMode D2DAffinetransformInterpolationMode}<br>
  * The interpolation mode used to scale the image. There are 6 scale modes that range in quality and speed.<br>
  * The default value is {@link module:Effects.D2DAffinetransformInterpolationMode D2DAffinetransformInterpolationMode.Linear}
  * @property {number} AffineTransform.BorderMode
- * Value type: <b>{@link module:Effects.BorderMode BorderMode}</b><br>
+ * Value type: {@link module:Effects.BorderMode BorderMode}<br>
  * The mode used to calculate the border of the image, soft or hard.<br>
  * The default value is {@link module:Effects.BorderMode BorderMode.Soft}
  * @property {number} AffineTransform.TransformMatrix
@@ -657,11 +657,11 @@
  * @property {string} D3DTransform.ID
  * CLSID of effect.
  * @property {number} D3DTransform.InterpolationMode
- * Value type: <b>{@link module:Effects.D3DTransformInterpolationMode D3DTransformInterpolationMode}</b><br>
+ * Value type: {@link module:Effects.D3DTransformInterpolationMode D3DTransformInterpolationMode}<br>
  * The interpolation mode used to scale the image. There are 6 scale modes that range in quality and speed.<br>
  * The default value is {@link module:Effects.D3DTransformInterpolationMode D3DTransformInterpolationMode.Linear}
  * @property {number} D3DTransform.BorderMode
- * Value type: <b>{@link module:Effects.BorderMode BorderMode}</b><br>
+ * Value type: {@link module:Effects.BorderMode BorderMode}<br>
  * The mode used to calculate the border of the image, soft or hard.<br>
  * The default value is {@link module:Effects.BorderMode BorderMode.Soft}
  * @property {number} D3DTransform.TransformMatrix
@@ -676,20 +676,20 @@
  * @property {string} D3DPerspectiveTransform.ID
  * CLSID of effect.
  * @property {number} D3DPerspectiveTransform.InterpolationMode
- * Value type: <b>{@link module:Effects.D3DPerspectiveTransformInterpolationMode D3DPerspectiveTransformInterpolationMode}</b><br>
+ * Value type: {@link module:Effects.D3DPerspectiveTransformInterpolationMode D3DPerspectiveTransformInterpolationMode}<br>
  * The interpolation mode the effect uses on the image. There are 5 scale modes that range in quality and speed.<br>
  * The default value is {@link module:Effects.D3DPerspectiveTransformInterpolationMode D3DPerspectiveTransformInterpolationMode.Linear}
  * @property {number} D3DPerspectiveTransform.BorderMode
- * Value type: <b>{@link module:Effects.BorderMode BorderMode}</b><br>
+ * Value type: {@link module:Effects.BorderMode BorderMode}<br>
  * The mode used to calculate the border of the image, soft or hard.<br>
  * The default value is {@link module:Effects.BorderMode BorderMode.Soft}
  * @property {number} D3DPerspectiveTransform.Depth
  * Value type: <b>FLOAT</b><br>
- * The distance from the PerspectiveOrigin to the projection plane. The value specified in DIPs and must be greater than 0.<br>
+ * The distance from the {@link module:Effects.Effects.D3DPerspectiveTransform.PerspectiveOrigin PerspectiveOrigin} to the projection plane. The value specified in DIPs and must be greater than 0.<br>
  * Default value is 1000.0
  * @property {number} D3DPerspectiveTransform.PerspectiveOrigin
  * Value type: <b>Float32Array(2)</b><br>
- * The X and Y location of the viewer in the 3D scene. This property is a D2D1_VECTOR_2F defined as: (point X, point Y). The units are in DIPs. You set the Z value with the Depth property.<br>
+ * The X and Y location of the viewer in the 3D scene. This property is a <b>D2D1_VECTOR_2F</b> defined as: (point X, point Y). The units are in DIPs. You set the Z value with the Depth property.<br>
  * Default value is [0.0, 0.0]
  * @property {number} D3DPerspectiveTransform.LocalOffset
  * Value type: <b>Float32Array(3)</b><br>
@@ -760,11 +760,11 @@
  * @property {number} Atlas.InputRect
  * Value type: <b>Float32Array(4)</b><br>
  * The portion of the image passed to the next effect.<br>
- * Default value is [-FLT_MAX, -FLT_MAX, FLT_MAX, FLT_MAX].
+ * Default value is [-<b>FLT_MAX</b>, -<b>FLT_MAX</b>, <b>FLT_MAX</b>, <b>FLT_MAX</b>].
  * @property {number} Atlas.InputPaddingRect
  * Value type: <b>Float32Array(4)</b><br>
  * The maximum size sampled for the output rectangle.<br>
- * Default value is [-FLT_MAX, -FLT_MAX, FLT_MAX, FLT_MAX].
+ * Default value is [-<b>FLT_MAX</b>, -<b>FLT_MAX</b>, <b>FLT_MAX</b>, <b>FLT_MAX</b>].
  *
  * @property {Object} Border
  * Use the border effect to extend an image from the edges. You can use this effect to repeat the pixels from the edges of the image, wrap the pixels from the opposite end of the image, or mirror the pixels across the bitmap border to extend the bitmap region.<br>
@@ -772,11 +772,11 @@
  * @property {string} Border.ID
  * CLSID of effect.
  * @property {number} Border.EdgeModeX
- * Value type: <b>{@link module:Effects.BorderEdgeMode BorderEdgeMode}</b><br>
+ * Value type: {@link module:Effects.BorderEdgeMode BorderEdgeMode}<br>
  * The edge mode in the X direction for the effect. You can set this to clamp, wrap, or mirror.<br>
  * The default value is {@link module:Effects.BorderEdgeMode BorderEdgeMode.Clamp}
  * @property {number} Border.EdgeModeY
- * Value type: <b>{@link module:Effects.BorderEdgeMode BorderEdgeMode}</b><br>
+ * Value type: {@link module:Effects.BorderEdgeMode BorderEdgeMode}<br>
  * The edge mode in the Y direction for the effect. You can set this to clamp, wrap, or mirror.<br>
  * The default value is {@link module:Effects.BorderEdgeMode BorderEdgeMode.Clamp}
  * 
@@ -788,9 +788,9 @@
  * @property {number} Crop.Rect
  * Value type: <b>Float32Array(4)</b><br>
  * The region to be cropped specified as a vector in the form (left, top, right, bottom).<br>
- * The default value is [-FLT_MAX, -FLT_MAX, FLT_MAX, FLT_MAX]
+ * The default value is [-<b>FLT_MAX</b>, -<b>FLT_MAX</b>, <b>FLT_MAX</b>, <b>FLT_MAX</b>]
  * @property {number} Crop.BorderMode
- * Value type: <b>{@link module:Effects.BorderMode BorderMode}</b><br>
+ * Value type: {@link module:Effects.BorderMode BorderMode}<br>
  * The mode used to calculate the border of the image, soft or hard.<br>
  * The default value is {@link module:Effects.BorderMode BorderMode.Soft}
  * 
@@ -810,11 +810,11 @@
  * Use the center point property to scale around a point other than the upper-left corner.<br>
  * The default value is [0.0, 0.0].
  * @property {number} Scale.InterpolationMode
- * Value type: <b>{@link module:Effects.ScaleInterpolationMode ScaleInterpolationMode}</b><br>
+ * Value type: {@link module:Effects.ScaleInterpolationMode ScaleInterpolationMode}<br>
  * The interpolation mode the effect uses to scale the image. There are 6 scale modes that range in quality and speed. See Interpolation modes for more info.<br>
  * The default value is {@link module:Effects.ScaleInterpolationMode ScaleInterpolationMode.Linear}
  * @property {number} Scale.BorderMode
- * Value type: <b>{@link module:Effects.BorderMode BorderMode}</b><br>
+ * Value type: {@link module:Effects.BorderMode BorderMode}<br>
  * The mode used to calculate the border of the image, soft or hard.<br>
  * The default value is {@link module:Effects.BorderMode BorderMode.Soft}
  * 
@@ -1196,7 +1196,7 @@ const Effects = {
 
 /**
  * Specifies the types of properties supported by the Direct2D property interface.<br>
- * Used as return type of {@link D2DEffect#GetPropertyType GetPropertyType}<br>
+ * Used as return type of {@link D2DEffect#GetPropertyType D2DEffect.GetPropertyType}<br>
  * @memberof module:Effects
  * @enum {number}
  */
@@ -1460,7 +1460,7 @@ const BorderEdgeMode = {
 
 /**
  * Used in {@link module:Effects.Effects Effects.Blend}<br>
- * For blend modes description see: {@link https://learn.microsoft.com/en-us/windows/win32/direct2d/blend#blend-modes}
+ * See {@link https://learn.microsoft.com/en-us/windows/win32/direct2d/blend#blend-modes Direct2D blend modes}.
  * @memberof module:Effects
  * @enum {number}
  */

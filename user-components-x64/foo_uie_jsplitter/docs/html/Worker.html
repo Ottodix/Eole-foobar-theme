@@ -4,229 +4,487 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Worker — JSplitter API</title>
+    <script>try { var mode = localStorage.getItem('jsplitter-docgen-theme'); if (mode === 'dark' || mode === 'light') document.documentElement.dataset.theme = mode; } catch (_) {}</script>
     <link rel="stylesheet" href="assets/style.css">
+    <script defer src="assets/search-data.js"></script>
+    <script src="assets/sidebar.js"></script>
+    <noscript><style>.search-box { display: none; }</style></noscript>
 </head>
-<body>
+<body id="top">
     <aside class="sidebar">
-        <a class="brand" href="index.html">JSplitter API</a>
+        <div class="brand-row">
+            <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#08776f"/><path d="M7 14v4m4.5-9v14M16 6v20m4.5-15v10M25 14v4" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>JSplitter <span>API</span></a>
+            <button class="theme" type="button" hidden aria-label="Change color theme"></button>
+            <button class="menu-toggle" type="button" hidden aria-label="Navigation" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h16M2 10h16M2 16h16"/></svg></button>
+        </div>
         <div class="search-box">
-            <input id="doc-search" type="search" placeholder="Search API" autocomplete="off">
+            <svg class="search-icon" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5"/></svg>
+            <input id="doc-search" type="search" placeholder="Search API" aria-label="Search API" aria-controls="search-results" autocomplete="off" spellcheck="false"><kbd hidden>/</kbd>
             <div id="search-results" class="search-results" hidden></div>
         </div>
-        <nav class="nav-groups">
+        <nav class="nav-groups" aria-label="API navigation">
             <div class="nav-page-tree" data-nav-root="__globals__">
-        <a class="nav-link nav-page-link" href="globals.html">Globals</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Globals members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="globals.html">Globals</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div>
             <div class="nav-group"><div class="nav-title">Namespaces</div><div class="nav-page-tree" data-nav-root="console">
-        <a class="nav-link nav-page-link" href="console.html">console</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle console members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="console.html">console</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="d2d">
-        <a class="nav-link nav-page-link" href="d2d.html">d2d</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle d2d members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="d2d.html">d2d</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="fb">
-        <a class="nav-link nav-page-link" href="fb.html">fb</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle fb members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="fb.html">fb</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="gdi">
-        <a class="nav-link nav-page-link" href="gdi.html">gdi</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle gdi members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="gdi.html">gdi</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="http">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle http members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="http.html">http</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="performance">
-        <a class="nav-link nav-page-link" href="performance.html">performance</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle performance members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="performance.html">performance</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="plman">
-        <a class="nav-link nav-page-link" href="plman.html">plman</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle plman members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="plman.html">plman</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="utils">
-        <a class="nav-link nav-page-link" href="utils.html">utils</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle utils members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="utils.html">utils</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="vis">
-        <a class="nav-link nav-page-link" href="vis.html">vis</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle vis members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="vis.html">vis</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="window">
-        <a class="nav-link nav-page-link" href="window.html">window</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle window members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="window.html">window</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="zip">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle zip members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="zip.html">zip</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div></div><div class="nav-group"><div class="nav-title">Classes</div><div class="nav-page-tree" data-nav-root="ActiveXObject">
-        <a class="nav-link nav-page-link" href="ActiveXObject.html">ActiveXObject</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ActiveXObject members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ActiveXObject.html">ActiveXObject</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="BinaryReader">
-        <a class="nav-link nav-page-link" href="BinaryReader.html">BinaryReader</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle BinaryReader members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="BinaryReader.html">BinaryReader</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="BinaryWriter">
-        <a class="nav-link nav-page-link" href="BinaryWriter.html">BinaryWriter</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle BinaryWriter members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="BinaryWriter.html">BinaryWriter</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="BroadcastChannel">
-        <a class="nav-link nav-page-link" href="BroadcastChannel.html">BroadcastChannel</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle BroadcastChannel members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="BroadcastChannel.html">BroadcastChannel</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="ButtonObject">
-        <a class="nav-link nav-page-link" href="ButtonObject.html">ButtonObject</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ButtonObject members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ButtonObject.html">ButtonObject</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="ContextMenuManager">
-        <a class="nav-link nav-page-link" href="ContextMenuManager.html">ContextMenuManager</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ContextMenuManager members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ContextMenuManager.html">ContextMenuManager</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="D2DBitmap">
-        <a class="nav-link nav-page-link" href="D2DBitmap.html">D2DBitmap</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DBitmap members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DBitmap.html">D2DBitmap</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="D2DBrush">
-        <a class="nav-link nav-page-link" href="D2DBrush.html">D2DBrush</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DBrush members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DBrush.html">D2DBrush</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="D2DCompileInfo">
-        <a class="nav-link nav-page-link" href="D2DCompileInfo.html">D2DCompileInfo</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DCompileInfo members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DCompileInfo.html">D2DCompileInfo</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="D2DEffect">
-        <a class="nav-link nav-page-link" href="D2DEffect.html">D2DEffect</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DEffect members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DEffect.html">D2DEffect</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="D2DFont">
-        <a class="nav-link nav-page-link" href="D2DFont.html">D2DFont</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DFont members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DFont.html">D2DFont</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="D2DGraphics">
-        <a class="nav-link nav-page-link" href="D2DGraphics.html">D2DGraphics</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DGraphics members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DGraphics.html">D2DGraphics</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="D2DStrokeStyle">
-        <a class="nav-link nav-page-link" href="D2DStrokeStyle.html">D2DStrokeStyle</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DStrokeStyle members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DStrokeStyle.html">D2DStrokeStyle</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DTextLayout">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DTextLayout members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DTextLayout.html">D2DTextLayout</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="DriveInfo">
-        <a class="nav-link nav-page-link" href="DriveInfo.html">DriveInfo</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle DriveInfo members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="DriveInfo.html">DriveInfo</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="DropTargetAction">
-        <a class="nav-link nav-page-link" href="DropTargetAction.html">DropTargetAction</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle DropTargetAction members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="DropTargetAction.html">DropTargetAction</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="Enumerator">
-        <a class="nav-link nav-page-link" href="Enumerator.html">Enumerator</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Enumerator members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="Enumerator.html">Enumerator</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="ErrorEvent">
-        <a class="nav-link nav-page-link" href="ErrorEvent.html">ErrorEvent</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ErrorEvent members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ErrorEvent.html">ErrorEvent</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="Event">
-        <a class="nav-link nav-page-link" href="Event.html">Event</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Event members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="Event.html">Event</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="EventTarget">
-        <a class="nav-link nav-page-link" href="EventTarget.html">EventTarget</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle EventTarget members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="EventTarget.html">EventTarget</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbAudioChunk">
-        <a class="nav-link nav-page-link" href="FbAudioChunk.html">FbAudioChunk</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbAudioChunk members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbAudioChunk.html">FbAudioChunk</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbFileInfo">
-        <a class="nav-link nav-page-link" href="FbFileInfo.html">FbFileInfo</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbFileInfo members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbFileInfo.html">FbFileInfo</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbMetadbHandle">
-        <a class="nav-link nav-page-link" href="FbMetadbHandle.html">FbMetadbHandle</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbMetadbHandle members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbMetadbHandle.html">FbMetadbHandle</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbMetadbHandleList">
-        <a class="nav-link nav-page-link" href="FbMetadbHandleList.html">FbMetadbHandleList</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbMetadbHandleList members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbMetadbHandleList.html">FbMetadbHandleList</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbPlaybackQueueItem">
-        <a class="nav-link nav-page-link" href="FbPlaybackQueueItem.html">FbPlaybackQueueItem</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbPlaybackQueueItem members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbPlaybackQueueItem.html">FbPlaybackQueueItem</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbPlayingItemLocation">
-        <a class="nav-link nav-page-link" href="FbPlayingItemLocation.html">FbPlayingItemLocation</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbPlayingItemLocation members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbPlayingItemLocation.html">FbPlayingItemLocation</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbPlaylistRecycler">
-        <a class="nav-link nav-page-link" href="FbPlaylistRecycler.html">FbPlaylistRecycler</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbPlaylistRecycler members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbPlaylistRecycler.html">FbPlaylistRecycler</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbProfiler">
-        <a class="nav-link nav-page-link" href="FbProfiler.html">FbProfiler</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbProfiler members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbProfiler.html">FbProfiler</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbTitleFormat">
-        <a class="nav-link nav-page-link" href="FbTitleFormat.html">FbTitleFormat</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbTitleFormat members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbTitleFormat.html">FbTitleFormat</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbTooltip">
-        <a class="nav-link nav-page-link" href="FbTooltip.html">FbTooltip</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbTooltip members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbTooltip.html">FbTooltip</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbUiSelectionHolder">
-        <a class="nav-link nav-page-link" href="FbUiSelectionHolder.html">FbUiSelectionHolder</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbUiSelectionHolder members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbUiSelectionHolder.html">FbUiSelectionHolder</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbWindow">
-        <a class="nav-link nav-page-link" href="FbWindow.html">FbWindow</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbWindow members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbWindow.html">FbWindow</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="GdiBitmap">
-        <a class="nav-link nav-page-link" href="GdiBitmap.html">GdiBitmap</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiBitmap members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiBitmap.html">GdiBitmap</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="GdiBrush">
-        <a class="nav-link nav-page-link" href="GdiBrush.html">GdiBrush</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiBrush members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiBrush.html">GdiBrush</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="GdiFont">
-        <a class="nav-link nav-page-link" href="GdiFont.html">GdiFont</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiFont members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiFont.html">GdiFont</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="GdiGraphics">
-        <a class="nav-link nav-page-link" href="GdiGraphics.html">GdiGraphics</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiGraphics members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiGraphics.html">GdiGraphics</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="GdiRawBitmap">
-        <a class="nav-link nav-page-link" href="GdiRawBitmap.html">GdiRawBitmap</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiRawBitmap members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiRawBitmap.html">GdiRawBitmap</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="HtmlDocument">
-        <a class="nav-link nav-page-link" href="HtmlDocument.html">HtmlDocument</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle HtmlDocument members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="HtmlDocument.html">HtmlDocument</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="HtmlNode">
-        <a class="nav-link nav-page-link" href="HtmlNode.html">HtmlNode</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle HtmlNode members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="HtmlNode.html">HtmlNode</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HttpTask">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle HttpTask members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="HttpTask.html">HttpTask</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="MainMenuManager">
-        <a class="nav-link nav-page-link" href="MainMenuManager.html">MainMenuManager</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle MainMenuManager members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="MainMenuManager.html">MainMenuManager</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="MenuObject">
-        <a class="nav-link nav-page-link" href="MenuObject.html">MenuObject</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle MenuObject members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="MenuObject.html">MenuObject</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="MessageEvent">
-        <a class="nav-link nav-page-link" href="MessageEvent.html">MessageEvent</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle MessageEvent members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="MessageEvent.html">MessageEvent</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="PanelObject">
-        <a class="nav-link nav-page-link" href="PanelObject.html">PanelObject</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle PanelObject members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="PanelObject.html">PanelObject</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="PerformanceObserver">
-        <a class="nav-link nav-page-link" href="PerformanceObserver.html">PerformanceObserver</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle PerformanceObserver members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="PerformanceObserver.html">PerformanceObserver</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="PerformanceObserverEntryList">
-        <a class="nav-link nav-page-link" href="PerformanceObserverEntryList.html">PerformanceObserverEntryList</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle PerformanceObserverEntryList members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="PerformanceObserverEntryList.html">PerformanceObserverEntryList</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="PromiseRejectionEvent">
-        <a class="nav-link nav-page-link" href="PromiseRejectionEvent.html">PromiseRejectionEvent</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle PromiseRejectionEvent members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="PromiseRejectionEvent.html">PromiseRejectionEvent</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="RunResult">
-        <a class="nav-link nav-page-link" href="RunResult.html">RunResult</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle RunResult members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="RunResult.html">RunResult</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="ScriptDialog">
-        <a class="nav-link nav-page-link" href="ScriptDialog.html">ScriptDialog</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ScriptDialog members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ScriptDialog.html">ScriptDialog</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="SQLiteDatabase">
-        <a class="nav-link nav-page-link" href="SQLiteDatabase.html">SQLiteDatabase</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle SQLiteDatabase members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="SQLiteDatabase.html">SQLiteDatabase</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="SQLiteStatement">
-        <a class="nav-link nav-page-link" href="SQLiteStatement.html">SQLiteStatement</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle SQLiteStatement members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="SQLiteStatement.html">SQLiteStatement</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="TextReader">
-        <a class="nav-link nav-page-link" href="TextReader.html">TextReader</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle TextReader members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="TextReader.html">TextReader</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="TextWriter">
-        <a class="nav-link nav-page-link" href="TextWriter.html">TextWriter</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle TextWriter members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="TextWriter.html">TextWriter</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="ThemeManager">
-        <a class="nav-link nav-page-link" href="ThemeManager.html">ThemeManager</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ThemeManager members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ThemeManager.html">ThemeManager</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="Visualization">
-        <a class="nav-link nav-page-link" href="Visualization.html">Visualization</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Visualization members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="Visualization.html">Visualization</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="Worker">
-        <a class="nav-link nav-page-link active" href="Worker.html">Worker</a>
+        <div class="nav-page-row active">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Worker members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link active" href="Worker.html">Worker</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="WorkerGlobalScope">
-        <a class="nav-link nav-page-link" href="WorkerGlobalScope.html">WorkerGlobalScope</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle WorkerGlobalScope members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="WorkerGlobalScope.html">WorkerGlobalScope</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ZipArchive">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ZipArchive members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ZipArchive.html">ZipArchive</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ZipTask">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ZipTask members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ZipTask.html">ZipTask</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div></div><div class="nav-group"><div class="nav-title">Modules</div><div class="nav-page-tree" data-nav-root="module:Callbacks">
-        <a class="nav-link nav-page-link" href="module-Callbacks.html">Callbacks</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Callbacks members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Callbacks.html">Callbacks</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="module:Codepages">
-        <a class="nav-link nav-page-link" href="module-Codepages.html">Codepages</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Codepages members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Codepages.html">Codepages</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="module:Effects">
-        <a class="nav-link nav-page-link" href="module-Effects.html">Effects</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Effects members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Effects.html">Effects</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><a class="nav-link" href="module-ESModules.html">ESModules</a><div class="nav-page-tree" data-nav-root="module:Flags">
-        <a class="nav-link nav-page-link" href="module-Flags.html">Flags</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Flags members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Flags.html">Flags</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="module:Helpers">
-        <a class="nav-link nav-page-link" href="module-Helpers.html">Helpers</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Helpers members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Helpers.html">Helpers</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="module:Matrix">
-        <a class="nav-link nav-page-link" href="module-Matrix.html">Matrix</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Matrix members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Matrix.html">Matrix</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><a class="nav-link" href="module-TitleFormatting.html">TitleFormatting</a><a class="nav-link" href="module-Visualizations.html">Visualizations</a><a class="nav-link" href="module-WebAssembly.html">WebAssembly</a></div>
             <div class="nav-group"><div class="nav-title">Tools</div><a class="nav-link " href="audit.html">Documentation audit</a></div>
@@ -244,11 +502,11 @@
         </header>
         <div class="signatures"><pre class="signature"><code>Worker(source[, name])</code></pre><pre class="signature"><code>Worker({ file }[, name])</code></pre></div>
         
-        <div class="description"><p>Runs JavaScript in a separate JSplitter Worker realm and Worker thread.<br> JSplitter Workers use a Web-Worker-inspired programming model, but this page describes the actual JSplitter behaviour and should be treated as the primary guide. A Worker has its own global scope and event loop, communicates with its parent panel through structured-clone messages, and has no direct access to the panel UI.</p>
+        <div class="description"><p>Runs JavaScript in a separate JSplitter Worker realm and Worker thread.<br> JSplitter Workers use a Web-Worker-inspired programming model, but this page describes the actual JSplitter behaviour and should be treated as the primary guide. A <a href="Worker.html#Worker">Worker</a> has its own global scope and event loop, communicates with its parent panel through structured-clone messages, and has no direct access to the panel UI.</p>
 <p>Workers can also run computationally intensive <a href="module-WebAssembly.html#WebAssembly">WebAssembly</a> modules; see the <a href="module-WebAssembly.html#WebAssembly">WebAssembly guide</a> for a complete example.</p>
-<nav class="article-contents" aria-label="Article contents"><b>Contents</b><ul><li class="contents-level-0"><a href="#why-use-a-worker">Why use a Worker?</a></li><li class="contents-level-0"><a href="#creating-a-worker">Creating a Worker</a></li><li class="contents-level-0"><a href="#worker-lifetime-and-the-event-loop">Worker lifetime and the event loop</a></li><li class="contents-level-0"><a href="#handling-worker-errors">Handling Worker errors</a></li><li class="contents-level-0"><a href="#sending-structured-data">Sending structured data</a></li><li class="contents-level-0"><a href="#broadcasting-between-panels-and-workers">Broadcasting between panels and Workers</a></li><li class="contents-level-0"><a href="#transferring-ownership">Transferring ownership</a></li><li class="contents-level-0"><a href="#host-objects-in-messages">Host objects in messages</a></li><li class="contents-level-0"><a href="#panel-realm-versus-worker-realm">Panel realm versus Worker realm</a></li><li class="contents-level-0"><a href="#worker-api-coverage">Worker API coverage</a></li><li class="contents-level-0"><a href="#apis-intentionally-unavailable-in-workers">APIs intentionally unavailable in Workers</a></li><li class="contents-level-0"><a href="#main-thread-host-operations">Main-thread host operations</a></li><li class="contents-level-2"><a href="#functions">Functions</a></li><li class="contents-level-2"><a href="#properties">Properties</a></li><li class="contents-level-2"><a href="#utils">utils</a></li><li class="contents-level-2"><a href="#console">console</a></li><li class="contents-level-0"><a href="#capability-badges-and-terms">Capability badges and terms</a></li><li class="contents-level-0"><a href="#one-shot-work-with-runasync">One-shot work with RunAsync</a></li><li class="contents-level-0"><a href="#samples">Samples</a></li></ul></nav>
-<h2 id="why-use-a-worker">Why use a Worker? <a class="section-permalink" href="#why-use-a-worker" title="Copy section link" aria-label="Copy link to Why use a Worker?"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>A panel script shares its thread with panel/UI work. Expensive JavaScript, large metadata aggregation, image processing, or repeated frame preparation performed there can make the interface less responsive. A Worker moves suitable work to another thread and lets the panel remain focused on interaction and presentation.</p>
+<nav class="article-contents" aria-label="Article contents"><details><summary>On this page</summary><ul><li class="contents-level-0"><a href="#why-use-a-worker">Why use a Worker?</a></li><li class="contents-level-0"><a href="#creating-a-worker">Creating a Worker</a></li><li class="contents-level-0"><a href="#worker-lifetime-and-the-event-loop">Worker lifetime and the event loop</a></li><li class="contents-level-0"><a href="#handling-worker-errors">Handling Worker errors</a></li><li class="contents-level-0"><a href="#sending-structured-data">Sending structured data</a></li><li class="contents-level-0"><a href="#broadcasting-between-panels-and-workers">Broadcasting between panels and Workers</a></li><li class="contents-level-0"><a href="#transferring-ownership">Transferring ownership</a></li><li class="contents-level-0"><a href="#host-objects-in-messages">Host objects in messages</a></li><li class="contents-level-0"><a href="#panel-realm-versus-worker-realm">Panel realm versus Worker realm</a></li><li class="contents-level-0"><a href="#worker-api-coverage">Worker API coverage</a></li><li class="contents-level-0"><a href="#apis-intentionally-unavailable-in-workers">APIs intentionally unavailable in Workers</a></li><li class="contents-level-0"><a href="#main-thread-host-operations">Main-thread host operations</a></li><li class="contents-level-2"><a href="#functions">Functions</a></li><li class="contents-level-2"><a href="#properties">Properties</a></li><li class="contents-level-2"><a href="#utils">utils</a></li><li class="contents-level-2"><a href="#console">console</a></li><li class="contents-level-0"><a href="#capability-badges-and-terms">Capability badges and terms</a></li><li class="contents-level-0"><a href="#one-shot-work-with-runasync">One-shot work with RunAsync</a></li><li class="contents-level-0"><a href="#samples">Samples</a></li></ul></details></nav>
+<h2 id="why-use-a-worker">Why use a <a href="Worker.html#Worker">Worker</a>? <a class="section-permalink" href="#why-use-a-worker" title="Copy section link" aria-label="Copy link to Why use a Worker?"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>A panel script shares its thread with panel/UI work. Expensive JavaScript, large metadata aggregation, image processing, or repeated frame preparation performed there can make the interface less responsive. A <a href="Worker.html#Worker">Worker</a> moves suitable work to another thread and lets the panel remain focused on interaction and presentation.</p>
 <div class="doc-article-diagram">Panel realm                         Worker realm
 UI / callbacks                       own JS realm + event loop
     |                                      |
@@ -263,14 +521,14 @@ UI / callbacks                       own JS realm + event loop
     | repaint / present result             |
     |                                      |
     | terminate                close ----|</div>
-<h2 id="creating-a-worker">Creating a Worker <a class="section-permalink" href="#creating-a-worker" title="Copy section link" aria-label="Copy link to Creating a Worker"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<h2 id="creating-a-worker">Creating a <a href="Worker.html#Worker">Worker</a> <a class="section-permalink" href="#creating-a-worker" title="Copy section link" aria-label="Copy link to Creating a Worker"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>The <a href="Worker.html#Worker">Worker</a> constructor has two explicit startup forms:</p>
 <ul class="doc-article-list">
 <li><a href="Worker.html#Worker">Worker</a> with <b>source</b> and optional <b>name</b> arguments — evaluates JavaScript <b>source</b> text supplied by the panel script.</li>
 <li><a href="Worker.html#Worker">Worker</a> with a <b>file</b> options object and optional <b>name</b> argument — reads and evaluates a JavaScript file.</li>
 </ul>
 <p>In the file-backed form, <b>file</b> may be an absolute or relative path. Relative filesystem paths are resolved as described in <a href="utils.html#ReadTextFile">utils.ReadTextFile</a>. The caller/package/component search roots are considered, and the resolved file becomes the Worker's startup script origin.</p>
-<p>The optional second <b>name</b> argument has the same meaning in both startup forms: it is the Worker's immutable identity for its lifetime. Supply it when the Worker is created; inside the Worker the same value is exposed through read-only <a href="WorkerGlobalScope.html#name">self.name</a>. JSplitter also uses this exact name in <a href="window.html#JsMemoryStats">window.JsMemoryStats</a> (<b>Workers[].Name</b>) and as the first diagnostic metadata line of every unhandled Worker exception (see below). Giving long-lived or multiple concurrent Workers short descriptive names therefore makes both memory inspection and failures much easier to identify.</p>
+<p>The optional second argument, <b>name</b>, identifies the <a href="Worker.html#Worker">Worker</a> for its entire lifetime in both startup forms. Supply it when the Worker is created; inside the Worker the same value is exposed through read-only <a href="WorkerGlobalScope.html#name">WorkerGlobalScope.name</a>. JSplitter also uses this exact name in <a href="window.html#JsMemoryStats">window.JsMemoryStats</a> (<a href="globals.html#Name">Workers[].Name</a>) and as the first diagnostic metadata line of every unhandled Worker exception (see below). Giving long-lived or multiple concurrent Workers short descriptive names therefore makes both memory inspection and failures much easier to identify.</p>
 <p>Here are the examples of Worker creation:</p>
 <pre class="description-code language-js"><code><span class="tok-keyword">const</span> inlineWorker = <span class="tok-keyword">new</span> Worker(<span class="tok-string">`
     include(&#39;workers/main.js&#39;);
@@ -287,15 +545,15 @@ UI / callbacks                       own JS realm + event loop
     const value = 21 * 2;
     console.log(&#39;Worker result: &#39; + value);
 `</span>, <span class="tok-string">&#39;example-worker&#39;</span>);</code></pre>
-<p>The code inside the string runs in the Worker, not in the panel. It can use the APIs available to Worker code just as ordinary panel JavaScript can use panel APIs.</p>
-<p>This example is intentionally not very useful: it performs one calculation and does not communicate with the panel. The next section explains an important consequence of this execution model: the Worker remains alive even after that startup code reaches its end. Later sections show how messaging turns it into a useful long-lived Worker.</p>
+<p>The code inside the string runs in the <a href="Worker.html#Worker">Worker</a>, not in the panel. It can use the APIs available to Worker code just as ordinary panel JavaScript can use panel APIs.</p>
+<p>This example is intentionally not very useful: it performs one calculation and does not communicate with the panel. The next section explains an important consequence of this execution model: the <a href="Worker.html#Worker">Worker</a> remains alive even after that startup code reaches its end. Later sections show how messaging turns it into a useful long-lived Worker.</p>
 <h2 id="worker-lifetime-and-the-event-loop">Worker lifetime and the event loop <a class="section-permalink" href="#worker-lifetime-and-the-event-loop" title="Copy section link" aria-label="Copy link to Worker lifetime and the event loop"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>Reaching the end of the Worker's initial source does <b>not</b> mean that the Worker has finished. In the example above, execution reaches the end immediately after <a href="console.html#log">console.log</a>, but the Worker itself remains alive. JSplitter keeps it running in its event loop. In this documentation, <b>event loop</b> simply means the Worker waits for the next unit of work and dispatches it when it arrives: a message from the panel, a timer, a Worker-capable asynchronous host completion, observer delivery, or Promise work associated with a task. When there is nothing to do, the Worker waits; it does not repeatedly execute the initial source and it does not need a user-written loop.</p>
-<p>This also means that processing one message does not end the Worker. The same Worker can receive many later messages through the same <a href="WorkerGlobalScope.html#onmessage">onmessage</a> handler with one <a href="MessageEvent.html#MessageEvent">MessageEvent</a> parameter. If the panel stays loaded and keeps the Worker alive, and neither side closes it, the Worker remains alive waiting for more work. It is therefore important to end Workers that are no longer needed rather than assuming that returning from the startup script or from a message handler stops them.</p>
-<p>There are two normal ways to end a Worker:</p>
+<p>This also means that processing one message does not end the Worker. The same Worker can receive many later messages through the same <a href="WorkerGlobalScope.html#onmessage">WorkerGlobalScope.onmessage</a> handler with one <a href="MessageEvent.html#MessageEvent">MessageEvent</a> parameter. If the panel stays loaded and keeps the Worker alive, and neither side closes it, the Worker remains alive waiting for more work. It is therefore important to end Workers that are no longer needed rather than assuming that returning from the startup script or from a message handler stops them.</p>
+<p>There are two normal ways to end a <a href="Worker.html#Worker">Worker</a>:</p>
 <ul class="doc-article-list">
 <li>The parent panel calls <a href="Worker.html#terminate">terminate</a> when it decides that the Worker is no longer needed.</li>
-<li>Worker code calls Worker-global <a href="WorkerGlobalScope.html#close">close</a> when the Worker itself knows that its work is finished. New work is no longer accepted, the current task is allowed to finish, and then the event loop exits.</li>
+<li>Worker code calls <a href="WorkerGlobalScope.html#close">WorkerGlobalScope.close</a> when the Worker itself knows that its work is finished. New work is no longer accepted, the current task is allowed to finish, and then the event loop exits.</li>
 </ul>
 <p>Next example shows typical <b>worker <-> panel</b> messaging:</p>
 <pre class="description-code language-js"><code><span class="tok-keyword">const</span> worker = <span class="tok-keyword">new</span> Worker(<span class="tok-string">`
@@ -330,11 +588,11 @@ worker.postMessage(<span class="tok-string">&#39;stop&#39;</span>);
 <span class="tok-comment">// Calling terminate() here is also safe, after the Worker has already called close()</span>
 <span class="tok-comment">// worker.terminate();</span></code></pre>
 <p>JSplitter automatically terminates all Workers still owned by a panel when that panel is unloaded, so explicit cleanup is not required merely for panel teardown. Explicit <a href="Worker.html#terminate">terminate</a> is for ending a Worker <b>earlier</b>, while the panel continues to live. Conversely, while the panel remains loaded, a Worker that is still kept alive and is never closed or terminated will remain waiting in its event loop and will continue to hold its Worker realm and associated resources.</p>
-<div class="doc-note warning"><b>Do not treat a Worker created with <b>new Worker(...)</b> as a one-shot function call.</b><br>
-If the panel keeps an ordinary Worker alive after its useful work is finished, returning from the Worker source or from its last message handler does not dispose it. Call <a href="Worker.html#terminate">terminate</a> when the panel is done with it, design the Worker protocol so Worker-global <a href="WorkerGlobalScope.html#close">close</a> is called when the Worker knows it is finished, or use <a href="Worker.html#RunAsync">RunAsync</a> when the task is naturally one-shot.</div>
+<div class="doc-note warning"><b>Do not treat a <a href="Worker.html#Worker">Worker</a> as a one-shot function call.</b><br>
+If the panel keeps an ordinary Worker alive after its useful work is finished, returning from the Worker source or from its last message handler does not dispose it. Call <a href="Worker.html#terminate">terminate</a> when the panel is done with it, design the Worker protocol so <a href="WorkerGlobalScope.html#close">WorkerGlobalScope.close</a> is called when the Worker knows it is finished, or use <a href="Worker.html#RunAsync">RunAsync</a> when the task is naturally one-shot.</div>
 <h2 id="handling-worker-errors">Handling Worker errors <a class="section-permalink" href="#handling-worker-errors" title="Copy section link" aria-label="Copy link to Handling Worker errors"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>An exception that is <strong>not caught by Worker code</strong> and escapes Worker startup code, a Worker message handler, a timer callback, or another Worker task is reported as an <a href="ErrorEvent.html#ErrorEvent">ErrorEvent</a>. A normal <b>try...catch</b> handles the exception locally and prevents this error-reporting path from being used.</p>
-<p>For uncaught exceptions, Worker-local handling comes first: if Worker-global <a href="WorkerGlobalScope.html#onerror">onerror</a> or an <strong><b>error</b></strong> listener is installed, the error is handled there and is not forwarded to the parent. Otherwise it is forwarded to the parent side, where <a href="Worker.html#onerror">Worker.onerror</a> or an <strong><b>error</b></strong> listener can handle it.</p>
+<p>For uncaught exceptions, Worker-local handling comes first: if <a href="WorkerGlobalScope.html#onerror">WorkerGlobalScope.onerror</a> or an <b>error</b> listener is installed, the error is handled there and is not forwarded to the parent. Otherwise it is forwarded to the parent side, where <a href="Worker.html#onerror">Worker.onerror</a> or an <b>error</b> listener can handle it.</p>
 <pre class="description-code language-js"><code>worker.onerror = <span class="tok-keyword">function</span> (event) {
     console.log(<span class="tok-string">&#39;Worker error: &#39;</span> + event.message);
     console.log(<span class="tok-string">&#39;Source: &#39;</span> + event.filename);
@@ -366,7 +624,7 @@ Stack trace:
     <span class="tok-keyword">throw</span> <span class="tok-keyword">new</span> Error(<span class="tok-string">&#39;Worker failed: &#39;</span> + event.message);
 };</code></pre>
 <h2 id="sending-structured-data">Sending structured data <a class="section-permalink" href="#sending-structured-data" title="Copy section link" aria-label="Copy link to Sending structured data"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>Messages are not limited to strings. <a href="Worker.html#postMessage">Worker.postMessage</a> and Worker-global <a href="WorkerGlobalScope.html#postMessage">postMessage</a> use structured-clone semantics: the sender serializes the value and the receiver reconstructs its own independent value. The two realms do not share the same JavaScript object.</p>
+<p>Messages are not limited to strings. <a href="Worker.html#postMessage">Worker.postMessage</a> and <a href="WorkerGlobalScope.html#postMessage">WorkerGlobalScope.postMessage</a> use structured-clone semantics: the sender serializes the value and the receiver reconstructs its own independent value. The two realms do not share the same JavaScript object.</p>
 <pre class="description-code language-js"><code><span class="tok-keyword">const</span> worker = <span class="tok-keyword">new</span> Worker(<span class="tok-string">`
 onmessage = function (event) {
     const request = event.data;
@@ -403,7 +661,7 @@ worker.postMessage({
 <pre class="description-code language-js"><code><span class="tok-keyword">const</span> channel = <span class="tok-keyword">new</span> BroadcastChannel(<span class="tok-string">&#39;playback-state&#39;</span>);
 channel.onmessage = event =&gt; console.log(event.data);
 channel.postMessage({ playing: <span class="tok-literal">true</span>, track: <span class="tok-number">12</span> });</code></pre>
-<p>The same constructor and handlers are available in panel and Worker realms. One important difference from direct Worker messaging is ownership: <b>BroadcastChannel has no transfer list and never detaches the sender's objects.</b> Values are structured-cloned for its receivers. A broadcast can fan out to several independent destinations, so there is no single receiver that could take ownership of a transferred resource.</p>
+<p>The same constructor and handlers are available in panel and Worker realms. One important difference from direct Worker messaging is ownership: <a href="BroadcastChannel.html#BroadcastChannel">BroadcastChannel</a> <b>has no transfer list and never detaches the sender's objects.</b> Values are structured-cloned for its receivers. A broadcast can fan out to several independent destinations, so there is no single receiver that could take ownership of a transferred resource.</p>
 <pre class="description-code language-js"><code><span class="tok-comment">// Broadcast: cloned for listeners; bitmap stays usable here.</span>
 channel.postMessage({ bitmap: bitmap });
 
@@ -437,14 +695,14 @@ worker.postMessage(
 <p>Transfers are atomic with respect to the transfer list. A call to <a href="Worker.html#postMessage">postMessage</a> with <b>value</b> and <b>transferList</b> either transfers every transferable object in the list or transfers none of them.</p>
 <p>If the message cannot be serialized, or any object in the transfer list cannot be transferred, <a href="Worker.html#postMessage">postMessage</a> fails <b>synchronously by throwing an exception in the sender</b>. The message is not queued, all source objects remain usable, and no object in the transfer list is detached.</p>
 <p>After <a href="Worker.html#postMessage">postMessage</a> successfully serializes the message and commits the transfer, all objects listed in the transfer list are detached in the sender.</p>
-<p>A message is delivered only after sender-side serialization and transfer have completed successfully. If the receiving realm then cannot reconstruct one of the message values, that endpoint receives a <a href="Worker.html#onmessageerror">messageerror</a> event and remains usable for later messages. This is a receiver-side delivery failure and is therefore separate from a synchronous exception thrown by <a href="Worker.html#postMessage">postMessage</a> in the sender. A completed transfer is <b>not rolled back</b>, and transferred source objects remain detached.</p>
-<p>JSplitter adds two diagnostic fields to that <a href="MessageEvent.html#MessageEvent">MessageEvent</a>: <a href="MessageEvent.html#errorMessage">errorMessage</a> tells you why reconstruction failed, while <a href="MessageEvent.html#direction">direction</a> tells you whether the failed delivery was <b>panel-to-worker</b> or <b>worker-to-panel</b>. The original payload is not available because reconstruction did not complete, so <a href="MessageEvent.html#data">data</a> is <b>undefined</b>.</p>
+<p>A message is delivered only after sender-side serialization and transfer have completed successfully. If the receiving realm then cannot reconstruct one of the message values, that endpoint receives a <b>messageerror</b> event through <a href="Worker.html#onmessageerror">onmessageerror</a> and remains usable for later messages. This is a receiver-side delivery failure and is therefore separate from a synchronous exception thrown by <a href="Worker.html#postMessage">postMessage</a> in the sender. A completed transfer is <b>not rolled back</b>, and transferred source objects remain detached.</p>
+<p>JSplitter adds two diagnostic fields to that <a href="MessageEvent.html#MessageEvent">MessageEvent</a>: <a href="MessageEvent.html#errorMessage">MessageEvent.errorMessage</a> tells you why reconstruction failed, while <a href="MessageEvent.html#direction">MessageEvent.direction</a> tells you whether the failed delivery was <b>panel-to-worker</b> or <b>worker-to-panel</b>. The original payload is not available because reconstruction did not complete, so <a href="MessageEvent.html#data">MessageEvent.data</a> is <b>undefined</b>.</p>
 <pre class="description-code language-js"><code>worker.onmessageerror = <span class="tok-keyword">function</span> (event) {
     <span class="tok-comment">// PANEL: a Worker result reached this panel but could not be reconstructed.</span>
     console.log(<span class="tok-string">&#39;Failed direction: &#39;</span> + event.direction);
     console.log(<span class="tok-string">&#39;Reason: &#39;</span> + event.errorMessage);
 };</code></pre>
-<p>Inside a Worker, Worker-global <a href="WorkerGlobalScope.html#onmessageerror">onmessageerror</a> exposes the same fields; its direction is <b>panel-to-worker</b>. This is a delivery/structured-clone failure, not an uncaught Worker exception, so it is separate from <a href="Worker.html#onerror">onerror</a>.</p>
+<p>Inside a Worker, <a href="WorkerGlobalScope.html#onmessageerror">WorkerGlobalScope.onmessageerror</a> exposes the same fields; its direction is <b>panel-to-worker</b>. This is a delivery/structured-clone failure, not an uncaught Worker exception, so it is separate from <a href="Worker.html#onerror">onerror</a>.</p>
 <h2 id="host-objects-in-messages">Host objects in messages <a class="section-permalink" href="#host-objects-in-messages" title="Copy section link" aria-label="Copy link to Host objects in messages"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>The examples above cover normal structured data and transfer syntax. JSplitter also defines explicit messaging rules for its native host wrappers. The lists below are the reference for which wrappers may cross between the panel and Worker realms.</p>
 <p><b>Cloneable host objects.</b> Sending one of these without a transfer list leaves the source object usable in the sender and creates an independent representation for the receiving realm.</p>
@@ -497,7 +755,7 @@ worker.postMessage(
 <p><a href="MainMenuManager.html#MainMenuManager">MainMenuManager</a> and <a href="ContextMenuManager.html#ContextMenuManager">ContextMenuManager</a> are additionally panel-only because their factories are not exposed in Workers.</p>
 </details>
 <h2 id="panel-realm-versus-worker-realm">Panel realm versus Worker realm <a class="section-permalink" href="#panel-realm-versus-worker-realm" title="Copy section link" aria-label="Copy link to Panel realm versus Worker realm"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>A Worker is not another panel. It has no panel HWND, no <a href="window.html#window">window</a> object, no panel graphics render target, and no panel UI/input callbacks such as <a href="module-Callbacks.html#on_paint">on_paint</a>, <a href="module-Callbacks.html#on_key_down">on_key_down</a> or <a href="module-Callbacks.html#on_mouse_move">on_mouse_move</a>. This does not mean Worker code has no callbacks at all: message/event handlers and completion callbacks belonging to Worker-capable asynchronous host APIs remain available where documented. A Worker has its own <a href="fb.html#fb">fb</a>, <a href="plman.html#plman">plman</a>, <a href="utils.html#utils">utils</a>, <a href="gdi.html#gdi">gdi</a>, <a href="console.html#console">console</a> and <a href="performance.html#performance">performance</a> namespace objects. When Direct2D is initialized before the Worker is created, <a href="d2d.html#d2d">d2d</a> is available as well. These APIs are exposed in the Worker realm, but this does not mean that every operation runs on the Worker thread: methods marked <strong>MAIN THREAD</strong> cross to the main thread internally but, for example, GDI and Direct2D resources can be created and used by the Worker for offscreen rendering in its own thread.</p>
+<p>A <a href="Worker.html#Worker">Worker</a> is not another panel. It has no panel HWND, no <a href="window.html#window">window</a> object, no panel graphics render target, and no panel UI/input callbacks such as <a href="module-Callbacks.html#on_paint">on_paint</a>, <a href="module-Callbacks.html#on_key_down">on_key_down</a> or <a href="module-Callbacks.html#on_mouse_move">on_mouse_move</a>. This does not mean Worker code has no callbacks at all: message/event handlers and completion callbacks belonging to Worker-capable asynchronous host APIs remain available where documented. A <a href="Worker.html#Worker">Worker</a> has its own <a href="fb.html#fb">fb</a>, <a href="plman.html#plman">plman</a>, <a href="utils.html#utils">utils</a>, <a href="http.html#http">http</a>, <a href="zip.html#zip">zip</a>, <a href="gdi.html#gdi">gdi</a>, <a href="console.html#console">console</a> and <a href="performance.html#performance">performance</a> namespace objects. When Direct2D is initialized before the <a href="Worker.html#Worker">Worker</a> is created, <a href="d2d.html#d2d">d2d</a> is available as well. These APIs are exposed in the Worker realm, but this does not mean that every operation runs on the Worker thread: methods marked <strong>MAIN THREAD</strong> cross to the main thread internally but, for example, GDI and Direct2D resources can be created and used by the <a href="Worker.html#Worker">Worker</a> for offscreen rendering in its own thread.</p>
 <p>The Worker environment implements the JSplitter subset of familiar Worker primitives: <a href="EventTarget.html#EventTarget">EventTarget</a>, <a href="Event.html#Event">Event</a>, <a href="MessageEvent.html#MessageEvent">MessageEvent</a>, <a href="ErrorEvent.html#ErrorEvent">ErrorEvent</a>, <a href="PromiseRejectionEvent.html#PromiseRejectionEvent">PromiseRejectionEvent</a>, <a href="WorkerGlobalScope.html#WorkerGlobalScope">WorkerGlobalScope</a>, timers and promises. The local JSplitter interface pages describe the supported surface and behaviour.</p>
 <h2 id="worker-api-coverage">Worker API coverage <a class="section-permalink" href="#worker-api-coverage" title="Copy section link" aria-label="Copy link to Worker API coverage"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>Most useful non-UI JSplitter API is available inside a Worker. Namespaces marked <b>mostly available</b> below expose the large majority of their normal surface; the relatively small set of exclusions is listed separately in <b>APIs intentionally unavailable in Workers</b>.</p>
@@ -506,14 +764,16 @@ worker.postMessage(
 <li><a href="fb.html#fb">fb</a> — <b>mostly available</b>. Playback, library/selection data, title formatting, DSP/output state and most non-modal host operations are exposed.</li>
 <li><a href="plman.html#plman">plman</a> — <b>mostly available</b>. Playlist manipulation, playback queue, sorting, undo/redo and the playlist recycler are exposed.</li>
 <li><a href="utils.html#utils">utils</a> — <b>mostly available</b>. Filesystem, hashing, text/binary/INI, package/system information, HTML parsing, drives, image/album-art loading, process, HTTP and download helpers are exposed.</li>
-<li><a href="gdi.html#gdi">gdi</a> — <b>fully available</b> as a <a href="window.html#DrawMode">DrawMode</a>-aware Worker namespace. In GDI mode its factories create GDI+ resources; when the Worker is created from a Direct2D panel, the same <b>gdi.*</b> factories route to the Worker Direct2D backend and create the corresponding D2D resources.</li>
+<li><a href="zip.html#zip">zip</a> provides the full ZIP API. A <a href="ZipArchive.html#ZipArchive">ZipArchive</a> and its <a href="ZipTask.html#ZipTask">ZipTask</a> objects belong to their creating context. Send entry metadata or Uint8Array data through messages. Worker shutdown requests cancellation of outstanding tasks.</li>
+<li><a href="http.html#http">http</a> — <b>fully available</b>. Asynchronous HTTP requests and file downloads, including <a href="HttpTask.html#HttpTask">HttpTask</a> cancellation and progress. Tasks belong to the Worker that creates them and are cancelled on termination; send ordinary response data, not the task object, through messages.</li>
+<li><a href="gdi.html#gdi">gdi</a> — <b>fully available</b> as a <a href="window.html#DrawMode">DrawMode</a>-aware Worker namespace. In GDI mode its factories create GDI+ resources; when the Worker is created from a Direct2D panel, the same <a href="gdi.html#gdi">gdi</a> factories route to the Worker Direct2D backend and create the corresponding D2D resources.</li>
 <li><a href="d2d.html#d2d">d2d</a> — <b>fully available</b> as a Worker namespace when Direct2D is initialized before Worker creation, including effects, <a href="d2d.html#CompileAsync">asynchronous HLSL compilation</a> and Worker-local offscreen rendering. <a href="d2d.html#CompileAsync">d2d.CompileAsync</a> returns a Promise of <a href="D2DCompileInfo.html#D2DCompileInfo">D2DCompileInfo</a>; the resulting DXBC bytes can be sent to the panel. Compiler errors resolve in <a href="D2DCompileInfo.html#Error">D2DCompileInfo.Error</a>, rather than rejecting the Promise. Set <a href="window.html#DrawMode">window.DrawMode</a> to <b>1</b> in the panel <b>before</b> creating a Worker that needs Direct2D.</li>
 <li><a href="console.html#console">console</a> — <b>fully available</b> inside a Worker.</li>
 <li><a href="performance.html#performance">performance</a> — <b>fully available</b> inside a Worker.</li>
 </ul>
 <h2 id="apis-intentionally-unavailable-in-workers">APIs intentionally unavailable in Workers <a class="section-permalink" href="#apis-intentionally-unavailable-in-workers" title="Copy section link" aria-label="Copy link to APIs intentionally unavailable in Workers"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p><b>Panel and browser globals.</b> The panel <a href="window.html#window">window</a> namespace, panel UI/input callbacks such as <a href="module-Callbacks.html#on_paint">on_paint</a>, <a href="module-Callbacks.html#on_key_down">on_key_down</a> and <a href="module-Callbacks.html#on_mouse_move">on_mouse_move</a>, tooltips, theme/HWND services and the panel graphics render target are not Worker concepts. In particular, the panel-provided <a href="GdiGraphics.html#GdiGraphics">GdiGraphics</a> or <a href="D2DGraphics.html#D2DGraphics">D2DGraphics</a> graphics context passed to UI painting callbacks is not available to Worker code. Also panel-only compatibility globals such as <a href="ActiveXObject.html#ActiveXObject">ActiveXObject</a> and <a href="Enumerator.html#Enumerator">Enumerator</a>, and nested <a href="Worker.html#Worker">Worker</a> creation are also unavailable.</p>
-<p>The mostly available namespaces listed above also omit a small number of operations that are modal, interactive, tied to live panel UI state, or otherwise unsuitable for a Worker:</p>
+<p>The mostly available namespaces listed above also omit a small number of operations that are modal, interactive, tied to live panel UI state, or otherwise unsuitable for a <a href="Worker.html#Worker">Worker</a>:</p>
 <details class="doc-capability-list"><summary><a href="fb.html#fb">fb</a></summary>
 <ul class="doc-api-link-list">
 <li><a href="fb.html#AddDirectory">fb.AddDirectory</a></li>
@@ -547,7 +807,7 @@ worker.postMessage(
 </ul>
 </details>
 <h2 id="main-thread-host-operations">Main-thread host operations <a class="section-permalink" href="#main-thread-host-operations" title="Copy section link" aria-label="Copy link to Main-thread host operations"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>Many APIs are callable from Worker code but ultimately use foobar2000 services that can only execute on the main thread (this is a foobar2000 SDK requirement). When the Worker calls one of these APIs, it waits synchronously until that host operation finishes. Occasional calls are fine; a tight loop of them defeats much of the reason for moving work to a Worker.</p>
+<p>Many APIs are callable from Worker code but ultimately use foobar2000 services that can only execute on the main thread (this is a foobar2000 SDK requirement). When the <a href="Worker.html#Worker">Worker</a> calls one of these APIs, it waits synchronously until that host operation finishes. Occasional calls are fine; a tight loop of them defeats much of the reason for moving work to a <a href="Worker.html#Worker">Worker</a>.</p>
 <div class="doc-article-diagram">GOOD
 panel:  send one useful batch
                    |
@@ -560,8 +820,8 @@ panel:  receive compact result
 POOR
 worker: main thread -> main thread -> main thread -> ...</div>
 <div class="doc-note warning"><b>Avoid building a Worker around repeated main-thread calls.</b><br>
-If most of a Worker consists of frequent synchronous host calls, moving that code to a Worker will usually provide no performance benefit and can make it slower because of repeated cross-thread synchronization. If the main thread is busy, the Worker waits too.</div>
-<p>The lists below show the Worker-accessible API that uses this synchronous main-thread bridge:</p>
+If most of a <a href="Worker.html#Worker">Worker</a> consists of frequent synchronous host calls, moving that code to a <a href="Worker.html#Worker">Worker</a> will usually provide no performance benefit and can make it slower because of repeated cross-thread synchronization. If the main thread is busy, the <a href="Worker.html#Worker">Worker</a> waits too.</div>
+<p>The lists below show the <a href="Worker.html#Worker">Worker</a>-accessible API that uses this synchronous main-thread bridge:</p>
 <details class="doc-capability-list"><summary><a href="plman.html#plman">plman</a></summary>
 <p><b>EVERY</b> Worker-exposed <a href="plman.html#plman">plman</a> function is main-thread bridged. These live properties also have main-thread accessors:</p>
 <ul class="doc-api-link-list">
@@ -570,7 +830,7 @@ If most of a Worker consists of frequent synchronous host calls, moving that cod
 <li><a href="plman.html#PlayingPlaylist">plman.PlayingPlaylist</a></li>
 <li><a href="plman.html#PlaylistCount">plman.PlaylistCount</a></li>
 </ul>
-<p>Reading <a href="plman.html#PlaylistRecycler">plman.PlaylistRecycler</a> itself only obtains the Worker-local <a href="FbPlaylistRecycler.html#FbPlaylistRecycler">FbPlaylistRecycler</a> wrapper; its operations are main-thread bridged.</p>
+<p>Reading <a href="plman.html#PlaylistRecycler">plman.PlaylistRecycler</a> itself only obtains the <a href="Worker.html#Worker">Worker</a>-local <a href="FbPlaylistRecycler.html#FbPlaylistRecycler">FbPlaylistRecycler</a> wrapper; its operations are main-thread bridged.</p>
 </details>
 <details class="doc-capability-list"><summary><a href="fb.html#fb">fb</a></summary>
 <h4 id="functions">Functions <a class="section-permalink" href="#functions" title="Copy section link" aria-label="Copy link to Functions"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h4>
@@ -632,8 +892,8 @@ If most of a Worker consists of frequent synchronous host calls, moving that cod
 <li><a href="fb.html#Volume">fb.Volume</a></li>
 </ul>
 </details>
-<details class="doc-capability-list"><summary><b>utils / console</b></summary>
-<h4 id="utils">utils <a class="section-permalink" href="#utils" title="Copy section link" aria-label="Copy link to utils"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h4>
+<details class="doc-capability-list"><summary><a href="utils.html#utils">utils</a> / <a href="console.html#console">console</a></summary>
+<h4 id="utils"><a href="utils.html#utils">utils</a> <a class="section-permalink" href="#utils" title="Copy section link" aria-label="Copy link to utils"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h4>
 <ul class="doc-api-link-list">
 <li><a href="utils.html#CheckComponent">utils.CheckComponent</a></li>
 <li><a href="utils.html#GetClipboardText">utils.GetClipboardText</a></li>
@@ -643,7 +903,7 @@ If most of a Worker consists of frequent synchronous host calls, moving that cod
 <li><a href="utils.html#Run">utils.Run</a></li>
 <li><a href="utils.html#SetClipboardText">utils.SetClipboardText</a></li>
 </ul>
-<h4 id="console">console <a class="section-permalink" href="#console" title="Copy section link" aria-label="Copy link to console"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h4>
+<h4 id="console"><a href="console.html#console">console</a> <a class="section-permalink" href="#console" title="Copy section link" aria-label="Copy link to console"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h4>
 <ul class="doc-api-link-list">
 <li><a href="console.html#GetLines">console.GetLines</a></li>
 <li><a href="console.html#ClearBacklog">console.ClearBacklog</a></li>
@@ -673,8 +933,8 @@ If most of a Worker consists of frequent synchronous host calls, moving that cod
 <li><a href="FbPlaylistRecycler.html#Restore">FbPlaylistRecycler.Restore</a></li>
 </ul>
 </details>
-<p>A small note on <a href="fb.html#GetAudioChunk">fb.GetAudioChunk</a>: it's normally accesses the visualisation stream directly from the Worker but its first use may briefly synchronize with the main thread while that stream is initialized.</p>
-<p>A Worker waiting for a bridge call can normally be terminated cleanly. Once a main-thread callback has already begun executing, however, it cannot be interrupted halfway through; that in-progress host operation must return before it can be fully unwound. Blocking or modal host APIs are therefore deliberately excluded from the Worker surface.</p>
+<p>A small note on <a href="fb.html#GetAudioChunk">fb.GetAudioChunk</a>: it's normally accesses the visualisation stream directly from the <a href="Worker.html#Worker">Worker</a> but its first use may briefly synchronize with the main thread while that stream is initialized.</p>
+<p>A <a href="Worker.html#Worker">Worker</a> waiting for a bridge call can normally be terminated cleanly. Once a main-thread callback has already begun executing, however, it cannot be interrupted halfway through; that in-progress host operation must return before it can be fully unwound. Blocking or modal host APIs are therefore deliberately excluded from the <a href="Worker.html#Worker">Worker</a> surface.</p>
 <h2 id="capability-badges-and-terms">Capability badges and terms <a class="section-permalink" href="#capability-badges-and-terms" title="Copy section link" aria-label="Copy link to Capability badges and terms"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>The detailed API pages use four local badges for the concepts introduced above:</p>
 <ul class="doc-article-list">
@@ -744,7 +1004,7 @@ console.log(result); <span class="tok-comment">// 22</span></code></pre>
 }, inputPath, outputPath);</code></pre>
 <h2 id="samples">Samples <a class="section-permalink" href="#samples" title="Copy section link" aria-label="Copy link to Samples"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>The samples are intentionally ordered. Start with lifecycle/messaging, then move through batch data processing, CPU-bound work, asynchronous image processing and finally a real-time audio/render pipeline.</p>
-<p><b>1. Basic Messaging.</b> The smallest complete lifecycle example: create a named inline Worker, send a structured object, receive a result, install parent/Worker <b>messageerror</b> diagnostics and a parent error handler, then let the Worker finish with Worker-global <a href="WorkerGlobalScope.html#close">close</a>. The unload handler also shows that parent <a href="Worker.html#terminate">terminate</a> is safe during panel teardown.</p>
+<p><b>1. Basic Messaging.</b> The smallest complete lifecycle example: create a named inline Worker, send a structured object, receive a result, install parent/Worker <b>messageerror</b> diagnostics and a parent error handler, then let the Worker finish with <a href="WorkerGlobalScope.html#close">WorkerGlobalScope.close</a>. The unload handler also shows that parent <a href="Worker.html#terminate">terminate</a> is safe during panel teardown.</p>
 <pre class="description-code language-js"><code><span class="tok-comment">// PANEL: create and immediately start a named Worker from prepared source text.</span>
 <span class="tok-keyword">const</span> worker = <span class="tok-keyword">new</span> Worker(source, <span class="tok-string">&#39;basic-messaging&#39;</span>);
 
@@ -763,7 +1023,7 @@ worker.postMessage({ values: [<span class="tok-number">1</span>, <span class="to
 worker.postMessage({ requestId, handles });
 
 <span class="tok-comment">// Main mode runs the same analyseHandles(handles) function in the panel realm.</span></code></pre>
-<p><b>3. Fractal Renderer.</b> Demonstrates a CPU-bound render job that belongs entirely in a Worker. Pan and zoom reuse one completed frame locally for immediate feedback; drag sends one final viewport on release, while wheel and resize bursts are coalesced for 80 ms. The Worker renders only the settled viewport, transfers the completed bitmap, and stale results are rejected by view id. The <b>GDI / D2D</b> switch recreates the Worker so the same <b>gdi.*</b> facade can be compared in both rendering modes.</p>
+<p><b>3. Fractal Renderer.</b> Demonstrates a CPU-bound render job that belongs entirely in a Worker. Pan and zoom reuse one completed frame locally for immediate feedback; drag sends one final viewport on release, while wheel and resize bursts are coalesced for 80 ms. The Worker renders only the settled viewport, transfers the completed bitmap, and stale results are rejected by view id. The <b>GDI / D2D</b> switch recreates the Worker so the same <a href="gdi.html#gdi">gdi</a> facade can be compared in both rendering modes.</p>
 <p><b>4. Playlist Album Gallery.</b> A practical artwork-loading A/B test. <b>Main / Worker</b> runs the same visible-cover pipeline either in the panel or in the Worker. In Worker mode the panel sends one cloneable <a href="FbMetadbHandleList.html#FbMetadbHandleList">FbMetadbHandleList</a>; the Worker deduplicates it into albums, loads artwork with <a href="utils.html#GetAlbumArtAsyncV2">GetAlbumArtAsyncV2</a>, resizes each image and transfers completed bitmaps back individually. Only the covers that fit in the current viewport are requested, changing cover size intentionally reloads them, and the sample has no artwork cache. <b>Concurrency</b> controls how many artwork requests may be in flight, while <b>GDI / D2D</b> selects the rendering backend. Targeted <a href="window.html#RepaintRect">RepaintRect</a> updates and timing counters make first display, loading, delivery and paint cost visible.</p>
 <p><b>5. Spectrum Analyzer.</b> The real-time A/B test. <b>Main / Worker</b> runs the same audio-read, FFT and offscreen-render pipeline on either thread. Both paths allow only one completed frame at a time; the next frame starts only after the previous bitmap reaches <a href="module-Callbacks.html#on_paint">on_paint</a>, so the counters measure work that can actually be presented. Additional switches select <b>GDI / D2D</b>, FFT size, and either a <b>120 FPS</b> limiter or <b>Max</b> mode. The overlay reports frame/paint rate plus audio, FFT, render and total processing time. <b>Max</b> is useful for exposing fixed per-frame overhead, but the sample is not intended as a general GDI-versus-D2D benchmark.</p>
 <pre class="description-code language-js"><code><span class="tok-comment">// Worker: read a short audio window and turn it into spectrum data.</span>
@@ -791,7 +1051,7 @@ worker.onmessage = <span class="tok-keyword">function</span> (event) {
             <h3>Parameters</h3>
             <div class="table-wrap"><table class="params-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr><td><code>source</code></td><td><code>(string|Object)</code></td><td><p>JavaScript source text, or a file descriptor object such as <b>{ file: 'workers/main.js' }</b>.</p></td></tr><tr><td><code>name = &quot;&quot;</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td><p>Optional immutable Worker identity exposed through read-only Worker-global <a href="WorkerGlobalScope.html#name">name</a>, reported by <a href="window.html#JsMemoryStats">window.JsMemoryStats</a>, and shown in unhandled Worker exception diagnostics.</p></td></tr></tbody>
+                <tbody><tr><td><code>source</code></td><td><code>(string|<wbr>Object)</code></td><td><p>JavaScript source text, or a file descriptor object such as <b>{ file: 'workers/main.js' }</b>.</p></td></tr><tr><td><code>name = &quot;&quot;</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td><p>Optional immutable Worker identity exposed through read-only <a href="WorkerGlobalScope.html#name">WorkerGlobalScope.name</a>, reported by <a href="window.html#JsMemoryStats">window.JsMemoryStats</a>, and shown in unhandled Worker exception diagnostics.</p></td></tr></tbody>
             </table></div>
         </section>
         
@@ -800,7 +1060,7 @@ worker.onmessage = <span class="tok-keyword">function</span> (event) {
         
         <section class="member-section compact-section">
             <h3>Throws</h3>
-            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the arguments are invalid, a file-backed Worker cannot resolve or read its startup file, or the Worker cannot be created or started.</p></div>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the arguments are invalid, a file-backed Worker cannot resolve or read its startup file, or the <a href="Worker.html#Worker">Worker</a> cannot be created or started.</p></div>
         </section>
         
         
@@ -813,16 +1073,16 @@ worker.onmessage = <span class="tok-keyword">function</span> (event) {
     </article>
         
     <article class="api-item" id="onerror" data-kind="property" data-name="onerror">
-        <header class="api-item-header">
+        <header class="api-item-header" id="group-properties">
             <div>
                 <div class="eyebrow"><span class="kind kind-property">property</span></div>
                 <h2><a class="anchor" href="#onerror">onerror</a></h2>
             </div>
-            <div class="source-location">jsdoc/worker.js:750</div>
+            <div class="source-location">jsdoc/worker.js:752</div>
         </header>
         <pre class="signature"><code>onerror: ?<a class="type-link" href="globals.html#WorkerErrorCallback">WorkerErrorCallback</a> = null</code></pre>
         
-        <div class="description"><p>Receives uncaught Worker errors reported to the parent endpoint as an <a href="ErrorEvent.html#ErrorEvent">ErrorEvent</a>. The callback argument exposes the error text through <a href="ErrorEvent.html#message">message</a> and the original Worker source location through <a href="ErrorEvent.html#filename">filename</a>, <a href="ErrorEvent.html#lineno">lineno</a> and <a href="ErrorEvent.html#colno">colno</a>. If no parent error handler exists, the Worker error is promoted to the normal panel-script error UI/failure path. Throwing from this handler likewise propagates as a normal panel script exception, whose stack begins in the parent handler.</p></div>
+        <div class="description"><p>Receives uncaught Worker errors reported to the parent endpoint as an <a href="ErrorEvent.html#ErrorEvent">ErrorEvent</a>. The callback argument exposes the error text through <a href="ErrorEvent.html#message">ErrorEvent.message</a> and the original Worker source location through <a href="ErrorEvent.html#filename">ErrorEvent.filename</a>, <a href="ErrorEvent.html#lineno">ErrorEvent.lineno</a> and <a href="ErrorEvent.html#colno">ErrorEvent.colno</a>. If no parent error handler exists, the Worker error is promoted to the normal panel-script error UI/failure path. Throwing from this handler likewise propagates as a normal panel script exception, whose stack begins in the parent handler.</p></div>
         
         
         
@@ -840,11 +1100,11 @@ worker.onmessage = <span class="tok-keyword">function</span> (event) {
                 <div class="eyebrow"><span class="kind kind-property">property</span></div>
                 <h2><a class="anchor" href="#onmessage">onmessage</a></h2>
             </div>
-            <div class="source-location">jsdoc/worker.js:743</div>
+            <div class="source-location">jsdoc/worker.js:745</div>
         </header>
         <pre class="signature"><code>onmessage: ?<a class="type-link" href="globals.html#WorkerMessageCallback">WorkerMessageCallback</a> = null</code></pre>
         
-        <div class="description"><p>Receives messages sent from the Worker through Worker-global <a href="WorkerGlobalScope.html#postMessage">postMessage</a>.</p></div>
+        <div class="description"><p>Receives messages sent from the Worker through <a href="WorkerGlobalScope.html#postMessage">WorkerGlobalScope.postMessage</a>.</p></div>
         
         
         
@@ -862,11 +1122,11 @@ worker.onmessage = <span class="tok-keyword">function</span> (event) {
                 <div class="eyebrow"><span class="kind kind-property">property</span></div>
                 <h2><a class="anchor" href="#onmessageerror">onmessageerror</a></h2>
             </div>
-            <div class="source-location">jsdoc/worker.js:759</div>
+            <div class="source-location">jsdoc/worker.js:761</div>
         </header>
         <pre class="signature"><code>onmessageerror: ?<a class="type-link" href="globals.html#WorkerMessageCallback">WorkerMessageCallback</a> = null</code></pre>
         
-        <div class="description"><p>Receives a <a href="MessageEvent.html#MessageEvent">MessageEvent</a> when a serialized message cannot be reconstructed by the parent endpoint. <a href="MessageEvent.html#errorMessage">errorMessage</a> contains the reconstruction failure and <a href="MessageEvent.html#direction">direction</a> is <b>worker-to-panel</b>.</p></div>
+        <div class="description"><p>Receives a <a href="MessageEvent.html#MessageEvent">MessageEvent</a> when a serialized message cannot be reconstructed by the parent endpoint. <a href="MessageEvent.html#errorMessage">MessageEvent.errorMessage</a> contains the reconstruction failure and <a href="MessageEvent.html#direction">MessageEvent.direction</a> is <b>worker-to-panel</b>.</p></div>
         
         
         
@@ -879,12 +1139,12 @@ worker.onmessage = <span class="tok-keyword">function</span> (event) {
     </article>
 
     <article class="api-item" id="postMessage" data-kind="method" data-name="postmessage">
-        <header class="api-item-header">
+        <header class="api-item-header" id="group-methods">
             <div>
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#postMessage">postMessage</a></h2>
             </div>
-            <div class="source-location">jsdoc/worker.js:767</div>
+            <div class="source-location">jsdoc/worker.js:769</div>
         </header>
         <pre class="signature"><code>postMessage(data, transfer)</code></pre>
         
@@ -894,7 +1154,7 @@ worker.onmessage = <span class="tok-keyword">function</span> (event) {
             <h3>Parameters</h3>
             <div class="table-wrap"><table class="params-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr><td><code>data</code></td><td><code>*</code></td><td><p>Value to send.</p></td></tr><tr><td><code>transfer</code><span class="mini-flag">optional</span></td><td><code>(Array&lt;*&gt;|Object)</code></td><td><p>Transfer list, either directly as an array or as an object containing <b>{ transfer: [...] }</b>.</p></td></tr></tbody>
+                <tbody><tr><td><code>data</code></td><td><code>*</code></td><td><p>Value to send.</p></td></tr><tr><td><code>transfer</code><span class="mini-flag">optional</span></td><td><code>(Array&lt;*&gt;|<wbr>Object)</code></td><td><p>Transfer list, either directly as an array or as an object containing <b>{ transfer: [...] }</b>.</p></td></tr></tbody>
             </table></div>
         </section>
         
@@ -903,7 +1163,7 @@ worker.onmessage = <span class="tok-keyword">function</span> (event) {
         
         <section class="member-section compact-section">
             <h3>Throws</h3>
-            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the required data argument is omitted, the value cannot be structured-cloned, or the transfer list is invalid or cannot be committed. No message is queued and transferable source objects remain usable when this happens.</p></div>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the required <b>data</b> argument is omitted, the value cannot be structured-cloned, or the transfer list is invalid or cannot be committed. No message is queued and transferable source objects remain usable when this happens.</p></div>
         </section>
         
         
@@ -917,7 +1177,7 @@ worker.onmessage = <span class="tok-keyword">function</span> (event) {
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag">static</span></div>
                 <h2><a class="anchor" href="#RunAsync">RunAsync</a></h2>
             </div>
-            <div class="source-location">jsdoc/worker.js:717</div>
+            <div class="source-location">jsdoc/worker.js:719</div>
         </header>
         <pre class="signature"><code>RunAsync(callback, ...args)</code></pre>
         
@@ -935,7 +1195,7 @@ worker.onmessage = <span class="tok-keyword">function</span> (event) {
         
         <section class="member-section compact-section">
             <h3>Returns</h3>
-            <div><code>Promise.&lt;*&gt;</code> — <p>Promise resolved with the structured-cloned callback result. It rejects if the callback throws or rejects, the callback cannot be recreated, Worker startup fails, or an argument/result cannot be structured-cloned.</p></div>
+            <div><code>Promise.&lt;*&gt;</code> — <p>Promise resolved with the structured-cloned callback result. It rejects if the <b>callback</b> throws or rejects, the callback cannot be recreated, Worker startup fails, or an argument/result cannot be structured-cloned.</p></div>
         </section>
         
         <section class="member-section compact-section">
@@ -969,7 +1229,7 @@ console.log(result); <span class="tok-comment">// 22</span></code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#terminate">terminate</a></h2>
             </div>
-            <div class="source-location">jsdoc/worker.js:776</div>
+            <div class="source-location">jsdoc/worker.js:778</div>
         </header>
         <pre class="signature"><code>terminate()</code></pre>
         
@@ -983,7 +1243,7 @@ console.log(result); <span class="tok-comment">// 22</span></code></pre>
         
         
         
-    </article></main>
-    <script src="assets/search-data.js"></script><script src="assets/app.js"></script>
+    </article><footer class="page-footer"><a href="index.html">JSplitter API</a><a href="#top">Back to top ↑</a></footer></main>
+    <script src="assets/app.js"></script>
 </body>
 </html>

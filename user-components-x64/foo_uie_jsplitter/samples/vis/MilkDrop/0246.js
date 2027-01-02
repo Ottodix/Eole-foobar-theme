@@ -1,39 +1,96 @@
 ﻿// MilkDrop 0246 — chromatically driven painterly advection.
-// Original: original/0246.milk (provided by the user; retained unchanged).
-// Native mode-5 connected line adapted from 0113/0132; warp mesh remains approximate.
-// Preset HLSL is invariant under 30/60/120 FPS, and uses frameStep at runtime.
-// Source t0/t1: PCM, t2: six relative bands; control row is hidden from post.
-// FXC compilation and comparison against MilkDrop must be verified on Windows.
+// Mesh, wave and current bands share a dispatch. No hidden pixels.
 MilkDropPresets["0246"] = function (TARGET_FPS) {
     const source = {
         leftChannel: 0, rightChannel: 1, durationMs: 40,
-        points: 1024, relativeBandAnalysis: true
+        points: 576, relativeBandAnalysis: true
     };
-    const shader = `
-// Built-in MilkDrop mode 5: connected, four-point-smoothed stereo XY line.
-// Geometry / channel offsets follow 0113 and 0132 (modern 0.10.0 behavior).
-Texture2D<float> LeftPCM : register(t0);
-Texture2D<float> RightPCM : register(t1);
-Texture2D<float> RelativeBands : register(t2);
+    const constants = `
 cbuffer VisConstants : register(b0) {
     float2 viewportSize;
     float time;
     float pointCount;
     float frameStep;
 };
-struct VS_OUTPUT {
-    float4 clipSpacePos : SV_POSITION;
-    float4 sceneSpacePos : SCENE_POS;
-};
-float3 PackUnit(float x) {
-    float3 v=frac(min(saturate(x),.999999)*float3(1.0,255.0,65025.0));
-    return v-v.yzz*float3(1.0/255.0,1.0/255.0,0.0);
+`;
+    const layout = `
+// 480 entries with position.xy and following midpoint.zw, then RGBA.
+// The remaining entries are 64 column and 64 row masks, four uint4 each.
+// Each bit represents one pair of segments. Each axis needs 479 bits.
+static const uint STYLE = 480;
+static const uint BINS = 481;
+static const uint GRID = 64;
+`;
+    const meshOffset = 994;
+    const meshShader = `
+static const uint MESH = ${meshOffset}u;
+float2 WarpVertex(float2 original, float2 size, float step30,
+                  float2 center, float zoom30, float rotation30,
+                  float2 translation30) {
+    float2 aspect = min(float2(1.0, 1.0),
+                        float2(size.x / size.y, size.y / size.x));
+    // Modern MilkDrop first enters its aspect-corrected mesh space. Zoom is
+    // centred on .5; only stretch and rotation use the preset cx/cy.
+    float2 vertex = float2(2.0 * original.x - 1.0,
+                           1.0 - 2.0 * original.y);
+    float radius = length(vertex * aspect);
+    float exponent = pow(1.0, radius * 2.0 - 1.0);
+    float zoomStep = pow(max(zoom30, .05), exponent * step30);
+    float2 target = .5 + (original - .5) * aspect;
+    target = .5 + (target - .5) / zoomStep;
+    float warpTime = time;
+    float4 factors = float4(
+        11.68 + 4.0 * cos(warpTime * 1.413 + 10.0),
+         8.77 + 3.0 * cos(warpTime * 1.113 + 7.0),
+        10.54 + 3.0 * cos(warpTime * 1.233 + 3.0),
+        11.49 + 4.0 * cos(warpTime * .933 + 5.0));
+    // Built-in warp phases use the mesh's explicit Y-up vertex convention;
+    // the resulting V displacement is then applied in texture space.
+    float2 scaled = vertex / 1.331;
+    float warpX = sin(warpTime * .333 + scaled.x * factors.x -
+                      scaled.y * factors.w) +
+                  cos(warpTime * .753 - scaled.x * factors.y +
+                      scaled.y * factors.z);
+    float warpY = cos(warpTime * .375 - scaled.x * factors.z -
+                      scaled.y * factors.y) +
+                  sin(warpTime * .825 + scaled.x * factors.x +
+                      scaled.y * factors.w);
+    target += .02944 * .0035 * step30 * float2(warpX, warpY);
+
+    // MilkDrop's mesh order is zoom, stretch, ordinary warp, rotation, then
+    // translation. dx/dy describe visible motion, so they are subtracted
+    // from the lookup UV; adding them reverses the accumulated sweep.
+    float rotation = rotation30 * step30;
+    float cs = cos(rotation), sn = sin(rotation);
+    float2 delta = target - center;
+    target = center + float2(cs * delta.x - sn * delta.y,
+                             sn * delta.x + cs * delta.y);
+    target -= translation30 * step30;
+    return .5 + (target - .5) / aspect;
 }
-float3 PackPositive(float x) {x=max(x,0.0);return PackUnit(x/(1.0+x));}
-float DistanceToSegment(float2 p,float2 a,float2 b){
-    float2 v=b-a;
-    return length(p-a-v*saturate(dot(p-a,v)/max(dot(v,v),1e-5)));
+float2 Pose(float2 original,float2 size,float step30) {
+    float rot=-.014;
+    float cx=.5+.110*(.6*sin(.374*time)+.4*sin(.294*time));
+    float cy=.5+.110*(.6*sin(.393*time)+.4*sin(.223*time));
+    float dx=.005*(.6*sin(.173*time)+.4*sin(.223*time));
+    return WarpVertex(original,size,step30,float2(cx,cy),1.004,rot,float2(dx,0));
 }
+
+float2 GridPoint(uint k, float2 size, float step30) {
+    float2 uv = float2(k % 49u, k / 49u) / float2(48, 36);
+    return Pose(uv,size,step30);
+}
+`;
+    const compute = constants + layout + `
+Texture2D<float> LeftPCM : register(t0);
+Texture2D<float> RightPCM : register(t1);
+Texture2D<float> RelativeBands : register(t2);
+RWStructuredBuffer<float4> Wave : register(u0);
+groupshared uint drawWave;
+groupshared float2 pcm[512];
+groupshared float2 positions[480];
+groupshared uint masks[2048];
+
 float2 WavePoint(float left,float leftAhead,float right,float rightAhead,
                  float2 center,float2 size,float2 rotation){
     float x=right*leftAhead+left*rightAhead;
@@ -46,75 +103,7 @@ float2 SmoothMidpoint(float2 below,float2 current,
                       float2 above,float2 above2){
     return (-.15*below+1.15*current+1.15*above-.15*above2)*.5;
 }
-float4 main(VS_OUTPUT input):SV_Target {
-    int2 control=int2(floor(input.sceneSpacePos.xy));
-    if(control.y==0 && control.x>=0 && control.x<6)
-        return float4(PackPositive(RelativeBands.Load(int3(control.x,0,0)).r),1.0);
-    if(control.y==0 && control.x<16) return 0.0;
-    float2 size=max(viewportSize,float2(1,1));
-    float2 pixel=input.sceneSpacePos.xy;
-    float2 center=.5*size+.25*min(size.x,size.y)*
-                  float2(cos(2.0*time),-sin(2.0*time));
-    float2 rotation=float2(cos(2.0*time),sin(2.0*time));
-    float coverage=0.0;
-    int count=(int)pointCount;
-    int usable=min(count,576);
-    int vertexCount=min(480,usable-32);
-    if(vertexCount>=3 && length(pixel-center)<=1.6*min(size.x,size.y)){
-        // BuildWaves smooths all 576 samples first. A 32-slot delayed pair
-        // preserves mode-5 i/i+32 reads without repeating the recurrence.
-        const float waveScale=1.139;
-        const float smoothing=.1;
-        int sourceStart=max(count-usable,0);
-        float leftDelay[32];
-        float rightDelay[32];
-        float leftFiltered=clamp(LeftPCM.Load(int3(sourceStart,0,0)).r,-1,1)*waveScale;
-        float rightFiltered=clamp(RightPCM.Load(int3(sourceStart,0,0)).r,-1,1)*waveScale;
-        leftDelay[0]=leftFiltered;
-        rightDelay[0]=rightFiltered;
-        float2 below=0, current=0, above=0;
-        int built=0;
-        [loop] for(int sample=1;sample<512;sample++){
-            float leftRaw=clamp(LeftPCM.Load(int3(sourceStart+sample,0,0)).r,-1,1);
-            float rightRaw=clamp(RightPCM.Load(int3(sourceStart+sample,0,0)).r,-1,1);
-            leftFiltered=leftRaw*waveScale*(1-smoothing)+leftFiltered*smoothing;
-            rightFiltered=rightRaw*waveScale*(1-smoothing)+rightFiltered*smoothing;
-            int slot=sample&31;
-            if(sample<32){
-                leftDelay[slot]=leftFiltered;
-                rightDelay[slot]=rightFiltered;
-                continue;
-            }
-            int vertex=sample-32;
-            if(vertex>=vertexCount)break;
-            float2 dotPosition=WavePoint(leftDelay[slot],leftFiltered,
-                     rightDelay[slot],rightFiltered,center,size,rotation);
-            leftDelay[slot]=leftFiltered;
-            rightDelay[slot]=rightFiltered;
-            if(built==0){below=dotPosition;current=dotPosition;}
-            else if(built==1)above=dotPosition;
-            else {
-                float2 midpoint=SmoothMidpoint(below,current,above,dotPosition);
-                coverage+=1.0-smoothstep(.15,1.25,DistanceToSegment(pixel,current,midpoint));
-                coverage+=1.0-smoothstep(.15,1.25,DistanceToSegment(pixel,midpoint,above));
-                below=current;current=above;above=dotPosition;
-            }
-            built++;
-        }
-        if(built>2){
-            float2 midpoint=SmoothMidpoint(below,current,above,above);
-            coverage+=1.0-smoothstep(.15,1.25,DistanceToSegment(pixel,current,midpoint));
-            coverage+=1.0-smoothstep(.15,1.25,DistanceToSegment(pixel,midpoint,above));
-        }
-    }
-    // 0246 per_frame_1..3: exactly the three original color expressions.
-    float3 color=saturate(float3(
-        .65+.35*(.60*sin(3.980*time)+.40*sin(11.047*time)),
-        .65+.35*(.60*sin(.835*time)+.40*sin(1.081*time)),
-        .65+.35*(.60*sin(.814*time)+.40*sin(1.011*time))));
-    float maximum=max(max(color.r,color.g),color.b);
-    if(maximum>.01)color/=maximum;
-    color=floor(color*255.0+.5)/255.0;
+float4 WaveStyle(float2 size) {
     float volume=(RelativeBands.Load(int3(0,0,0)).r+
                   RelativeBands.Load(int3(1,0,0)).r+
                   RelativeBands.Load(int3(2,0,0)).r)/3.0;
@@ -126,14 +115,162 @@ float4 main(VS_OUTPUT input):SV_Target {
     float waveAlpha=saturate(1.714*textureAlpha*(volume-.75)/(.95-.75));
     if(waveAlpha<.004)waveAlpha=0.0;
     waveAlpha=floor(waveAlpha*255.0+.5)/255.0;
-    float alpha30=saturate(coverage)*waveAlpha;
-    float alpha=alpha30;
-    [branch] if(frameStep < 2.0)
-        alpha=1.0-pow(saturate(1.0-alpha30),frameStep*.5);
-    // Non-additive source-over blending, not isolated points and not additive.
-    return float4(color*alpha,alpha);
+    if(waveAlpha==0.0) return 0;
+    // 0246 per_frame_1..3: exactly the three original color expressions.
+    float3 color=saturate(float3(
+        .65+.35*(.60*sin(3.980*time)+.40*sin(11.047*time)),
+        .65+.35*(.60*sin(.835*time)+.40*sin(1.081*time)),
+        .65+.35*(.60*sin(.814*time)+.40*sin(1.011*time))));
+    float maximum=max(max(color.r,color.g),color.b);
+    if(maximum>.01)color/=maximum;
+    color=floor(color*255.0+.5)/255.0;
+    return float4(color,waveAlpha);
 }
+
+` + meshShader + `
+Texture2D<float4> Previous : register(t3);
+[numthreads(512,1,1)]
+void main(uint i : SV_GroupIndex) {
+    if(i==0u) Wave[993u]=float4(RelativeBands.Load(int3(0,0,0)).r,RelativeBands.Load(int3(2,0,0)).r,0,1);
+    uint gridW, gridH;
+    Previous.GetDimensions(gridW,gridH);
+    float2 gridSize = max(float2(gridW,gridH),1.0);
+    [loop] for(uint gIndex=i; gIndex<49u*37u; gIndex+=512u)
+        Wave[MESH+gIndex] = float4(GridPoint(gIndex,gridSize,max(frameStep*.5,.0001)),0,1);
+
+    uint count = (uint)pointCount;
+    // Vectorscope returns the newest 576 consecutive stereo pairs at most.
+    // Keep the same 512-sample window, including short capture buffers.
+    uint n = min(count,512u);
+    uint dots = n > 32 ? n - 32 : 0;
+    float2 size = max(viewportSize,float2(1,1));
+    if(i==0) {
+        float4 style = WaveStyle(size);
+        drawWave = style.a>0 && dots>=3 ? 1u : 0u;
+        Wave[STYLE] = drawWave!=0 ? style : float4(0,0,0,0);
+    }
+    // All lanes reach each barrier. A zero-alpha wave needs no PCM, filtering,
+    // point or tile data.
+    GroupMemoryBarrierWithGroupSync();
+    bool visible = drawWave!=0;
+    [branch] if(visible) {
+        if(i<n) pcm[i] = clamp(float2(LeftPCM.Load(int3(i,0,0)),
+                                       RightPCM.Load(int3(i,0,0))),-1,1)*1.139;
+        masks[i*4]=0; masks[i*4+1]=0; masks[i*4+2]=0; masks[i*4+3]=0;
+    }
+    GroupMemoryBarrierWithGroupSync();
+    if(visible && i==0) {
+        float2 filtered = pcm[0];
+        [loop] for(uint j=1;j<n;j++) {
+            filtered = pcm[j]*.9 + filtered*.1;
+            pcm[j] = filtered;
+        }
+    }
+    GroupMemoryBarrierWithGroupSync();
+    if(visible && i<dots) {
+        float2 rotation = float2(cos(2.0*time),sin(2.0*time));
+        float2 center = .5*size+.25*min(size.x,size.y)*float2(rotation.x,-rotation.y);
+        float2 a=pcm[i], b=pcm[i+32];
+        positions[i]=WavePoint(a.x,b.x,a.y,b.y,center,size,rotation);
+    }
+    GroupMemoryBarrierWithGroupSync();
+    if(visible && i<dots) {
+        float2 a=positions[i], mid=a;
+        if(i+1<dots) {
+            float2 b=positions[i+1];
+            mid=SmoothMidpoint(positions[max(1u,i)-1],a,b,positions[min(i+2,dots-1)]);
+            // Include both halves and the full anti-alias footprint. Clamp bins
+            // at the viewport edge. False positives only cost a distance test.
+            float2 lo=min(min(a,b),mid)-1.26;
+            float2 hi=max(max(a,b),mid)+1.26;
+            uint2 beginBin=(uint2)clamp(lo*GRID/size,0,63);
+            uint2 endBin=(uint2)clamp(hi*GRID/size,0,63);
+            uint word=i>>5, bitValue=1u<<(i&31);
+            [loop] for(uint x=beginBin.x;x<=endBin.x;x++)
+                InterlockedOr(masks[x*16+word],bitValue);
+            [loop] for(uint y=beginBin.y;y<=endBin.y;y++)
+                InterlockedOr(masks[(GRID+y)*16+word],bitValue);
+        }
+        Wave[i]=float4(a,mid);
+    }
+    GroupMemoryBarrierWithGroupSync();
+    if(!visible) return;
+    uint k=i*4;
+    Wave[BINS+i]=asfloat(uint4(masks[k],masks[k+1],masks[k+2],masks[k+3]));
+}`;
+
+    const tile = layout + `
+StructuredBuffer<float4> Wave : register(t3);
+struct Tile {
+    float4 position : SV_POSITION;
+    nointerpolation uint4 m0 : TEXCOORD0;
+    nointerpolation uint4 m1 : TEXCOORD1;
+    nointerpolation uint4 m2 : TEXCOORD2;
+    nointerpolation uint4 m3 : TEXCOORD3;
+};
 `;
+    const vertex = tile + `
+Tile main(uint id:SV_VertexID,uint instanceId:SV_InstanceID) {
+    uint x=instanceId%GRID, y=instanceId/GRID;
+    uint col=BINS+x*4, row=BINS+(GRID+y)*4;
+    Tile t=(Tile)0;
+    [branch] if(Wave[STYLE].a==0) {
+        t.position=float4(2,2,0,1);
+        return t;
+    }
+    t.m0=asuint(Wave[col])   & asuint(Wave[row]);
+    t.m1=asuint(Wave[col+1]) & asuint(Wave[row+1]);
+    t.m2=asuint(Wave[col+2]) & asuint(Wave[row+2]);
+    t.m3=asuint(Wave[col+3]) & asuint(Wave[row+3]);
+    float2 uv=(float2(x,y)+float2(id&1,id>>1))/GRID;
+    t.position=float4(uv*float2(2,-2)+float2(-1,1),0,1);
+    if(!any(t.m0|t.m1|t.m2|t.m3))
+        t.position=float4(2,2,0,1);
+    return t;
+}`;
+    const pixel = constants + tile + `
+float DistanceToSegment(float2 p,float2 a,float2 b){
+    float2 v=b-a;
+    return length(p-a-v*saturate(dot(p-a,v)/max(dot(v,v),1e-5)));
+}
+float AddCoverage(float2 p,uint bits,uint startIndex,float coverage) {
+    [loop] while(bits!=0 && coverage<1) {
+        uint j=startIndex+firstbitlow(bits);
+        float4 pair=Wave[j];
+        float2 endPoint=Wave[j+1].xy;
+        coverage+=1.0-smoothstep(.15,1.25,DistanceToSegment(p,pair.xy,pair.zw));
+        coverage+=1.0-smoothstep(.15,1.25,DistanceToSegment(p,pair.zw,endPoint));
+        bits &= bits-1u;
+    }
+    return coverage;
+}
+// Keep accesses to the four PS inputs and their components static for FXC.
+float AddBlock(float2 p,uint4 mask,uint baseIndex,float coverage) {
+    [branch] if(coverage>=1.0 || !any(mask)) return coverage;
+    coverage=AddCoverage(p,mask.x,baseIndex,coverage);
+    coverage=AddCoverage(p,mask.y,baseIndex+32u,coverage);
+    coverage=AddCoverage(p,mask.z,baseIndex+64u,coverage);
+    return AddCoverage(p,mask.w,baseIndex+96u,coverage);
+}
+float4 main(Tile t):SV_Target {
+    float2 p=t.position.xy;
+    float2 size=max(viewportSize,float2(1,1));
+    float2 center=.5*size+.25*min(size.x,size.y)*float2(cos(2*time),-sin(2*time));
+    if(length(p-center)>1.6*min(size.x,size.y)) return 0;
+
+    // Visit pairs in the original order. Apply opacity once per pixel, even
+    // at crossings and shared endpoints. Empty tiles never reach this stage.
+    float coverage=AddBlock(p,t.m0,0u,0.0);
+    coverage=AddBlock(p,t.m1,128u,coverage);
+    coverage=AddBlock(p,t.m2,256u,coverage);
+    coverage=AddBlock(p,t.m3,384u,coverage);
+    float4 style=Wave[STYLE];
+    float alpha30=saturate(coverage)*style.a;
+    float alpha=alpha30;
+    [branch] if(frameStep<2.0)
+        alpha=1.0-pow(saturate(1.0-alpha30),frameStep*.5);
+    return float4(style.rgb*alpha,alpha);
+}`;
     const warpShader = `Texture2D Previous : register(t0);
 cbuffer FeedbackConstants : register(b0) {
     float2 viewportSize;
@@ -145,207 +282,82 @@ struct PSInput {
     float4 sceneSpacePos : SCENE_POS;
     float4 texelSpacePos : TEXEL_POS;
 };
-static const float PI=3.141592653589793;
-static const float TWO_PI=6.283185307179586;
-static const float3 MAGIC=float3(0.1725,0.5333,0.9137);
-float Hash12(float2 p) {return frac(sin(dot(p,float2(127.1,311.7)))*43758.5453);}
-float Hash11(float a) {return frac(sin(a*127.1+311.7)*43758.5453);}
-float3 PackUnit(float x) {
-    float3 v=frac(min(saturate(x),0.999999)*float3(1,255,65025));
-    return v-v.yzz*float3(1.0/255.0,1.0/255.0,0);
-}
-float UnpackUnit(float3 v){return dot(v,float3(1,1.0/255,1.0/65025));}
-float3 PackPositive(float x){ x=max(x,0.0);return PackUnit(x/(1+x)); }
-float UnpackPositive(float3 v){float x=min(UnpackUnit(v),0.99999);return x/max(1.0-x,0.00001);}
-float4 State(int x){return Previous.Load(int3(x,0,0));}
-float Audio(int x){return UnpackPositive(State(x).rgb);}
+SamplerState LinearFilter : register(s0);
 int Wrap(int i,int count){int k=i%count;return k<0?k+count:k;}
-float3 Texel(int2 pos,int2 dim){
-    pos.x=Wrap(pos.x,dim.x); pos.y=Wrap(pos.y,dim.y);
-    if(pos.y==0 && pos.x<16)return 0;
-    return Previous.Load(int3(pos,0)).rgb;
+// History advances at 30 Hz. A preview samples that same saved frame once
+// per lookup, so its filtering and rounding cannot compound across draws.
+int2 Neighbours(int b,int n){
+    if(n<=1)return int2(0,0);
+    [branch] if(b<0 || b>=n)b=Wrap(b,n);
+    return int2(b,b+1>=n?0:b+1);
 }
-float3 History(float2 uv,float2 size){
-    int2 dim=max(int2(size),int2(1,1));
+float3 ReadHistory(int x,int y){
+    return Previous.Load(int3(x,y,0)).rgb;
+}
+float3 HistoryLinear(float2 uv,float2 size){
+    uv=frac(uv);
+    [branch] if(all(min(uv,1.0-uv)*size>=.5))
+        return Previous.SampleLevel(LinearFilter,uv,0).rgb;
     float2 xy=uv*size-0.5;
-    int2 b=int2(floor(xy)); float2 f=frac(xy);
-    float3 a=lerp(Texel(b,dim),Texel(b+int2(1,0),dim),f.x);
-    float3 c=lerp(Texel(b+int2(0,1),dim),Texel(b+int2(1,1),dim),f.x);
-    return lerp(a,c,f.y);
+    int2 b=int2(floor(xy));
+    float2 f=frac(xy);
+    int2 xs=Neighbours(b.x,int(size.x)),ys=Neighbours(b.y,int(size.y));
+    float3 a=lerp(ReadHistory(xs.x,ys.x),ReadHistory(xs.y,ys.x),f.x);
+    float3 btm=lerp(ReadHistory(xs.x,ys.y),ReadHistory(xs.y,ys.y),f.x);
+    return lerp(a,btm,f.y);
 }
-float3 CubicHistory(float3 a,float3 b,float3 c,float3 d,float t){
-    return b+0.5*t*(c-a+t*(2.0*a-5.0*b+4.0*c-d+
-           t*(3.0*(b-c)+d-a)));
-}
-float3 HistoryCatmullRow(int2 b,int py,int2 dim,float fraction){
-    return CubicHistory(
-        Texel(b+int2(-1,py),dim),Texel(b+int2(0,py),dim),
-        Texel(b+int2(1,py),dim),Texel(b+int2(2,py),dim),fraction);
-}
-float3 HistoryCatmull(float2 uv,float2 size){
-    int2 dim=max(int2(size),int2(1,1));
-    float2 xy=uv*size-0.5;
-    int2 b=int2(floor(xy)); float2 f=frac(xy);
-    float3 row0=HistoryCatmullRow(b,-1,dim,f.x);
-    float3 row1=HistoryCatmullRow(b, 0,dim,f.x);
-    float3 row2=HistoryCatmullRow(b, 1,dim,f.x);
-    float3 row3=HistoryCatmullRow(b, 2,dim,f.x);
-    return CubicHistory(row0,row1,row2,row3,f.y);
-}
-float3 HistoryCadence(float2 uv,float2 size,float step30){
-    float3 bilinearValue=History(uv,size);
-    float3 reconstructed=bilinearValue;
-    [branch]
-    if(step30<0.999){
-        // More history evaluations per 30-Hz interval cause cumulative bilinear
-        // diffusion. Progressively use the sharper reconstruction as cadence rises:
-        // 50% at 60 FPS and 75% at 120 FPS, while 30 FPS stays exactly bilinear.
-        float3 cubic=HistoryCatmull(uv,size);
-        reconstructed=lerp(bilinearValue,cubic,saturate(1.0-step30));
-    }
-    return reconstructed;
-}
-float3 Blur(float2 uv,float2 size,float scale){
-    float2 st=scale/size;
-    float3 sum=History(uv,size)*4.0;
-    sum+=History(uv+float2(st.x,0),size)+History(uv-float2(st.x,0),size);
-    sum+=History(uv+float2(0,st.y),size)+History(uv-float2(0,st.y),size);
-    return sum*(1.0/8.0);
-}
-float3 Blur1(float2 uv,float2 size){return Blur(uv,size,2.0);}
-float3 Blur2(float2 uv,float2 size){return Blur(uv,size,7.0);}
-float3 Blur3(float2 uv,float2 size){return Blur(uv,size,18.0);}
-float3 Noise(float2 uv,float2 seed){
-    float2 base=floor(frac(uv+seed)*256.0); float2 f=frac(frac(uv+seed)*256.0);
-    float3 a=float3(Hash12(base),Hash12(base+13.7),Hash12(base+23.1));
-    float3 b=float3(Hash12(base+float2(1,0)),Hash12(base+float2(1,0)+13.7),Hash12(base+float2(1,0)+23.1));
-    float3 c=float3(Hash12(base+float2(0,1)),Hash12(base+float2(0,1)+13.7),Hash12(base+float2(0,1)+23.1));
-    float3 d=float3(Hash12(base+float2(1,1)),Hash12(base+float2(1,1)+13.7),Hash12(base+float2(1,1)+23.1));
-    return lerp(lerp(a,b,f.x),lerp(c,d,f.x),f.y);
-}
-float3 NormalizeDecay(float3 sample,float multiplier,float subtract,float step30){
-    float decay=pow(multiplier,step30);
-    return sample*decay-subtract*multiplier*(1.0-decay)/max(1.0-multiplier,0.000001);
-}
-float2 BuiltinUV(float2 uv, float2 size,float timeValue,float2 center,
-                 float zoom,float rotation,float2 stretch,float2 translate,
-                 float warpAmount,float warpScale,float step30){
-    float2 delta=uv-center;
-    float2 target=center+delta/max(zoom,0.0001)/max(abs(stretch),float2(0.01,0.01));
-    float c=cos(rotation),s=sin(rotation);
-    target=center+float2(c*(target.x-center.x)-s*(target.y-center.y),
-                         s*(target.x-center.x)+c*(target.y-center.y));
-    target+=translate;
-    float2 wave=(target-0.5)/max(warpScale,0.01);
-    float2 w=float2(sin(timeValue*0.333+wave.x*11.68-wave.y*11.49)+cos(timeValue*0.753-wave.x*8.77+wave.y*10.54),
-                    cos(timeValue*0.375-wave.x*10.54-wave.y*8.77)+sin(timeValue*0.825+wave.x*11.68+wave.y*11.49));
-    target+=w*(warpAmount*0.0035);
-    return uv+(target-uv)*step30;
-}
+` + meshShader + `
+StructuredBuffer<float4> Wave : register(t3);
 
+float2 MeshAt(uint v, float2 size, float step30) {
+    float4 data = Wave[MESH+v];
+    [branch] if (data.w == 0.0) return GridPoint(v,size,step30);
+    return data.xy;
+}
+float2 MeshUV(float2 uv, float2 size, float step30) {
+    float2 scaled = saturate(uv) * float2(48,36);
+    float2 cell = min(floor(scaled),float2(47,35));
+    float2 f = scaled - cell;
+    uint v = (uint)cell.x + (uint)cell.y * 49u;
+    bool lower = f.x + f.y <= 1.0;
+    float3 w = lower ? float3(1.0-f.x-f.y,f.x,f.y)
+                     : float3(1.0-f.y,1.0-f.x,f.x+f.y-1.0);
+    float2 a = MeshAt(lower ? v : v+1u,size,step30);
+    float2 b = MeshAt(lower ? v+1u : v+49u,size,step30);
+    float2 c = MeshAt(lower ? v+49u : v+50u,size,step30);
+    return w.x*a + w.y*b + w.z*c;
+}
 float4 main(PSInput input):SV_Target {
     float2 size=max(viewportSize,float2(1,1));
     float2 uv0=input.texelSpacePos.xy;
-    float2 pos=input.sceneSpacePos.xy;
     float step30=max(frameStep*0.5,0.0001);
-    float bass=Audio(0),mid=Audio(1),treb=Audio(2);
-    float bassAtt=Audio(3),midAtt=Audio(4),trebAtt=Audio(5);
-    bool initialized=all(abs(State(15).rgb-MAGIC)<float3(.012,.012,.012));
-    float phase=0.0; float flip=1.0; float angleAdvance=0.0;
-    if(pos.y<1 && pos.x>=0 && pos.x<16) {
-        if(pos.x<6) return 0.0;
-        
-        if(pos.x<15) return 0.0;
-        return float4(MAGIC,1.0);
-    }
-    float2 uv=uv0;
-    float2 aspect=float2(min(size.x/size.y,1.0),min(size.y/size.x,1.0));
-    float2 d=(uv0-0.5)*aspect;
-    float rad=length(d)*2.0;
-    float ang=atan2(d.y,d.x);
-    float2 randFrame=float2(Hash11(floor(time*30.0)*1.13+14.1),
-                            Hash11(floor(time*30.0)*1.27+29.7));
-    float rot=-.014;
-float cx=.5+.110*(.6*sin(.374*time)+.4*sin(.294*time));
-float cy=.5+.110*(.6*sin(.393*time)+.4*sin(.223*time));
-float dx=.005*(.6*sin(.173*time)+.4*sin(.223*time));
-uv=BuiltinUV(uv0,size,time,float2(cx,cy),1.004,rot,float2(1,1),
-             float2(dx,0),.02944,1.331,step30);
-float2 t=.005+.045*saturate(float2(bass,treb)-1.0);
-float2 delta=1.0/size;
-float2 preview=lerp(uv,uv0,-1.0)+delta;
-float3 blurred=HistoryCadence(preview,size,step30);
-float2 offset=(blurred.xy-0.37)*t;
-float q1=cos(time*2.0),q2=sin(time*2.0);
-uv+=float2(offset.x*q1+offset.y*q2,
-           offset.x*q2-offset.y*q1)*step30;
+    float2 reactive=Wave[993u].xy;
+    float bass=reactive.x,treb=reactive.y;
+    float2 uv=MeshUV(uv0,size,step30);
+    float2 t=.005+.045*saturate(float2(bass,treb)-1.0);
+    float2 delta=1.0/size;
+    float2 preview=lerp(uv,uv0,-1.0)+delta;
+    float3 blurred=HistoryLinear(preview,size);
+    float2 offset=(blurred.xy-0.37)*t;
+    float q1=cos(time*2.0),q2=sin(time*2.0);
+    uv+=float2(offset.x*q1+offset.y*q2,
+               offset.x*q2-offset.y*q1)*step30;
 
-    float3 result=HistoryCadence(uv,size,step30)-0.004*step30;
+    float3 result=HistoryLinear(uv,size)-0.004*step30;
 
-    // At 60/120 FPS the smaller warp and decay increments repeatedly pass
-    // through BGRA8 history. Deterministic rounding discards sub-LSB spatial
-    // detail while the extra bilinear resampling keeps smoothing what remains.
-    // Match 0206's zero-mean stochastic rounding so fractional changes survive
-    // statistically without altering the 30-FPS reference image.
-    [branch]
-    if(step30<0.999) {
-        float frameIndex=floor(time*30.0/step30);
-        float2 jitterKey=floor(pos)+float2(frameIndex*0.75487766,
-                                          frameIndex*0.56984029);
-        float3 jitter=float3(Hash12(jitterKey),
-                             Hash12(jitterKey+float2(17.0,53.0)),
-                             Hash12(jitterKey+float2(101.0,29.0)))-0.5;
-        result+=jitter*(1.0/255.0);
-    }
-
-    return float4(saturate(result),1.0);
-}`;
-    const compShader = `Texture2D Frame : register(t0);
-cbuffer ImageConstants : register(b0) {
-    float2 viewportSize;
-    float time;
-    float frameStep;
-};
-struct PSInput {
-    float4 clipSpacePos:SV_POSITION;
-    float4 sceneSpacePos:SCENE_POS;
-    float4 texelSpacePos:TEXEL_POS;
-};
-static const float PI=3.141592653589793;
-int Wrap(int a,int n){int x=a%n;return x<0?x+n:x;}
-float3 Pixel(int2 p,int2 size){p.x=Wrap(p.x,size.x);p.y=Wrap(p.y,size.y);
-    return p.y==0 && p.x<16 ? 0.0 : Frame.Load(int3(p,0)).rgb;}
-float3 FrameAt(float2 uv,float2 size){
-    int2 dim=max(int2(size),int2(1,1));
-    float2 coord=uv*size-0.5;
-    int2 b=int2(floor(coord));float2 f=frac(coord);
-    return lerp(lerp(Pixel(b,dim),Pixel(b+int2(1,0),dim),f.x),
-                lerp(Pixel(b+int2(0,1),dim),Pixel(b+int2(1,1),dim),f.x),f.y);
-}
-float3 Blur(float2 uv,float2 size,float scale){
-    float2 p=scale/size;
-    float3 x=FrameAt(uv,size)*4;
-    x+=FrameAt(uv+float2(p.x,0),size)+FrameAt(uv-float2(p.x,0),size);
-    x+=FrameAt(uv+float2(0,p.y),size)+FrameAt(uv-float2(0,p.y),size);
-    return x*(1.0/8.0);
-}
-float3 Blur1(float2 uv,float2 size){return Blur(uv,size,2.0);}
-float3 Blur2(float2 uv,float2 size){return Blur(uv,size,7.0);}
-float3 Blur3(float2 uv,float2 size){return Blur(uv,size,18.0);}
-float Lum(float3 c){return dot(c,float3(.299,.587,.114));}
-float4 main(PSInput input):SV_Target{
-    float2 size=max(viewportSize,float2(1,1));
-    float2 uv=input.texelSpacePos.xy;
-    float2 aspect=float2(min(size.x/size.y,1.0),min(size.y/size.x,1.0));
-    float2 p=(uv-0.5)*aspect;
-    float rad=length(p)*2.0;
-    float ang=atan2(p.y,p.x);
-    float3 result=0.0;
-    result=FrameAt(uv,size);
     return float4(saturate(result),1.0);
 }`;
     return {
         name: "0246", sourceId: 5, source, updateIntervalMs: 17,
-        renderer: { shader, feedback: warpShader, post: compShader }
+        renderer: {
+            compute: { shader: compute, count: meshOffset + 49 * 37, groups: 1 },
+            geometry: [
+                { vertex, pixel, topology: 'triangle-strip', vertexCount: 4, instanceCount: 64 * 64 }
+            ],
+            // Commit at 30 Hz. Faster draws use the existing fractional warp
+            // and wave opacity without writing back into the next step.
+            feedback: warpShader, directFeedback: true,
+            feedbackIntervalMs: 1000 / 30, feedbackPreview: true
+        }
     };
 };

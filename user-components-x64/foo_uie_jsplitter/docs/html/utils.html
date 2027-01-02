@@ -4,229 +4,487 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>utils — JSplitter API</title>
+    <script>try { var mode = localStorage.getItem('jsplitter-docgen-theme'); if (mode === 'dark' || mode === 'light') document.documentElement.dataset.theme = mode; } catch (_) {}</script>
     <link rel="stylesheet" href="assets/style.css">
+    <script defer src="assets/search-data.js"></script>
+    <script src="assets/sidebar.js"></script>
+    <noscript><style>.search-box { display: none; }</style></noscript>
 </head>
-<body>
+<body id="top">
     <aside class="sidebar">
-        <a class="brand" href="index.html">JSplitter API</a>
+        <div class="brand-row">
+            <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#08776f"/><path d="M7 14v4m4.5-9v14M16 6v20m4.5-15v10M25 14v4" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>JSplitter <span>API</span></a>
+            <button class="theme" type="button" hidden aria-label="Change color theme"></button>
+            <button class="menu-toggle" type="button" hidden aria-label="Navigation" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h16M2 10h16M2 16h16"/></svg></button>
+        </div>
         <div class="search-box">
-            <input id="doc-search" type="search" placeholder="Search API" autocomplete="off">
+            <svg class="search-icon" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5"/></svg>
+            <input id="doc-search" type="search" placeholder="Search API" aria-label="Search API" aria-controls="search-results" autocomplete="off" spellcheck="false"><kbd hidden>/</kbd>
             <div id="search-results" class="search-results" hidden></div>
         </div>
-        <nav class="nav-groups">
+        <nav class="nav-groups" aria-label="API navigation">
             <div class="nav-page-tree" data-nav-root="__globals__">
-        <a class="nav-link nav-page-link" href="globals.html">Globals</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Globals members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="globals.html">Globals</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div>
             <div class="nav-group"><div class="nav-title">Namespaces</div><div class="nav-page-tree" data-nav-root="console">
-        <a class="nav-link nav-page-link" href="console.html">console</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle console members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="console.html">console</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="d2d">
-        <a class="nav-link nav-page-link" href="d2d.html">d2d</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle d2d members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="d2d.html">d2d</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="fb">
-        <a class="nav-link nav-page-link" href="fb.html">fb</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle fb members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="fb.html">fb</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="gdi">
-        <a class="nav-link nav-page-link" href="gdi.html">gdi</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle gdi members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="gdi.html">gdi</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="http">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle http members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="http.html">http</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="performance">
-        <a class="nav-link nav-page-link" href="performance.html">performance</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle performance members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="performance.html">performance</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="plman">
-        <a class="nav-link nav-page-link" href="plman.html">plman</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle plman members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="plman.html">plman</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="utils">
-        <a class="nav-link nav-page-link active" href="utils.html">utils</a>
+        <div class="nav-page-row active">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle utils members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link active" href="utils.html">utils</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="vis">
-        <a class="nav-link nav-page-link" href="vis.html">vis</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle vis members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="vis.html">vis</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="window">
-        <a class="nav-link nav-page-link" href="window.html">window</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle window members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="window.html">window</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="zip">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle zip members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="zip.html">zip</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div></div><div class="nav-group"><div class="nav-title">Classes</div><div class="nav-page-tree" data-nav-root="ActiveXObject">
-        <a class="nav-link nav-page-link" href="ActiveXObject.html">ActiveXObject</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ActiveXObject members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ActiveXObject.html">ActiveXObject</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="BinaryReader">
-        <a class="nav-link nav-page-link" href="BinaryReader.html">BinaryReader</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle BinaryReader members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="BinaryReader.html">BinaryReader</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="BinaryWriter">
-        <a class="nav-link nav-page-link" href="BinaryWriter.html">BinaryWriter</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle BinaryWriter members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="BinaryWriter.html">BinaryWriter</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="BroadcastChannel">
-        <a class="nav-link nav-page-link" href="BroadcastChannel.html">BroadcastChannel</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle BroadcastChannel members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="BroadcastChannel.html">BroadcastChannel</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="ButtonObject">
-        <a class="nav-link nav-page-link" href="ButtonObject.html">ButtonObject</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ButtonObject members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ButtonObject.html">ButtonObject</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="ContextMenuManager">
-        <a class="nav-link nav-page-link" href="ContextMenuManager.html">ContextMenuManager</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ContextMenuManager members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ContextMenuManager.html">ContextMenuManager</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="D2DBitmap">
-        <a class="nav-link nav-page-link" href="D2DBitmap.html">D2DBitmap</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DBitmap members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DBitmap.html">D2DBitmap</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="D2DBrush">
-        <a class="nav-link nav-page-link" href="D2DBrush.html">D2DBrush</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DBrush members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DBrush.html">D2DBrush</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="D2DCompileInfo">
-        <a class="nav-link nav-page-link" href="D2DCompileInfo.html">D2DCompileInfo</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DCompileInfo members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DCompileInfo.html">D2DCompileInfo</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="D2DEffect">
-        <a class="nav-link nav-page-link" href="D2DEffect.html">D2DEffect</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DEffect members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DEffect.html">D2DEffect</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="D2DFont">
-        <a class="nav-link nav-page-link" href="D2DFont.html">D2DFont</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DFont members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DFont.html">D2DFont</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="D2DGraphics">
-        <a class="nav-link nav-page-link" href="D2DGraphics.html">D2DGraphics</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DGraphics members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DGraphics.html">D2DGraphics</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="D2DStrokeStyle">
-        <a class="nav-link nav-page-link" href="D2DStrokeStyle.html">D2DStrokeStyle</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DStrokeStyle members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DStrokeStyle.html">D2DStrokeStyle</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DTextLayout">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DTextLayout members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DTextLayout.html">D2DTextLayout</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="DriveInfo">
-        <a class="nav-link nav-page-link" href="DriveInfo.html">DriveInfo</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle DriveInfo members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="DriveInfo.html">DriveInfo</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="DropTargetAction">
-        <a class="nav-link nav-page-link" href="DropTargetAction.html">DropTargetAction</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle DropTargetAction members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="DropTargetAction.html">DropTargetAction</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="Enumerator">
-        <a class="nav-link nav-page-link" href="Enumerator.html">Enumerator</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Enumerator members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="Enumerator.html">Enumerator</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="ErrorEvent">
-        <a class="nav-link nav-page-link" href="ErrorEvent.html">ErrorEvent</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ErrorEvent members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ErrorEvent.html">ErrorEvent</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="Event">
-        <a class="nav-link nav-page-link" href="Event.html">Event</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Event members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="Event.html">Event</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="EventTarget">
-        <a class="nav-link nav-page-link" href="EventTarget.html">EventTarget</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle EventTarget members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="EventTarget.html">EventTarget</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbAudioChunk">
-        <a class="nav-link nav-page-link" href="FbAudioChunk.html">FbAudioChunk</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbAudioChunk members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbAudioChunk.html">FbAudioChunk</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbFileInfo">
-        <a class="nav-link nav-page-link" href="FbFileInfo.html">FbFileInfo</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbFileInfo members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbFileInfo.html">FbFileInfo</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbMetadbHandle">
-        <a class="nav-link nav-page-link" href="FbMetadbHandle.html">FbMetadbHandle</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbMetadbHandle members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbMetadbHandle.html">FbMetadbHandle</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbMetadbHandleList">
-        <a class="nav-link nav-page-link" href="FbMetadbHandleList.html">FbMetadbHandleList</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbMetadbHandleList members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbMetadbHandleList.html">FbMetadbHandleList</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbPlaybackQueueItem">
-        <a class="nav-link nav-page-link" href="FbPlaybackQueueItem.html">FbPlaybackQueueItem</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbPlaybackQueueItem members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbPlaybackQueueItem.html">FbPlaybackQueueItem</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbPlayingItemLocation">
-        <a class="nav-link nav-page-link" href="FbPlayingItemLocation.html">FbPlayingItemLocation</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbPlayingItemLocation members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbPlayingItemLocation.html">FbPlayingItemLocation</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbPlaylistRecycler">
-        <a class="nav-link nav-page-link" href="FbPlaylistRecycler.html">FbPlaylistRecycler</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbPlaylistRecycler members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbPlaylistRecycler.html">FbPlaylistRecycler</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbProfiler">
-        <a class="nav-link nav-page-link" href="FbProfiler.html">FbProfiler</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbProfiler members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbProfiler.html">FbProfiler</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbTitleFormat">
-        <a class="nav-link nav-page-link" href="FbTitleFormat.html">FbTitleFormat</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbTitleFormat members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbTitleFormat.html">FbTitleFormat</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbTooltip">
-        <a class="nav-link nav-page-link" href="FbTooltip.html">FbTooltip</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbTooltip members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbTooltip.html">FbTooltip</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbUiSelectionHolder">
-        <a class="nav-link nav-page-link" href="FbUiSelectionHolder.html">FbUiSelectionHolder</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbUiSelectionHolder members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbUiSelectionHolder.html">FbUiSelectionHolder</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="FbWindow">
-        <a class="nav-link nav-page-link" href="FbWindow.html">FbWindow</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbWindow members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbWindow.html">FbWindow</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="GdiBitmap">
-        <a class="nav-link nav-page-link" href="GdiBitmap.html">GdiBitmap</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiBitmap members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiBitmap.html">GdiBitmap</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="GdiBrush">
-        <a class="nav-link nav-page-link" href="GdiBrush.html">GdiBrush</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiBrush members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiBrush.html">GdiBrush</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="GdiFont">
-        <a class="nav-link nav-page-link" href="GdiFont.html">GdiFont</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiFont members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiFont.html">GdiFont</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="GdiGraphics">
-        <a class="nav-link nav-page-link" href="GdiGraphics.html">GdiGraphics</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiGraphics members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiGraphics.html">GdiGraphics</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="GdiRawBitmap">
-        <a class="nav-link nav-page-link" href="GdiRawBitmap.html">GdiRawBitmap</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiRawBitmap members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiRawBitmap.html">GdiRawBitmap</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="HtmlDocument">
-        <a class="nav-link nav-page-link" href="HtmlDocument.html">HtmlDocument</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle HtmlDocument members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="HtmlDocument.html">HtmlDocument</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="HtmlNode">
-        <a class="nav-link nav-page-link" href="HtmlNode.html">HtmlNode</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle HtmlNode members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="HtmlNode.html">HtmlNode</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HttpTask">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle HttpTask members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="HttpTask.html">HttpTask</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="MainMenuManager">
-        <a class="nav-link nav-page-link" href="MainMenuManager.html">MainMenuManager</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle MainMenuManager members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="MainMenuManager.html">MainMenuManager</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="MenuObject">
-        <a class="nav-link nav-page-link" href="MenuObject.html">MenuObject</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle MenuObject members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="MenuObject.html">MenuObject</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="MessageEvent">
-        <a class="nav-link nav-page-link" href="MessageEvent.html">MessageEvent</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle MessageEvent members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="MessageEvent.html">MessageEvent</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="PanelObject">
-        <a class="nav-link nav-page-link" href="PanelObject.html">PanelObject</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle PanelObject members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="PanelObject.html">PanelObject</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="PerformanceObserver">
-        <a class="nav-link nav-page-link" href="PerformanceObserver.html">PerformanceObserver</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle PerformanceObserver members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="PerformanceObserver.html">PerformanceObserver</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="PerformanceObserverEntryList">
-        <a class="nav-link nav-page-link" href="PerformanceObserverEntryList.html">PerformanceObserverEntryList</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle PerformanceObserverEntryList members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="PerformanceObserverEntryList.html">PerformanceObserverEntryList</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="PromiseRejectionEvent">
-        <a class="nav-link nav-page-link" href="PromiseRejectionEvent.html">PromiseRejectionEvent</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle PromiseRejectionEvent members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="PromiseRejectionEvent.html">PromiseRejectionEvent</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="RunResult">
-        <a class="nav-link nav-page-link" href="RunResult.html">RunResult</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle RunResult members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="RunResult.html">RunResult</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="ScriptDialog">
-        <a class="nav-link nav-page-link" href="ScriptDialog.html">ScriptDialog</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ScriptDialog members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ScriptDialog.html">ScriptDialog</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="SQLiteDatabase">
-        <a class="nav-link nav-page-link" href="SQLiteDatabase.html">SQLiteDatabase</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle SQLiteDatabase members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="SQLiteDatabase.html">SQLiteDatabase</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="SQLiteStatement">
-        <a class="nav-link nav-page-link" href="SQLiteStatement.html">SQLiteStatement</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle SQLiteStatement members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="SQLiteStatement.html">SQLiteStatement</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="TextReader">
-        <a class="nav-link nav-page-link" href="TextReader.html">TextReader</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle TextReader members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="TextReader.html">TextReader</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="TextWriter">
-        <a class="nav-link nav-page-link" href="TextWriter.html">TextWriter</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle TextWriter members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="TextWriter.html">TextWriter</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="ThemeManager">
-        <a class="nav-link nav-page-link" href="ThemeManager.html">ThemeManager</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ThemeManager members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ThemeManager.html">ThemeManager</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="Visualization">
-        <a class="nav-link nav-page-link" href="Visualization.html">Visualization</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Visualization members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="Visualization.html">Visualization</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="Worker">
-        <a class="nav-link nav-page-link" href="Worker.html">Worker</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Worker members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="Worker.html">Worker</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="WorkerGlobalScope">
-        <a class="nav-link nav-page-link" href="WorkerGlobalScope.html">WorkerGlobalScope</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle WorkerGlobalScope members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="WorkerGlobalScope.html">WorkerGlobalScope</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ZipArchive">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ZipArchive members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ZipArchive.html">ZipArchive</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ZipTask">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ZipTask members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ZipTask.html">ZipTask</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div></div><div class="nav-group"><div class="nav-title">Modules</div><div class="nav-page-tree" data-nav-root="module:Callbacks">
-        <a class="nav-link nav-page-link" href="module-Callbacks.html">Callbacks</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Callbacks members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Callbacks.html">Callbacks</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="module:Codepages">
-        <a class="nav-link nav-page-link" href="module-Codepages.html">Codepages</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Codepages members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Codepages.html">Codepages</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="module:Effects">
-        <a class="nav-link nav-page-link" href="module-Effects.html">Effects</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Effects members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Effects.html">Effects</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><a class="nav-link" href="module-ESModules.html">ESModules</a><div class="nav-page-tree" data-nav-root="module:Flags">
-        <a class="nav-link nav-page-link" href="module-Flags.html">Flags</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Flags members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Flags.html">Flags</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="module:Helpers">
-        <a class="nav-link nav-page-link" href="module-Helpers.html">Helpers</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Helpers members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Helpers.html">Helpers</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="module:Matrix">
-        <a class="nav-link nav-page-link" href="module-Matrix.html">Matrix</a>
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Matrix members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Matrix.html">Matrix</a>
+        </div>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><a class="nav-link" href="module-TitleFormatting.html">TitleFormatting</a><a class="nav-link" href="module-Visualizations.html">Visualizations</a><a class="nav-link" href="module-WebAssembly.html">WebAssembly</a></div>
             <div class="nav-group"><div class="nav-title">Tools</div><a class="nav-link " href="audit.html">Documentation audit</a></div>
@@ -257,9 +515,9 @@
     </article>
         
     <article class="api-item" id="HighResolutionTimersEnabled" data-kind="property" data-name="highresolutiontimersenabled">
-        <header class="api-item-header">
+        <header class="api-item-header" id="group-properties">
             <div>
-                <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag">readonly</span></div>
                 <h2><a class="anchor" href="#HighResolutionTimersEnabled">HighResolutionTimersEnabled</a></h2>
             </div>
             <div class="source-location">jsdoc/utils.js:86</div>
@@ -267,7 +525,7 @@
         <pre class="signature"><code>HighResolutionTimersEnabled: boolean</code></pre>
         
         <div class="description"><p>Allowing scripts to detect whether the high-resolution timer backend is actually active and adapt scheduling/yield strategies accordingly.</p>
-<p>The value is derived from the <b>Advanced Preferences в†’ Performance в†’ Use high-resolution timers</b> setting, but reports the effective runtime state, not merely the checkbox: it returns true only when the option is enabled and the current Windows version actually supports high-resolution waitable timers; otherwise it returns false.</p></div>
+<p>The value is derived from the <b>Advanced Preferences → Performance → Use high-resolution timers</b> setting, but reports the effective runtime state, not merely the checkbox: it returns true only when the option is enabled and the current Windows version actually supports high-resolution waitable timers; otherwise it returns false.</p></div>
         
         
         
@@ -357,7 +615,7 @@ console.log(<span class="tok-string">`RAM: ${utils.FormatFileSize(info.RAM.Proce
     <article class="api-item" id="Version" data-kind="property" data-name="version">
         <header class="api-item-header">
             <div>
-                <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag">readonly</span></div>
                 <h2><a class="anchor" href="#Version">Version</a></h2>
             </div>
             <div class="source-location">jsdoc/utils.js:54</div>
@@ -401,7 +659,7 @@ console.log(<span class="tok-string">`RAM: ${utils.FormatFileSize(info.RAM.Proce
     </article>
 
     <article class="api-item" id="CheckComponent" data-kind="method" data-name="checkcomponent">
-        <header class="api-item-header">
+        <header class="api-item-header" id="group-methods">
             <div>
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#CheckComponent">CheckComponent</a></h2>
@@ -509,7 +767,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
         
         <section class="member-section compact-section">
             <h3>Returns</h3>
-            <div><code>number</code> — <p>Chosen color in ARGB format or default_colour if cancelled</p></div>
+            <div><code>number</code> — <p>Chosen color in ARGB format or <b>default_colour</b> if cancelled</p></div>
         </section>
         
         <section class="member-section compact-section">
@@ -767,16 +1025,18 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
             </div>
             <div class="source-location">jsdoc/utils.js:267</div>
         </header>
-        <pre class="signature"><code>DownloadFileAsync(url, path)</code></pre>
+        <pre class="signature"><code>DownloadFileAsync(url, path, user_agent_or_headers)</code></pre>
         
-        <div class="description"><p>Downloads file from specified URL to save file path. Result of asyncronous operation can be found in callback <a href="module-Callbacks.html#on_download_file_done">on_download_file_done</a></p>
-<p>Relative filesystem paths are resolved as described in <a href="utils.html#ReadTextFile">ReadTextFile</a>.</p></div>
+        <div class="description"><p>Downloads file from specified URL to save file path.<br> Result of asynchronous operation can be found in callback <a href="module-Callbacks.html#on_download_file_done">on_download_file_done</a> Relative filesystem paths are resolved as described in <a href="utils.html#ReadTextFile">ReadTextFile</a>.</p>
+<div class="doc-note">
+For new scripts, see <a href="http.html#DownloadAsync">http.DownloadAsync</a> for Promise results, progress and cancellation.
+</div></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
             <div class="table-wrap"><table class="params-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr><td><code>url</code></td><td><code>string</code></td><td><p>File URL</p></td></tr><tr><td><code>path</code></td><td><code>string</code></td><td><p>Save file path</p></td></tr></tbody>
+                <tbody><tr><td><code>url</code></td><td><code>string</code></td><td><p>File URL</p></td></tr><tr><td><code>path</code></td><td><code>string</code></td><td><p>Save file path</p></td></tr><tr><td><code>user_agent_or_headers = &quot;&quot;</code><span class="mini-flag">optional</span></td><td><code>(string|<wbr>boolean)</code></td><td><p>User-Agent string or a stringified JSON object containing HTTP request headers, as in <a href="utils.html#HTTPRequestAsync">HTTPRequestAsync</a>. The existing default User-Agent is used when no custom User-Agent is supplied. Legacy boolean arguments (true or false) are accepted and ignored for backward compatibility.</p></td></tr></tbody>
             </table></div>
         </section>
         
@@ -807,7 +1067,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#EditTextFile">EditTextFile</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:320</div>
+            <div class="source-location">jsdoc/utils.js:325</div>
         </header>
         <pre class="signature"><code>EditTextFile(path)</code></pre>
         
@@ -841,7 +1101,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#FileExists">FileExists</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:331</div>
+            <div class="source-location">jsdoc/utils.js:336</div>
         </header>
         <pre class="signature"><code>FileExists(path)</code></pre>
         
@@ -874,7 +1134,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#FilePicker">FilePicker</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:340</div>
+            <div class="source-location">jsdoc/utils.js:345</div>
         </header>
         <pre class="signature"><code>FilePicker(title, default_path, filter, mode, window_id)</code></pre>
         
@@ -912,7 +1172,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag deprecated">deprecated</span></div>
                 <h2><a class="anchor" href="#FileTest">FileTest</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:355</div>
+            <div class="source-location">jsdoc/utils.js:360</div>
         </header>
         <pre class="signature"><code>FileTest(path, mode)</code></pre>
         <div class="notice notice-deprecated"><b>Deprecated.</b></div>
@@ -923,7 +1183,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
             <h3>Parameters</h3>
             <div class="table-wrap"><table class="params-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr><td><code>path</code></td><td><code>string</code></td><td></td></tr><tr><td><code>mode</code></td><td><code>string</code></td><td><p>"chardet" - Detects the codepage of the given file. Returns a corresponding codepage number on success, 0 if codepage detection failed.<br> "e" - If file path exists, returns true.<br> "s" - Retrieves file size, in bytes.<br> "d" - If path is a directory, returns true.<br> "split" - Returns an array of [directory, filename, filename_extension].</p></td></tr></tbody>
+                <tbody><tr><td><code>path</code></td><td><code>string</code></td><td></td></tr><tr><td><code>mode</code></td><td><code>string</code></td><td><p>"chardet" - Detects the codepage of the given file. Returns a corresponding codepage number on success, 0 if codepage detection failed.<br> "e" - If file path exists, returns true.<br> "s" - Retrieves file size, in bytes.<br> "d" - If path is a directory, returns true.<br> "split" - Returns an array of [directory, filename, <b>filename_extension</b>].</p></td></tr></tbody>
             </table></div>
         </section>
         
@@ -957,7 +1217,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#FolderPicker">FolderPicker</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:385</div>
+            <div class="source-location">jsdoc/utils.js:390</div>
         </header>
         <pre class="signature"><code>FolderPicker(title, default_path, window_id)</code></pre>
         
@@ -995,7 +1255,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#FontPicker">FontPicker</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:398</div>
+            <div class="source-location">jsdoc/utils.js:403</div>
         </header>
         <pre class="signature"><code>FontPicker(default_font, window_id)</code></pre>
         
@@ -1013,7 +1273,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
         
         <section class="member-section compact-section">
             <h3>Returns</h3>
-            <div><code>?<a class="type-link" href="GdiFont.html#GdiFont">GdiFont</a></code> — <p>(or <a href="D2DFont.html#D2DFont">D2DFont</a> if <a href="window.html#DrawMode">window.DrawMode</a>=1) Chosen font or default_font if cancelled (if default_font is undefined returns null)</p></div>
+            <div><code>?<a class="type-link" href="GdiFont.html#GdiFont">GdiFont</a></code> — <p>(or <a href="D2DFont.html#D2DFont">D2DFont</a> if <a href="window.html#DrawMode">window.DrawMode</a>=1) Chosen font or <b>default_font</b> if cancelled (if <b>default_font</b> is undefined returns null)</p></div>
         </section>
         
         <section class="member-section compact-section">
@@ -1036,7 +1296,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#FormatDuration">FormatDuration</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:410</div>
+            <div class="source-location">jsdoc/utils.js:415</div>
         </header>
         <pre class="signature"><code>FormatDuration(seconds)</code></pre>
         
@@ -1073,7 +1333,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#FormatFileSize">FormatFileSize</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:420</div>
+            <div class="source-location">jsdoc/utils.js:425</div>
         </header>
         <pre class="signature"><code>FormatFileSize(bytes)</code></pre>
         
@@ -1110,7 +1370,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#GetAlbumArtAsync">GetAlbumArtAsync</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:430</div>
+            <div class="source-location">jsdoc/utils.js:435</div>
         </header>
         <pre class="signature"><code>GetAlbumArtAsync(window_id, handle, art_id, need_stub, only_embed, no_load)</code></pre>
         
@@ -1147,7 +1407,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#GetAlbumArtAsyncV2">GetAlbumArtAsyncV2</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:452</div>
+            <div class="source-location">jsdoc/utils.js:457</div>
         </header>
         <pre class="signature"><code>GetAlbumArtAsyncV2(window_id, handle, art_id, need_stub, only_embed, no_load)</code></pre>
         
@@ -1170,7 +1430,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
         
         <section class="member-section compact-section">
             <h3>Throws</h3>
-            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If <b>handle</b> is null, the panel host is not fully initialized, or Worker promise setup fails.</p></div>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If <b>handle</b> is null, the panel host is not fully initialized, or <a href="Worker.html#Worker">Worker</a> promise setup fails.</p></div>
         </section>
         
         
@@ -1188,7 +1448,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#GetAlbumArtEmbedded">GetAlbumArtEmbedded</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:470</div>
+            <div class="source-location">jsdoc/utils.js:475</div>
         </header>
         <pre class="signature"><code>GetAlbumArtEmbedded(rawpath, art_id)</code></pre>
         
@@ -1226,7 +1486,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#GetAlbumArtV2">GetAlbumArtV2</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:487</div>
+            <div class="source-location">jsdoc/utils.js:492</div>
         </header>
         <pre class="signature"><code>GetAlbumArtV2(handle, art_id, need_stub)</code></pre>
         
@@ -1267,7 +1527,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#GetClipboardText">GetClipboardText</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:503</div>
+            <div class="source-location">jsdoc/utils.js:508</div>
         </header>
         <pre class="signature"><code>GetClipboardText()</code></pre>
         
@@ -1293,7 +1553,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#GetCountryFlag">GetCountryFlag</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:510</div>
+            <div class="source-location">jsdoc/utils.js:515</div>
         </header>
         <pre class="signature"><code>GetCountryFlag(country_or_code)</code></pre>
         
@@ -1330,11 +1590,11 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#GetDriveInfo">GetDriveInfo</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:523</div>
+            <div class="source-location">jsdoc/utils.js:528</div>
         </header>
         <pre class="signature"><code>GetDriveInfo(path)</code></pre>
         
-        <div class="description"><p>Returns information about a logical drive or volume containing the supplied path.<br> The method also works with drive roots returned by <a href="utils.html#GetDrives">GetDrives</a>.<br> Unready removable/CD drives still return an object with <b>IsReady == false</b> when the drive itself exists.</p>
+        <div class="description"><p>Returns information about a logical drive or volume containing the supplied path.<br> The method also works with drive roots returned by <a href="utils.html#GetDrives">GetDrives</a>.<br> Unready removable/CD drives still return an object with <a href="DriveInfo.html#IsReady">DriveInfo.IsReady</a> set to <b>false</b> when the drive itself exists.</p>
 <p>Relative filesystem paths are resolved as described in <a href="utils.html#ReadTextFile">ReadTextFile</a>.</p></div>
         
         <section class="member-section">
@@ -1368,7 +1628,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#GetDrives">GetDrives</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:538</div>
+            <div class="source-location">jsdoc/utils.js:543</div>
         </header>
         <pre class="signature"><code>GetDrives()</code></pre>
         
@@ -1398,7 +1658,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#GetFileSize">GetFileSize</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:549</div>
+            <div class="source-location">jsdoc/utils.js:554</div>
         </header>
         <pre class="signature"><code>GetFileSize(path)</code></pre>
         
@@ -1431,7 +1691,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#GetFolderSize">GetFolderSize</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:558</div>
+            <div class="source-location">jsdoc/utils.js:563</div>
         </header>
         <pre class="signature"><code>GetFolderSize(path)</code></pre>
         
@@ -1469,7 +1729,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#GetFolderSizeAsync">GetFolderSizeAsync</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:573</div>
+            <div class="source-location">jsdoc/utils.js:578</div>
         </header>
         <pre class="signature"><code>GetFolderSizeAsync(path)</code></pre>
         
@@ -1511,7 +1771,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#GetLastModified">GetLastModified</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:591</div>
+            <div class="source-location">jsdoc/utils.js:596</div>
         </header>
         <pre class="signature"><code>GetLastModified(path)</code></pre>
         
@@ -1544,7 +1804,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#GetPackageInfo">GetPackageInfo</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:633</div>
+            <div class="source-location">jsdoc/utils.js:638</div>
         </header>
         <pre class="signature"><code>GetPackageInfo(package_id)</code></pre>
         
@@ -1577,7 +1837,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span><span class="flag deprecated">deprecated</span></div>
                 <h2><a class="anchor" href="#GetPackagePath">GetPackagePath</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:643</div>
+            <div class="source-location">jsdoc/utils.js:648</div>
         </header>
         <pre class="signature"><code>GetPackagePath(package_id)</code></pre>
         <div class="notice notice-deprecated"><b>Deprecated.</b></div>
@@ -1614,7 +1874,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#GetShortPath">GetShortPath</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:601</div>
+            <div class="source-location">jsdoc/utils.js:606</div>
         </header>
         <pre class="signature"><code>GetShortPath(path)</code></pre>
         
@@ -1652,7 +1912,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#GetSysColour">GetSysColour</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:659</div>
+            <div class="source-location">jsdoc/utils.js:664</div>
         </header>
         <pre class="signature"><code>GetSysColour(index)</code></pre>
         
@@ -1693,7 +1953,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#GetSystemMetrics">GetSystemMetrics</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:670</div>
+            <div class="source-location">jsdoc/utils.js:675</div>
         </header>
         <pre class="signature"><code>GetSystemMetrics(index)</code></pre>
         
@@ -1703,7 +1963,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
             <h3>Parameters</h3>
             <div class="table-wrap"><table class="params-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr><td><code>index</code></td><td><code>number</code></td><td><p><a href="https://docs.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getsyscolor" target="_blank" rel="noreferrer">https://docs.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getsyscolor</a></p></td></tr></tbody>
+                <tbody><tr><td><code>index</code></td><td><code>number</code></td><td><p><a href="https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getsystemmetrics" target="_blank" rel="noreferrer">https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getsystemmetrics</a></p></td></tr></tbody>
             </table></div>
         </section>
         
@@ -1726,11 +1986,11 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#GetWaveformAsync">GetWaveformAsync</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:677</div>
+            <div class="source-location">jsdoc/utils.js:682</div>
         </header>
         <pre class="signature"><code>GetWaveformAsync(handle, points, start, duration, on_progress)</code></pre>
         
-        <div class="description"><p>Decodes an audio track asynchronously and returns a fixed-size waveform amplitude envelope.<br> Each element of the returned <b>Float32Array</b> is a linear amplitude value in the range 0.0..1.0 for the corresponding part of the requested time range.<br> Each output point represents one time interval. The interval is divided into up to 8 local windows; for each non-empty window, the peak absolute sample value across all channels is measured, and those local peaks are averaged to produce the output value. This preserves short transients while avoiding the dense appearance produced by taking a single maximum peak over the entire output interval.<br> Values are not normalized to the loudest point of the track, so their amplitudes remain relative to the decoded audio signal.<br> Decoding uses one sequential decoder pass. Decoded PCM data is not exposed to JavaScript.<br> <br> If <b>on_progress</b> is supplied, finalized contiguous ranges of the output envelope are delivered while decoding is still in progress. The callback receives a <b>Float32Array</b> containing the new values and the zero-based output index where that range begins. Progress chunk size and delivery frequency are implementation details and must not be relied on.<br> <b>For waveform UIs that should appear while decoding, this progressive form is the recommended approach.</b> Use one <a href="utils.html#GetWaveformAsync">GetWaveformAsync</a> call for the whole requested range instead of splitting the track into repeated range calls. One decoder remains open for the sequential pass, avoiding repeated open/seek/decode overhead. For visually smooth rendering, store progress chunks immediately but animate a separate visible front toward the loaded front rather than exposing the native chunk boundaries directly.<br> Return <b>false</b> from <b>on_progress</b> to cancel the native decode. This is recommended when a progressive request becomes obsolete, for example after the focused or playing track changes. Cancellation rejects the returned Promise. Any other return value continues decoding.<br> The Promise still resolves with the complete <b>Float32Array</b> when decoding finishes normally, whether or not a progress callback is used.<br> <br> If <b>duration</b> is 0, the requested range extends from <b>start</b> to the end of the track. If the track length cannot be determined, a non-zero duration must be specified.<br> A range that extends past a known track end is clipped. If <b>start</b> is at or beyond the known track end, a zero-filled array is returned.<br> Decoder or input-opening failures reject the returned Promise.</p></div>
+        <div class="description"><p>Decodes an audio track asynchronously and returns a fixed-size waveform amplitude envelope.<br> Each element of the returned <b>Float32Array</b> is a linear amplitude value in the range 0.0..1.0 for the corresponding part of the requested time range.<br> Each output point represents one time interval. The interval is divided into up to 8 local windows; for each non-empty window, the peak absolute sample value across all channels is measured, and those local peaks are averaged to produce the output value. This preserves short transients while avoiding the dense appearance produced by taking a single maximum peak over the entire output interval.<br> Values are not normalized to the loudest point of the track, so their amplitudes remain relative to the decoded audio signal.<br> Decoding uses one sequential decoder pass. Decoded PCM data is not exposed to JavaScript.<br> <br> If <b>on_progress</b> is supplied, finalized contiguous ranges of the output envelope are delivered while decoding is still in progress. The callback receives a <b>Float32Array</b> containing the new values and the zero-based output index where that range begins. Progress chunk size and delivery frequency are implementation details and must not be relied on.<br> <b>For waveform UIs that should appear while decoding, this progressive form is the recommended approach.</b> Use one <a href="utils.html#GetWaveformAsync">GetWaveformAsync</a> call for the whole requested range instead of splitting the track into repeated range calls. One decoder remains open for the sequential pass, avoiding repeated open/seek/decode overhead. For visually smooth rendering, store progress chunks immediately but animate a separate visible front toward the loaded front rather than exposing the native chunk boundaries directly.<br> Return <b>false</b> from <b>on_progress</b> to cancel the native decode. This is recommended when a progressive request becomes obsolete, for example after the focused or playing track changes. Cancellation rejects the returned Promise. Any other return value continues decoding.<br> The Promise still resolves with the complete <b>Float32Array</b> when decoding finishes normally, whether or not a progress callback is used.<br> <br> If <b>duration</b> is 0, the requested range extends from <b>start</b> to the end of the track. If the track length cannot be determined, a non-zero <b>duration</b> must be specified.<br> A range that extends past a known track end is clipped. If <b>start</b> is at or beyond the known track end, a zero-filled array is returned.<br> Decoder or input-opening failures reject the returned Promise.</p></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
@@ -1831,7 +2091,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#Glob">Glob</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:772</div>
+            <div class="source-location">jsdoc/utils.js:777</div>
         </header>
         <pre class="signature"><code>Glob(pattern, exc_mask, inc_mask)</code></pre>
         
@@ -1870,11 +2130,14 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#HTTPRequestAsync">HTTPRequestAsync</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:288</div>
+            <div class="source-location">jsdoc/utils.js:291</div>
         </header>
         <pre class="signature"><code>HTTPRequestAsync(type, url, user_agent_or_headers, post_data)</code></pre>
         
-        <div class="description"><p>Does HTTP request of specified type to URL with optional user headers and post data</p></div>
+        <div class="description"><p>Does HTTP request of specified type to URL with optional user headers and post data.<br></p>
+<div class="doc-note">
+For new scripts, see <a href="http.html#RequestAsync">http.RequestAsync</a> for Promise results, progress, cancellation and binary responses.
+</div></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
@@ -1888,7 +2151,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
         
         <section class="member-section compact-section">
             <h3>Returns</h3>
-            <div><code>number</code> — <p>a unique task_id which is used as the first argument in the <a href="module-Callbacks.html#on_http_request_done">on_http_request_done</a> callback.<br> When making a POST request, you should set a Content-Type header. Valid values could be application/json or application/x-www-form-urlencoded.</p></div>
+            <div><code>number</code> — <p>a unique <b>task_id</b> which is used as the first argument in the <a href="module-Callbacks.html#on_http_request_done">on_http_request_done</a> callback.<br> When making a POST request, you should set a Content-Type header. Valid values could be application/json or application/x-www-form-urlencoded.</p></div>
         </section>
         
         <section class="member-section compact-section">
@@ -1914,8 +2177,8 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
         
         
         <section class="member-section">
-            <h3>Example sources</h3>
-            <div class="source-links"><a class="source-link" href="source-samples-complete-js-thumbs.js.html"><span>samples/complete/js/thumbs.js</span><small>open source</small></a><a class="source-link" href="source-samples-complete-js-list.js.html"><span>samples/complete/js/list.js</span><small>open source</small></a></div>
+            <h3>Example source</h3>
+            <div class="source-links"><a class="source-link" href="source-samples-complete-js-list.js.html"><span>samples/complete/js/list.js</span><small>open source</small></a></div>
         </section>
     </article>
 
@@ -1925,7 +2188,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#InputBox">InputBox</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:789</div>
+            <div class="source-location">jsdoc/utils.js:794</div>
         </header>
         <pre class="signature"><code>InputBox(window_id, prompt, caption, default_val, error_on_cancel, help_text)</code></pre>
         
@@ -1976,7 +2239,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#IsDirectory">IsDirectory</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:834</div>
+            <div class="source-location">jsdoc/utils.js:839</div>
         </header>
         <pre class="signature"><code>IsDirectory(path)</code></pre>
         
@@ -2009,7 +2272,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#IsFile">IsFile</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:843</div>
+            <div class="source-location">jsdoc/utils.js:848</div>
         </header>
         <pre class="signature"><code>IsFile(path)</code></pre>
         
@@ -2042,7 +2305,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#IsKeyPressed">IsKeyPressed</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:852</div>
+            <div class="source-location">jsdoc/utils.js:857</div>
         </header>
         <pre class="signature"><code>IsKeyPressed(vkey)</code></pre>
         
@@ -2075,7 +2338,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#ListFonts">ListFonts</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:902</div>
+            <div class="source-location">jsdoc/utils.js:907</div>
         </header>
         <pre class="signature"><code>ListFonts(mode)</code></pre>
         
@@ -2112,7 +2375,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#LoadFont">LoadFont</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:860</div>
+            <div class="source-location">jsdoc/utils.js:865</div>
         </header>
         <pre class="signature"><code>LoadFont(path)</code></pre>
         
@@ -2122,7 +2385,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
 <p>Returns a non-empty array containing at least one font family name from the file, or — in the case of a TTC/OTC collection — all font family names present in that collection. Styles and localized names are not listed separately. The returned names depend on the panel's drawing mode: GDI may shorten long family names (cause of 31 character Windows font name limit), while Direct2D can return their full names. Use <a href="utils.html#CheckFont">CheckFont</a> with the corresponding mode to check a returned name.</p>
 <div class="doc-note">
 In GDI mode, fonts with family names longer than 31 characters can be rendered with
-<a href="GdiGraphics.html#DrawString">DrawString</a>, but not with <a href="GdiGraphics.html#GdiDrawText">GdiDrawText</a>.
+<a href="GdiGraphics.html#DrawString">GdiGraphics.DrawString</a>, but not with <a href="GdiGraphics.html#GdiDrawText">GdiGraphics.GdiDrawText</a>.
 Direct2D does not have this limitation.
 </div></div>
         
@@ -2162,7 +2425,7 @@ Direct2D does not have this limitation.
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#MapString">MapString</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:915</div>
+            <div class="source-location">jsdoc/utils.js:920</div>
         </header>
         <pre class="signature"><code>MapString(text, lcid, flags)</code></pre>
         
@@ -2195,7 +2458,7 @@ Direct2D does not have this limitation.
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#MD5">MD5</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:925</div>
+            <div class="source-location">jsdoc/utils.js:930</div>
         </header>
         <pre class="signature"><code>MD5(str)</code></pre>
         
@@ -2228,7 +2491,7 @@ Direct2D does not have this limitation.
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#MD5FromFile">MD5FromFile</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:934</div>
+            <div class="source-location">jsdoc/utils.js:939</div>
         </header>
         <pre class="signature"><code>MD5FromFile(path)</code></pre>
         
@@ -2262,7 +2525,7 @@ Direct2D does not have this limitation.
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#MessageBox">MessageBox</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:945</div>
+            <div class="source-location">jsdoc/utils.js:950</div>
         </header>
         <pre class="signature"><code>MessageBox(msg, title, buttons, icon, default_button, help_text, window_id)</code></pre>
         
@@ -2295,11 +2558,11 @@ Direct2D does not have this limitation.
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#OpenBinaryReader">OpenBinaryReader</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:994</div>
+            <div class="source-location">jsdoc/utils.js:999</div>
         </header>
         <pre class="signature"><code>OpenBinaryReader(filename)</code></pre>
         
-        <div class="description"><p>Opens a binary file for incremental reading into a caller-provided <b>Uint8Array</b>.<br> The buffer is reused by the caller, so repeated reads do not allocate a new typed array for every chunk. This is intended for large files or other cases where whole-file <a href="utils.html#ReadBinaryFile">ReadBinaryFile</a> would be inefficient.<br> Reading is synchronous. For one-shot large-file processing, use the reader inside <a href="Worker.html#RunAsync">Worker.RunAsync</a>; for persistent pipelines, use it from a <a href="Worker.html#Worker">Worker</a>. Both approaches keep blocking file I/O off the panel UI thread.<br> Ordinary read failures are reported through <a href="BinaryReader.html#Read">Read</a> and <a href="BinaryReader.html#EOF">EOF</a>>; they are not thrown as exceptions.</p>
+        <div class="description"><p>Opens a binary file for incremental reading into a caller-provided <b>Uint8Array</b>.<br> The buffer is reused by the caller, so repeated reads do not allocate a new typed array for every chunk. This is intended for large files or other cases where whole-file <a href="utils.html#ReadBinaryFile">ReadBinaryFile</a> would be inefficient.<br> Reading is synchronous. For one-shot large-file processing, use the reader inside <a href="Worker.html#RunAsync">Worker.RunAsync</a>; for persistent pipelines, use it from a <a href="Worker.html#Worker">Worker</a>. Both approaches keep blocking file I/O off the panel UI thread.<br> Ordinary read failures are reported through <a href="BinaryReader.html#Read">BinaryReader.Read</a> and <a href="BinaryReader.html#EOF">BinaryReader.EOF</a>>; they are not thrown as exceptions.</p>
 <p>Relative filesystem paths are resolved as described in <a href="utils.html#ReadTextFile">ReadTextFile</a>.</p></div>
         
         <section class="member-section">
@@ -2350,7 +2613,7 @@ reader.Close();</code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#OpenBinaryWriter">OpenBinaryWriter</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:1027</div>
+            <div class="source-location">jsdoc/utils.js:1032</div>
         </header>
         <pre class="signature"><code>OpenBinaryWriter(filename)</code></pre>
         
@@ -2399,7 +2662,7 @@ reader.Close();</code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#OpenDatabase">OpenDatabase</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:1054</div>
+            <div class="source-location">jsdoc/utils.js:1059</div>
         </header>
         <pre class="signature"><code>OpenDatabase(filename)</code></pre>
         
@@ -2455,18 +2718,18 @@ reader.Close();</code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#OpenTextReader">OpenTextReader</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:1087</div>
+            <div class="source-location">jsdoc/utils.js:1092</div>
         </header>
         <pre class="signature"><code>OpenTextReader(filename, codepage)</code></pre>
         
-        <div class="description"><p>Opens a text file for incremental, line-by-line reading.<br> Unlike <a href="utils.html#ReadTextFile">ReadTextFile</a>, the whole file is not materialized as one JavaScript string. This makes it suitable for processing large text files incrementally, one line at a time, without requiring the entire file contents to fit in the JavaScript heap.<br> <a href="TextReader.html#ReadLine">ReadLine</a> removes the line terminator. A return value of <b>null</b> means that no next line could be returned; in that case, <a href="TextReader.html#EOF">EOF</a> is <b>true</b> for a clean end of file and <b>false</b> for a read or decoding failure. UTF-16LE/BE and UTF-32LE/BE are supported with codepages 1200/1201 and 12000/12001 respectively.<br> Pass codepage 0 to use automatic charset detection, matching <a href="utils.html#ReadTextFile">ReadTextFile</a>.<br> Reading is synchronous. For long-running processing, use the reader from a <a href="Worker.html#Worker">Worker</a> to avoid blocking the panel UI.<br> Ordinary read and decoding failures are reported through <a href="TextReader.html#ReadLine">ReadLine</a> and <a href="TextReader.html#EOF">EOF</a>; they are not thrown as exceptions.</p>
+        <div class="description"><p>Opens a text file for incremental, line-by-line reading.<br> Unlike <a href="utils.html#ReadTextFile">ReadTextFile</a>, the whole file is not materialized as one JavaScript string. This makes it suitable for processing large text files incrementally, one line at a time, without requiring the entire file contents to fit in the JavaScript heap.<br> <a href="TextReader.html#ReadLine">TextReader.ReadLine</a> removes the line terminator. A return value of <b>null</b> means that no next line could be returned; in that case, <a href="TextReader.html#EOF">TextReader.EOF</a> is <b>true</b> for a clean end of file and <b>false</b> for a read or decoding failure. UTF-16LE/BE and UTF-32LE/BE are supported with codepages 1200/1201 and 12000/12001 respectively.<br> Pass <b>codepage</b> 0 to use automatic charset detection, matching <a href="utils.html#ReadTextFile">ReadTextFile</a>.<br> Reading is synchronous. For long-running processing, use the reader from a <a href="Worker.html#Worker">Worker</a> to avoid blocking the panel UI.<br> Ordinary read and decoding failures are reported through <a href="TextReader.html#ReadLine">TextReader.ReadLine</a> and <a href="TextReader.html#EOF">TextReader.EOF</a>; they are not thrown as exceptions.</p>
 <p>Relative filesystem paths are resolved as described in <a href="utils.html#ReadTextFile">ReadTextFile</a>.</p></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
             <div class="table-wrap"><table class="params-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr><td><code>filename</code></td><td><code>string</code></td><td><p>File to open.</p></td></tr><tr><td><code>codepage = 65001</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Windows codepage used to decode each line. UTF-16LE/BE use 1200/1201, UTF-32LE/BE use 12000/12001, and 0 enables automatic detection. See Codepages.js.</p></td></tr></tbody>
+                <tbody><tr><td><code>filename</code></td><td><code>string</code></td><td><p>File to open.</p></td></tr><tr><td><code>codepage = 65001</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Windows codepage used to decode each line. UTF-16LE/BE use 1200/1201, UTF-32LE/BE use 12000/12001, and 0 enables automatic detection. See <a href="module-Codepages.html#Codepages">Codepages.js</a>.</p></td></tr></tbody>
             </table></div>
         </section>
         
@@ -2511,18 +2774,18 @@ reader.Close();</code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#OpenTextWriter">OpenTextWriter</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:1505</div>
+            <div class="source-location">jsdoc/utils.js:1514</div>
         </header>
         <pre class="signature"><code>OpenTextWriter(filename, write_bom, codepage)</code></pre>
         
-        <div class="description"><p>Opens a text file for incremental writing.<br> The file is created or truncated when opened. The parent folder must already exist.<br> UTF-8 is used by default. UTF-16LE (1200), UTF-16BE (1201), UTF-32LE (12000), UTF-32BE (12001), and other valid Windows codepages are also supported.<br> If <b>write_bom</b> is true, the matching BOM is written for UTF-8, UTF-16, and UTF-32. Other Windows codepages do not have a BOM and ignore this option.<br> Use <a href="TextWriter.html#Write">Write</a> to append text without a line terminator or <a href="TextWriter.html#WriteLine">WriteLine</a> to append text followed by CRLF. Encoding and I/O failures are reported through boolean return values. This avoids building one large JavaScript string before writing a large file.<br> Writing is synchronous. For one-shot large-file generation, use the writer inside <a href="Worker.html#RunAsync">Worker.RunAsync</a>; for persistent pipelines, use it from a <a href="Worker.html#Worker">Worker</a>. Both approaches keep blocking file I/O off the panel UI thread.</p>
+        <div class="description"><p>Opens a text file for incremental writing.<br> The file is created or truncated when opened. The parent folder must already exist.<br> UTF-8 is used by default. UTF-16LE (1200), UTF-16BE (1201), UTF-32LE (12000), UTF-32BE (12001), and other valid Windows codepages are also supported.<br> If <b>write_bom</b> is true, the matching BOM is written for UTF-8, UTF-16, and UTF-32. Other Windows codepages do not have a BOM and ignore this option.<br> Use <a href="TextWriter.html#Write">TextWriter.Write</a> to append text without a line terminator or <a href="TextWriter.html#WriteLine">TextWriter.WriteLine</a> to append text followed by CRLF. Encoding and I/O failures are reported through boolean return values. This avoids building one large JavaScript string before writing a large file.<br> Writing is synchronous. For one-shot large-file generation, use the writer inside <a href="Worker.html#RunAsync">Worker.RunAsync</a>; for persistent pipelines, use it from a <a href="Worker.html#Worker">Worker</a>. Both approaches keep blocking file I/O off the panel UI thread.</p>
 <p>Relative filesystem paths are resolved as described in <a href="utils.html#ReadTextFile">ReadTextFile</a>.</p></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
             <div class="table-wrap"><table class="params-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr><td><code>filename</code></td><td><code>string</code></td><td><p>File to create or overwrite.</p></td></tr><tr><td><code>write_bom = true</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>If true, writes a BOM for UTF-8/UTF-16/UTF-32.</p></td></tr><tr><td><code>codepage = 65001</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Output Windows codepage. Codepage 0 is not valid for writing. See Codepages.js.</p></td></tr></tbody>
+                <tbody><tr><td><code>filename</code></td><td><code>string</code></td><td><p>File to create or overwrite.</p></td></tr><tr><td><code>write_bom = true</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>If true, writes a BOM for UTF-8/UTF-16/UTF-32.</p></td></tr><tr><td><code>codepage = 65001</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Output Windows codepage. Codepage 0 is not valid for writing. See <a href="module-Codepages.html#Codepages">Codepages.js</a>.</p></td></tr></tbody>
             </table></div>
         </section>
         
@@ -2565,11 +2828,11 @@ reader.Close();</code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#ParseHtml">ParseHtml</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:959</div>
+            <div class="source-location">jsdoc/utils.js:964</div>
         </header>
         <pre class="signature"><code>ParseHtml(html)</code></pre>
         
-        <div class="description"><p>Parses an HTML string and returns a lightweight DOM-like document.<br> <br> This parser is backed by the native HTML parser. It does not use ActiveX, MSHTML, a browser engine, or external resource loading.<br> <br> Notes:<br> - The input must be HTML text, not a file path.<br> - The returned API is DOM-like, but it is not a full browser DOM.<br> - CSS, layout, visibility, scripts, network loading, and browser events are not processed.<br> - <a href="HtmlDocument.html#innerText">innerText</a> is currently an alias of <a href="HtmlDocument.html#textContent">textContent</a>.<br> - The method returns null if the document could not be created.<br></p></div>
+        <div class="description"><p>Parses an HTML string and returns a lightweight DOM-like document.<br> <br> This parser is backed by the native HTML parser. It does not use ActiveX, MSHTML, a browser engine, or external resource loading.<br> <br> Notes:<br> - The input must be HTML text, not a file path.<br> - The returned API is DOM-like, but it is not a full browser DOM.<br> - CSS, layout, visibility, scripts, network loading, and browser events are not processed.<br> - <a href="HtmlDocument.html#innerText">HtmlDocument.innerText</a> is currently an alias of <a href="HtmlDocument.html#textContent">HtmlDocument.textContent</a>.<br> - The method returns null if the document could not be created.<br></p></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
@@ -2607,7 +2870,7 @@ reader.Close();</code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#PathWildcardMatch">PathWildcardMatch</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:983</div>
+            <div class="source-location">jsdoc/utils.js:988</div>
         </header>
         <pre class="signature"><code>PathWildcardMatch(pattern, str)</code></pre>
         
@@ -2640,7 +2903,7 @@ reader.Close();</code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#ReadBinaryFile">ReadBinaryFile</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:1202</div>
+            <div class="source-location">jsdoc/utils.js:1211</div>
         </header>
         <pre class="signature"><code>ReadBinaryFile(path)</code></pre>
         
@@ -2677,7 +2940,7 @@ reader.Close();</code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#ReadINI">ReadINI</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:1215</div>
+            <div class="source-location">jsdoc/utils.js:1224</div>
         </header>
         <pre class="signature"><code>ReadINI(filename, section, key, default_val)</code></pre>
         
@@ -2715,20 +2978,20 @@ reader.Close();</code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#ReadTextFile">ReadTextFile</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:1125</div>
+            <div class="source-location">jsdoc/utils.js:1130</div>
         </header>
         <pre class="signature"><code>ReadTextFile(filename, codepage)</code></pre>
         
-        <div class="description"><p>Performance note: supply codepage argument if it is known, since codepage detection might take some time.<br> UTF-8, UTF-16LE/BE, UTF-32LE/BE, and supported Windows codepages use the same decoding rules as <a href="utils.html#OpenTextReader">OpenTextReader</a>. A matching BOM is removed for UTF encodings.<br> For large line-oriented files, consider <a href="utils.html#OpenTextReader">OpenTextReader</a>; it avoids creating one JavaScript string containing the entire file.</p>
+        <div class="description"><p>Performance note: supply <b>codepage</b> argument if it is known, since codepage detection might take some time.<br> UTF-8, UTF-16LE/BE, UTF-32LE/BE, and supported Windows codepages use the same decoding rules as <a href="utils.html#OpenTextReader">OpenTextReader</a>. A matching BOM is removed for UTF encodings.<br> For large line-oriented files, consider <a href="utils.html#OpenTextReader">OpenTextReader</a>; it avoids creating one JavaScript string containing the entire file.</p>
 <div class="doc-note warning">
-<b>Filesystem path resolution:</b> absolute paths are used as-is. Relative paths are resolved against the file containing the current call. For the main script this is the main script directory; for an included script or a file-backed Worker it is that script's own directory. If there is no file-backed caller, the existing host fallback is used (the Worker's relative-path root, or the component directory for an in-memory panel script).
+<b>Filesystem path resolution:</b> absolute paths are used as-is. Relative paths are resolved against the file containing the current call. For the main script this is the main script directory; for an included script or a file-backed <a href="Worker.html#Worker">Worker</a> it is that script's own directory. If there is no file-backed caller, the existing host fallback is used (the <a href="Worker.html#Worker">Worker</a>'s relative-path root, or the component directory for an in-memory panel script).
 </div></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
             <div class="table-wrap"><table class="params-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr><td><code>filename</code></td><td><code>string</code></td><td></td></tr><tr><td><code>codepage = 65001</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>See Codepages.js. UTF-16LE/BE use 1200/1201, UTF-32LE/BE use 12000/12001. If codepage is 0, automatic detection is performed.</p></td></tr></tbody>
+                <tbody><tr><td><code>filename</code></td><td><code>string</code></td><td></td></tr><tr><td><code>codepage = 65001</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>See <a href="module-Codepages.html#Codepages">Codepages.js</a>. UTF-16LE/BE use 1200/1201, UTF-32LE/BE use 12000/12001. If <b>codepage</b> is 0, automatic detection is performed.</p></td></tr></tbody>
             </table></div>
         </section>
         
@@ -2755,7 +3018,7 @@ reader.Close();</code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#ReadUTF8">ReadUTF8</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:1144</div>
+            <div class="source-location">jsdoc/utils.js:1149</div>
         </header>
         <pre class="signature"><code>ReadUTF8(path)</code></pre>
         
@@ -2790,7 +3053,7 @@ reader.Close();</code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#RecyclePath">RecyclePath</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:1157</div>
+            <div class="source-location">jsdoc/utils.js:1162</div>
         </header>
         <pre class="signature"><code>RecyclePath(path)</code></pre>
         
@@ -2824,7 +3087,7 @@ reader.Close();</code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#RemovePath">RemovePath</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:1169</div>
+            <div class="source-location">jsdoc/utils.js:1174</div>
         </header>
         <pre class="signature"><code>RemovePath(path)</code></pre>
         
@@ -2857,7 +3120,7 @@ reader.Close();</code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#RenamePath">RenamePath</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:1180</div>
+            <div class="source-location">jsdoc/utils.js:1185</div>
         </header>
         <pre class="signature"><code>RenamePath(from, to)</code></pre>
         
@@ -2891,17 +3154,17 @@ reader.Close();</code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#ReplaceIllegalChars">ReplaceIllegalChars</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:1192</div>
+            <div class="source-location">jsdoc/utils.js:1197</div>
         </header>
         <pre class="signature"><code>ReplaceIllegalChars(str, strip_trailing_periods)</code></pre>
         
-        <div class="description"><p>Uses the same modern unicode replacements as the foobar2000 converter/file operations.</p></div>
+        <div class="description"><p>Replaces illegal characters in a single file or folder name using the same Unicode substitutions as the foobar2000 Converter and File Operations.<br> The method replaces path separators like any other illegal character. It does not resolve <b>.</b> or <b>..</b> as path components.</p></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
             <div class="table-wrap"><table class="params-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr><td><code>str</code></td><td><code>string</code></td><td></td></tr><tr><td><code>strip_trailing_periods = false</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>Set to true if str is a folder name.</p></td></tr></tbody>
+                <tbody><tr><td><code>str</code></td><td><code>string</code></td><td><p>The entire input is treated as one name.</p></td></tr><tr><td><code>strip_trailing_periods = false</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>If true, removes all consecutive periods from the end of the result after character replacement.</p></td></tr></tbody>
             </table></div>
         </section>
         
@@ -2909,11 +3172,16 @@ reader.Close();</code></pre>
         
         <section class="member-section compact-section">
             <h3>Returns</h3>
-            <div><code>boolean</code></div>
+            <div><code>string</code> — <p>The resulting name, which may be empty.</p></div>
         </section>
         
         
         
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code>console.log(utils.ReplaceIllegalChars(<span class="tok-string">&#39;folder...&#39;</span>, <span class="tok-literal">true</span>)); <span class="tok-comment">// folder</span>
+console.log(utils.ReplaceIllegalChars(<span class="tok-string">&#39;folder.\\&#39;</span>, <span class="tok-literal">true</span>)); <span class="tok-comment">// folder.⧵</span></code></pre>
+        </section>
         
         
     </article>
@@ -2924,17 +3192,17 @@ reader.Close();</code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#Run">Run</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:1232</div>
+            <div class="source-location">jsdoc/utils.js:1241</div>
         </header>
         <pre class="signature"><code>Run(target, args, working_dir, verb, show, wait)</code></pre>
         
-        <div class="description"><p>Runs a file, executable, URL, or document through the Windows shell.<br> This method uses ShellExecuteEx, so it supports shell verbs, file associations, URLs, and elevation through "runas".<br> Unlike <a href="utils.html#RunCmdAsync">RunCmdAsync</a>, this method does not capture stdout or stderr and does not provide timeout handling.<br> If wait is true, the call blocks until the launched process exits, when a process handle is available.<br> Relative filesystem paths are resolved as described in <a href="utils.html#ReadTextFile">ReadTextFile</a>. This applies only to <b>working_dir</b>; <b>target</b> is not path-resolved.<br></p></div>
+        <div class="description"><p>Runs a file, executable, URL, or document through the Windows shell.<br> This method uses <b>ShellExecuteEx</b>, so it supports shell verbs, file associations, URLs, and elevation through "runas".<br> Unlike <a href="utils.html#RunCmdAsync">RunCmdAsync</a>, this method does not capture stdout or stderr and does not provide timeout handling.<br> If <b>wait</b> is true, the call blocks until the launched process exits, when a process handle is available.<br> Relative filesystem paths are resolved as described in <a href="utils.html#ReadTextFile">ReadTextFile</a>. This applies only to <b>working_dir</b>; <b>target</b> is not path-resolved.<br></p></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
             <div class="table-wrap"><table class="params-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr><td><code>target</code></td><td><code>string</code></td><td><p>File, executable, URL, or document to run/open.<br> If this value is empty, the method returns a <a href="RunResult.html#RunResult">RunResult</a> with OK=false and Win32Error=ERROR_INVALID_PARAMETER.<br></p></td></tr><tr><td><code>args</code><span class="mini-flag">optional</span></td><td><code>string|string[]</code></td><td><p>Command line arguments.<br> If a string is passed, it is appended as-is.<br> If an array is passed, each item is quoted automatically when needed.<br> For documents, URLs, or shell verbs that do not use parameters, this can be omitted.<br> For complex cmd.exe commands using shell syntax such as redirection, pipes, &, or &&, a string is usually more appropriate.<br></p></td></tr><tr><td><code>working_dir = &quot;&quot;</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td><p>Working directory for the process.<br> Pass an empty string to use the default working directory.<br></p></td></tr><tr><td><code>verb = &quot;&quot;</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td><p>Shell verb to use.<br> Pass an empty string to use the default verb.<br> Common values are "open", "edit", "print", and "runas".<br> Use "runas" to request elevation through UAC.<br></p></td></tr><tr><td><code>show = ShowWindow.Hide</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Requested window display mode.<br> Use one of the <a href="module-Flags.html#ShowWindow">ShowWindow</a> values, for example <a href="module-Flags.html#Hide">ShowWindow.Hide</a> or <a href="module-Flags.html#Show">ShowWindow.Show</a>.<br> The target application or shell handler may ignore this value.<br></p></td></tr><tr><td><code>wait = false</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>Whether to wait for the launched process to exit.<br> If false, OK means that ShellExecuteEx accepted the request.<br> If true, the method waits for the launched process to exit when a process handle is available, and then fills ExitCode.<br> When wait=true and a process exit code is available, OK is true only if the process exits with code 0.<br> A non-zero process exit code is reported as OK=false, with Win32Error usually remaining 0.<br> If wait=true but no process handle is available, OK=false and Win32Error=ERROR_INVALID_HANDLE.<br> Be careful: wait=true blocks the current script until the process exits and has no timeout.<br> Use <a href="utils.html#RunCmdAsync">RunCmdAsync</a> if you need asynchronous completion, stdout/stderr capture, or timeout handling.<br></p></td></tr></tbody>
+                <tbody><tr><td><code>target</code></td><td><code>string</code></td><td><p>File, executable, URL, or document to run/open.<br> If this value is empty, the method returns a <a href="RunResult.html#RunResult">RunResult</a> with <a href="RunResult.html#OK">RunResult.OK</a>=false and <a href="RunResult.html#Win32Error">RunResult.Win32Error</a>=<b>ERROR_INVALID_PARAMETER</b>.<br></p></td></tr><tr><td><code>args</code><span class="mini-flag">optional</span></td><td><code>string|<wbr>string[]</code></td><td><p>Command line arguments.<br> If a string is passed, it is appended as-is.<br> If an array is passed, each item is quoted automatically when needed.<br> For documents, URLs, or shell verbs that do not use parameters, this can be omitted.<br> For complex cmd.exe commands using shell syntax such as redirection, pipes, &, or &&, a string is usually more appropriate.<br></p></td></tr><tr><td><code>working_dir = &quot;&quot;</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td><p>Working directory for the process.<br> Pass an empty string to use the default working directory.<br></p></td></tr><tr><td><code>verb = &quot;&quot;</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td><p>Shell verb to use.<br> Pass an empty string to use the default verb.<br> Common values are "open", "edit", "print", and "runas".<br> Use "runas" to request elevation through UAC.<br></p></td></tr><tr><td><code>show = ShowWindow.Hide</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Requested window display mode.<br> Use one of the <a href="module-Flags.html#ShowWindow">ShowWindow</a> values, for example <a href="module-Flags.html#Hide">ShowWindow.Hide</a> or <a href="module-Flags.html#Show">ShowWindow.Show</a>.<br> The target application or shell handler may ignore this value.<br></p></td></tr><tr><td><code>wait = false</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>Whether to <b>wait</b> for the launched process to exit.<br> If false, <a href="RunResult.html#OK">RunResult.OK</a> means that <b>ShellExecuteEx</b> accepted the request.<br> If true, the method waits for the launched process to exit when a process handle is available, and then fills <a href="RunResult.html#ExitCode">RunResult.ExitCode</a>.<br> When <b>wait</b>=true and a process exit code is available, <a href="RunResult.html#OK">RunResult.OK</a> is true only if the process exits with code 0.<br> A non-zero process exit code is reported as <a href="RunResult.html#OK">RunResult.OK</a>=false, with <a href="RunResult.html#Win32Error">RunResult.Win32Error</a> usually remaining 0.<br> If <b>wait</b>=true but no process handle is available, <a href="RunResult.html#OK">RunResult.OK</a>=false and <a href="RunResult.html#Win32Error">RunResult.Win32Error</a>=<b>ERROR_INVALID_HANDLE</b>.<br> Be careful: <b>wait</b>=true blocks the current script until the process exits and has no timeout.<br> Use <a href="utils.html#RunCmdAsync">RunCmdAsync</a> if you need asynchronous completion, stdout/stderr capture, or timeout handling.<br></p></td></tr></tbody>
             </table></div>
         </section>
         
@@ -2986,17 +3254,17 @@ console.log(result.Win32Error); <span class="tok-comment">// 0: process was star
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#RunCmdAsync">RunCmdAsync</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:1316</div>
+            <div class="source-location">jsdoc/utils.js:1325</div>
         </header>
         <pre class="signature"><code>RunCmdAsync(app, args, working_dir, show, timeout_ms)</code></pre>
         
-        <div class="description"><p>Runs an external process asynchronously.<br> Standard output and standard error are captured separately.<br> The method returns a task id immediately, and the result is delivered later to on_run_cmd_async_done.<br> Completion callbacks may arrive in a different order than the <a href="utils.html#RunCmdAsync">RunCmdAsync</a> calls were made.<br> Use the returned task id to match the result with the original <a href="utils.html#RunCmdAsync">RunCmdAsync</a> call.<br> If the process does not finish before timeout_ms, the whole process tree is terminated.<br> Pass 0 as timeout_ms to wait indefinitely.<br> Relative filesystem paths are resolved as described in <a href="utils.html#ReadTextFile">ReadTextFile</a>. This applies only to <b>working_dir</b>; <b>app</b> is not path-resolved.<br></p></div>
+        <div class="description"><p>Runs an external process asynchronously.<br> Standard output and standard error are captured separately.<br> The method returns a task id immediately, and the result is delivered later to <a href="module-Callbacks.html#on_run_cmd_async_done">on_run_cmd_async_done</a>.<br> Completion callbacks may arrive in a different order than the <a href="utils.html#RunCmdAsync">RunCmdAsync</a> calls were made.<br> Use the returned task id to match the result with the original <a href="utils.html#RunCmdAsync">RunCmdAsync</a> call.<br> If the process does not finish before <b>timeout_ms</b>, the whole process tree is terminated.<br> Pass 0 as <b>timeout_ms</b> to wait indefinitely.<br> Relative filesystem paths are resolved as described in <a href="utils.html#ReadTextFile">ReadTextFile</a>. This applies only to <b>working_dir</b>; <b>app</b> is not path-resolved.<br></p></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
             <div class="table-wrap"><table class="params-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr><td><code>app</code></td><td><code>string</code></td><td><p>Full path or executable name to run.<br> If this value is empty, the callback receives success=false and stderr contains an error message.<br></p></td></tr><tr><td><code>args</code><span class="mini-flag">optional</span></td><td><code>string|string[]</code></td><td><p>Command line arguments.<br> If a string is passed, it is appended to the command line as-is.<br> If an array is passed, each item is quoted automatically when needed.<br></p></td></tr><tr><td><code>working_dir = &quot;&quot;</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td><p>Working directory for the process.<br></p></td></tr><tr><td><code>show = ShowWindow.Hide</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Window display mode.<br></p></td></tr><tr><td><code>timeout_ms = 0</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Maximum time to wait for the process, in milliseconds.<br> Pass 0 to wait indefinitely.<br> On timeout, the callback receives success=false, exit_code=0xFFFFFFFF, and stderr contains a timeout message.<br></p></td></tr></tbody>
+                <tbody><tr><td><code>app</code></td><td><code>string</code></td><td><p>Full path or executable name to run.<br> If this value is empty, the callback receives success=false and stderr contains an error message.<br></p></td></tr><tr><td><code>args</code><span class="mini-flag">optional</span></td><td><code>string|<wbr>string[]</code></td><td><p>Command line arguments.<br> If a string is passed, it is appended to the command line as-is.<br> If an array is passed, each item is quoted automatically when needed.<br></p></td></tr><tr><td><code>working_dir = &quot;&quot;</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td><p>Working directory for the process.<br></p></td></tr><tr><td><code>show = ShowWindow.Hide</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Window display mode.<br></p></td></tr><tr><td><code>timeout_ms = 0</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Maximum time to wait for the process, in milliseconds.<br> Pass 0 to wait indefinitely.<br> On timeout, the callback receives success=false, <b>exit_code</b>=0xFFFFFFFF, and stderr contains a timeout message.<br></p></td></tr></tbody>
             </table></div>
         </section>
         
@@ -3023,7 +3291,7 @@ console.log(result.Win32Error); <span class="tok-comment">// 0: process was star
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#SetClipboardText">SetClipboardText</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:1354</div>
+            <div class="source-location">jsdoc/utils.js:1363</div>
         </header>
         <pre class="signature"><code>SetClipboardText(text)</code></pre>
         
@@ -3052,7 +3320,7 @@ console.log(result.Win32Error); <span class="tok-comment">// 0: process was star
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#SHA1">SHA1</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:1361</div>
+            <div class="source-location">jsdoc/utils.js:1370</div>
         </header>
         <pre class="signature"><code>SHA1(str)</code></pre>
         
@@ -3085,7 +3353,7 @@ console.log(result.Win32Error); <span class="tok-comment">// 0: process was star
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#SHA1FromFile">SHA1FromFile</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:1370</div>
+            <div class="source-location">jsdoc/utils.js:1379</div>
         </header>
         <pre class="signature"><code>SHA1FromFile(path)</code></pre>
         
@@ -3119,7 +3387,7 @@ console.log(result.Win32Error); <span class="tok-comment">// 0: process was star
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#ShowHtmlDialog">ShowHtmlDialog</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:1381</div>
+            <div class="source-location">jsdoc/utils.js:1390</div>
         </header>
         <pre class="signature"><code>ShowHtmlDialog(window_id, code_or_path, options)</code></pre>
         
@@ -3127,7 +3395,7 @@ console.log(result.Win32Error); <span class="tok-comment">// 0: process was star
 <ul>
   <li>Basic types: number, string, boolean, null, undefined</li>
   <li>
-    Arrays: call <b>window.external.dialogArguments.toArray()</b> inside html to obtain
+    Arrays: call <b>window.external.dialogArguments.toArray</b> inside html to obtain
     a JavaScript array. Each element has the same type limitations as <b>options.data</b>.
   </li>
   <li>
@@ -3135,8 +3403,8 @@ console.log(result.Win32Error); <span class="tok-comment">// 0: process was star
     maximum of 7 arguments, and each argument has the same type limitations as <b>options.data</b>.
   </li>
   <li>
-    Objects are not transferred directly. Serialize them with <b>JSON.stringify()</b> before
-    passing them and restore them with <b>JSON.parse()</b> inside html.
+    Objects are not transferred directly. Serialize them with <b>JSON.stringify</b> before
+    passing them and restore them with <b>JSON.parse</b> inside html.
   </li>
 </ul>
 <p>JSplitter objects such as <a href="FbMetadbHandle.html#FbMetadbHandle">FbMetadbHandle</a>, <a href="GdiBitmap.html#GdiBitmap">GdiBitmap</a> and <a href="D2DBitmap.html#D2DBitmap">D2DBitmap</a> cannot be passed through this bridge.<br> <br> The following properties are available through <b>window.external</b> inside the html dialog:<br></p>
@@ -3162,7 +3430,7 @@ console.log(result.Win32Error); <span class="tok-comment">// 0: process was star
             <h3>Parameters</h3>
             <div class="table-wrap"><table class="params-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr><td><code>window_id</code></td><td><code>number</code></td><td><p>native window handle (HWND) to use as the dialog owner; pass 0 to use the default foobar2000 window</p></td></tr><tr><td><code>code_or_path</code></td><td><code>string</code></td><td><p>Html code or file path. File path must begin with <b>file://</b> prefix.</p></td></tr><tr><td><code>options = undefined</code><span class="mini-flag">optional</span></td><td><code>object</code></td><td></td></tr><tr><td><code>options.width = 250</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Window width</p></td></tr><tr><td><code>options.height = 100</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Window height</p></td></tr><tr><td><code>options.x = 0</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Window horizontal position relative to desktop</p></td></tr><tr><td><code>options.y = 0</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Window vertical position relative to desktop</p></td></tr><tr><td><code>options.center = true</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>If true and if options.x and options.y are not set, will center window relative to fb2k position.</p></td></tr><tr><td><code>options.context_menu = false</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>If true, will enable right-click context menu.</p></td></tr><tr><td><code>options.resizable = false</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>If true, will allow to resize the window.</p></td></tr><tr><td><code>options.selection = false</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>If true, will allow to select everything (label texts, buttons and etc).</p></td></tr><tr><td><code>options.scroll = false</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>If true, will display scrollbars.</p></td></tr><tr><td><code>options.data = undefined</code><span class="mini-flag">optional</span></td><td><code>*</code></td><td><p>Read-only data exposed through <b>window.external.dialogArguments</b>. For multiple values, pass an array and call <b>.toArray()</b> inside html. Has type limitations described above.</p></td></tr></tbody>
+                <tbody><tr><td><code>window_id</code></td><td><code>number</code></td><td><p>native window handle (HWND) to use as the dialog owner; pass 0 to use the default foobar2000 window</p></td></tr><tr><td><code>code_or_path</code></td><td><code>string</code></td><td><p>Html code or file path. File path must begin with <b>file://</b> prefix.</p></td></tr><tr><td><code>options = undefined</code><span class="mini-flag">optional</span></td><td><code>object</code></td><td></td></tr><tr><td><code>options.width = 250</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Window width</p></td></tr><tr><td><code>options.height = 100</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Window height</p></td></tr><tr><td><code>options.x = 0</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Window horizontal position relative to desktop</p></td></tr><tr><td><code>options.y = 0</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Window vertical position relative to desktop</p></td></tr><tr><td><code>options.center = true</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>If true and if <b>options.x</b> and <b>options.y</b> are not set, will center window relative to fb2k position.</p></td></tr><tr><td><code>options.context_menu = false</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>If true, will enable right-click context menu.</p></td></tr><tr><td><code>options.resizable = false</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>If true, will allow to resize the window.</p></td></tr><tr><td><code>options.selection = false</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>If true, will allow to select everything (label texts, buttons and etc).</p></td></tr><tr><td><code>options.scroll = false</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>If true, will display scrollbars.</p></td></tr><tr><td><code>options.data = undefined</code><span class="mini-flag">optional</span></td><td><code>*</code></td><td><p>Read-only data exposed through <b>window.external.dialogArguments</b>. For multiple values, pass an array and call <b>.toArray</b> inside html. Has type limitations described above.</p></td></tr></tbody>
             </table></div>
         </section>
         
@@ -3188,7 +3456,7 @@ console.log(result.Win32Error); <span class="tok-comment">// 0: process was star
     </article>
 
     <article class="api-item" id="ShowScriptDialog" data-kind="function" data-name="showscriptdialog">
-        <header class="api-item-header">
+        <header class="api-item-header" id="group-functions">
             <div>
                 <div class="eyebrow"><span class="kind kind-function">function</span></div>
                 <h2><a class="anchor" href="#ShowScriptDialog">ShowScriptDialog</a></h2>
@@ -3203,7 +3471,7 @@ console.log(result.Win32Error); <span class="tok-comment">// 0: process was star
             <h3>Parameters</h3>
             <div class="table-wrap"><table class="params-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr><td><code>source</code></td><td><code>(string|Object)</code></td><td><p>JavaScript source text or a file descriptor such as { file: 'dialogs/settings.js' }. Uses Worker source-file resolution rules.</p></td></tr><tr><td><code>title</code></td><td><code>string</code></td><td><p>Native window title.</p></td></tr><tr><td><code>width</code></td><td><code>number</code></td><td><p>Client width in pixels (integer from 1 to 32767).</p></td></tr><tr><td><code>height</code></td><td><code>number</code></td><td><p>Client height in pixels (integer from 1 to 32767).</p></td></tr><tr><td><code>data</code><span class="mini-flag">optional</span></td><td><code>*</code></td><td><p>Initial structured-clone value, available through window.Dialog.data inside the <b>source</b> script.</p></td></tr><tr><td><code>resizable = false</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>Allow resizing the native window.</p></td></tr><tr><td><code>x</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Screen x coordinate of the outer window. If omitted, null or undefined, the dialog is centered horizontally over the main foobar2000 window (or the calling panel's top-level window if different).</p></td></tr><tr><td><code>y</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Screen y coordinate of the outer window. If omitted, null or undefined, the dialog is centered vertically over the main foobar2000 window (or the calling panel's top-level window if different).</p></td></tr></tbody>
+                <tbody><tr><td><code>source</code></td><td><code>(string|<wbr>Object)</code></td><td><p>JavaScript source text or a file descriptor such as { file: 'dialogs/settings.js' }. Uses Worker source-file resolution rules.</p></td></tr><tr><td><code>title</code></td><td><code>string</code></td><td><p>Native window title.</p></td></tr><tr><td><code>width</code></td><td><code>number</code></td><td><p>Client width in pixels (integer from 1 to 32767).</p></td></tr><tr><td><code>height</code></td><td><code>number</code></td><td><p>Client height in pixels (integer from 1 to 32767).</p></td></tr><tr><td><code>data</code><span class="mini-flag">optional</span></td><td><code>*</code></td><td><p>Initial structured-clone value, available through <a href="ScriptDialog.html#data">ScriptDialog.data</a> on <a href="window.html#Dialog">window.Dialog</a> inside the <b>source</b> script.</p></td></tr><tr><td><code>resizable = false</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>Allow resizing the native window.</p></td></tr><tr><td><code>x</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Screen x coordinate of the outer window. If omitted, null or undefined, the dialog is centered horizontally over the main foobar2000 window (or the calling panel's top-level window if different).</p></td></tr><tr><td><code>y</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Screen y coordinate of the outer window. If omitted, null or undefined, the dialog is centered vertically over the main foobar2000 window (or the calling panel's top-level window if different).</p></td></tr></tbody>
             </table></div>
         </section>
         
@@ -3238,7 +3506,7 @@ console.log(result.Win32Error); <span class="tok-comment">// 0: process was star
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#SplitFilePath">SplitFilePath</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:1450</div>
+            <div class="source-location">jsdoc/utils.js:1459</div>
         </header>
         <pre class="signature"><code>SplitFilePath(path)</code></pre>
         
@@ -3256,7 +3524,7 @@ console.log(result.Win32Error); <span class="tok-comment">// 0: process was star
         
         <section class="member-section compact-section">
             <h3>Returns</h3>
-            <div><code>Array&lt;string&gt;</code> — <p>An array of [directory, filename, filename_extension]</p></div>
+            <div><code>Array&lt;string&gt;</code> — <p>An array of [directory, filename, <b>filename_extension</b>]</p></div>
         </section>
         
         
@@ -3278,7 +3546,7 @@ console.log(result.Win32Error); <span class="tok-comment">// 0: process was star
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#TextBox">TextBox</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:817</div>
+            <div class="source-location">jsdoc/utils.js:822</div>
         </header>
         <pre class="signature"><code>TextBox(window_id, prompt, caption, default_val, error_on_cancel, help_text)</code></pre>
         
@@ -3319,7 +3587,7 @@ console.log(result.Win32Error); <span class="tok-comment">// 0: process was star
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#WriteBinaryFile">WriteBinaryFile</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:1463</div>
+            <div class="source-location">jsdoc/utils.js:1472</div>
         </header>
         <pre class="signature"><code>WriteBinaryFile(path, data)</code></pre>
         
@@ -3372,7 +3640,7 @@ utils.WriteBinaryFile(<span class="tok-string">&quot;D:\\Field.bin&quot;</span>,
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#WriteINI">WriteINI</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:1490</div>
+            <div class="source-location">jsdoc/utils.js:1499</div>
         </header>
         <pre class="signature"><code>WriteINI(filename, section, key, val)</code></pre>
         
@@ -3409,7 +3677,7 @@ utils.WriteBinaryFile(<span class="tok-string">&quot;D:\\Field.bin&quot;</span>,
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#WriteTextFile">WriteTextFile</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:1541</div>
+            <div class="source-location">jsdoc/utils.js:1550</div>
         </header>
         <pre class="signature"><code>WriteTextFile(filename, content, write_bom, codepage)</code></pre>
         
@@ -3420,7 +3688,7 @@ utils.WriteBinaryFile(<span class="tok-string">&quot;D:\\Field.bin&quot;</span>,
             <h3>Parameters</h3>
             <div class="table-wrap"><table class="params-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr><td><code>filename</code></td><td><code>string</code></td><td></td></tr><tr><td><code>content</code></td><td><code>string</code></td><td></td></tr><tr><td><code>write_bom = true</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td></td></tr><tr><td><code>codepage = 65001</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Output Windows codepage. Codepage 0 is not valid for writing. See Codepages.js.</p></td></tr></tbody>
+                <tbody><tr><td><code>filename</code></td><td><code>string</code></td><td></td></tr><tr><td><code>content</code></td><td><code>string</code></td><td></td></tr><tr><td><code>write_bom = true</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td></td></tr><tr><td><code>codepage = 65001</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Output Windows codepage. Codepage 0 is not valid for writing. See <a href="module-Codepages.html#Codepages">Codepages.js</a>.</p></td></tr></tbody>
             </table></div>
         </section>
         
@@ -3439,7 +3707,7 @@ utils.WriteBinaryFile(<span class="tok-string">&quot;D:\\Field.bin&quot;</span>,
         </section>
         
         
-    </article></main>
-    <script src="assets/search-data.js"></script><script src="assets/app.js"></script>
+    </article><footer class="page-footer"><a href="index.html">JSplitter API</a><a href="#top">Back to top ↑</a></footer></main>
+    <script src="assets/app.js"></script>
 </body>
 </html>

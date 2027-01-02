@@ -15,3 +15,6 @@ copies this source directory into component/docs/html/assets/vis when rebuilding
 
 pipeline.svg illustrates source rendering, feedback history, compositing and
 screen-only post-processing.
+offscreen.svg shows the warp and frame inputs for offscreen passes.
+hlsl-overview.png compares the waveform tutorial stages using fixed test data.
+hlsl-coords.svg, hlsl-sample.svg and hlsl-strip.svg illustrate the tutorial math.

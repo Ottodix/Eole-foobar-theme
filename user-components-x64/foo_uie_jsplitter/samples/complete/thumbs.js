@@ -4,16 +4,13 @@ window.DefineScript('Thumbs', {author:'marc2003'});
 include(fb.ComponentPath + 'samples\\complete\\js\\lodash.min.js');
 include(fb.ComponentPath + 'samples\\complete\\js\\helpers.js');
 include(fb.ComponentPath + 'samples\\complete\\js\\panel.js');
+include(fb.ComponentPath + 'samples\\complete\\js\\lastfm_web.js');
 include(fb.ComponentPath + 'samples\\complete\\js\\thumbs.js');
 
 let panel = new _panel(true);
 let thumbs = new _thumbs();
 
 panel.item_focus_change();
-
-function on_http_request_done(task_id, success, response_text) {
-	thumbs.http_request_done(task_id, success, response_text);
-}
 
 function on_size() {
 	panel.size();

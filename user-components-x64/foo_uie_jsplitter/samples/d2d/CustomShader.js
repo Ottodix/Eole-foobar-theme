@@ -29,15 +29,18 @@ const shaderSource = `
 `;
 
 const img = d2d.Image(`${fb.ComponentPath}\\samples\\d2d\\images\\Flowers.jpg`);
-const effect = d2d.Effect(Effects.CustomShader.ID);
-effect.SetInput(0, img);
-
 const shaderCode = d2d.Compile(shaderSource);
-if (shaderCode.Error !== "") 
+let result = img;
+if (shaderCode.Error !== "") {
     fb.ShowPopupMessage(shaderCode.Error, "Direct2D compile error!");
-else
-    effect.SetValue(Effects.CustomShader.ShaderCode, shaderCode.Code);
+} else {
+    // Render once and reuse the bitmap on each repaint.
+    result = d2d.Effect(Effects.CustomShader.ID)
+        .SetInput(0, img)
+        .SetValue(Effects.CustomShader.ShaderCode, shaderCode.Code)
+        .Render(img.Width, img.Height);
+}
 
-function on_paint(dgr) {	
-    dgr.DrawEffect(effect, 10, 10, 0, 0, img.Width, img.Height);
+function on_paint(dgr) {
+    dgr.DrawImage(result, 10, 10, result.Width, result.Height, 0, 0, result.Width, result.Height);
 }

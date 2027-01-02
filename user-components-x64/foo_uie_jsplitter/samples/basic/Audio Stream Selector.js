@@ -173,7 +173,7 @@ function on_paint(gr) {
     }
 
     if (!streams.length) {
-        drawMessage(gr, 'The input decoder does not expose selectable audio streams for this file.', TEXT_DIM);
+        drawMessage(gr, 'No selectable audio streams are available for this file.', TEXT_DIM);
         return;
     }
 

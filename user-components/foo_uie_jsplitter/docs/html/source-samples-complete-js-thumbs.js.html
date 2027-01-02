@@ -1,0 +1,1109 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>thumbs.js — JSplitter source example</title>
+    <script>try { var mode = localStorage.getItem('jsplitter-docgen-theme'); if (mode === 'dark' || mode === 'light') document.documentElement.dataset.theme = mode; } catch (_) {}</script>
+    <link rel="stylesheet" href="assets/style.css">
+    <script defer src="assets/search-data.js"></script>
+    <script src="assets/sidebar.js"></script>
+    <noscript><style>.search-box { display: none; }</style></noscript>
+</head>
+<body id="top">
+    <aside class="sidebar">
+        <div class="brand-row">
+            <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#08776f"/><path d="M7 14v4m4.5-9v14M16 6v20m4.5-15v10M25 14v4" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>JSplitter <span>API</span></a>
+            <button class="theme" type="button" hidden aria-label="Change color theme"></button>
+            <button class="menu-toggle" type="button" hidden aria-label="Navigation" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h16M2 10h16M2 16h16"/></svg></button>
+        </div>
+        <div class="search-box">
+            <svg class="search-icon" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5"/></svg>
+            <input id="doc-search" type="search" placeholder="Search API" aria-label="Search API" aria-controls="search-results" autocomplete="off" spellcheck="false"><kbd hidden>/</kbd>
+            <div id="search-results" class="search-results" hidden></div>
+        </div>
+        <nav class="nav-groups" aria-label="API navigation">
+            <div class="nav-page-tree" data-nav-root="__globals__">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Globals members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="globals.html">Globals</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div>
+            <div class="nav-group"><div class="nav-title">Namespaces</div><div class="nav-page-tree" data-nav-root="console">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle console members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="console.html">console</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="d2d">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle d2d members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="d2d.html">d2d</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="fb">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle fb members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="fb.html">fb</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="gdi">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle gdi members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="gdi.html">gdi</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="http">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle http members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="http.html">http</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="performance">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle performance members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="performance.html">performance</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="plman">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle plman members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="plman.html">plman</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="utils">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle utils members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="utils.html">utils</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="vis">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle vis members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="vis.html">vis</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="window">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle window members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="window.html">window</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="zip">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle zip members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="zip.html">zip</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div></div><div class="nav-group"><div class="nav-title">Classes</div><div class="nav-page-tree" data-nav-root="ActiveXObject">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ActiveXObject members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ActiveXObject.html">ActiveXObject</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BinaryReader">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle BinaryReader members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="BinaryReader.html">BinaryReader</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BinaryWriter">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle BinaryWriter members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="BinaryWriter.html">BinaryWriter</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BroadcastChannel">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle BroadcastChannel members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="BroadcastChannel.html">BroadcastChannel</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ButtonObject">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ButtonObject members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ButtonObject.html">ButtonObject</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ContextMenuManager">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ContextMenuManager members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ContextMenuManager.html">ContextMenuManager</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DBitmap">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DBitmap members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DBitmap.html">D2DBitmap</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DBrush">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DBrush members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DBrush.html">D2DBrush</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DCompileInfo">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DCompileInfo members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DCompileInfo.html">D2DCompileInfo</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DEffect">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DEffect members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DEffect.html">D2DEffect</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DFont">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DFont members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DFont.html">D2DFont</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DGraphics">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DGraphics members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DGraphics.html">D2DGraphics</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DStrokeStyle">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DStrokeStyle members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DStrokeStyle.html">D2DStrokeStyle</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DTextLayout">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DTextLayout members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DTextLayout.html">D2DTextLayout</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="DriveInfo">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle DriveInfo members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="DriveInfo.html">DriveInfo</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="DropTargetAction">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle DropTargetAction members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="DropTargetAction.html">DropTargetAction</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Enumerator">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Enumerator members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="Enumerator.html">Enumerator</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ErrorEvent">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ErrorEvent members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ErrorEvent.html">ErrorEvent</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Event">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Event members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="Event.html">Event</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="EventTarget">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle EventTarget members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="EventTarget.html">EventTarget</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbAudioChunk">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbAudioChunk members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbAudioChunk.html">FbAudioChunk</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbFileInfo">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbFileInfo members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbFileInfo.html">FbFileInfo</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbMetadbHandle">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbMetadbHandle members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbMetadbHandle.html">FbMetadbHandle</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbMetadbHandleList">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbMetadbHandleList members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbMetadbHandleList.html">FbMetadbHandleList</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlaybackQueueItem">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbPlaybackQueueItem members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbPlaybackQueueItem.html">FbPlaybackQueueItem</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlayingItemLocation">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbPlayingItemLocation members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbPlayingItemLocation.html">FbPlayingItemLocation</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlaylistRecycler">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbPlaylistRecycler members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbPlaylistRecycler.html">FbPlaylistRecycler</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbProfiler">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbProfiler members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbProfiler.html">FbProfiler</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbTitleFormat">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbTitleFormat members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbTitleFormat.html">FbTitleFormat</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbTooltip">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbTooltip members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbTooltip.html">FbTooltip</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbUiSelectionHolder">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbUiSelectionHolder members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbUiSelectionHolder.html">FbUiSelectionHolder</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbWindow">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbWindow members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbWindow.html">FbWindow</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiBitmap">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiBitmap members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiBitmap.html">GdiBitmap</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiBrush">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiBrush members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiBrush.html">GdiBrush</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiFont">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiFont members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiFont.html">GdiFont</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiGraphics">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiGraphics members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiGraphics.html">GdiGraphics</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiRawBitmap">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiRawBitmap members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiRawBitmap.html">GdiRawBitmap</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HtmlDocument">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle HtmlDocument members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="HtmlDocument.html">HtmlDocument</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HtmlNode">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle HtmlNode members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="HtmlNode.html">HtmlNode</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HttpTask">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle HttpTask members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="HttpTask.html">HttpTask</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MainMenuManager">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle MainMenuManager members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="MainMenuManager.html">MainMenuManager</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MenuObject">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle MenuObject members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="MenuObject.html">MenuObject</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MessageEvent">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle MessageEvent members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="MessageEvent.html">MessageEvent</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PanelObject">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle PanelObject members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="PanelObject.html">PanelObject</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PerformanceObserver">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle PerformanceObserver members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="PerformanceObserver.html">PerformanceObserver</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PerformanceObserverEntryList">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle PerformanceObserverEntryList members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="PerformanceObserverEntryList.html">PerformanceObserverEntryList</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PromiseRejectionEvent">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle PromiseRejectionEvent members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="PromiseRejectionEvent.html">PromiseRejectionEvent</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="RunResult">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle RunResult members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="RunResult.html">RunResult</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ScriptDialog">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ScriptDialog members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ScriptDialog.html">ScriptDialog</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="SQLiteDatabase">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle SQLiteDatabase members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="SQLiteDatabase.html">SQLiteDatabase</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="SQLiteStatement">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle SQLiteStatement members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="SQLiteStatement.html">SQLiteStatement</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="TextReader">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle TextReader members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="TextReader.html">TextReader</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="TextWriter">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle TextWriter members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="TextWriter.html">TextWriter</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ThemeManager">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ThemeManager members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ThemeManager.html">ThemeManager</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Visualization">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Visualization members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="Visualization.html">Visualization</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Worker">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Worker members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="Worker.html">Worker</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="WorkerGlobalScope">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle WorkerGlobalScope members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="WorkerGlobalScope.html">WorkerGlobalScope</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ZipArchive">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ZipArchive members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ZipArchive.html">ZipArchive</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ZipTask">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ZipTask members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ZipTask.html">ZipTask</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div></div><div class="nav-group"><div class="nav-title">Modules</div><div class="nav-page-tree" data-nav-root="module:Callbacks">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Callbacks members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Callbacks.html">Callbacks</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Codepages">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Codepages members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Codepages.html">Codepages</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Effects">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Effects members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Effects.html">Effects</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><a class="nav-link" href="module-ESModules.html">ESModules</a><div class="nav-page-tree" data-nav-root="module:Flags">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Flags members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Flags.html">Flags</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Helpers">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Helpers members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Helpers.html">Helpers</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Matrix">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Matrix members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Matrix.html">Matrix</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><a class="nav-link" href="module-TitleFormatting.html">TitleFormatting</a><a class="nav-link" href="module-Visualizations.html">Visualizations</a><a class="nav-link" href="module-WebAssembly.html">WebAssembly</a></div>
+            <div class="nav-group"><div class="nav-title">Tools</div><a class="nav-link " href="audit.html">Documentation audit</a></div>
+        </nav></aside>
+    <main class="content">
+        <div class="page-top"><a href="index.html">Documentation</a><span>/</span><b>Source example</b></div>
+        <header class="source-header">
+            <div class="eyebrow">Example source</div>
+            <h1>samples/complete/js/thumbs.js</h1>
+            <div class="source-references"><b>Referenced by:</b><a href="http.html#DownloadAsync">http.DownloadAsync</a></div>
+        </header>
+        <pre class="source-code" data-language="js"><code><span class="tok-string">&#39;use strict&#39;</span>;
+
+<span class="tok-keyword">function</span> _thumbs() {
+	<span class="tok-keyword">this</span>.size = (f) =&gt; {
+		<span class="tok-keyword">this</span>.nc = f || <span class="tok-keyword">this</span>.nc;
+		<span class="tok-keyword">this</span>.close_btn.x = panel.w - <span class="tok-keyword">this</span>.close_btn.w;
+		<span class="tok-keyword">this</span>.offset = <span class="tok-number">0</span>;
+		<span class="tok-keyword">switch</span> (<span class="tok-literal">true</span>) {
+		<span class="tok-keyword">case</span> panel.w &lt; <span class="tok-keyword">this</span>.properties.px.value || panel.h &lt; <span class="tok-keyword">this</span>.properties.px.value || <span class="tok-keyword">this</span>.properties.mode.value == <span class="tok-number">5</span>: <span class="tok-comment">// off</span>
+			<span class="tok-keyword">this</span>.nc = <span class="tok-literal">true</span>;
+			<span class="tok-keyword">this</span>.img = <span class="tok-literal">null</span>;
+			<span class="tok-keyword">this</span>.w = <span class="tok-number">0</span>;
+			<span class="tok-keyword">this</span>.h = <span class="tok-number">0</span>;
+			<span class="tok-keyword">break</span>;
+		<span class="tok-keyword">case</span> <span class="tok-keyword">this</span>.properties.mode.value == <span class="tok-number">0</span>: <span class="tok-comment">// grid</span>
+			<span class="tok-keyword">this</span>.x = <span class="tok-number">0</span>;
+			<span class="tok-keyword">this</span>.y = <span class="tok-number">0</span>;
+			<span class="tok-keyword">this</span>.w = panel.w;
+			<span class="tok-keyword">this</span>.h = panel.h;
+			<span class="tok-keyword">if</span> (!<span class="tok-keyword">this</span>.nc &amp;&amp; <span class="tok-keyword">this</span>.columns != Math.floor(<span class="tok-keyword">this</span>.w / <span class="tok-keyword">this</span>.properties.px.value)) {
+				<span class="tok-keyword">this</span>.nc = <span class="tok-literal">true</span>;
+			}
+			<span class="tok-keyword">this</span>.rows = Math.ceil(<span class="tok-keyword">this</span>.h / <span class="tok-keyword">this</span>.properties.px.value);
+			<span class="tok-keyword">this</span>.columns = Math.floor(<span class="tok-keyword">this</span>.w / <span class="tok-keyword">this</span>.properties.px.value);
+			<span class="tok-keyword">this</span>.img_rows = Math.ceil(<span class="tok-keyword">this</span>.images.length / <span class="tok-keyword">this</span>.columns);
+			<span class="tok-keyword">if</span> (<span class="tok-keyword">this</span>.nc &amp;&amp; <span class="tok-keyword">this</span>.images.length) {
+				<span class="tok-keyword">this</span>.nc = <span class="tok-literal">false</span>;
+				<span class="tok-keyword">this</span>.img = <span class="tok-literal">null</span>;
+				<span class="tok-keyword">this</span>.img = gdi.CreateImage(Math.min(<span class="tok-keyword">this</span>.columns, <span class="tok-keyword">this</span>.images.length) * <span class="tok-keyword">this</span>.properties.px.value, <span class="tok-keyword">this</span>.img_rows * <span class="tok-keyword">this</span>.properties.px.value);
+				<span class="tok-keyword">let</span> temp_gr = <span class="tok-keyword">this</span>.img.GetGraphics();
+				<span class="tok-keyword">let</span> ci = <span class="tok-number">0</span>;
+				<span class="tok-keyword">for</span> (<span class="tok-keyword">let</span> row = <span class="tok-number">0</span>; row &lt; <span class="tok-keyword">this</span>.img_rows; row++) {
+					<span class="tok-keyword">for</span> (<span class="tok-keyword">let</span> col = <span class="tok-number">0</span>; col &lt; <span class="tok-keyword">this</span>.columns; col++) {
+						_drawImage(temp_gr, <span class="tok-keyword">this</span>.images[ci], col * <span class="tok-keyword">this</span>.properties.px.value, row * <span class="tok-keyword">this</span>.properties.px.value, <span class="tok-keyword">this</span>.properties.px.value, <span class="tok-keyword">this</span>.properties.px.value, image.crop_top);
+						ci++;
+					};
+				};
+				<span class="tok-keyword">this</span>.img.ReleaseGraphics(temp_gr);
+				temp_gr = <span class="tok-literal">null</span>;
+			}
+			<span class="tok-keyword">break</span>;
+		<span class="tok-keyword">case</span> <span class="tok-keyword">this</span>.properties.mode.value == <span class="tok-number">1</span>: <span class="tok-comment">// left</span>
+		<span class="tok-keyword">case</span> <span class="tok-keyword">this</span>.properties.mode.value == <span class="tok-number">2</span>: <span class="tok-comment">// right</span>
+			<span class="tok-keyword">this</span>.x = <span class="tok-keyword">this</span>.properties.mode.value == <span class="tok-number">1</span> ? <span class="tok-number">0</span> : panel.w - <span class="tok-keyword">this</span>.properties.px.value;
+			<span class="tok-keyword">this</span>.y = <span class="tok-number">0</span>;
+			<span class="tok-keyword">this</span>.w = <span class="tok-keyword">this</span>.properties.px.value;
+			<span class="tok-keyword">this</span>.h = panel.h;
+			<span class="tok-keyword">this</span>.rows = Math.ceil(<span class="tok-keyword">this</span>.h / <span class="tok-keyword">this</span>.properties.px.value);
+			<span class="tok-keyword">if</span> (<span class="tok-keyword">this</span>.nc &amp;&amp; <span class="tok-keyword">this</span>.images.length) {
+				<span class="tok-keyword">this</span>.nc = <span class="tok-literal">false</span>;
+				<span class="tok-keyword">this</span>.img = <span class="tok-literal">null</span>;
+				<span class="tok-keyword">this</span>.img = gdi.CreateImage(<span class="tok-keyword">this</span>.properties.px.value, <span class="tok-keyword">this</span>.properties.px.value * <span class="tok-keyword">this</span>.images.length);
+				<span class="tok-keyword">let</span> temp_gr = <span class="tok-keyword">this</span>.img.GetGraphics();
+				_.forEach(<span class="tok-keyword">this</span>.images, (item, i) =&gt; {
+					_drawImage(temp_gr, item, <span class="tok-number">0</span>, i * <span class="tok-keyword">this</span>.properties.px.value, <span class="tok-keyword">this</span>.properties.px.value, <span class="tok-keyword">this</span>.properties.px.value, image.crop_top);
+				});
+				<span class="tok-keyword">this</span>.img.ReleaseGraphics(temp_gr);
+				temp_gr = <span class="tok-literal">null</span>;
+			}
+			<span class="tok-keyword">break</span>;
+		<span class="tok-keyword">case</span> <span class="tok-keyword">this</span>.properties.mode.value == <span class="tok-number">3</span>: <span class="tok-comment">// top</span>
+		<span class="tok-keyword">case</span> <span class="tok-keyword">this</span>.properties.mode.value == <span class="tok-number">4</span>: <span class="tok-comment">// bottom</span>
+			<span class="tok-keyword">this</span>.x = <span class="tok-number">0</span>;
+			<span class="tok-keyword">this</span>.y = <span class="tok-keyword">this</span>.properties.mode.value == <span class="tok-number">3</span> ? <span class="tok-number">0</span> : panel.h - <span class="tok-keyword">this</span>.properties.px.value;
+			<span class="tok-keyword">this</span>.w = panel.w;
+			<span class="tok-keyword">this</span>.h = <span class="tok-keyword">this</span>.properties.px.value;
+			<span class="tok-keyword">this</span>.columns = Math.ceil(<span class="tok-keyword">this</span>.w / <span class="tok-keyword">this</span>.properties.px.value);
+			<span class="tok-keyword">if</span> (<span class="tok-keyword">this</span>.nc &amp;&amp; <span class="tok-keyword">this</span>.images.length) {
+				<span class="tok-keyword">this</span>.nc = <span class="tok-literal">false</span>;
+				<span class="tok-keyword">this</span>.img = <span class="tok-literal">null</span>;
+				<span class="tok-keyword">this</span>.img = gdi.CreateImage(<span class="tok-keyword">this</span>.properties.px.value * <span class="tok-keyword">this</span>.images.length, <span class="tok-keyword">this</span>.properties.px.value);
+				<span class="tok-keyword">let</span> temp_gr = <span class="tok-keyword">this</span>.img.GetGraphics();
+				_.forEach(<span class="tok-keyword">this</span>.images, (item, i) =&gt; {
+					_drawImage(temp_gr, item, i * <span class="tok-keyword">this</span>.properties.px.value, <span class="tok-number">0</span>, <span class="tok-keyword">this</span>.properties.px.value, <span class="tok-keyword">this</span>.properties.px.value, image.crop_top);
+				});
+				<span class="tok-keyword">this</span>.img.ReleaseGraphics(temp_gr);
+				temp_gr = <span class="tok-literal">null</span>;
+			}
+			<span class="tok-keyword">break</span>;
+		}
+	}
+
+	<span class="tok-keyword">this</span>.paint = (gr) =&gt; {
+		<span class="tok-keyword">switch</span> (<span class="tok-literal">true</span>) {
+		<span class="tok-keyword">case</span> !<span class="tok-keyword">this</span>.images.length:
+			<span class="tok-keyword">this</span>.image_xywh = [];
+			<span class="tok-keyword">break</span>;
+		<span class="tok-keyword">case</span> <span class="tok-keyword">this</span>.properties.mode.value == <span class="tok-number">5</span>: <span class="tok-comment">// off</span>
+			<span class="tok-keyword">if</span> (<span class="tok-keyword">this</span>.properties.aspect.value == image.centre) {
+				<span class="tok-keyword">this</span>.image_xywh = _drawImage(gr, <span class="tok-keyword">this</span>.images[<span class="tok-keyword">this</span>.image], <span class="tok-number">20</span>, <span class="tok-number">20</span>, panel.w - <span class="tok-number">40</span>, panel.h - <span class="tok-number">40</span>, <span class="tok-keyword">this</span>.properties.aspect.value);
+			} <span class="tok-keyword">else</span> {
+				<span class="tok-keyword">this</span>.image_xywh = _drawImage(gr, <span class="tok-keyword">this</span>.images[<span class="tok-keyword">this</span>.image], <span class="tok-number">0</span>, <span class="tok-number">0</span>, panel.w, panel.h, <span class="tok-keyword">this</span>.properties.aspect.value);
+			}
+			<span class="tok-keyword">break</span>;
+		<span class="tok-keyword">case</span> !<span class="tok-keyword">this</span>.img:
+			<span class="tok-keyword">break</span>;
+		<span class="tok-keyword">case</span> <span class="tok-keyword">this</span>.properties.mode.value == <span class="tok-number">0</span>: <span class="tok-comment">// grid</span>
+			gr.DrawImage(<span class="tok-keyword">this</span>.img, <span class="tok-keyword">this</span>.x, <span class="tok-keyword">this</span>.y, <span class="tok-keyword">this</span>.w, <span class="tok-keyword">this</span>.h, <span class="tok-number">0</span>, <span class="tok-keyword">this</span>.offset * <span class="tok-keyword">this</span>.properties.px.value, <span class="tok-keyword">this</span>.w, <span class="tok-keyword">this</span>.h);
+			<span class="tok-keyword">if</span> (<span class="tok-keyword">this</span>.overlay) {
+				_drawOverlay(gr, <span class="tok-keyword">this</span>.x, <span class="tok-keyword">this</span>.y, <span class="tok-keyword">this</span>.w, <span class="tok-keyword">this</span>.h);
+				<span class="tok-keyword">this</span>.image_xywh = _drawImage(gr, <span class="tok-keyword">this</span>.images[<span class="tok-keyword">this</span>.image], <span class="tok-number">20</span>, <span class="tok-number">20</span>, panel.w - <span class="tok-number">40</span>, panel.h - <span class="tok-number">40</span>, image.centre);
+				<span class="tok-keyword">this</span>.close_btn.paint(gr, _RGB(<span class="tok-number">230</span>, <span class="tok-number">230</span>, <span class="tok-number">230</span>));
+			} <span class="tok-keyword">else</span> {
+				<span class="tok-keyword">this</span>.image_xywh = [];
+			}
+			<span class="tok-keyword">break</span>;
+		<span class="tok-keyword">case</span> <span class="tok-keyword">this</span>.properties.mode.value == <span class="tok-number">1</span>: <span class="tok-comment">// left</span>
+			<span class="tok-keyword">if</span> (<span class="tok-keyword">this</span>.properties.aspect.value == image.centre) {
+				<span class="tok-keyword">this</span>.image_xywh = _drawImage(gr, <span class="tok-keyword">this</span>.images[<span class="tok-keyword">this</span>.image], <span class="tok-keyword">this</span>.properties.px.value + <span class="tok-number">20</span>, <span class="tok-number">20</span>, panel.w - <span class="tok-keyword">this</span>.properties.px.value - <span class="tok-number">40</span>, panel.h - <span class="tok-number">40</span>, <span class="tok-keyword">this</span>.properties.aspect.value);
+			} <span class="tok-keyword">else</span> {
+				<span class="tok-keyword">this</span>.image_xywh = _drawImage(gr, <span class="tok-keyword">this</span>.images[<span class="tok-keyword">this</span>.image], <span class="tok-number">0</span>, <span class="tok-number">0</span>, panel.w, panel.h, <span class="tok-keyword">this</span>.properties.aspect.value);
+			}
+			_drawOverlay(gr, <span class="tok-keyword">this</span>.x, <span class="tok-keyword">this</span>.y, <span class="tok-keyword">this</span>.w, <span class="tok-keyword">this</span>.h);
+			gr.DrawImage(<span class="tok-keyword">this</span>.img, <span class="tok-keyword">this</span>.x, <span class="tok-keyword">this</span>.y, <span class="tok-keyword">this</span>.w, <span class="tok-keyword">this</span>.h, <span class="tok-number">0</span>, <span class="tok-keyword">this</span>.offset * <span class="tok-keyword">this</span>.properties.px.value, <span class="tok-keyword">this</span>.w, <span class="tok-keyword">this</span>.h);
+			<span class="tok-keyword">break</span>;
+		<span class="tok-keyword">case</span> <span class="tok-keyword">this</span>.properties.mode.value == <span class="tok-number">2</span>: <span class="tok-comment">// right</span>
+			<span class="tok-keyword">if</span> (<span class="tok-keyword">this</span>.properties.aspect.value == image.centre) {
+				<span class="tok-keyword">this</span>.image_xywh = _drawImage(gr, <span class="tok-keyword">this</span>.images[<span class="tok-keyword">this</span>.image], <span class="tok-number">20</span>, <span class="tok-number">20</span>, panel.w - <span class="tok-keyword">this</span>.properties.px.value - <span class="tok-number">40</span>, panel.h - <span class="tok-number">40</span>, <span class="tok-keyword">this</span>.properties.aspect.value);
+			} <span class="tok-keyword">else</span> {
+				<span class="tok-keyword">this</span>.image_xywh = _drawImage(gr, <span class="tok-keyword">this</span>.images[<span class="tok-keyword">this</span>.image], <span class="tok-number">0</span>, <span class="tok-number">0</span>, panel.w, panel.h, <span class="tok-keyword">this</span>.properties.aspect.value);
+			}
+			_drawOverlay(gr, <span class="tok-keyword">this</span>.x, <span class="tok-keyword">this</span>.y, <span class="tok-keyword">this</span>.w, <span class="tok-keyword">this</span>.h);
+			gr.DrawImage(<span class="tok-keyword">this</span>.img, <span class="tok-keyword">this</span>.x, <span class="tok-keyword">this</span>.y, <span class="tok-keyword">this</span>.w, <span class="tok-keyword">this</span>.h, <span class="tok-number">0</span>, <span class="tok-keyword">this</span>.offset * <span class="tok-keyword">this</span>.properties.px.value, <span class="tok-keyword">this</span>.w, <span class="tok-keyword">this</span>.h);
+			<span class="tok-keyword">break</span>;
+		<span class="tok-keyword">case</span> <span class="tok-keyword">this</span>.properties.mode.value == <span class="tok-number">3</span>: <span class="tok-comment">// top</span>
+			<span class="tok-keyword">if</span> (<span class="tok-keyword">this</span>.properties.aspect.value == image.centre) {
+				<span class="tok-keyword">this</span>.image_xywh = _drawImage(gr, <span class="tok-keyword">this</span>.images[<span class="tok-keyword">this</span>.image], <span class="tok-number">20</span>, <span class="tok-keyword">this</span>.properties.px.value + <span class="tok-number">20</span>, panel.w - <span class="tok-number">40</span>, panel.h - <span class="tok-keyword">this</span>.properties.px.value - <span class="tok-number">40</span>, <span class="tok-keyword">this</span>.properties.aspect.value);
+			} <span class="tok-keyword">else</span> {
+				<span class="tok-keyword">this</span>.image_xywh = _drawImage(gr, <span class="tok-keyword">this</span>.images[<span class="tok-keyword">this</span>.image], <span class="tok-number">0</span>, <span class="tok-number">0</span>, panel.w, panel.h, <span class="tok-keyword">this</span>.properties.aspect.value);
+			}
+			_drawOverlay(gr, <span class="tok-keyword">this</span>.x, <span class="tok-keyword">this</span>.y, <span class="tok-keyword">this</span>.w, <span class="tok-keyword">this</span>.h);
+			gr.DrawImage(<span class="tok-keyword">this</span>.img, <span class="tok-keyword">this</span>.x, <span class="tok-keyword">this</span>.y, <span class="tok-keyword">this</span>.w, <span class="tok-keyword">this</span>.h, <span class="tok-keyword">this</span>.offset * <span class="tok-keyword">this</span>.properties.px.value, <span class="tok-number">0</span>, <span class="tok-keyword">this</span>.w, <span class="tok-keyword">this</span>.h);
+			<span class="tok-keyword">break</span>;
+		<span class="tok-keyword">case</span> <span class="tok-keyword">this</span>.properties.mode.value == <span class="tok-number">4</span>: <span class="tok-comment">// bottom</span>
+			<span class="tok-keyword">if</span> (<span class="tok-keyword">this</span>.properties.aspect.value == image.centre) {
+				<span class="tok-keyword">this</span>.image_xywh = _drawImage(gr, <span class="tok-keyword">this</span>.images[<span class="tok-keyword">this</span>.image], <span class="tok-number">20</span>, <span class="tok-number">20</span>, panel.w - <span class="tok-number">40</span>, panel.h - <span class="tok-keyword">this</span>.properties.px.value - <span class="tok-number">40</span>, <span class="tok-keyword">this</span>.properties.aspect.value);
+			} <span class="tok-keyword">else</span> {
+				<span class="tok-keyword">this</span>.image_xywh = _drawImage(gr, <span class="tok-keyword">this</span>.images[<span class="tok-keyword">this</span>.image], <span class="tok-number">0</span>, <span class="tok-number">0</span>, panel.w, panel.h, <span class="tok-keyword">this</span>.properties.aspect.value);
+			}
+			_drawOverlay(gr, <span class="tok-keyword">this</span>.x, <span class="tok-keyword">this</span>.y, <span class="tok-keyword">this</span>.w, <span class="tok-keyword">this</span>.h);
+			gr.DrawImage(<span class="tok-keyword">this</span>.img, <span class="tok-keyword">this</span>.x, <span class="tok-keyword">this</span>.y, <span class="tok-keyword">this</span>.w, <span class="tok-keyword">this</span>.h, <span class="tok-keyword">this</span>.offset * <span class="tok-keyword">this</span>.properties.px.value, <span class="tok-number">0</span>, <span class="tok-keyword">this</span>.w, <span class="tok-keyword">this</span>.h);
+			<span class="tok-keyword">break</span>;
+		}
+	}
+
+	<span class="tok-keyword">this</span>.metadb_changed = () =&gt; {
+		<span class="tok-keyword">if</span> (panel.metadb) {
+			<span class="tok-keyword">if</span> (<span class="tok-keyword">this</span>.properties.source.value == <span class="tok-number">0</span>) { <span class="tok-comment">// custom folder</span>
+				<span class="tok-keyword">let</span> temp_folder = <span class="tok-keyword">this</span>.properties.tf.value.replace(<span class="tok-string">&#39;%profile%&#39;</span>, fb.ProfilePath);
+				temp_folder = temp_folder.startsWith(fb.ProfilePath) ? fb.ProfilePath + panel.tf(temp_folder.substring(fb.ProfilePath.length, temp_folder.length)) : panel.tf(temp_folder);
+				<span class="tok-keyword">if</span> (<span class="tok-keyword">this</span>.folder == temp_folder) {
+					<span class="tok-keyword">return</span>;
+				}
+				<span class="tok-keyword">this</span>.folder = temp_folder;
+			} <span class="tok-keyword">else</span> { <span class="tok-comment">// last.fm</span>
+				<span class="tok-keyword">const</span> temp_artist = panel.tf(DEFAULT_ARTIST);
+				<span class="tok-keyword">if</span> (<span class="tok-keyword">this</span>.artist == temp_artist) {
+					<span class="tok-keyword">return</span>;
+				}
+				<span class="tok-keyword">this</span>.artist = temp_artist;
+				<span class="tok-keyword">this</span>.folder = _artistFolder(<span class="tok-keyword">this</span>.artist);
+			}
+		} <span class="tok-keyword">else</span> {
+			<span class="tok-keyword">this</span>.artist = <span class="tok-string">&#39;&#39;</span>;
+			<span class="tok-keyword">this</span>.folder = <span class="tok-string">&#39;&#39;</span>;
+		}
+		<span class="tok-keyword">this</span>.update();
+	}
+
+	<span class="tok-keyword">this</span>.playback_new_track = () =&gt; {
+		<span class="tok-keyword">this</span>.counter = <span class="tok-number">0</span>;
+		panel.item_focus_change();
+	}
+
+	<span class="tok-keyword">this</span>.playback_time = () =&gt; {
+		<span class="tok-keyword">this</span>.counter++;
+		<span class="tok-keyword">if</span> (<span class="tok-keyword">this</span>.properties.source.value == <span class="tok-number">1</span> &amp;&amp; <span class="tok-keyword">this</span>.properties.auto_download.enabled &amp;&amp; <span class="tok-keyword">this</span>.counter == <span class="tok-number">2</span> &amp;&amp; <span class="tok-keyword">this</span>.images.length == <span class="tok-number">0</span>) {
+			<span class="tok-keyword">var</span> np = fb.GetNowPlaying();
+			<span class="tok-comment">// check selection matches playing item</span>
+			<span class="tok-keyword">if</span> (panel.metadb &amp;&amp; np &amp;&amp; panel.metadb.Path == np.Path &amp;&amp; panel.metadb.SubSong == np.SubSong) {
+				<span class="tok-keyword">this</span>.download();
+			}
+		}
+	}
+
+	<span class="tok-keyword">this</span>.trace = (x, y) =&gt; {
+		<span class="tok-keyword">return</span> x &gt; <span class="tok-keyword">this</span>.x &amp;&amp; x &lt; <span class="tok-keyword">this</span>.x + <span class="tok-keyword">this</span>.w &amp;&amp; y &gt; <span class="tok-keyword">this</span>.y &amp;&amp; y &lt; <span class="tok-keyword">this</span>.y + <span class="tok-keyword">this</span>.h;
+	}
+
+	<span class="tok-keyword">this</span>.image_xywh_trace = (x, y) =&gt; {
+		<span class="tok-keyword">switch</span> (<span class="tok-literal">true</span>) {
+		<span class="tok-keyword">case</span> !<span class="tok-keyword">this</span>.images.length:
+		<span class="tok-keyword">case</span> <span class="tok-keyword">this</span>.properties.mode.value == <span class="tok-number">0</span> &amp;&amp; !<span class="tok-keyword">this</span>.overlay: <span class="tok-comment">// grid</span>
+		<span class="tok-keyword">case</span> <span class="tok-keyword">this</span>.properties.mode.value != <span class="tok-number">0</span> &amp;&amp; <span class="tok-keyword">this</span>.trace(x, y): <span class="tok-comment">// not grid</span>
+			<span class="tok-keyword">return</span> <span class="tok-literal">false</span>;
+		<span class="tok-keyword">default</span>:
+			<span class="tok-keyword">return</span> x &gt; <span class="tok-keyword">this</span>.image_xywh[<span class="tok-number">0</span>] &amp;&amp; x &lt; <span class="tok-keyword">this</span>.image_xywh[<span class="tok-number">0</span>] + <span class="tok-keyword">this</span>.image_xywh[<span class="tok-number">2</span>] &amp;&amp; y &gt; <span class="tok-keyword">this</span>.image_xywh[<span class="tok-number">1</span>] &amp;&amp; y &lt; <span class="tok-keyword">this</span>.image_xywh[<span class="tok-number">1</span>] + <span class="tok-keyword">this</span>.image_xywh[<span class="tok-number">3</span>];
+		}
+	}
+
+	<span class="tok-keyword">this</span>.wheel = (s) =&gt; {
+		<span class="tok-keyword">let</span> offset = <span class="tok-keyword">this</span>.offset - s;
+		<span class="tok-keyword">switch</span> (<span class="tok-literal">true</span>) {
+		<span class="tok-keyword">case</span> !<span class="tok-keyword">this</span>.trace(<span class="tok-keyword">this</span>.mx, <span class="tok-keyword">this</span>.my):
+		<span class="tok-keyword">case</span> <span class="tok-keyword">this</span>.properties.mode.value == <span class="tok-number">0</span> &amp;&amp; <span class="tok-keyword">this</span>.overlay: <span class="tok-comment">// grid</span>
+			<span class="tok-keyword">if</span> (<span class="tok-keyword">this</span>.images.length &lt; <span class="tok-number">2</span>) {
+				<span class="tok-keyword">return</span>;
+			}
+			<span class="tok-keyword">this</span>.image -= s;
+			<span class="tok-keyword">if</span> (<span class="tok-keyword">this</span>.image &lt; <span class="tok-number">0</span>) {
+				<span class="tok-keyword">this</span>.image = <span class="tok-keyword">this</span>.images.length - <span class="tok-number">1</span>;
+			}
+			<span class="tok-keyword">if</span> (<span class="tok-keyword">this</span>.image &gt;= <span class="tok-keyword">this</span>.images.length) {
+				<span class="tok-keyword">this</span>.image = <span class="tok-number">0</span>;
+			}
+			window.Repaint();
+			<span class="tok-keyword">return</span>;
+		<span class="tok-keyword">case</span> <span class="tok-keyword">this</span>.properties.mode.value == <span class="tok-number">0</span>: <span class="tok-comment">// grid</span>
+			<span class="tok-keyword">if</span> (<span class="tok-keyword">this</span>.img_rows &lt; <span class="tok-keyword">this</span>.rows) {
+				<span class="tok-keyword">return</span>;
+			}
+			<span class="tok-keyword">if</span> (offset &lt; <span class="tok-number">0</span>) {
+				offset = <span class="tok-number">0</span>;
+			}
+			<span class="tok-keyword">if</span> (offset &gt; <span class="tok-keyword">this</span>.img_rows - <span class="tok-keyword">this</span>.rows) {
+				offset = <span class="tok-keyword">this</span>.img_rows - <span class="tok-keyword">this</span>.rows + <span class="tok-number">1</span>;
+			}
+			<span class="tok-keyword">break</span>;
+		<span class="tok-keyword">case</span> <span class="tok-keyword">this</span>.properties.mode.value == <span class="tok-number">1</span>: <span class="tok-comment">// left</span>
+		<span class="tok-keyword">case</span> <span class="tok-keyword">this</span>.properties.mode.value == <span class="tok-number">2</span>: <span class="tok-comment">// right</span>
+			<span class="tok-keyword">if</span> (<span class="tok-keyword">this</span>.images.length &lt; <span class="tok-keyword">this</span>.rows) {
+				<span class="tok-keyword">return</span>;
+			}
+			<span class="tok-keyword">if</span> (offset &lt; <span class="tok-number">0</span>) {
+				offset = <span class="tok-number">0</span>;
+			}
+			<span class="tok-keyword">if</span> (offset + <span class="tok-keyword">this</span>.rows &gt; <span class="tok-keyword">this</span>.images.length) {
+				offset = <span class="tok-keyword">this</span>.images.length - <span class="tok-keyword">this</span>.rows + <span class="tok-number">1</span>;
+			}
+			<span class="tok-keyword">break</span>;
+		<span class="tok-keyword">case</span> <span class="tok-keyword">this</span>.properties.mode.value == <span class="tok-number">3</span>: <span class="tok-comment">// top</span>
+		<span class="tok-keyword">case</span> <span class="tok-keyword">this</span>.properties.mode.value == <span class="tok-number">4</span>: <span class="tok-comment">// bottom</span>
+			<span class="tok-keyword">if</span> (<span class="tok-keyword">this</span>.images.length &lt; <span class="tok-keyword">this</span>.columns) {
+				<span class="tok-keyword">return</span>;
+			}
+			<span class="tok-keyword">if</span> (offset &lt; <span class="tok-number">0</span>) {
+				offset = <span class="tok-number">0</span>;
+			}
+			<span class="tok-keyword">if</span> (offset + <span class="tok-keyword">this</span>.columns &gt; <span class="tok-keyword">this</span>.images.length) {
+				offset = <span class="tok-keyword">this</span>.images.length - <span class="tok-keyword">this</span>.columns + <span class="tok-number">1</span>;
+			}
+			<span class="tok-keyword">break</span>;
+		}
+		<span class="tok-keyword">if</span> (<span class="tok-keyword">this</span>.offset != offset) {
+			<span class="tok-keyword">this</span>.offset = offset;
+			window.RepaintRect(<span class="tok-keyword">this</span>.x, <span class="tok-keyword">this</span>.y, <span class="tok-keyword">this</span>.w, <span class="tok-keyword">this</span>.h);
+		}
+	}
+
+	<span class="tok-keyword">this</span>.move = (x, y) =&gt; {
+		<span class="tok-keyword">this</span>.mx = x;
+		<span class="tok-keyword">this</span>.my = y;
+		<span class="tok-keyword">this</span>.index = <span class="tok-keyword">this</span>.images.length;
+		<span class="tok-keyword">switch</span> (<span class="tok-literal">true</span>) {
+		<span class="tok-keyword">case</span> !<span class="tok-keyword">this</span>.trace(x, y):
+			<span class="tok-keyword">break</span>;
+		<span class="tok-keyword">case</span> <span class="tok-keyword">this</span>.properties.mode.value == <span class="tok-number">0</span>: <span class="tok-comment">// grid</span>
+			<span class="tok-keyword">if</span> (<span class="tok-keyword">this</span>.overlay) {
+				<span class="tok-keyword">return</span> window.SetCursor(<span class="tok-keyword">this</span>.close_btn.move(x, y) ? IDC_HAND : IDC_ARROW);
+			}
+			<span class="tok-keyword">const</span> tmp = Math.floor(x / <span class="tok-keyword">this</span>.properties.px.value);
+			<span class="tok-keyword">if</span> (tmp &lt; <span class="tok-keyword">this</span>.columns) {
+				<span class="tok-keyword">this</span>.index = tmp + ((Math.floor(y / <span class="tok-keyword">this</span>.properties.px.value) + <span class="tok-keyword">this</span>.offset) * <span class="tok-keyword">this</span>.columns);
+			}
+			<span class="tok-keyword">break</span>;
+		<span class="tok-keyword">case</span> <span class="tok-keyword">this</span>.properties.mode.value == <span class="tok-number">1</span>: <span class="tok-comment">// left</span>
+		<span class="tok-keyword">case</span> <span class="tok-keyword">this</span>.properties.mode.value == <span class="tok-number">2</span>: <span class="tok-comment">// right</span>
+			<span class="tok-keyword">this</span>.index = Math.floor(y / <span class="tok-keyword">this</span>.properties.px.value) + <span class="tok-keyword">this</span>.offset;
+			<span class="tok-keyword">break</span>;
+		<span class="tok-keyword">case</span> <span class="tok-keyword">this</span>.properties.mode.value == <span class="tok-number">3</span>: <span class="tok-comment">// top</span>
+		<span class="tok-keyword">case</span> <span class="tok-keyword">this</span>.properties.mode.value == <span class="tok-number">4</span>: <span class="tok-comment">// bottom</span>
+			<span class="tok-keyword">this</span>.index = Math.floor(x / <span class="tok-keyword">this</span>.properties.px.value) + <span class="tok-keyword">this</span>.offset;
+			<span class="tok-keyword">break</span>;
+		}
+		window.SetCursor(<span class="tok-keyword">this</span>.index &lt; <span class="tok-keyword">this</span>.images.length ? IDC_HAND : IDC_ARROW);
+	}
+
+	<span class="tok-keyword">this</span>.lbtn_up = (x, y) =&gt; {
+		<span class="tok-keyword">switch</span> (<span class="tok-literal">true</span>) {
+		<span class="tok-keyword">case</span> !<span class="tok-keyword">this</span>.trace(x, y):
+		<span class="tok-keyword">case</span> <span class="tok-keyword">this</span>.properties.mode.value == <span class="tok-number">0</span> &amp;&amp; <span class="tok-keyword">this</span>.overlay &amp;&amp; <span class="tok-keyword">this</span>.close_btn.lbtn_up(x, y):
+			<span class="tok-keyword">break</span>;
+		<span class="tok-keyword">case</span> <span class="tok-keyword">this</span>.properties.mode.value == <span class="tok-number">0</span> &amp;&amp; !<span class="tok-keyword">this</span>.overlay &amp;&amp; <span class="tok-keyword">this</span>.index &lt; <span class="tok-keyword">this</span>.images.length:
+			<span class="tok-keyword">this</span>.image = <span class="tok-keyword">this</span>.index;
+			<span class="tok-keyword">this</span>.enable_overlay(<span class="tok-literal">true</span>);
+			<span class="tok-keyword">break</span>;
+		<span class="tok-keyword">case</span> <span class="tok-keyword">this</span>.index &lt; <span class="tok-keyword">this</span>.images.length:
+			<span class="tok-keyword">if</span> (<span class="tok-keyword">this</span>.image != <span class="tok-keyword">this</span>.index) {
+				<span class="tok-keyword">this</span>.image = <span class="tok-keyword">this</span>.index;
+				window.Repaint();
+			}
+			<span class="tok-keyword">break</span>;
+		}
+	}
+
+	<span class="tok-keyword">this</span>.lbtn_dblclk = (x, y) =&gt; {
+		<span class="tok-keyword">if</span> (<span class="tok-keyword">this</span>.image_xywh_trace(x, y)) {
+			_run(<span class="tok-keyword">this</span>.files[<span class="tok-keyword">this</span>.image]);
+		}
+	}
+
+	<span class="tok-keyword">this</span>.rbtn_up = (x, y) =&gt; {
+		panel.m.AppendMenuItem(MF_STRING, <span class="tok-number">1000</span>, <span class="tok-string">&#39;Custom folder&#39;</span>);
+		panel.m.AppendMenuItem(MF_STRING, <span class="tok-number">1001</span>, <span class="tok-string">&#39;Last.fm artist art&#39;</span>);
+		panel.m.CheckMenuRadioItem(<span class="tok-number">1000</span>, <span class="tok-number">1001</span>, <span class="tok-keyword">this</span>.properties.source.value + <span class="tok-number">1000</span>);
+		panel.m.AppendMenuSeparator();
+		<span class="tok-keyword">if</span> (<span class="tok-keyword">this</span>.properties.source.value == <span class="tok-number">0</span>) { <span class="tok-comment">// custom folder</span>
+			panel.m.AppendMenuItem(MF_STRING, <span class="tok-number">1002</span>, <span class="tok-string">&#39;Refresh&#39;</span>);
+			panel.m.AppendMenuItem(MF_STRING, <span class="tok-number">1003</span>, <span class="tok-string">&#39;Set custom folder...&#39;</span>);
+		} <span class="tok-keyword">else</span> { <span class="tok-comment">// last.fm</span>
+			panel.m.AppendMenuItem(panel.metadb ? MF_STRING : MF_GRAYED, <span class="tok-number">1004</span>, <span class="tok-string">&#39;Download now&#39;</span>);
+			panel.m.AppendMenuItem(MF_STRING, <span class="tok-number">1005</span>, <span class="tok-string">&#39;Automatic downloads&#39;</span>);
+			panel.m.CheckMenuItem(<span class="tok-number">1005</span>, <span class="tok-keyword">this</span>.properties.auto_download.enabled);
+			_.forEach(<span class="tok-keyword">this</span>.limits, (item) =&gt; {
+				panel.s10.AppendMenuItem(MF_STRING, item + <span class="tok-number">1010</span>, item);
+			});
+			panel.s10.CheckMenuRadioItem(_.first(<span class="tok-keyword">this</span>.limits) + <span class="tok-number">1010</span>, _.last(<span class="tok-keyword">this</span>.limits) + <span class="tok-number">1010</span>, <span class="tok-keyword">this</span>.properties.limit.value + <span class="tok-number">1010</span>);
+			panel.s10.AppendTo(panel.m, MF_STRING, <span class="tok-string">&#39;Limit&#39;</span>);
+		}
+		panel.m.AppendMenuSeparator();
+		<span class="tok-keyword">if</span> (!panel.text_objects.length &amp;&amp; !panel.list_objects.length) {
+			_.forEach(<span class="tok-keyword">this</span>.modes, (item, i) =&gt; {
+				panel.s11.AppendMenuItem(MF_STRING, i + <span class="tok-number">1050</span>, _.capitalize(item));
+			});
+			panel.s11.CheckMenuRadioItem(<span class="tok-number">1050</span>, <span class="tok-number">1055</span>, <span class="tok-keyword">this</span>.properties.mode.value + <span class="tok-number">1050</span>);
+			panel.s11.AppendMenuSeparator();
+			<span class="tok-keyword">const</span> flag = <span class="tok-keyword">this</span>.properties.mode.value == <span class="tok-number">5</span> ? MF_GRAYED : MF_STRING; <span class="tok-comment">// off</span>
+			_.forEach(<span class="tok-keyword">this</span>.pxs, (item) =&gt; {
+				panel.s11.AppendMenuItem(flag, item + <span class="tok-number">1000</span>, item + <span class="tok-string">&#39;px&#39;</span>);
+			});
+			panel.s11.CheckMenuRadioItem(_.first(<span class="tok-keyword">this</span>.pxs) + <span class="tok-number">1000</span>, _.last(<span class="tok-keyword">this</span>.pxs) + <span class="tok-number">1000</span>, <span class="tok-keyword">this</span>.properties.px.value + <span class="tok-number">1000</span>);
+			panel.s11.AppendTo(panel.m, MF_STRING, <span class="tok-string">&#39;Thumbs&#39;</span>);
+			panel.m.AppendMenuSeparator();
+		}
+		panel.s12.AppendMenuItem(MF_STRING, <span class="tok-number">1400</span>, <span class="tok-string">&#39;Off&#39;</span>);
+		panel.s12.AppendMenuItem(MF_STRING, <span class="tok-number">1405</span>, <span class="tok-string">&#39;5 seconds&#39;</span>);
+		panel.s12.AppendMenuItem(MF_STRING, <span class="tok-number">1410</span>, <span class="tok-string">&#39;10 seconds&#39;</span>);
+		panel.s12.AppendMenuItem(MF_STRING, <span class="tok-number">1420</span>, <span class="tok-string">&#39;20 seconds&#39;</span>);
+		panel.s12.CheckMenuRadioItem(<span class="tok-number">1400</span>, <span class="tok-number">1420</span>, <span class="tok-keyword">this</span>.properties.cycle.value + <span class="tok-number">1400</span>);
+		panel.s12.AppendTo(panel.m, MF_STRING, <span class="tok-string">&#39;Cycle&#39;</span>);
+		panel.m.AppendMenuSeparator();
+		panel.s13.AppendMenuItem(MF_STRING, <span class="tok-number">1500</span>, <span class="tok-string">&#39;A-Z&#39;</span>);
+		panel.s13.AppendMenuItem(MF_STRING, <span class="tok-number">1501</span>, <span class="tok-string">&#39;Newest first&#39;</span>);
+		panel.s13.CheckMenuRadioItem(<span class="tok-number">1500</span>, <span class="tok-number">1501</span>, <span class="tok-keyword">this</span>.properties.sort.value + <span class="tok-number">1500</span>);
+		panel.s13.AppendTo(panel.m, MF_STRING, <span class="tok-string">&#39;Sort&#39;</span>);
+		panel.m.AppendMenuSeparator();
+		<span class="tok-keyword">if</span> (<span class="tok-keyword">this</span>.image_xywh_trace(x, y)) {
+			<span class="tok-keyword">if</span> (<span class="tok-keyword">this</span>.properties.mode.value != <span class="tok-number">0</span>) {
+				panel.m.AppendMenuItem(MF_STRING, <span class="tok-number">1510</span>, <span class="tok-string">&#39;Crop (focus on centre)&#39;</span>);
+				panel.m.AppendMenuItem(MF_STRING, <span class="tok-number">1511</span>, <span class="tok-string">&#39;Crop (focus on top)&#39;</span>);
+				panel.m.AppendMenuItem(MF_STRING, <span class="tok-number">1512</span>, <span class="tok-string">&#39;Stretch&#39;</span>);
+				panel.m.AppendMenuItem(MF_STRING, <span class="tok-number">1513</span>, <span class="tok-string">&#39;Centre&#39;</span>);
+				panel.m.CheckMenuRadioItem(<span class="tok-number">1510</span>, <span class="tok-number">1513</span>, <span class="tok-keyword">this</span>.properties.aspect.value + <span class="tok-number">1510</span>);
+				panel.m.AppendMenuSeparator();
+			}
+			<span class="tok-keyword">if</span> (<span class="tok-keyword">this</span>.properties.source.value == <span class="tok-number">1</span> &amp;&amp; <span class="tok-keyword">this</span>.images.length &gt; <span class="tok-number">1</span>) {
+				panel.m.AppendMenuItem(<span class="tok-keyword">this</span>.default_file == <span class="tok-keyword">this</span>.files[<span class="tok-keyword">this</span>.image] ? MF_GRAYED : MF_STRING, <span class="tok-number">1520</span>, <span class="tok-string">&#39;Set as default&#39;</span>);
+				panel.m.AppendMenuItem(MF_STRING, <span class="tok-number">1521</span>, <span class="tok-string">&#39;Clear default&#39;</span>);
+				panel.m.AppendMenuSeparator();
+			}
+			panel.m.AppendMenuItem(MF_STRING, <span class="tok-number">1530</span>, <span class="tok-string">&#39;Open image&#39;</span>);
+			panel.m.AppendMenuItem(MF_STRING, <span class="tok-number">1531</span>, <span class="tok-string">&#39;Delete image&#39;</span>);
+			panel.m.AppendMenuSeparator();
+		}
+		panel.m.AppendMenuItem(_isFolder(<span class="tok-keyword">this</span>.folder) ? MF_STRING : MF_GRAYED, <span class="tok-number">1540</span>, <span class="tok-string">&#39;Open containing folder&#39;</span>);
+		panel.m.AppendMenuSeparator();
+	}
+
+	<span class="tok-keyword">this</span>.rbtn_up_done = (idx) =&gt; {
+		<span class="tok-keyword">switch</span> (idx) {
+		<span class="tok-keyword">case</span> <span class="tok-number">1000</span>:
+		<span class="tok-keyword">case</span> <span class="tok-number">1001</span>:
+			<span class="tok-keyword">this</span>.properties.source.value = idx - <span class="tok-number">1000</span>;
+			<span class="tok-keyword">this</span>.artist = <span class="tok-string">&#39;&#39;</span>;
+			<span class="tok-keyword">this</span>.folder = <span class="tok-string">&#39;&#39;</span>;
+			panel.item_focus_change();
+			<span class="tok-keyword">break</span>;
+		<span class="tok-keyword">case</span> <span class="tok-number">1002</span>:
+			<span class="tok-keyword">this</span>.update();
+			<span class="tok-keyword">break</span>;
+		<span class="tok-keyword">case</span> <span class="tok-number">1003</span>:
+			<span class="tok-keyword">const</span> tmp = utils.InputBox(window.ID, <span class="tok-string">&#39;Enter title formatting or an absolute path to a folder.\n\n%profile% will resolve to your foobar2000 profile folder or the program folder if using portable mode.&#39;</span>, window.ScriptInfo.Name, <span class="tok-keyword">this</span>.properties.tf.value);
+			<span class="tok-keyword">this</span>.properties.tf.value = tmp || <span class="tok-string">&#39;$directory_path(%path%)&#39;</span>;
+			<span class="tok-keyword">this</span>.folder = <span class="tok-string">&#39;&#39;</span>;
+			panel.item_focus_change();
+			<span class="tok-keyword">break</span>;
+		<span class="tok-keyword">case</span> <span class="tok-number">1004</span>:
+			<span class="tok-keyword">this</span>.download();
+			<span class="tok-keyword">break</span>;
+		<span class="tok-keyword">case</span> <span class="tok-number">1005</span>:
+			<span class="tok-keyword">this</span>.properties.auto_download.toggle();
+			<span class="tok-keyword">break</span>;
+		<span class="tok-keyword">case</span> <span class="tok-number">1011</span>:
+		<span class="tok-keyword">case</span> <span class="tok-number">1013</span>:
+		<span class="tok-keyword">case</span> <span class="tok-number">1015</span>:
+		<span class="tok-keyword">case</span> <span class="tok-number">1020</span>:
+		<span class="tok-keyword">case</span> <span class="tok-number">1025</span>:
+		<span class="tok-keyword">case</span> <span class="tok-number">1030</span>:
+			<span class="tok-keyword">this</span>.properties.limit.value = idx - <span class="tok-number">1010</span>;
+			<span class="tok-keyword">break</span>;
+		<span class="tok-keyword">case</span> <span class="tok-number">1050</span>:
+		<span class="tok-keyword">case</span> <span class="tok-number">1051</span>:
+		<span class="tok-keyword">case</span> <span class="tok-number">1052</span>:
+		<span class="tok-keyword">case</span> <span class="tok-number">1053</span>:
+		<span class="tok-keyword">case</span> <span class="tok-number">1054</span>:
+		<span class="tok-keyword">case</span> <span class="tok-number">1055</span>:
+			<span class="tok-keyword">this</span>.properties.mode.value = idx - <span class="tok-number">1050</span>;
+			<span class="tok-keyword">this</span>.size(<span class="tok-literal">true</span>);
+			window.Repaint();
+			<span class="tok-keyword">break</span>;
+		<span class="tok-keyword">case</span> <span class="tok-number">1075</span>:
+		<span class="tok-keyword">case</span> <span class="tok-number">1100</span>:
+		<span class="tok-keyword">case</span> <span class="tok-number">1150</span>:
+		<span class="tok-keyword">case</span> <span class="tok-number">1200</span>:
+		<span class="tok-keyword">case</span> <span class="tok-number">1250</span>:
+		<span class="tok-keyword">case</span> <span class="tok-number">1300</span>:
+			<span class="tok-keyword">this</span>.properties.px.value = idx - <span class="tok-number">1000</span>;
+			<span class="tok-keyword">this</span>.size(<span class="tok-literal">true</span>);
+			window.Repaint();
+			<span class="tok-keyword">break</span>;
+		<span class="tok-keyword">case</span> <span class="tok-number">1400</span>:
+		<span class="tok-keyword">case</span> <span class="tok-number">1405</span>:
+		<span class="tok-keyword">case</span> <span class="tok-number">1410</span>:
+		<span class="tok-keyword">case</span> <span class="tok-number">1420</span>:
+			<span class="tok-keyword">this</span>.properties.cycle.value = idx - <span class="tok-number">1400</span>;
+			<span class="tok-keyword">break</span>;
+		<span class="tok-keyword">case</span> <span class="tok-number">1500</span>:
+		<span class="tok-keyword">case</span> <span class="tok-number">1501</span>:
+			<span class="tok-keyword">this</span>.properties.sort.value = idx - <span class="tok-number">1500</span>;
+			<span class="tok-keyword">if</span> (<span class="tok-keyword">this</span>.images.length &gt; <span class="tok-number">1</span>) {
+				<span class="tok-keyword">this</span>.update();
+			}
+			<span class="tok-keyword">break</span>;
+		<span class="tok-keyword">case</span> <span class="tok-number">1510</span>:
+		<span class="tok-keyword">case</span> <span class="tok-number">1511</span>:
+		<span class="tok-keyword">case</span> <span class="tok-number">1512</span>:
+		<span class="tok-keyword">case</span> <span class="tok-number">1513</span>:
+			<span class="tok-keyword">this</span>.properties.aspect.value = idx - <span class="tok-number">1510</span>;
+			window.Repaint();
+			<span class="tok-keyword">break</span>;
+		<span class="tok-keyword">case</span> <span class="tok-number">1520</span>:
+			<span class="tok-keyword">this</span>.set_default(<span class="tok-keyword">this</span>.files[<span class="tok-keyword">this</span>.image].split(<span class="tok-string">&#39;\\&#39;</span>).pop());
+			<span class="tok-keyword">break</span>;
+		<span class="tok-keyword">case</span> <span class="tok-number">1521</span>:
+			<span class="tok-keyword">this</span>.set_default(<span class="tok-string">&#39;&#39;</span>);
+			<span class="tok-keyword">break</span>;
+		<span class="tok-keyword">case</span> <span class="tok-number">1530</span>:
+			_run(<span class="tok-keyword">this</span>.files[<span class="tok-keyword">this</span>.image]);
+			<span class="tok-keyword">break</span>;
+		<span class="tok-keyword">case</span> <span class="tok-number">1531</span>:
+			_recycleFile(<span class="tok-keyword">this</span>.files[<span class="tok-keyword">this</span>.image]);
+			<span class="tok-keyword">this</span>.update();
+			<span class="tok-keyword">break</span>;
+		<span class="tok-keyword">case</span> <span class="tok-number">1540</span>:
+			<span class="tok-keyword">if</span> (<span class="tok-keyword">this</span>.files.length) {
+				_explorer(<span class="tok-keyword">this</span>.files[<span class="tok-keyword">this</span>.image]);
+			} <span class="tok-keyword">else</span> {
+				_run(<span class="tok-keyword">this</span>.folder);
+			}
+			<span class="tok-keyword">break</span>;
+		}
+	}
+
+	<span class="tok-keyword">this</span>.key_down = (k) =&gt; {
+		<span class="tok-keyword">switch</span> (k) {
+		<span class="tok-keyword">case</span> VK_ESCAPE:
+			<span class="tok-keyword">if</span> (<span class="tok-keyword">this</span>.properties.mode.value == <span class="tok-number">0</span> &amp;&amp; <span class="tok-keyword">this</span>.overlay) { <span class="tok-comment">// grid</span>
+				<span class="tok-keyword">this</span>.enable_overlay(<span class="tok-literal">false</span>);
+			}
+			<span class="tok-keyword">break</span>;
+		<span class="tok-keyword">case</span> VK_LEFT:
+		<span class="tok-keyword">case</span> VK_UP:
+			<span class="tok-keyword">this</span>.wheel(<span class="tok-number">1</span>);
+			<span class="tok-keyword">break</span>
+		<span class="tok-keyword">case</span> VK_RIGHT:
+		<span class="tok-keyword">case</span> VK_DOWN:
+			<span class="tok-keyword">this</span>.wheel(-<span class="tok-number">1</span>);
+			<span class="tok-keyword">break</span>;
+		}
+	}
+
+	<span class="tok-keyword">this</span>.update = () =&gt; {
+		<span class="tok-keyword">this</span>.image = <span class="tok-number">0</span>;
+		<span class="tok-keyword">this</span>.files = _getFiles(<span class="tok-keyword">this</span>.folder, <span class="tok-keyword">this</span>.exts, <span class="tok-keyword">this</span>.properties.sort.value == <span class="tok-number">1</span>);
+		<span class="tok-keyword">if</span> (<span class="tok-keyword">this</span>.properties.source.value == <span class="tok-number">1</span> &amp;&amp; <span class="tok-keyword">this</span>.files.length &gt; <span class="tok-number">1</span>) {
+			<span class="tok-keyword">this</span>.default_file = <span class="tok-keyword">this</span>.folder + utils.ReadINI(<span class="tok-keyword">this</span>.ini_file, <span class="tok-string">&#39;Defaults&#39;</span>, _fbSanitise(<span class="tok-keyword">this</span>.artist));
+			<span class="tok-keyword">const</span> tmp = _.indexOf(<span class="tok-keyword">this</span>.files, <span class="tok-keyword">this</span>.default_file);
+			<span class="tok-keyword">if</span> (tmp &gt; -<span class="tok-number">1</span>) {
+				<span class="tok-keyword">this</span>.files.splice(tmp, <span class="tok-number">1</span>);
+				<span class="tok-keyword">this</span>.files.unshift(<span class="tok-keyword">this</span>.default_file);
+			}
+		}
+		<span class="tok-keyword">this</span>.images = _.map(<span class="tok-keyword">this</span>.files, _img);
+		<span class="tok-keyword">this</span>.size(<span class="tok-literal">true</span>);
+		window.Repaint();
+	}
+
+	<span class="tok-keyword">this</span>.enable_overlay = (b) =&gt; {
+		<span class="tok-keyword">this</span>.overlay = b;
+		window.Repaint();
+	}
+
+	<span class="tok-keyword">this</span>.set_default = (t) =&gt; {
+		utils.WriteINI(<span class="tok-keyword">this</span>.ini_file, <span class="tok-string">&#39;Defaults&#39;</span>, _fbSanitise(<span class="tok-keyword">this</span>.artist), t);
+		<span class="tok-keyword">this</span>.update();
+	}
+
+	<span class="tok-keyword">this</span>.download = <span class="tok-keyword">async</span> () =&gt; {
+		<span class="tok-keyword">const</span> artist = <span class="tok-keyword">this</span>.artist;
+		<span class="tok-keyword">if</span> (!_tagged(artist) || <span class="tok-keyword">this</span>.pending.has(artist)) <span class="tok-keyword">return</span>;
+		<span class="tok-keyword">const</span> limit = <span class="tok-keyword">this</span>.properties.limit.value;
+		<span class="tok-keyword">this</span>.pending.add(artist);
+		<span class="tok-keyword">try</span> {
+			<span class="tok-keyword">const</span> page = <span class="tok-keyword">await</span> lastfmWeb.page(artist, <span class="tok-string">&#39;images&#39;</span>);
+			<span class="tok-keyword">const</span> base = _artistFolder(artist) + _fbSanitise(artist) + <span class="tok-string">&#39;_&#39;</span>;
+			<span class="tok-keyword">const</span> seen = <span class="tok-keyword">new</span> Set();
+			<span class="tok-keyword">let</span> count = <span class="tok-number">0</span>;
+			<span class="tok-keyword">for</span> (<span class="tok-keyword">const</span> img <span class="tok-keyword">of</span> page.querySelectorAll(<span class="tok-string">&#39;.image-list-item-wrapper img&#39;</span>)) {
+				<span class="tok-keyword">if</span> (<span class="tok-keyword">this</span>.artist !== artist || <span class="tok-keyword">this</span>.properties.source.value !== <span class="tok-number">1</span> || count &gt;= limit) <span class="tok-keyword">break</span>;
+				<span class="tok-keyword">const</span> src = img.getAttribute(<span class="tok-string">&#39;data-src&#39;</span>) || img.getAttribute(<span class="tok-string">&#39;data-original&#39;</span>) || img.getAttribute(<span class="tok-string">&#39;src&#39;</span>) || <span class="tok-string">&#39;&#39;</span>;
+				<span class="tok-keyword">const</span> match = src.match(/\/i\/u\/(?:[^/]+\/)?([a-f0-<span class="tok-number">9</span>]{<span class="tok-number">32</span>})(\.(?:jpe?g|png|gif|webp))?(?:[?#].*)?$/i);
+				<span class="tok-keyword">if</span> (!match) <span class="tok-keyword">continue</span>;
+				<span class="tok-keyword">const</span> [, id, ext = <span class="tok-string">&#39;&#39;</span>] = match;
+				<span class="tok-keyword">if</span> (id === <span class="tok-string">&#39;c6f59c1e5e7240a4c0d427abd71f3dbb&#39;</span> || seen.has(id)) <span class="tok-keyword">continue</span>;
+				seen.add(id);
+				<span class="tok-keyword">const</span> path = base + id + (ext || <span class="tok-string">&#39;.jpg&#39;</span>);
+				<span class="tok-keyword">if</span> (utils.IsFile(path) || (ext &amp;&amp; utils.IsFile(path + <span class="tok-string">&#39;.jpg&#39;</span>))) <span class="tok-keyword">continue</span>;
+
+				<span class="tok-keyword">const</span> url = <span class="tok-string">&#39;https://lastfm.freetls.fastly.net/i/u/ar0/&#39;</span> + id + ext;
+				<span class="tok-keyword">try</span> {
+					<span class="tok-keyword">await</span> http.DownloadAsync(url, path, {Headers: <span class="tok-keyword">this</span>.headers}).Result;
+					count++;
+				} <span class="tok-keyword">catch</span> (e) {
+					console.log(N, e.message);
+				}
+			}
+		} <span class="tok-keyword">catch</span> (e) {
+			console.log(N, e.message);
+		} <span class="tok-keyword">finally</span> {
+			<span class="tok-keyword">this</span>.pending.<span class="tok-keyword">delete</span>(artist);
+		}
+	}
+
+	<span class="tok-keyword">this</span>.interval_func = () =&gt; {
+		<span class="tok-keyword">this</span>.time++;
+		<span class="tok-keyword">if</span> (<span class="tok-keyword">this</span>.properties.cycle.value &gt; <span class="tok-number">0</span> &amp;&amp; <span class="tok-keyword">this</span>.images.length &gt; <span class="tok-number">1</span> &amp;&amp; <span class="tok-keyword">this</span>.time % <span class="tok-keyword">this</span>.properties.cycle.value == <span class="tok-number">0</span>) {
+			<span class="tok-keyword">this</span>.image++;
+			<span class="tok-keyword">if</span> (<span class="tok-keyword">this</span>.image == <span class="tok-keyword">this</span>.images.length) {
+				<span class="tok-keyword">this</span>.image = <span class="tok-number">0</span>;
+			}
+			window.Repaint();
+		}
+		<span class="tok-keyword">if</span> (<span class="tok-keyword">this</span>.properties.source.value == <span class="tok-number">1</span> &amp;&amp; <span class="tok-keyword">this</span>.time % <span class="tok-number">3</span> == <span class="tok-number">0</span> &amp;&amp; _getFiles(<span class="tok-keyword">this</span>.folder, <span class="tok-keyword">this</span>.exts).length != <span class="tok-keyword">this</span>.files.length) {
+			<span class="tok-keyword">this</span>.update();
+		}
+	}
+
+	_createFolder(folders.data);
+	_createFolder(folders.artists);
+	<span class="tok-keyword">this</span>.mx = <span class="tok-number">0</span>;
+	<span class="tok-keyword">this</span>.my = <span class="tok-number">0</span>;
+	<span class="tok-keyword">this</span>.files = [];
+	<span class="tok-keyword">this</span>.images = [];
+	<span class="tok-keyword">this</span>.pending = <span class="tok-keyword">new</span> Set();
+	<span class="tok-keyword">this</span>.limits = [<span class="tok-number">1</span>, <span class="tok-number">3</span>, <span class="tok-number">5</span>, <span class="tok-number">10</span>, <span class="tok-number">15</span>, <span class="tok-number">20</span>];
+	<span class="tok-keyword">this</span>.modes = [<span class="tok-string">&#39;grid&#39;</span>, <span class="tok-string">&#39;left&#39;</span>, <span class="tok-string">&#39;right&#39;</span>, <span class="tok-string">&#39;top&#39;</span>, <span class="tok-string">&#39;bottom&#39;</span>, <span class="tok-string">&#39;off&#39;</span>];
+	<span class="tok-keyword">this</span>.pxs = [<span class="tok-number">75</span>, <span class="tok-number">100</span>, <span class="tok-number">150</span>, <span class="tok-number">200</span>, <span class="tok-number">250</span>, <span class="tok-number">300</span>];
+	<span class="tok-keyword">this</span>.ini_file = folders.data + <span class="tok-string">&#39;thumbs.ini&#39;</span>;
+	<span class="tok-keyword">this</span>.exts = <span class="tok-string">&#39;jpg|jpeg|png|gif|webp&#39;</span>;
+	<span class="tok-keyword">this</span>.folder = <span class="tok-string">&#39;&#39;</span>;
+	<span class="tok-keyword">this</span>.default_file = <span class="tok-string">&#39;&#39;</span>;
+	<span class="tok-keyword">this</span>.artist = <span class="tok-string">&#39;&#39;</span>;
+	<span class="tok-keyword">this</span>.img = <span class="tok-literal">null</span>;
+	<span class="tok-keyword">this</span>.nc = <span class="tok-literal">false</span>;
+	<span class="tok-keyword">this</span>.image = <span class="tok-number">0</span>;
+	<span class="tok-keyword">this</span>.image_xywh = [];
+	<span class="tok-keyword">this</span>.index = <span class="tok-number">0</span>;
+	<span class="tok-keyword">this</span>.time = <span class="tok-number">0</span>;
+	<span class="tok-keyword">this</span>.counter = <span class="tok-number">0</span>;
+
+	<span class="tok-keyword">this</span>.properties = {
+		mode : <span class="tok-keyword">new</span> _p(<span class="tok-string">&#39;2K3.THUMBS.MODE&#39;</span>, <span class="tok-number">4</span>), <span class="tok-comment">// 0 grid 1 left 2 right 3 top 4 bottom 5 off</span>
+		source : <span class="tok-keyword">new</span> _p(<span class="tok-string">&#39;2K3.THUMBS.SOURCE&#39;</span>, <span class="tok-number">0</span>), <span class="tok-comment">// 0 custom folder 1 last.fm</span>
+		tf : <span class="tok-keyword">new</span> _p(<span class="tok-string">&#39;2K3.THUMBS.CUSTOM.FOLDER.TF&#39;</span>, <span class="tok-string">&#39;$directory_path(%path%)&#39;</span>),
+		limit : <span class="tok-keyword">new</span> _p(<span class="tok-string">&#39;2K3.THUMBS.DOWNLOAD.LIMIT&#39;</span>, <span class="tok-number">10</span>),
+		px : <span class="tok-keyword">new</span> _p(<span class="tok-string">&#39;2K3.THUMBS.PX&#39;</span>, <span class="tok-number">75</span>),
+		cycle : <span class="tok-keyword">new</span> _p(<span class="tok-string">&#39;2K3.THUMBS.CYCLE&#39;</span>, <span class="tok-number">0</span>),
+		sort : <span class="tok-keyword">new</span> _p(<span class="tok-string">&#39;2K3.THUMBS.SORT&#39;</span>, <span class="tok-number">0</span>), <span class="tok-comment">// 0 a-z 1 newest first</span>
+		aspect : <span class="tok-keyword">new</span> _p(<span class="tok-string">&#39;2K3.THUMBS.ASPECT&#39;</span>, image.crop_top),
+		auto_download : <span class="tok-keyword">new</span> _p(<span class="tok-string">&#39;2K3.THUMBS.AUTO.DOWNLOAD&#39;</span>, <span class="tok-literal">true</span>),
+	};
+
+	<span class="tok-keyword">this</span>.headers = {...lastfmWeb.headers, Accept: <span class="tok-string">&#39;image/*&#39;</span>};
+
+	<span class="tok-keyword">this</span>.close_btn = <span class="tok-keyword">new</span> _sb(chars.close, <span class="tok-number">0</span>, <span class="tok-number">0</span>, _scale(<span class="tok-number">12</span>), _scale(<span class="tok-number">12</span>), () =&gt; { <span class="tok-keyword">return</span> <span class="tok-keyword">this</span>.properties.mode.value == <span class="tok-number">0</span> &amp;&amp; <span class="tok-keyword">this</span>.overlay; }, () =&gt; { <span class="tok-keyword">this</span>.enable_overlay(<span class="tok-literal">false</span>); });
+	window.SetInterval(<span class="tok-keyword">this</span>.interval_func, <span class="tok-number">1000</span>);
+}
+</code></pre><footer class="page-footer"><a href="index.html">JSplitter API</a><a href="#top">Back to top ↑</a></footer></main>
+    <script src="assets/app.js"></script>
+</body>
+</html>

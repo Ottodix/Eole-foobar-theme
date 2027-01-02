@@ -1,0 +1,25 @@
+<svg width="1200" height="306" viewBox="0 0 1200 306" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d">
+<title id="t">Two triangles form a strip</title><desc id="d">The top vertices 0 and 1 have offset −8. The bottom vertices 2 and 3 have offset +8. The diagonal from 1 to 2 is shared.</desc>
+<rect width="1200" height="306" rx="16" fill="#191f2b"/>
+<g font-family="Segoe UI, Arial, sans-serif" font-size="22">
+<path d="M116 155 L584 51 V151 L116 255Z" stroke="#65dcfa" stroke-width="2" stroke-dasharray="none" fill="#254350" stroke-linejoin="round"/>
+<path d="M116 155 L584 51 L116 255 Z" stroke="#65dcfa" stroke-width="2" stroke-dasharray="none" fill="#304a67" stroke-linejoin="round"/>
+<path d="M116 205 L584 101" stroke="#ffc28c" stroke-width="4" stroke-dasharray="none" fill="none" stroke-linejoin="round"/>
+<circle cx="116" cy="155" r="7" fill="#65dcfa"/>
+<text x="90" y="162" font-size="23" fill="#e6eef6" text-anchor="middle" font-weight="600">0</text>
+<circle cx="584" cy="51" r="7" fill="#65dcfa"/>
+<text x="610" y="58" font-size="23" fill="#e6eef6" text-anchor="middle" font-weight="600">1</text>
+<circle cx="116" cy="255" r="7" fill="#65dcfa"/>
+<text x="90" y="262" font-size="23" fill="#e6eef6" text-anchor="middle" font-weight="600">2</text>
+<circle cx="584" cy="151" r="7" fill="#65dcfa"/>
+<text x="610" y="158" font-size="23" fill="#e6eef6" text-anchor="middle" font-weight="600">3</text>
+<text x="88" y="55" font-size="24" fill="#e6eef6" text-anchor="start" font-weight="600">One segment</text>
+<text x="702" y="61" font-size="25" fill="#e6eef6" text-anchor="start" font-weight="600">Vertex order</text>
+<text x="702" y="109" font-size="22" fill="#65dcfa" text-anchor="start" font-weight="400">0 and 1</text>
+<text x="836" y="109" font-size="22" fill="#e6eef6" text-anchor="start" font-weight="400">Top edge (−8 px)</text>
+<text x="702" y="150" font-size="22" fill="#65dcfa" text-anchor="start" font-weight="400">2 and 3</text>
+<text x="836" y="150" font-size="22" fill="#e6eef6" text-anchor="start" font-weight="400">Bottom edge (+8 px)</text>
+<path d="M702 187 H1156" stroke="#40536d" stroke-width="2" stroke-dasharray="none" fill="none" stroke-linejoin="round"/>
+<text x="702" y="230" font-size="22" fill="#b1c3db" text-anchor="start" font-weight="400">The triangles share edge 1–2.</text>
+<text x="702" y="269" font-size="22" fill="#ffc28c" text-anchor="start" font-weight="400">The trace runs through the middle.</text>
+</g></svg>

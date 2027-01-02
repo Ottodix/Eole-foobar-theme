@@ -16,7 +16,6 @@ Array.prototype.srt = function () {
 }
 
 function on_script_unload() {
-	if (allMusicReq) { allMusicReq.abortRequest(); }
 	_tt('');
 	if (_bmp) {
 		_bmp.ReleaseGraphics(_gr);
@@ -734,4 +733,3 @@ let ha_links = [
 
 let _bmp = gdi.CreateImage(1, 1);
 let _gr = _bmp.GetGraphics();
-let allMusicReq;

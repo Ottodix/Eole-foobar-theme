@@ -100,7 +100,7 @@ function SQLiteDatabase() {
 
     /**
      * Prepares exactly one SQL statement for repeated execution.
-     * The returned statement owns its native SQLite handle. It is finalized automatically when the JavaScript object is destroyed, so calling {@link SQLiteStatement#Close Close} is not required for normal use. Call {@link SQLiteStatement#Close Close} only when the native statement should be released immediately.
+     * The returned statement owns its native SQLite handle. It is finalized automatically when the JavaScript object is destroyed, so calling {@link SQLiteStatement#Close SQLiteStatement.Close} is not required for normal use. Call {@link SQLiteStatement#Close SQLiteStatement.Close} only when the native statement should be released immediately.
      *
      * @param {string} sql SQL statement to prepare.
      * @return {SQLiteStatement} Prepared statement.
@@ -125,8 +125,8 @@ function SQLiteDatabase() {
 }
 
 /**
- * Prepared SQLite statement returned by {@link SQLiteDatabase#Prepare Prepare}.<br>
- * A prepared statement is usable immediately after {@link SQLiteDatabase#Prepare Prepare} succeeds. Its native SQLite handle is finalized automatically when the JavaScript object is destroyed, so explicit cleanup is not required for normal use. {@link SQLiteStatement#Close Close} is provided only for releasing the native statement immediately when it is no longer needed.<br>
+ * Prepared SQLite statement returned by {@link SQLiteDatabase#Prepare SQLiteDatabase.Prepare}.<br>
+ * A prepared statement is usable immediately after {@link SQLiteDatabase#Prepare SQLiteDatabase.Prepare} succeeds. Its native SQLite handle is finalized automatically when the JavaScript object is destroyed, so explicit cleanup is not required for normal use. {@link SQLiteStatement#Close Close} is provided only for releasing the native statement immediately when it is no longer needed.<br>
  * {@link SQLiteStatement#Run Run} and {@link SQLiteStatement#Query Query} automatically reset the statement and clear all parameter bindings before returning, including when execution throws, so the same active statement can be reused immediately with a new parameter array.<br>
  * Statement operations report parameter, binding, execution, result-conversion, and closed-handle errors as JavaScript exceptions. {@link SQLiteStatement#Close Close} is idempotent and does not throw.
  *
@@ -176,7 +176,7 @@ function SQLiteStatement() {
 
     /**
      * Indicates whether the prepared statement still owns an active native SQLite handle.<br>
-     * This is <b>true</b> immediately after {@link SQLiteDatabase#Prepare Prepare} succeeds and becomes <b>false</b> after {@link SQLiteStatement#Close Close} is called. Normally there is no need to check this property unless the statement is being closed explicitly.
+     * This is <b>true</b> immediately after {@link SQLiteDatabase#Prepare SQLiteDatabase.Prepare} succeeds and becomes <b>false</b> after {@link SQLiteStatement#Close Close} is called. Normally there is no need to check this property unless the statement is being closed explicitly.
      *
      * @type {boolean}
      * @readonly

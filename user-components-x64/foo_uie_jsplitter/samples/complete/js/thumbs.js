@@ -177,7 +177,7 @@ function _thumbs() {
 		if (this.properties.source.value == 1 && this.properties.auto_download.enabled && this.counter == 2 && this.images.length == 0) {
 			var np = fb.GetNowPlaying();
 			// check selection matches playing item
-			if (panel.metadb.Path == np.Path && panel.metadb.SubSong == np.SubSong) {
+			if (panel.metadb && np && panel.metadb.Path == np.Path && panel.metadb.SubSong == np.SubSong) {
 				this.download();
 			}
 		}
@@ -515,45 +515,40 @@ function _thumbs() {
 		this.update();
 	}
 
-	this.download = () => {
-		if (!_tagged(this.artist))
-			return;
+	this.download = async () => {
+		const artist = this.artist;
+		if (!_tagged(artist) || this.pending.has(artist)) return;
+		const limit = this.properties.limit.value;
+		this.pending.add(artist);
+		try {
+			const page = await lastfmWeb.page(artist, 'images');
+			const base = _artistFolder(artist) + _fbSanitise(artist) + '_';
+			const seen = new Set();
+			let count = 0;
+			for (const img of page.querySelectorAll('.image-list-item-wrapper img')) {
+				if (this.artist !== artist || this.properties.source.value !== 1 || count >= limit) break;
+				const src = img.getAttribute('data-src') || img.getAttribute('data-original') || img.getAttribute('src') || '';
+				const match = src.match(/\/i\/u\/(?:[^/]+\/)?([a-f0-9]{32})(\.(?:jpe?g|png|gif|webp))?(?:[?#].*)?$/i);
+				if (!match) continue;
+				const [, id, ext = ''] = match;
+				if (id === 'c6f59c1e5e7240a4c0d427abd71f3dbb' || seen.has(id)) continue;
+				seen.add(id);
+				const path = base + id + (ext || '.jpg');
+				if (utils.IsFile(path) || (ext && utils.IsFile(path + '.jpg'))) continue;
 
-		var url = 'https://www.last.fm/music/' + encodeURIComponent(this.artist) + '/+images';
-		var task_id = utils.HTTPRequestAsync(0, url, this.headers);
-		this.artists[task_id] = this.artist;
-	}
-
-	this.http_request_done = function (id, success, response_text) {
-		var artist = this.artists[id];
-
-		if (!artist)
-			return; // we didn't request this id
-
-		if (!success) {
-			console.log(N, response_text);
-			return;
+				const url = 'https://lastfm.freetls.fastly.net/i/u/ar0/' + id + ext;
+				try {
+					await http.DownloadAsync(url, path, {Headers: this.headers}).Result;
+					count++;
+				} catch (e) {
+					console.log(N, e.message);
+				}
+			}
+		} catch (e) {
+			console.log(N, e.message);
+		} finally {
+			this.pending.delete(artist);
 		}
-
-		var filename_base = _artistFolder(artist) + _fbSanitise(artist) + '_';
-
-		_(_getElementsByTagName(response_text, 'li'))
-			.filter({ className : 'image-list-item-wrapper' })
-			.map((item) => {
-				var img = _firstElement(item, 'img');
-				var url = img.src.replace('avatar170s/', '');
-				return {
-					url : url,
-					filename : filename_base + url.substring(url.lastIndexOf('/') + 1) + '.jpg',
-				};
-			})
-			.filter((item) => {
-				return !utils.IsFile(item.filename);
-			})
-			.take(this.properties.limit.value)
-			.forEach((item) => {
-				utils.DownloadFileAsync(item.url, item.filename, true);
-			});
 	}
 
 	this.interval_func = () => {
@@ -576,12 +571,12 @@ function _thumbs() {
 	this.my = 0;
 	this.files = [];
 	this.images = [];
-	this.artists = {};
+	this.pending = new Set();
 	this.limits = [1, 3, 5, 10, 15, 20];
 	this.modes = ['grid', 'left', 'right', 'top', 'bottom', 'off'];
 	this.pxs = [75, 100, 150, 200, 250, 300];
 	this.ini_file = folders.data + 'thumbs.ini';
-	this.exts = 'jpg|jpeg|png|gif';
+	this.exts = 'jpg|jpeg|png|gif|webp';
 	this.folder = '';
 	this.default_file = '';
 	this.artist = '';
@@ -605,10 +600,7 @@ function _thumbs() {
 		auto_download : new _p('2K3.THUMBS.AUTO.DOWNLOAD', true),
 	};
 
-	this.headers = JSON.stringify({
-		'User-Agent' : 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:123.0) Gecko/20100101 Firefox/123.0',
-		'Referer' : 'https://www.last.fm',
-	});
+	this.headers = {...lastfmWeb.headers, Accept: 'image/*'};
 
 	this.close_btn = new _sb(chars.close, 0, 0, _scale(12), _scale(12), () => { return this.properties.mode.value == 0 && this.overlay; }, () => { this.enable_overlay(false); });
 	window.SetInterval(this.interval_func, 1000);

@@ -1,0 +1,1640 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>D2DBitmap — JSplitter API</title>
+    <script>try { var mode = localStorage.getItem('jsplitter-docgen-theme'); if (mode === 'dark' || mode === 'light') document.documentElement.dataset.theme = mode; } catch (_) {}</script>
+    <link rel="stylesheet" href="assets/style.css">
+    <script defer src="assets/search-data.js"></script>
+    <script src="assets/sidebar.js"></script>
+    <noscript><style>.search-box { display: none; }</style></noscript>
+</head>
+<body id="top">
+    <aside class="sidebar">
+        <div class="brand-row">
+            <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#08776f"/><path d="M7 14v4m4.5-9v14M16 6v20m4.5-15v10M25 14v4" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>JSplitter <span>API</span></a>
+            <button class="theme" type="button" hidden aria-label="Change color theme"></button>
+            <button class="menu-toggle" type="button" hidden aria-label="Navigation" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h16M2 10h16M2 16h16"/></svg></button>
+        </div>
+        <div class="search-box">
+            <svg class="search-icon" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5"/></svg>
+            <input id="doc-search" type="search" placeholder="Search API" aria-label="Search API" aria-controls="search-results" autocomplete="off" spellcheck="false"><kbd hidden>/</kbd>
+            <div id="search-results" class="search-results" hidden></div>
+        </div>
+        <nav class="nav-groups" aria-label="API navigation">
+            <div class="nav-page-tree" data-nav-root="__globals__">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Globals members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="globals.html">Globals</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div>
+            <div class="nav-group"><div class="nav-title">Namespaces</div><div class="nav-page-tree" data-nav-root="console">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle console members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="console.html">console</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="d2d">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle d2d members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="d2d.html">d2d</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="fb">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle fb members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="fb.html">fb</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="gdi">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle gdi members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="gdi.html">gdi</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="http">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle http members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="http.html">http</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="performance">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle performance members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="performance.html">performance</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="plman">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle plman members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="plman.html">plman</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="utils">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle utils members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="utils.html">utils</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="vis">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle vis members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="vis.html">vis</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="window">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle window members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="window.html">window</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="zip">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle zip members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="zip.html">zip</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div></div><div class="nav-group"><div class="nav-title">Classes</div><div class="nav-page-tree" data-nav-root="ActiveXObject">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ActiveXObject members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ActiveXObject.html">ActiveXObject</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BinaryReader">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle BinaryReader members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="BinaryReader.html">BinaryReader</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BinaryWriter">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle BinaryWriter members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="BinaryWriter.html">BinaryWriter</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BroadcastChannel">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle BroadcastChannel members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="BroadcastChannel.html">BroadcastChannel</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ButtonObject">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ButtonObject members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ButtonObject.html">ButtonObject</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ContextMenuManager">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ContextMenuManager members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ContextMenuManager.html">ContextMenuManager</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DBitmap">
+        <div class="nav-page-row active">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DBitmap members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link active" href="D2DBitmap.html">D2DBitmap</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DBrush">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DBrush members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DBrush.html">D2DBrush</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DCompileInfo">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DCompileInfo members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DCompileInfo.html">D2DCompileInfo</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DEffect">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DEffect members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DEffect.html">D2DEffect</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DFont">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DFont members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DFont.html">D2DFont</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DGraphics">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DGraphics members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DGraphics.html">D2DGraphics</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DStrokeStyle">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DStrokeStyle members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DStrokeStyle.html">D2DStrokeStyle</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DTextLayout">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle D2DTextLayout members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="D2DTextLayout.html">D2DTextLayout</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="DriveInfo">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle DriveInfo members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="DriveInfo.html">DriveInfo</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="DropTargetAction">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle DropTargetAction members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="DropTargetAction.html">DropTargetAction</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Enumerator">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Enumerator members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="Enumerator.html">Enumerator</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ErrorEvent">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ErrorEvent members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ErrorEvent.html">ErrorEvent</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Event">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Event members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="Event.html">Event</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="EventTarget">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle EventTarget members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="EventTarget.html">EventTarget</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbAudioChunk">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbAudioChunk members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbAudioChunk.html">FbAudioChunk</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbFileInfo">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbFileInfo members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbFileInfo.html">FbFileInfo</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbMetadbHandle">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbMetadbHandle members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbMetadbHandle.html">FbMetadbHandle</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbMetadbHandleList">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbMetadbHandleList members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbMetadbHandleList.html">FbMetadbHandleList</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlaybackQueueItem">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbPlaybackQueueItem members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbPlaybackQueueItem.html">FbPlaybackQueueItem</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlayingItemLocation">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbPlayingItemLocation members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbPlayingItemLocation.html">FbPlayingItemLocation</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlaylistRecycler">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbPlaylistRecycler members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbPlaylistRecycler.html">FbPlaylistRecycler</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbProfiler">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbProfiler members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbProfiler.html">FbProfiler</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbTitleFormat">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbTitleFormat members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbTitleFormat.html">FbTitleFormat</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbTooltip">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbTooltip members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbTooltip.html">FbTooltip</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbUiSelectionHolder">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbUiSelectionHolder members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbUiSelectionHolder.html">FbUiSelectionHolder</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbWindow">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle FbWindow members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="FbWindow.html">FbWindow</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiBitmap">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiBitmap members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiBitmap.html">GdiBitmap</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiBrush">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiBrush members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiBrush.html">GdiBrush</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiFont">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiFont members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiFont.html">GdiFont</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiGraphics">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiGraphics members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiGraphics.html">GdiGraphics</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiRawBitmap">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle GdiRawBitmap members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="GdiRawBitmap.html">GdiRawBitmap</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HtmlDocument">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle HtmlDocument members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="HtmlDocument.html">HtmlDocument</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HtmlNode">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle HtmlNode members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="HtmlNode.html">HtmlNode</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HttpTask">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle HttpTask members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="HttpTask.html">HttpTask</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MainMenuManager">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle MainMenuManager members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="MainMenuManager.html">MainMenuManager</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MenuObject">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle MenuObject members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="MenuObject.html">MenuObject</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MessageEvent">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle MessageEvent members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="MessageEvent.html">MessageEvent</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PanelObject">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle PanelObject members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="PanelObject.html">PanelObject</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PerformanceObserver">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle PerformanceObserver members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="PerformanceObserver.html">PerformanceObserver</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PerformanceObserverEntryList">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle PerformanceObserverEntryList members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="PerformanceObserverEntryList.html">PerformanceObserverEntryList</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PromiseRejectionEvent">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle PromiseRejectionEvent members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="PromiseRejectionEvent.html">PromiseRejectionEvent</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="RunResult">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle RunResult members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="RunResult.html">RunResult</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ScriptDialog">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ScriptDialog members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ScriptDialog.html">ScriptDialog</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="SQLiteDatabase">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle SQLiteDatabase members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="SQLiteDatabase.html">SQLiteDatabase</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="SQLiteStatement">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle SQLiteStatement members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="SQLiteStatement.html">SQLiteStatement</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="TextReader">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle TextReader members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="TextReader.html">TextReader</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="TextWriter">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle TextWriter members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="TextWriter.html">TextWriter</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ThemeManager">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ThemeManager members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ThemeManager.html">ThemeManager</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Visualization">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Visualization members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="Visualization.html">Visualization</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Worker">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Worker members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="Worker.html">Worker</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="WorkerGlobalScope">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle WorkerGlobalScope members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="WorkerGlobalScope.html">WorkerGlobalScope</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ZipArchive">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ZipArchive members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ZipArchive.html">ZipArchive</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ZipTask">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle ZipTask members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="ZipTask.html">ZipTask</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div></div><div class="nav-group"><div class="nav-title">Modules</div><div class="nav-page-tree" data-nav-root="module:Callbacks">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Callbacks members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Callbacks.html">Callbacks</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Codepages">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Codepages members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Codepages.html">Codepages</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Effects">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Effects members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Effects.html">Effects</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><a class="nav-link" href="module-ESModules.html">ESModules</a><div class="nav-page-tree" data-nav-root="module:Flags">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Flags members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Flags.html">Flags</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Helpers">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Helpers members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Helpers.html">Helpers</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Matrix">
+        <div class="nav-page-row">
+            <button class="nav-page-toggle" type="button" aria-label="Toggle Matrix members" aria-expanded="false" hidden></button>
+            <a class="nav-link nav-page-link" href="module-Matrix.html">Matrix</a>
+        </div>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><a class="nav-link" href="module-TitleFormatting.html">TitleFormatting</a><a class="nav-link" href="module-Visualizations.html">Visualizations</a><a class="nav-link" href="module-WebAssembly.html">WebAssembly</a></div>
+            <div class="nav-group"><div class="nav-title">Tools</div><a class="nav-link " href="audit.html">Documentation audit</a></div>
+        </nav></aside>
+    <main class="content">
+        <div class="page-top"><a href="index.html">Documentation</a><span>/</span><b>D2DBitmap</b></div>
+        
+    <article class="api-item" id="D2DBitmap" data-kind="class" data-name="d2dbitmap">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-class">class</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability cloneable" title="Instances can be sent through postMessage() using structured clone.">CLONEABLE</span><span class="flag capability transferable" title="Instances can transfer ownership through the postMessage() transfer list.">TRANSFERABLE</span></div>
+                <h2><a class="anchor" href="#D2DBitmap">D2DBitmap</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/d2d.js:1</div>
+        </header>
+        <pre class="signature"><code>D2DBitmap(arg)</code></pre>
+        
+        <div class="description"><p>Represents a bitmap image. Bitmap operations report native failures as JavaScript <a href="globals.html#Error">Error</a> exceptions. Accessing a bitmap after its ownership has been transferred to a <a href="Worker.html#Worker">Worker</a> also throws <a href="globals.html#Error">Error</a>. Some methods report failure through their return values. For example, <a href="D2DBitmap.html#GetPixelData">GetPixelData</a> can return <b>null</b> and <a href="D2DBitmap.html#SaveAs">SaveAs</a> can return <b>false</b>.</p>
+<p>Chainable methods modify the current bitmap and return the same object. Start with a copy-producing method to keep the original image intact. Finish drawing with <a href="D2DBitmap.html#ReleaseGraphics">ReleaseGraphics</a> before processing the bitmap.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>arg</code></td><td><code><a class="type-link" href="D2DBitmap.html#D2DBitmap">D2DBitmap</a></code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the source bitmap is invalid or detached, or the copy cannot be created.</p></div>
+        </section>
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code><span class="tok-keyword">const</span> cover = d2d.Image(<span class="tok-string">&#39;D:\\Images\\cover.png&#39;</span>);
+<span class="tok-keyword">if</span> (cover) {
+    <span class="tok-keyword">const</span> preview = cover.Resize(<span class="tok-number">320</span>, <span class="tok-number">320</span>).StackBlur(<span class="tok-number">6</span>).ApplyAlphaIndirect(<span class="tok-number">180</span>);
+    console.log(preview === cover); <span class="tok-comment">// false</span>
+    console.log(preview.InvertColoursIndirect() === preview); <span class="tok-comment">// true</span>
+}</code></pre>
+        </section>
+        
+        
+    </article>
+        
+    <article class="api-item" id="Height" data-kind="property" data-name="height">
+        <header class="api-item-header" id="group-properties">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag">readonly</span></div>
+                <h2><a class="anchor" href="#Height">Height</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/d2d.js:25</div>
+        </header>
+        <pre class="signature"><code>Height: number</code></pre>
+        
+        <div class="description"></div>
+        
+        
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the bitmap is detached.</p></div>
+        </section>
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="SourceFormat" data-kind="property" data-name="sourceformat">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag">readonly</span></div>
+                <h2><a class="anchor" href="#SourceFormat">SourceFormat</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/d2d.js:41</div>
+        </header>
+        <pre class="signature"><code>SourceFormat: ?string</code></pre>
+        
+        <div class="description"><p>Original encoded image format, as an uppercase string (e.g. "JPEG", "PNG", "WEBP" or "SVG"). The format is determined by the decoder, not by the file extension. This also applies to embedded album artwork. Returns null for bitmaps created from scratch or raw pixel data, or when the original format is unknown. The original format is preserved by operations such as <a href="D2DBitmap.html#Clone">Clone</a>, <a href="D2DBitmap.html#Resize">Resize</a> and <a href="D2DBitmap.html#ApplyAlpha">ApplyAlpha</a>, as well as <a href="Worker.html#Worker">Worker</a> cloning and transfer. Saving the bitmap does not change this property.</p>
+<p>Recognized formats: BMP, JPEG, PNG, GIF, TIFF, ICO, WEBP, SVG, WMF, EMF, WMP, DDS, HEIF, DNG, RAW and JXL. Actual format support depends on the backend and available image decoders.</p></div>
+        
+        
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the bitmap is detached.</p></div>
+        </section>
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code><span class="tok-keyword">const</span> img = d2d.Image(<span class="tok-string">&#39;D:\\Images\\cover.png&#39;</span>);
+<span class="tok-keyword">if</span> (img) console.log(img.SourceFormat); <span class="tok-comment">// &quot;PNG&quot;</span>
+console.log(d2d.CreateImage(<span class="tok-number">100</span>, <span class="tok-number">100</span>).SourceFormat); <span class="tok-comment">// null</span></code></pre>
+        </section>
+        
+        
+    </article>
+
+    <article class="api-item" id="Width" data-kind="property" data-name="width">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag">readonly</span></div>
+                <h2><a class="anchor" href="#Width">Width</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/d2d.js:33</div>
+        </header>
+        <pre class="signature"><code>Width: number</code></pre>
+        
+        <div class="description"></div>
+        
+        
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the bitmap is detached.</p></div>
+        </section>
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="ApplyAlpha" data-kind="method" data-name="applyalpha">
+        <header class="api-item-header" id="group-methods">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#ApplyAlpha">ApplyAlpha</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/d2d.js:62</div>
+        </header>
+        <pre class="signature"><code>ApplyAlpha(alpha)</code></pre>
+        
+        <div class="description"><p>Scales the opacity of a copy.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>alpha</code></td><td><code>number</code></td><td><p>Opacity multiplier from 0 (transparent) to 255 (unchanged).</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="D2DBitmap.html#D2DBitmap">D2DBitmap</a></code> — <p>A new bitmap. The original stays unchanged.</p></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the bitmap cannot be created or the alpha operation fails.</p></div>
+        </section>
+        
+        
+        
+        <section class="member-section">
+            <h3>See also</h3>
+            <ul class="see-also-list"><li><p><a href="D2DBitmap.html#ApplyAlphaIndirect">ApplyAlphaIndirect</a></p></li></ul>
+        </section>
+        
+    </article>
+
+    <article class="api-item" id="ApplyAlphaIndirect" data-kind="method" data-name="applyalphaindirect">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability chainable" title="Returns the same instance for method chaining.">CHAINABLE</span></div>
+                <h2><a class="anchor" href="#ApplyAlphaIndirect">ApplyAlphaIndirect</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/d2d.js:72</div>
+        </header>
+        <pre class="signature"><code>ApplyAlphaIndirect(alpha)</code></pre>
+        
+        <div class="description"><p>Scales the opacity of this bitmap.</p>
+<p>If you used <a href="D2DBitmap.html#GetGraphics">GetGraphics</a>, call <a href="D2DBitmap.html#ReleaseGraphics">ReleaseGraphics</a> before changing the opacity.</p>
+<p>This method replaces the underlying Direct2D bitmap. Existing effect inputs still use the previous bitmap. Call <a href="D2DEffect.html#SetInput">D2DEffect.SetInput</a> again after the last change to update each affected input.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>alpha</code></td><td><code>number</code></td><td><p>Opacity multiplier from 0 (transparent) to 255 (unchanged).</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="D2DBitmap.html#D2DBitmap">D2DBitmap</a></code> — <p>The same instance for method chaining.</p></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the bitmap is detached or the alpha operation fails.</p></div>
+        </section>
+        
+        
+        
+        <section class="member-section">
+            <h3>See also</h3>
+            <ul class="see-also-list"><li><p><a href="D2DBitmap.html#ApplyAlpha">ApplyAlpha</a></p></li></ul>
+        </section>
+        
+    </article>
+
+    <article class="api-item" id="ApplyMask" data-kind="method" data-name="applymask">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability chainable" title="Returns the same instance for method chaining.">CHAINABLE</span></div>
+                <h2><a class="anchor" href="#ApplyMask">ApplyMask</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/d2d.js:88</div>
+        </header>
+        <pre class="signature"><code>ApplyMask(mask)</code></pre>
+        
+        <div class="description"><p>Applies a mask to this bitmap.</p>
+<p>Call <a href="D2DBitmap.html#ReleaseGraphics">ReleaseGraphics</a> on each bitmap you drew on, including the mask, before applying it.</p>
+<p>This method replaces the underlying Direct2D bitmap. Existing effect inputs still use the previous bitmap. Call <a href="D2DEffect.html#SetInput">D2DEffect.SetInput</a> again after the last change to update each affected input.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>mask</code></td><td><code><a class="type-link" href="D2DBitmap.html#D2DBitmap">D2DBitmap</a></code></td><td><p>A mask with matching dimensions and pixel format.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="D2DBitmap.html#D2DBitmap">D2DBitmap</a></code> — <p>The same instance for method chaining.</p></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If either bitmap is detached, the mask is invalid or the operation fails.</p></div>
+        </section>
+        
+        
+        
+        <section class="member-section">
+            <h3>See also</h3>
+            <ul class="see-also-list"><li><p><a href="D2DBitmap.html#ApplyMaskNew">ApplyMaskNew</a></p></li></ul>
+        </section>
+        
+        <section class="member-section">
+            <h3>Example source</h3>
+            <div class="source-links"><a class="source-link" href="source-samples-basic-ApplyMask.js.html"><span>samples/basic/ApplyMask.js</span><small>open source</small></a></div>
+        </section>
+    </article>
+
+    <article class="api-item" id="ApplyMaskNew" data-kind="method" data-name="applymasknew">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#ApplyMaskNew">ApplyMaskNew</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/d2d.js:105</div>
+        </header>
+        <pre class="signature"><code>ApplyMaskNew(mask)</code></pre>
+        
+        <div class="description"><p>Applies a mask to a copy.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>mask</code></td><td><code><a class="type-link" href="D2DBitmap.html#D2DBitmap">D2DBitmap</a></code></td><td><p>A mask with matching dimensions and pixel format.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="D2DBitmap.html#D2DBitmap">D2DBitmap</a></code> — <p>A new bitmap. The original stays unchanged.</p></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If either bitmap is detached, the mask is invalid or the operation fails.</p></div>
+        </section>
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code><span class="tok-keyword">const</span> masked = cover.ApplyMaskNew(mask).StackBlur(<span class="tok-number">4</span>);</code></pre>
+        </section>
+        
+        <section class="member-section">
+            <h3>See also</h3>
+            <ul class="see-also-list"><li><p><a href="D2DBitmap.html#ApplyMask">ApplyMask</a></p></li></ul>
+        </section>
+        
+    </article>
+
+    <article class="api-item" id="Clone" data-kind="method" data-name="clone">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#Clone">Clone</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/d2d.js:117</div>
+        </header>
+        <pre class="signature"><code>Clone(x, y, w, h)</code></pre>
+        
+        <div class="description"><p>Create partial copy of image represented by <a href="D2DBitmap.html#D2DBitmap">D2DBitmap</a> object</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>x</code></td><td><code>number</code></td><td></td></tr><tr><td><code>y</code></td><td><code>number</code></td><td></td></tr><tr><td><code>w</code></td><td><code>number</code></td><td></td></tr><tr><td><code>h</code></td><td><code>number</code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="D2DBitmap.html#D2DBitmap">D2DBitmap</a></code></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the requested region cannot be copied.</p></div>
+        </section>
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="CreateRawBitmap" data-kind="method" data-name="createrawbitmap">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#CreateRawBitmap">CreateRawBitmap</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/d2d.js:130</div>
+        </header>
+        <pre class="signature"><code>CreateRawBitmap()</code></pre>
+        
+        <div class="description"><p>Create clone bitmap from <a href="D2DBitmap.html#D2DBitmap">D2DBitmap</a> object</p></div>
+        
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="D2DBitmap.html#D2DBitmap">D2DBitmap</a></code></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the raw bitmap cannot be created.</p></div>
+        </section>
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="CreateShapeMask" data-kind="method" data-name="createshapemask">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#CreateShapeMask">CreateShapeMask</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/d2d.js:139</div>
+        </header>
+        <pre class="signature"><code>CreateShapeMask(colour)</code></pre>
+        
+        <div class="description"><p>Creates a new bitmap containing a solid-colour silhouette of the current image. The source RGB channels are ignored; the alpha channel defines the shape, including antialiased edges. The resulting alpha is the source alpha multiplied by the alpha of the specified colour. With an opaque colour, the original transparency is preserved. Fully transparent pixels remain transparent. This is not a binary or luminance mask. The current bitmap is not modified. The new bitmap retains the original dimensions, DPI and <a href="D2DBitmap.html#SourceFormat">SourceFormat</a> metadata. The operation uses a native opacity mask without reading pixels back from the GPU. Premultiplied colour and alpha values may be subject to GPU rounding. Cache the result rather than creating a new bitmap on every <a href="module-Callbacks.html#on_paint">on_paint</a> call.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>colour = 0xFF000000</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>ARGB colour (0xAARRGGBB). Defaults to opaque black.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="D2DBitmap.html#D2DBitmap">D2DBitmap</a></code> — <p>A new bitmap containing the silhouette.</p></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the mask cannot be created.</p></div>
+        </section>
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code><span class="tok-keyword">const</span> mask = img.CreateShapeMask();
+<span class="tok-keyword">const</span> icon = img.CreateShapeMask(<span class="tok-number">0xFF4285F4</span>);
+<span class="tok-keyword">const</span> shadow = img.CreateShapeMask(<span class="tok-number">0x80000000</span>);
+shadow.StackBlur(<span class="tok-number">10</span>);</code></pre>
+        </section>
+        
+        <section class="member-section">
+            <h3>See also</h3>
+            <ul class="see-also-list"><li><p><a href="D2DBitmap.html#ApplyMask">ApplyMask</a></p></li></ul>
+        </section>
+        
+        <section class="member-section">
+            <h3>Example source</h3>
+            <div class="source-links"><a class="source-link" href="source-samples-basic-CreateShapeMask.js.html"><span>samples/basic/CreateShapeMask.js</span><small>open source</small></a></div>
+        </section>
+    </article>
+
+    <article class="api-item" id="GetColourScheme" data-kind="method" data-name="getcolourscheme">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#GetColourScheme">GetColourScheme</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/d2d.js:164</div>
+        </header>
+        <pre class="signature"><code>GetColourScheme(max_count)</code></pre>
+        
+        <div class="description"><p>Returns up to <b>max_count</b> representative colours found in the image.<br> This is a legacy colour extraction method. For colour frequency information and more advanced clustering, use <a href="D2DBitmap.html#GetColourSchemeJSON">GetColourSchemeJSON</a> or <a href="D2DBitmap.html#GetColourSchemeJSONV2">GetColourSchemeJSONV2</a>.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>max_count</code></td><td><code>number</code></td><td><p>maximum number of colours to return</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>Array&lt;number&gt;</code> — <p>May be empty if no colours can be extracted.</p></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the bitmap is detached or an exception is raised while extracting colours.</p></div>
+        </section>
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="GetColourSchemeJSON" data-kind="method" data-name="getcolourschemejson">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#GetColourSchemeJSON">GetColourSchemeJSON</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/d2d.js:177</div>
+        </header>
+        <pre class="signature"><code>GetColourSchemeJSON(max_count)</code></pre>
+        
+        <div class="description"><p>Extracts representative colours from the image using K-means clustering in the RGB colour space.<br> Returns a JSON string. Use <b>JSON.parse</b> to obtain the array.<br> Each entry's <b>freq</b> is the fraction of sampled pixels assigned to that colour cluster.<br> Large images are sampled at regular intervals. If only the most frequent clusters are returned, their frequencies may add up to less than 1.<br> Uses a different method for calculating colours than <a href="D2DBitmap.html#GetColourScheme">GetColourScheme</a>.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>max_count</code></td><td><code>number</code></td><td><p>maximum number of colours to return</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>string</code> — <p>JSON array string. May be "[]" if no colours can be extracted.</p></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the bitmap is detached or an exception is raised while extracting colours.</p></div>
+        </section>
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code><span class="tok-comment">// See docs\Helpers.js for &quot;toRGB&quot; function.</span>
+img = ... <span class="tok-comment">// use utils.GetAlbumArtV2 / gdi.Image / etc</span>
+colours = JSON.parse(img.GetColourSchemeJSON(<span class="tok-number">5</span>));
+console.log(colours[<span class="tok-number">0</span>].col); <span class="tok-comment">// 4290772992</span>
+console.log(colours[<span class="tok-number">0</span>].freq); <span class="tok-comment">// 0.34</span>
+console.log(toRGB(colours[<span class="tok-number">0</span>].col)); <span class="tok-comment">// [192, 0, 0]</span></code></pre>
+        </section>
+        
+        
+    </article>
+
+    <article class="api-item" id="GetColourSchemeJSONV2" data-kind="method" data-name="getcolourschemejsonv2">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#GetColourSchemeJSONV2">GetColourSchemeJSONV2</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/d2d.js:200</div>
+        </header>
+        <pre class="signature"><code>GetColourSchemeJSONV2(max_count, min_chroma)</code></pre>
+        
+        <div class="description"><p>Extracts representative colours from the image using K-means++ clustering in the Oklab colour space.<br> Returns a JSON string. Use <b>JSON.parse</b> to obtain the array.<br> Each entry contains a colour and its relative frequency in the clustered image.<br> K-means++ initialization improves the distribution of the initial cluster centres, while Oklab provides a perceptually more uniform distance metric than RGB.<br> The optional <b>min_chroma</b> parameter limits the initial cluster centre selection to pixels with at least the specified Oklab chroma. It does not filter pixels or colours from the clustering result.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>max_count</code></td><td><code>number</code></td><td><p>maximum number of colours to return</p></td></tr><tr><td><code>min_chroma = 0.0</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>minimum Oklab chroma for pixels used as initial cluster centres</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>string</code> — <p>JSON array string. May be "[]" if no colours can be extracted.</p></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the bitmap is detached or an exception is raised while extracting colours.</p></div>
+        </section>
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code><span class="tok-comment">// See docs\Helpers.js for &quot;toRGB&quot; function.</span>
+img = ... <span class="tok-comment">// use utils.GetAlbumArtV2 / gdi.Image / etc</span>
+colours = JSON.parse(img.GetColourSchemeJSONV2(<span class="tok-number">10</span>, <span class="tok-number">0.02</span>));
+console.log(colours[<span class="tok-number">0</span>].col); <span class="tok-comment">// 4290772992</span>
+console.log(colours[<span class="tok-number">0</span>].freq); <span class="tok-comment">// 0.34</span>
+console.log(toRGB(colours[<span class="tok-number">0</span>].col)); <span class="tok-comment">// [192, 0, 0]</span></code></pre>
+        </section>
+        
+        
+    </article>
+
+    <article class="api-item" id="GetGraphics" data-kind="method" data-name="getgraphics">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#GetGraphics">GetGraphics</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/d2d.js:266</div>
+        </header>
+        <pre class="signature"><code>GetGraphics()</code></pre>
+        
+        <div class="description"><p>Starts a drawing session on this bitmap. Call <a href="D2DBitmap.html#ReleaseGraphics">ReleaseGraphics</a> in a <b>finally</b> block to end it. Wait until the session ends before calling other methods on this bitmap. Direct2D finishes drawing when you release the graphics object.</p>
+<p>If the bitmap was created without render target support, this method replaces it with a drawable copy. Existing effect inputs still refer to the original. To show your changes, call <a href="D2DEffect.html#SetInput">D2DEffect.SetInput</a> again after <a href="D2DBitmap.html#ReleaseGraphics">ReleaseGraphics</a>.</p></div>
+        
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="D2DGraphics.html#D2DGraphics">D2DGraphics</a></code></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If a graphics object cannot be created.</p></div>
+        </section>
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code><span class="tok-keyword">const</span> img = d2d.CreateImage(<span class="tok-number">100</span>, <span class="tok-number">100</span>);
+<span class="tok-keyword">const</span> gr = img.GetGraphics();
+<span class="tok-keyword">try</span> {
+    gr.FillSolidRect(<span class="tok-number">10</span>, <span class="tok-number">10</span>, <span class="tok-number">80</span>, <span class="tok-number">80</span>, <span class="tok-number">0xffff0000</span>);
+} <span class="tok-keyword">finally</span> {
+    img.ReleaseGraphics(gr);
+}
+img.ResizeIndirect(<span class="tok-number">50</span>, <span class="tok-number">50</span>).StackBlur(<span class="tok-number">5</span>);</code></pre>
+        </section>
+        
+        
+    </article>
+
+    <article class="api-item" id="GetPixelData" data-kind="method" data-name="getpixeldata">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#GetPixelData">GetPixelData</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/d2d.js:289</div>
+        </header>
+        <pre class="signature"><code>GetPixelData(format)</code></pre>
+        
+        <div class="description"><p>Extract raw pixels from bitmap as a byte array in specified pixel format</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>format = &quot;bgra32&quot;</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td><p>Pixel format string (default: "bgra32") Supported formats:<br> "bgra32"  32bpp BGRA<br> "rgba32"  32bpp RGBA<br> "bgr24"   24bpp BGR<br> "rgb24"   24bpp RGB<br></p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>?Uint8Array</code> — <p>null if the requested format is unsupported or pixel extraction fails.</p></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the bitmap is detached or a JavaScript exception occurs while preparing the result.</p></div>
+        </section>
+        
+        
+        
+        
+        <section class="member-section">
+            <h3>Example source</h3>
+            <div class="source-links"><a class="source-link" href="source-samples-basic-CreateImageFromPixelData.js.html"><span>samples/basic/CreateImageFromPixelData.js</span><small>open source</small></a></div>
+        </section>
+    </article>
+
+    <article class="api-item" id="GetThemeColourSchemeJSON" data-kind="method" data-name="getthemecolourschemejson">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#GetThemeColourSchemeJSON">GetThemeColourSchemeJSON</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/d2d.js:225</div>
+        </header>
+        <pre class="signature"><code>GetThemeColourSchemeJSON(paletteSize)</code></pre>
+        
+        <div class="description"><p>Builds an image-derived UI colour scheme for styling interface surfaces, text and interaction states from the bitmap.<br> <br> The image is analysed in <b>OKLab</b> using the same weighted <b>K-means++</b> palette extraction as <a href="D2DBitmap.html#GetColourSchemeJSONV2">GetColourSchemeJSONV2</a>.<br> The palette stage uses <b>paletteSize</b> centroids after which colours are assigned to five semantic UI roles:<br> <b>Background</b>, <b>Text</b>, <b>Playing background</b>, <b>Focus frame</b> and <b>Selection background</b>.<br> <br> The returned colours are unsigned 32-bit <b>ARGB</b> values.<br> <b>Background</b> and <b>Text</b> are opaque.<br> State colours may contain alpha and are intended to be composited over <b>Background</b>.<br> <b>playingBackgroundColor</b> contains the Playing accent RGB together with the recommended alpha for a background highlight.<br> The same RGB channels can also be used at full opacity for a solid Playing indicator.<br> <br> The algorithm favours a representative image colour family for <b>Background</b>, prefers light body text unless the selected surface requires dark text, and uses independent image colour families for interaction/state accents when suitable candidates are available.<br> <br> Returns an empty object <b>{}</b> if a colour scheme cannot be generated.<br></p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>paletteSize = 15</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p><b>Palette size.</b> Number of <b>K-means++</b> colour centroids used as the input palette.<br></p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>string</code> — <p><b>JSON object string.</b> Contains <b>backgroundColor</b>, <b>textColor</b>, <b>playingBackgroundColor</b>, <b>focusFrameColor</b> and <b>selectionBackgroundColor</b>.<br></p></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the bitmap is detached or an exception is raised while generating the colour scheme.</p></div>
+        </section>
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code><span class="tok-keyword">const</span> colours = JSON.parse(image.GetThemeColourSchemeJSON());
+
+<span class="tok-keyword">if</span> (Object.keys(colours).length) {
+    <span class="tok-keyword">const</span> playingIndicatorColor =
+        <span class="tok-number">0xFF000000</span> | (colours.playingBackgroundColor &amp; <span class="tok-number">0x00FFFFFF</span>);
+
+    console.log(colours.backgroundColor);
+    console.log(colours.textColor);
+    console.log(colours.playingBackgroundColor);
+    console.log(playingIndicatorColor);
+    console.log(colours.focusFrameColor);
+    console.log(colours.selectionBackgroundColor);
+}</code></pre>
+        </section>
+        
+        
+        <section class="member-section">
+            <h3>Example source</h3>
+            <div class="source-links"><a class="source-link" href="source-samples-complete-theme-colour-scheme.js.html"><span>samples/complete/theme colour scheme.js</span><small>open source</small></a></div>
+        </section>
+    </article>
+
+    <article class="api-item" id="HasTransparency" data-kind="method" data-name="hastransparency">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#HasTransparency">HasTransparency</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/d2d.js:306</div>
+        </header>
+        <pre class="signature"><code>HasTransparency()</code></pre>
+        
+        <div class="description"><p>Checks whether the current bitmap contains at least one fully or partially transparent pixel (alpha less than 255). An image with an alpha channel may still be fully opaque. Unlike <a href="D2DBitmap.html#SourceFormat">SourceFormat</a>, this method checks the current pixel data, not the original image format. The result is not cached, so subsequent calls reflect changes to the bitmap. This operation may require reading bitmap data back from the GPU. No pixel array is created in JavaScript. Avoid calling this method repeatedly inside <a href="module-Callbacks.html#on_paint">on_paint</a>.</p></div>
+        
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>boolean</code> — <p>true if any pixel is not fully opaque; otherwise false.</p></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the required pixel data cannot be accessed.</p></div>
+        </section>
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code><span class="tok-keyword">const</span> img = d2d.Image(<span class="tok-string">&#39;D:\\Images\\cover.png&#39;</span>);
+<span class="tok-keyword">if</span> (img) {
+    <span class="tok-keyword">const</span> preview = img.Resize(<span class="tok-number">200</span>, <span class="tok-number">200</span>);
+    <span class="tok-keyword">const</span> transparent = preview.HasTransparency();
+    preview.SaveAs(transparent ? <span class="tok-string">&#39;D:\\preview.png&#39;</span> : <span class="tok-string">&#39;D:\\preview.jpg&#39;</span>,
+        transparent ? <span class="tok-string">&#39;image/png&#39;</span> : <span class="tok-string">&#39;image/jpeg&#39;</span>);
+}</code></pre>
+        </section>
+        
+        
+    </article>
+
+    <article class="api-item" id="InvertColours" data-kind="method" data-name="invertcolours">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#InvertColours">InvertColours</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/d2d.js:327</div>
+        </header>
+        <pre class="signature"><code>InvertColours()</code></pre>
+        
+        <div class="description"><p>Inverts the colours of a copy.</p></div>
+        
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="D2DBitmap.html#D2DBitmap">D2DBitmap</a></code> — <p>A new bitmap. The original stays unchanged.</p></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the bitmap is detached or the inversion fails.</p></div>
+        </section>
+        
+        
+        
+        <section class="member-section">
+            <h3>See also</h3>
+            <ul class="see-also-list"><li><p><a href="D2DBitmap.html#InvertColoursIndirect">InvertColoursIndirect</a></p></li></ul>
+        </section>
+        
+    </article>
+
+    <article class="api-item" id="InvertColoursIndirect" data-kind="method" data-name="invertcoloursindirect">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability chainable" title="Returns the same instance for method chaining.">CHAINABLE</span></div>
+                <h2><a class="anchor" href="#InvertColoursIndirect">InvertColoursIndirect</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/d2d.js:336</div>
+        </header>
+        <pre class="signature"><code>InvertColoursIndirect()</code></pre>
+        
+        <div class="description"><p>Inverts the colours of this bitmap.</p>
+<p>If you used <a href="D2DBitmap.html#GetGraphics">GetGraphics</a>, call <a href="D2DBitmap.html#ReleaseGraphics">ReleaseGraphics</a> before inverting the colours.</p>
+<p>This method replaces the underlying Direct2D bitmap. Existing effect inputs still use the previous bitmap. Call <a href="D2DEffect.html#SetInput">D2DEffect.SetInput</a> again after the last change to update each affected input.</p></div>
+        
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="D2DBitmap.html#D2DBitmap">D2DBitmap</a></code> — <p>The same instance for method chaining.</p></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the bitmap is detached or the inversion fails.</p></div>
+        </section>
+        
+        
+        
+        <section class="member-section">
+            <h3>See also</h3>
+            <ul class="see-also-list"><li><p><a href="D2DBitmap.html#InvertColours">InvertColours</a></p></li></ul>
+        </section>
+        
+    </article>
+
+    <article class="api-item" id="ReleaseGraphics" data-kind="method" data-name="releasegraphics">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#ReleaseGraphics">ReleaseGraphics</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/d2d.js:351</div>
+        </header>
+        <pre class="signature"><code>ReleaseGraphics(gr)</code></pre>
+        
+        <div class="description"><p>Ends the drawing session by calling <b>EndDraw</b>. To draw again, request a new graphics object with <a href="D2DBitmap.html#GetGraphics">GetGraphics</a>.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>gr</code></td><td><code><a class="type-link" href="D2DGraphics.html#D2DGraphics">D2DGraphics</a></code></td><td><p>The graphics object returned by <a href="D2DBitmap.html#GetGraphics">GetGraphics</a> on this bitmap.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>number</code> — <p>HRESULT. <b>S_OK</b> (0) on success; <b>E_POINTER</b> or <b>E_INVALIDARG</b> for invalid graphics objects.</p></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If finalizing the Direct2D drawing operation fails, or another exception is raised.</p></div>
+        </section>
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="Resize" data-kind="method" data-name="resize">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#Resize">Resize</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/d2d.js:361</div>
+        </header>
+        <pre class="signature"><code>Resize(w, h, mode)</code></pre>
+        
+        <div class="description"><p>Creates a resized copy.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>w</code></td><td><code>number</code></td><td><p>Width in pixels.</p></td></tr><tr><td><code>h</code></td><td><code>number</code></td><td><p>Height in pixels.</p></td></tr><tr><td><code>mode = 0</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>See <a href="module-Flags.html#InterpolationMode">InterpolationMode</a></p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="D2DBitmap.html#D2DBitmap">D2DBitmap</a></code> — <p>A new bitmap. The original stays unchanged.</p></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the bitmap is detached or resizing fails.</p></div>
+        </section>
+        
+        
+        
+        <section class="member-section">
+            <h3>See also</h3>
+            <ul class="see-also-list"><li><p><a href="D2DBitmap.html#ResizeIndirect">ResizeIndirect</a></p></li></ul>
+        </section>
+        
+    </article>
+
+    <article class="api-item" id="ResizeIndirect" data-kind="method" data-name="resizeindirect">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability chainable" title="Returns the same instance for method chaining.">CHAINABLE</span></div>
+                <h2><a class="anchor" href="#ResizeIndirect">ResizeIndirect</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/d2d.js:373</div>
+        </header>
+        <pre class="signature"><code>ResizeIndirect(w, h, mode, sharpness, border_hard, cx, cy)</code></pre>
+        
+        <div class="description"><p>Resizes this bitmap. Uses the Direct2D Scale effect.</p>
+<p>If you used <a href="D2DBitmap.html#GetGraphics">GetGraphics</a>, call <a href="D2DBitmap.html#ReleaseGraphics">ReleaseGraphics</a> before resizing the bitmap.</p>
+<p>This method replaces the underlying Direct2D bitmap. Existing effect inputs still use the previous bitmap. Call <a href="D2DEffect.html#SetInput">D2DEffect.SetInput</a> again after the last change to update each affected input.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>w</code></td><td><code>number</code></td><td><p>Width in pixels.</p></td></tr><tr><td><code>h</code></td><td><code>number</code></td><td><p>Height in pixels.</p></td></tr><tr><td><code>mode = 0</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>See <a href="module-Flags.html#InterpolationMode">InterpolationMode</a></p></td></tr><tr><td><code>sharpness = 0.0</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td></td></tr><tr><td><code>border_hard = false</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td></td></tr><tr><td><code>cx = 0</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Scale center point x</p></td></tr><tr><td><code>cy = 0</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Scale center point y</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="D2DBitmap.html#D2DBitmap">D2DBitmap</a></code> — <p>The same instance for method chaining.</p></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the bitmap is detached or resizing fails.</p></div>
+        </section>
+        
+        
+        
+        <section class="member-section">
+            <h3>See also</h3>
+            <ul class="see-also-list"><li><p><a href="D2DBitmap.html#Resize">Resize</a></p></li></ul>
+        </section>
+        
+    </article>
+
+    <article class="api-item" id="RotateFlip" data-kind="method" data-name="rotateflip">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability chainable" title="Returns the same instance for method chaining.">CHAINABLE</span></div>
+                <h2><a class="anchor" href="#RotateFlip">RotateFlip</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/d2d.js:395</div>
+        </header>
+        <pre class="signature"><code>RotateFlip(mode)</code></pre>
+        
+        <div class="description"><p>Rotates or flips this bitmap.</p>
+<p>If you used <a href="D2DBitmap.html#GetGraphics">GetGraphics</a>, call <a href="D2DBitmap.html#ReleaseGraphics">ReleaseGraphics</a> before rotating or flipping the bitmap.</p>
+<p>This method replaces the underlying Direct2D bitmap. Existing effect inputs still use the previous bitmap. Call <a href="D2DEffect.html#SetInput">D2DEffect.SetInput</a> again after the last change to update each affected input.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>mode</code></td><td><code>number</code></td><td><p>See <a href="module-Flags.html#RotateFlipType">RotateFlipType</a></p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="D2DBitmap.html#D2DBitmap">D2DBitmap</a></code> — <p>The same instance for method chaining.</p></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the bitmap is detached or the rotation or flip fails.</p></div>
+        </section>
+        
+        
+        
+        <section class="member-section">
+            <h3>See also</h3>
+            <ul class="see-also-list"><li><p><a href="D2DBitmap.html#RotateFlipNew">RotateFlipNew</a></p></li></ul>
+        </section>
+        
+    </article>
+
+    <article class="api-item" id="RotateFlipNew" data-kind="method" data-name="rotateflipnew">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#RotateFlipNew">RotateFlipNew</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/d2d.js:411</div>
+        </header>
+        <pre class="signature"><code>RotateFlipNew(mode)</code></pre>
+        
+        <div class="description"><p>Rotates or flips a copy.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>mode</code></td><td><code>number</code></td><td><p>See <a href="module-Flags.html#RotateFlipType">RotateFlipType</a></p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="D2DBitmap.html#D2DBitmap">D2DBitmap</a></code> — <p>A new bitmap. The original stays unchanged.</p></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the bitmap is detached or the rotation or flip fails.</p></div>
+        </section>
+        
+        
+        
+        <section class="member-section">
+            <h3>See also</h3>
+            <ul class="see-also-list"><li><p><a href="D2DBitmap.html#RotateFlip">RotateFlip</a></p></li></ul>
+        </section>
+        
+    </article>
+
+    <article class="api-item" id="SaveAs" data-kind="method" data-name="saveas">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#SaveAs">SaveAs</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/d2d.js:421</div>
+        </header>
+        <pre class="signature"><code>SaveAs(path, format)</code></pre>
+        
+        <div class="description"><p>Saves the bitmap to an image file.</p>
+<p>Relative filesystem paths are resolved as described in <a href="utils.html#ReadTextFile">utils.ReadTextFile</a>.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>path</code></td><td><code>string</code></td><td><p>Absolute or script-relative file path including file extension. The parent folder must already exist.</p></td></tr><tr><td><code>format = &#39;image/png&#39;</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td><p>"image/png"<br> "image/bmp"<br> "image/jpeg"<br> "image/gif"<br> "image/tiff"</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>boolean</code> — <p>true on success; false on an ordinary encoding or file-saving failure.</p></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the bitmap is detached or another exception is raised. Ordinary encoding or file-saving failures are reported as false.</p></div>
+        </section>
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code><span class="tok-keyword">let</span> img = utils.GetAlbumArtEmbedded(fb.GetFocusItem().RawPath, <span class="tok-number">0</span>);
+<span class="tok-keyword">if</span> (img) {
+    img.SaveAs(<span class="tok-string">&quot;D:\\export.jpg&quot;</span>, <span class="tok-string">&quot;image/jpeg&quot;</span>);
+}</code></pre>
+        </section>
+        
+        
+    </article>
+
+    <article class="api-item" id="StackBlur" data-kind="method" data-name="stackblur">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability chainable" title="Returns the same instance for method chaining.">CHAINABLE</span></div>
+                <h2><a class="anchor" href="#StackBlur">StackBlur</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/d2d.js:445</div>
+        </header>
+        <pre class="signature"><code>StackBlur(radius)</code></pre>
+        
+        <div class="description"><p>Blurs this bitmap.</p>
+<p>If you used <a href="D2DBitmap.html#GetGraphics">GetGraphics</a>, call <a href="D2DBitmap.html#ReleaseGraphics">ReleaseGraphics</a> before blurring the bitmap.</p>
+<p>This method replaces the underlying Direct2D bitmap. Existing effect inputs still use the previous bitmap. Call <a href="D2DEffect.html#SetInput">D2DEffect.SetInput</a> again after the last change to update each affected input.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>radius</code></td><td><code>number</code></td><td><p>Valid values 2-254.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="D2DBitmap.html#D2DBitmap">D2DBitmap</a></code> — <p>The same instance for method chaining.</p></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the bitmap is detached or the blur operation fails.</p></div>
+        </section>
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <div class="example-caption">Blur text</div><pre class="example"><code><span class="tok-comment">// `samples/basic/StackBlur (text).js`</span></code></pre>
+        </section>
+        
+        <section class="member-section">
+            <h3>See also</h3>
+            <ul class="see-also-list"><li><p><a href="D2DBitmap.html#StackBlurNew">StackBlurNew</a></p></li></ul>
+        </section>
+        
+    </article>
+
+    <article class="api-item" id="StackBlurNew" data-kind="method" data-name="stackblurnew">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#StackBlurNew">StackBlurNew</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/d2d.js:463</div>
+        </header>
+        <pre class="signature"><code>StackBlurNew(radius)</code></pre>
+        
+        <div class="description"><p>Blurs a copy.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>radius</code></td><td><code>number</code></td><td><p>Valid values 2-254.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code><a class="type-link" href="D2DBitmap.html#D2DBitmap">D2DBitmap</a></code> — <p>A new bitmap. The original stays unchanged.</p></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the bitmap is detached or the blur operation fails.</p></div>
+        </section>
+        
+        
+        
+        <section class="member-section">
+            <h3>See also</h3>
+            <ul class="see-also-list"><li><p><a href="D2DBitmap.html#StackBlur">StackBlur</a></p></li></ul>
+        </section>
+        
+        <section class="member-section">
+            <h3>Example source</h3>
+            <div class="source-links"><a class="source-link" href="source-samples-basic-StackBlur-image-.js.html"><span>samples/basic/StackBlur (image).js</span><small>open source</small></a></div>
+        </section>
+    </article><footer class="page-footer"><a href="index.html">JSplitter API</a><a href="#top">Back to top ↑</a></footer></main>
+    <script src="assets/app.js"></script>
+</body>
+</html>

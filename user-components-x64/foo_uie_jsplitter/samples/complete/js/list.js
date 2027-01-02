@@ -1,5 +1,4 @@
 ﻿'use strict';
-//14/09/26
 
 _.mixin({
 	nest(collection, keys) {
@@ -32,8 +31,8 @@ function _list(mode, x, y, w, h) {
 	}
 
 	this.paint = (gr) => {
-		if (this.mode === 'lastfm_info' && !lastfm.api_key.value.length) {
-			gr.GdiDrawText('No API key found. Add it using R. Click.', panel.fonts.normal, panel.colours.text, this.x, this.y + _scale(12), this.w, panel.row_height, LEFT);
+		if (this.mode === 'lastfm_info' && !lastfm.api_key.value.trim()) {
+			gr.GdiDrawText('Right-click to enter your Last.fm API key.', panel.fonts.normal, panel.colours.text, this.x, this.y + _scale(12), this.w, panel.row_height, LEFT);
 			return;
 		}
 		if (this.items == 0) {
@@ -94,6 +93,7 @@ function _list(mode, x, y, w, h) {
 				this.artist = '';
 				this.data = [];
 				this.items = 0;
+				if (this.mode == 'lastfm_info') this.filename = '';
 				if (this.mode == 'musicbrainz') {
 					this.mb_id = '';
 					this.mb_generation++;
@@ -402,7 +402,7 @@ function _list(mode, x, y, w, h) {
 				lastfm.update_username();
 				break;
 			case 1199:
-				lastfm.api_key.value = utils.InputBox(window.ID, 'On the 31st August 2024, it was noticed that the Last.fm API key supplied for many years has been blocked for excessive usage.\nYou can get one from this link:\n\nhttps://www.last.fm/api/account/create\n\nInput your own API key:', 'Last.fm API key', lastfm.api_key.value, false);
+				lastfm.api_key.value = utils.InputBox(window.ID, 'Enter your own Last.fm API key for all views in this sample.\n\nhttps://www.last.fm/api/account/create', 'Last.fm API key', lastfm.api_key.value, false).trim();
 				window.Reload();
 				break;
 			case 1200:
@@ -521,7 +521,7 @@ function _list(mode, x, y, w, h) {
 							console.log(N, 'Last.fm username not set.');
 							break;
 						}
-						this.filename = folders.lastfm + lastfm.username + '.' + this.methods[this.properties.method.value].method + '.' + this.periods[this.properties.period.value].period + '.json';
+						this.filename = folders.lastfm + _fbSanitise(lastfm.username) + '.' + this.methods[this.properties.method.value].method + '.' + this.periods[this.properties.period.value].period + '.json';
 						if (_isFile(this.filename)) {
 							let data = _.get(_jsonParseFile(this.filename), this.methods[this.properties.method.value].json, []);
 							for (let i = 0; i < data.length; i++) {
@@ -553,7 +553,7 @@ function _list(mode, x, y, w, h) {
 							console.log(N, 'Last.fm username not set.');
 							break;
 						}
-						this.filename = folders.lastfm + lastfm.username + '.user.getRecentTracks.json';
+						this.filename = folders.lastfm + _fbSanitise(lastfm.username) + '.user.getRecentTracks.json';
 						if (_isFile(this.filename)) {
 							this.data = _(_.get(_jsonParseFile(this.filename), 'recenttracks.track', []))
 								.filter('date')
@@ -884,51 +884,54 @@ function _list(mode, x, y, w, h) {
 				this.update();
 				break;
 			case 'lastfm_info':
-				this.get = function () {
-					if (lastfm.api_key.value.length == 0)
-						return;
+				this.get = async () => {
+					const filename = this.filename;
+					if (!lastfm.api_key.value.trim() || !filename || this.pending.has(filename)) return;
 
-					let url;
-
-					switch (this.properties.mode.value) {
-						case 0:
-							if (!_tagged(this.artist)) {
-								return;
-							}
-							url = lastfm.get_base_url() + '&limit=100&method=' + this.artist_methods[this.properties.artist_method.value].method + '&artist=' + encodeURIComponent(this.artist);
-							break;
-						case 1:
-							url = lastfm.get_base_url() + '&limit=100&method=' + this.methods[this.properties.method.value].method + '&period=' + this.periods[this.properties.period.value].period + '&user=' + lastfm.username;
-							break;
-						case 2:
-							url = lastfm.get_base_url() + '&limit=100&method=user.getRecentTracks&user=' + lastfm.username;
-							break;
+					const mode = this.properties.mode.value;
+					let method, params;
+					if (mode === 0) {
+						if (!_tagged(this.artist)) return;
+						method = this.artist_methods[this.properties.artist_method.value];
+						params = '&artist=' + encodeURIComponent(this.artist);
+					} else {
+						if (!lastfm.username) return;
+						params = '&user=' + encodeURIComponent(lastfm.username);
+						if (mode === 1) {
+							method = this.methods[this.properties.method.value];
+							params += '&period=' + this.periods[this.properties.period.value].period;
+						} else {
+							method = {method: 'user.getRecentTracks', json: 'recenttracks.track'};
+						}
 					}
 
-					const task_id = utils.HTTPRequestAsync(0, url, lastfm.ua);
-					this.filenames[task_id] = this.filename;
-				}
-
-				this.http_request_done = function (task_id, success, response_text) {
-					const f = this.filenames[task_id];
-
-					if (!f)
-						return;
-
-					if (!success) {
-						console.log(N, response_text);
-						return;
-					}
-
-					const data = _jsonParse(response_text);
-
-					if (data.error) {
-						console.log(N, data.message);
-						return;
-					}
-
-					if (_save(f, response_text)) {
-						this.reset();
+					const url = lastfm.get_base_url() + '&limit=100&method=' + method.method + params;
+					this.pending.add(filename);
+					try {
+						const response = await http.RequestAsync(url, {Headers: {Accept: 'application/json'}}).Result;
+						if (response.Status !== 200) {
+							console.log(N, 'Last.fm HTTP ' + response.Status);
+							return;
+						}
+						const data = _jsonParse(response.Body);
+						if (data && data.error) {
+							console.log(N, 'Last.fm', data.error, data.message);
+							return;
+						}
+						const rows = _.get(data, method.json);
+						const valid = row => row && typeof row.name === 'string' && typeof row.url === 'string' &&
+							(mode !== 1 || method.method === 'user.getTopArtists' || typeof row.artist?.name === 'string') &&
+							(mode !== 2 || typeof row.artist?.['#text'] === 'string');
+						if (!Array.isArray(rows) || !rows.every(valid)) {
+							console.log(N, 'Unexpected Last.fm response for ' + method.method);
+							return;
+						}
+						if (_save(filename, response.Body) && filename === this.filename) this.update();
+					} catch (e) {
+						// Never log the request URL, which contains the user's API key.
+						console.log(N, 'Last.fm request failed for ' + method.method, e.name);
+					} finally {
+						this.pending.delete(filename);
 					}
 				}
 
@@ -988,7 +991,7 @@ function _list(mode, x, y, w, h) {
 				];
 
 				this.time_elapsed = 0;
-				this.filenames = {};
+				this.pending = new Set();
 
 				this.properties = {
 					mode: new _p('2K3.LIST.LASTFM.MODE', 0), // 0 artist 1 charts 2 recent tracks
