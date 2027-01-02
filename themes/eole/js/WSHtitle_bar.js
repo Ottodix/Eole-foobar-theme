@@ -830,7 +830,7 @@ function toggleLayoutMode(new_layout_state, main_window_state, resuming_from_max
 		}
 		layout_state.setValue(0);
 		if(full_rect){
-			fb.Window.Move(full_rect.x, full_rect.y, fb.Window.Width, fb.Window.Height);
+			//fb.Window.Move(full_rect.x, full_rect.y, fb.Window.Width, fb.Window.Height);
 			fb.Window.Move(full_rect.x, full_rect.y, full_rect.w, full_rect.h);
 		}
 		g_uihacks.enableMinSize();

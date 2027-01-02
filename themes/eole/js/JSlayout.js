@@ -17,7 +17,7 @@ var EoleLayout = {
             if (typeof titleBarHeight === 'number') top = titleBarHeight;
             var controls = typeof controlsHeight === 'number' ? controlsHeight : EoleLayout.controlsHeight(s);
             var width = full ? Math.min(s.rightplaylist_width, w) : w;
-            var infoHeight = infos[view] === 0 ? 0 : Math.min(Math.floor(h / 2), s.trackinfostext_state ? width + 41 : width);
+            var infoHeight = infos[view] === 0 ? 0 : Math.min(Math.floor((h-top-controls) / 2), s.trackinfostext_state ? width + 41 : width);
             var body = h - top - controls;
             place('top_bar', true, 0, 0, w, top);
             place('controls', true, 0, h - controls, w, controls);

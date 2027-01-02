@@ -46,7 +46,7 @@ oPanelSetting = function (name, file_prefix, default_value, min_value, max_value
 		this.value = new_value;
 		window.NotifyOthers("g_avoid_on_metadb_changed",true);			
 		window.NotifyOthers(this.name,this.value);	
-		if(refresh_panel!==false) RefreshPSS();
+		//if(refresh_panel!==false) RefreshPSS();
 	}
 	this.setDefault = function () {
 		this.setValue(this.default_value);
@@ -107,28 +107,6 @@ function RefreshPSS() {
 		fb.Play();fb.Stop();
 	}	
 }	
-function RefreshPSS_old() {
-	if (fb.IsPaused) {
-		fb.Play();
-		fb.Pause();
-	}
-	else if (fb.IsPlaying) {
-		fb.Pause();
-		fb.Play();
-	}	
-	else {
-		fb.Play();fb.Stop();
-	}
-}
-function RefreshPSS_old2() {
-	if (fb.IsPlaying || fb.IsPaused) {
-		fb.PlayOrPause();
-		fb.PlayOrPause();
-	}
-	else {
-		fb.Play();fb.Stop();
-	}
-}
 
 var main_panel_state = new oPanelSetting("main_panel_state", "MAINPANEL_", 0, 0, 3);
 var layout_state = new oPanelSetting("layout_state", "LAYOUT_", 0, 0, 1);
