@@ -207,6 +207,7 @@ function setAllProperties(){
 	properties.groupHeaderRowsNumberSimple = properties.groupHeaderRowsNumber;
 	setShowHeaderBar();
 }
+if(window.Name=="BottomPlaylist") layout_state.value = 0;
 setAllProperties();
 
 function setOneProperty(properties_name,value,update_both,layout_state_2_update) {
