@@ -6711,10 +6711,8 @@ function on_metadb_changed(metadbs, fromhook) {
 };
 
 function on_playlist_items_selection_change() {
-    if(window.IsVisible) {
-		brw.set_selected_items();
-		window.Repaint();
-	}
+	brw.set_selected_items();
+	if(window.IsVisible) window.Repaint();
 };
 
 function on_focus(is_focused) {
