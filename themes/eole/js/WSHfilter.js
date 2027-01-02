@@ -1802,10 +1802,9 @@ oBrowser = function(name) {
         };
 	}
     this.update = function(keepAllCover) {
-		var previousCoverWidth = cover.max_w;
 		this.get_metrics();
 
-		if (!keepAllCover || previousCoverWidth !== cover.max_w) {
+		if (!keepAllCover) {
 			this.cover_img_all_finished = false;
 			this.cover_img_all_mask = false;
 			this.cover_img_all = false;
@@ -3107,16 +3106,20 @@ oBrowser = function(name) {
 						var ii_y2 = ii_y1 + ii_h;
 						var lim = this.groups.length;
 						if(lim > 5) lim = 5;
-						if(!this.cover_img_all_finished){
+						var previousAll = this.cover_img_all, previousAllMask = this.cover_img_all_mask, previousAllFinished = this.cover_img_all_finished;
+						if(!this.cover_img_all_finished || !this.cover_img_all || this.cover_img_all.Width !== all_w || this.cover_img_all.Height !== all_h){
 							var All_img = gdi.CreateImage(all_w, all_h);
 							gb = All_img.GetGraphics();
 							var nb_of_drawn_cover = 0;
 							for(var ii=1; ii < lim; ii++) {
 								if(this.groups[ii].cover_img) {
+									var collageCover = this.groups[ii].cover_img;
+									var cachedCover = g_image_cache.cachelist[this.groups[ii].cachekey];
+									if(isImage(cachedCover) && Math.max(cachedCover.Width, cachedCover.Height) > Math.max(collageCover.Width, collageCover.Height)) collageCover = cachedCover;
 									switch(ii) {
 										case 1:
 											try{
-												gb.DrawImage(this.groups[ii].cover_img, ii_x1, ii_y1, ii_w, ii_h, 0, 0, this.groups[ii].cover_img.Width, this.groups[ii].cover_img.Height);
+												gb.DrawImage(collageCover, ii_x1, ii_y1, ii_w, ii_h, 0, 0, collageCover.Width, collageCover.Height);
 											} catch (e) {
 												console.log("DrawImage: invalid image ");
 											}
@@ -3124,7 +3127,7 @@ oBrowser = function(name) {
 											break;
 										case 2:
 											try{
-												gb.DrawImage(this.groups[ii].cover_img, ii_x2, ii_y1, ii_w, ii_h, 0, 0, this.groups[ii].cover_img.Width, this.groups[ii].cover_img.Height);
+												gb.DrawImage(collageCover, ii_x2, ii_y1, ii_w, ii_h, 0, 0, collageCover.Width, collageCover.Height);
 											} catch (e) {
 												console.log("DrawImage: invalid image ");
 											}
@@ -3132,7 +3135,7 @@ oBrowser = function(name) {
 											break;
 										case 3:
 											try{
-												gb.DrawImage(this.groups[ii].cover_img, ii_x1, ii_y2, ii_w, ii_h, 0, 0, this.groups[ii].cover_img.Width, this.groups[ii].cover_img.Height);
+												gb.DrawImage(collageCover, ii_x1, ii_y2, ii_w, ii_h, 0, 0, collageCover.Width, collageCover.Height);
 											} catch (e) {
 												console.log("DrawImage: invalid image ");
 											}
@@ -3140,7 +3143,7 @@ oBrowser = function(name) {
 											break;
 										case 4:
 											try{
-												gb.DrawImage(this.groups[ii].cover_img, ii_x2, ii_y2, ii_w, ii_h, 0, 0, this.groups[ii].cover_img.Width, this.groups[ii].cover_img.Height);
+												gb.DrawImage(collageCover, ii_x2, ii_y2, ii_w, ii_h, 0, 0, collageCover.Width, collageCover.Height);
 											} catch (e) {
 												console.log("DrawImage: invalid image ");
 											}
@@ -3163,7 +3166,11 @@ oBrowser = function(name) {
 
 							if(nb_of_drawn_cover==lim-1) {
 								this.cover_img_all_finished = true;
-								brw.repaint();
+								gr.DrawImage(image_to_draw, all_x, all_y, all_w, all_h, 0, 0, image_to_draw.Width, image_to_draw.Height, 0, 255);
+							} else {
+								this.cover_img_all = previousAll;
+								this.cover_img_all_mask = previousAllMask;
+								this.cover_img_all_finished = previousAllFinished;
 							}
 						} else {
 							if(properties.circleMode && (properties.displayMode == 1 || properties.displayMode == 2)) {
