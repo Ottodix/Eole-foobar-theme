@@ -289,12 +289,14 @@ var g_seconds = 0;
 var g_progress_seconds = 0;
 var g_progress_timer = false;
 var g_progress_interval_ms = 33;
+var g_progress_pause_stable_ticks = 0;
 function stopGraphicBrowserProgressTimer() {
     if(g_progress_timer) { clearInterval(g_progress_timer); g_progress_timer = false; }
 }
 function startGraphicBrowserProgressTimer() {
     stopGraphicBrowserProgressTimer();
-    if(globalProperties.smoothProgress === true && fb.IsPlaying && !fb.IsPaused) g_progress_timer = setInterval(function() {
+    g_progress_pause_stable_ticks = 0;
+    if(globalProperties.smoothProgress === true && (fb.IsPlaying || fb.IsPaused)) g_progress_timer = setInterval(function() {
         if(syncGraphicBrowserProgressClock()) repaintGraphicBrowserPlayingRow();
     }, g_progress_interval_ms);
 }
@@ -311,9 +313,14 @@ function applySmoothProgressSetting(enabled) {
     if(brw) brw.repaint(); else window.Repaint();
 }
 function syncGraphicBrowserProgressClock() {
-    if(!fb.IsPlaying || fb.IsPaused) return false;
+    if(globalProperties.smoothProgress !== true || (!fb.IsPlaying && !fb.IsPaused)) return false;
     var playback_time = fb.PlaybackTime;
-    if(!isFinite(playback_time) || playback_time < 0 || g_progress_seconds === playback_time) return false;
+    if(!isFinite(playback_time) || playback_time < 0) return false;
+    if(g_progress_seconds === playback_time) {
+        if(fb.IsPaused && ++g_progress_pause_stable_ticks >= 3) stopGraphicBrowserProgressTimer();
+        return false;
+    }
+    g_progress_pause_stable_ticks = 0;
     g_progress_seconds = playback_time;
     return true;
 }
@@ -7533,11 +7540,7 @@ function on_script_unload() {
 //=================================================// Playback Callbacks =================================================
 function on_playback_pause(state) {
 	if(globalProperties.smoothProgress !== true) return;
-	var paused = typeof state === 'boolean' ? state : fb.IsPaused;
-	var playback_time = fb.PlaybackTime;
-	if(isFinite(playback_time) && playback_time >= 0) g_progress_seconds = playback_time;
-	if(paused) stopGraphicBrowserProgressTimer();
-	else startGraphicBrowserProgressTimer();
+	startGraphicBrowserProgressTimer();
 	repaintGraphicBrowserPlayingRow();
 }
 
@@ -7618,7 +7621,7 @@ function on_playback_new_track(metadb) {
 
 function on_playback_time(time) {
 	g_seconds = time;
-	if(globalProperties.smoothProgress === true && !g_progress_timer) startGraphicBrowserProgressTimer();
+	if(globalProperties.smoothProgress === true && !g_progress_timer && !fb.IsPaused) startGraphicBrowserProgressTimer();
 	if(window.IsVisible) {
 		if(g_showlist.idx > -1 && g_showlist.playing_row_w>0) {
 			if(g_showlist.y > 0 - g_showlist.h && g_showlist.y < wh && g_showlist.playing_row_y>0) {
