@@ -417,7 +417,11 @@ function customFilterGrouping(title, top_msg, bottom_msg, input_default_values, 
 				break;
 			}
 			if(refresh_filters){
-				properties.albumArtId = 0;
+				switch(properties.tagMode) {
+					case 1: properties.albumArtId = 0; break;
+					case 2: properties.albumArtId = 4; break;
+					case 3: properties.albumArtId = 5; break;
+				}
 				g_tagswitcherbar.on_init();
 				g_filterbox.reset_layout();
 				brw.populate(true,1);
