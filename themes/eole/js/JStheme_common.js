@@ -3380,7 +3380,7 @@ function setWallpaperImgV2(image, metadb, progressbar_art, width, height, blur_v
 		tmp_img = image;
     }
 
-    if(!tmp_img) {
+    if(!isImage(tmp_img)) {
         tmp_img = get_default_wallpaper();
     }
 

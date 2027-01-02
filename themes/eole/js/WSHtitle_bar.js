@@ -2208,8 +2208,8 @@ function draw_main_menu(x,y){
 	lyrics_panel_colors.CheckMenuItem(5402, properties.lyrics_follow_text);
 	lyrics_panel_colors.AppendTo(colors_menu, MF_STRING, "Lyrics panel");
 
-	colors_menu.AppendMenuItem(MF_STRING, 5301, "Follow CUI dark/light mode");
-	colors_menu.CheckMenuItem(5301, properties.darklayout_follow_cui);
+	colors_menu.AppendMenuItem(MF_STRING, 5301, "Follow host dark/light mode");
+	colors_menu.CheckMenuItem(5301, properties.darklayout_follows_host);
 
 	/*appearance_menu.AppendMenuItem(MF_STRING, 4025, "Enable disk cover cache");
 	appearance_menu.CheckMenuItem(4025, globalProperties.enableDiskCache);
