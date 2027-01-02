@@ -55,7 +55,7 @@ var globalProperties = {
 	keepProportion: window.GetProperty("GLOBAL keepProportion", false),	
 	record_move_every_x_ms:3000,
 	refreshRate:40,
-	crc: "$if(%album artist%,$if(%album%,$crc32(%album artist%##%album%),undefined),undefined)",
+	crc: "$if(%album artist%,$if(%album%,$if(%catalognumber%,$crc32(%album artist%##%album%##%catalognumber%),$crc32(%album artist%##%album%)),undefined),undefined)",
 	crc_artist: "$crc32('artists'$meta(artist))",
 	create_playlist : "Create Playlist",
 	selection_playlist : "Library Selection",
